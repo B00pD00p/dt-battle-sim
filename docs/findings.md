@@ -17,6 +17,7 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 - Three teams at once (user, 2026-12-06): in PvE and PvP players usually field three teams side by side, so stacking the strongest units (newer generations such as Gaia and Hypnos, plus the long-standing EX Artemis) into one team weakens the other two. Claude's Reflect does exactly that: it shows the ceiling of one all-in team, not a balanced account. Balancing three teams is postponed (docs/TODO.md).
 - Local optima (user, 2026-12-06): improving a team one change at a time can get stuck short of strong options that need several changes at once. Mix in radical steps: teams designed from scratch, larger multi-unit swaps, occasional random restarts.
 - Server (user, 2026-12-06): Gaia, Hypnos and Zeus are not on global yet; teams using them were TW meta teams tested against the global meta. Claude's Reflect (Gaia, Hypnos) is therefore a TW-level team.
+- dtwiki's global flag (user, 2026-12-06): `is_global` in `characters.json` is usually right but not always. Crassus, Kurumi and Kotori are on global but were flagged otherwise. When a unit's server matters, also check its `release_date` (dtwiki fills it in for scheduled global releases, e.g. Tohka 2026-12-17, Lupin 2026-12-31, Zeus 2027-01-07, Hera 2027-02-04 as of 2026-12-06) and search for its global release; if neither settles it, ask the user. Snapshot 2026-12-06: Kurumi and Kotori now read `true` (release 2026-12-03), Crassus still `false`; D'Artagnan `false`, no date (simulator data: TW release 2026-09-10), no global date found.
 - Relics (user, 2026-12-06): a unit's own Noble Phantasm is always its best relic (hideoutgacha's builds can predate the NP and aren't updated). Units without one get a generic SSR relic (the simulator default, or a better fit). `sim/scenario.mjs` now defaults to the own NP.
 - Powercrept, leave out of swap searches (user, 2026-12-06): Ifrit, Gabriell, Quetzal, Biqisi, Helveil.
 - Meta teams to start from (user, 2026-12-06), in `teams/`: Light Zeus (Vivian on Zeus, Xuan Wu / Athena / Caesar tank, Ophelia and Scheherazade, Poseidon / Hitomi / Talos for the early Overdrive, wyrmspells for Zeus); Dark Gaia (Gaia or Pompey, Arachne, Hypnos, Artemis, two of Ningrose / Crassus / Lilith); Otherworld summons (Spimo, Loki, Asmodeus, Heidren / Salome / Gaia, two of Venus / Lupin / Hel / Faust; Summoning March + Soulguard Roar); Green Kurumi (Kurumi, Artemis, Lilith, Prometheus / Athena, two of Arachne / Chiron / Venus / Hitomi; Wild Advance + Invigorating Roar). Ignore Honoka and the DoA collab units (may never reach global). Not yet added: red, blue, D'Artagnan (TW meta), a dispel Otherworld team.
@@ -214,6 +215,26 @@ Field = `teams/` (7 teams). Margins are own HP margin averaged over attack and d
 ## Kotori build test (2026-12-06, 30M)
 
 User's build: 4 Attack Speed armor, Invincible Meow-Meow Fist (Swift Strike, the "cat's paw"), Spirit Turtle Talisman (Longevity), Martyr, Star Crystal Greathammer. Versus her default build in the same slot, 36 battles each: Red for Galahad -0.38 vs -0.30; Dark Gaia for Gaia -0.36 vs -0.38; improved Otherworld for Asmodeus +0.45 vs +0.49 (Otherworld base about +0.63). No difference beyond noise (about ±0.1). The new build heals herself far more (54-209M vs 3-28M per fight) but deals and survives about the same. Kotori is still a below-average swap in every slot tried.
+
+## Round v9: D'Artagnan in every team (2026-12-06, 30M, real engine)
+
+D'Artagnan (default hideoutgacha build, Divinity 1, no own NP) replaced each middle/back-row unit of the 7 teams in `teams/` (keeping its position and Overdrive order; Hypnos and Zeus skipped as known load-bearing), raced over 3 seed rounds against the field (14-42 battles per variant). Δ = own HP margin vs the team's base on the same seeds; about ±0.1-0.15 is noise. Her kit in the simulator is the data version (Bullet Mark = Crit Resist shred, not the live PDef shred; see mechanics-notes).
+
+| Team (base) | Slot: Δ (battles) | Her damage / alive |
+|---|---|---|
+| Claude's Reflect (+0.72) | Ningrose +0.13 (84; fresh seeds 3-5 alone +0.06); Urd -0.10; Artemis -0.19; Spimo -0.26 | 710M, dies at about 28 s |
+| Dark Gaia (+0.19) | Crassus +0.08; Ningrose +0.10 (v7, 56); Arachne +0.01; Artemis -0.25 | about 210M, 22-27 s |
+| Improved Otherworld (+0.55) | Lupin +0.04; Asmodeus -0.05; Urd -0.31; Venus -0.44; Spimo -0.46 | 430-710M, 35-37 s |
+| Blue Tohka (-0.11) | Azure Dragon +0.05; Ophelia -0.05; Artemis -0.18; Scheherazade -0.24 | about 300M, 24-31 s |
+| Green Kurumi (-0.55) | Hitomi -0.01; Lilith -0.12; Chiron -0.19; Artemis -0.27; Kurumi -0.36 | 40-110M, 17-23 s |
+| Light Zeus (-0.64) | Poseidon -0.04; Scheherazade -0.07; Vivian -0.14; Ophelia -0.20 | 20-50M, 12-18 s |
+| Red (-0.15) | Poseidon -0.22; Morgana -0.39; Hera -0.40; Aibell -0.53 | 20-60M, 13-21 s |
+
+- The only clear gain is Claude's Reflect, Ningrose's slot: +0.85 vs +0.72 over 84 battles, the same as Drake in that slot (+0.87, same seeds). The screen's +0.90 shrank to +0.80 on fresh seeds (winner's curse again). Her gain comes from the mirror (+0.57 vs 0.00) and the improved Otherworld (+0.61 vs +0.29); Drake is stronger in the mirror (+0.84), she is stronger vs Otherworld.
+- Everywhere else she is noise or worse. She never replaces a support, healer or the team's own carry (Kurumi, Poseidon, Artemis), and Tohka's Awakening use (Royal Gunpowder's Crit Damage) didn't show up as a gain in Blue Tohka.
+- Profile: a back-row damage dealer like Drake and Mimir. She does the most damage in her slot when the front holds (700M+ in Claude's Reflect and Otherworld), but dies early (12-37 s) and adds little behind a weak front. Her talent L7 gives her at least 75 Damage Reduction points, which doesn't keep her alive.
+- Server: dtwiki marks her not global with no release date, and no global date was found. Claude's Reflect is a TW-level team anyway (Gaia, Hypnos). A dedicated D'Artagnan team (the TW meta team) hasn't been built: needs its composition from the user.
+- Files: `experiments/v9/` (variant generator, run scripts), results `results/v9-dart-*-30m.jsonl`, `results/v9-confirm-claude-30m.jsonl` (not in git; copy on the PC).
 
 ## Stat priorities (per gear substat line)
 

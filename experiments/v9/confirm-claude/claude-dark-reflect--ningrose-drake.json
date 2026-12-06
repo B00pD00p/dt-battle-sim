@@ -1,0 +1,47 @@
+{
+ "name": "Claude's Reflect (OW wyrm): ningrose -> drake",
+ "notes": "Designed by Claude from the 2026-12-06 results: Gaia is the tank in both top teams; Artemis and Ningrose did the most damage for Dark Gaia (0.6-1.1B per fight vs Otherworld); Urd was the best durable damage unit in Otherworld; Spimo's healing carried Otherworld's stall; Reflect Aura punishes the burst teams and adds +34% healing received. Dark wyrm (Gaia, Ningrose and Artemis are Illusion Veil). The Otherworld wyrm (Soulguard Roar + Summoning March) tested better than the dark one (+0.81 vs +0.75 over 50 battles each). Ningrose slot test (30M, raced): Hades +0.93 and Lupin +0.92 (28-36 battles) vs Ningrose +0.84; Arachne / Crassus about +0.90 on 12-14 battles; Jing worse. Kept Ningrose in the file because the gap is mostly one matchup (Otherworld) and this team already stacks top units (see the three-team note in docs/findings.md).",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "urd",
+    "pos": 4,
+    "order": 2
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "drake",
+    "pos": 7,
+    "order": 1
+   },
+   {
+    "hero": "spimo",
+    "pos": 8,
+    "order": 3
+   },
+   {
+    "hero": "hypnos",
+    "pos": 3,
+    "order": 4
+   }
+  ]
+ }
+}

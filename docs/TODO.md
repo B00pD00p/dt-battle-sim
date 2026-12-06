@@ -8,7 +8,7 @@ Things deliberately postponed. Move an item up when it starts to matter.
 - **Vivian's possession**: check it lands on the unit behind her.
 - **Three-team balancing**: players run three teams side by side, so units can only be used once across them. Search for the best set of three teams instead of the best single team.
 - **Radical steps against local optima**: generate teams from scratch (e.g. random valid teams from strong units, then hill-climb each), not only one-change tweaks of existing teams.
-- **Drake on global?** He tested as the strongest new unit (round v7). dtwiki marks him not global (it was right about Gaia, Hypnos, Zeus). Ask the user before building teams around him.
+- **Drake on global?** He tested as the strongest new unit (round v7). dtwiki marks him not global (it was right about Gaia, Hypnos, Zeus, but its flag is wrong for some units, e.g. Crassus; see findings "dtwiki's global flag"), with no release date. Search for a global release, else ask the user before building teams around him.
 - **Global-only re-run**: Gaia, Hypnos and Zeus are TW-only. Rebuild the best global team (Claude's Reflect without Gaia / Hypnos) and re-rank the field without them.
 - **Unit screen, more hosts and tiers**: round v7 used two hosts (Red, Dark Gaia) at 30M. Add a third host without strong synergies, a 55M pass for the leaders, and Divinity 6 for units whose D6 is big (Mimir, Ophelia's Fervor).
 - **Dark Gaia's Crassus slot**: a melee unit beats Crassus by about +0.2; update `teams/dark-gaia.json` (and the field) once the user agrees which one is realistic.

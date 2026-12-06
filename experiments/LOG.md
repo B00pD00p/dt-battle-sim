@@ -57,3 +57,11 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | Kotori: Attack Speed armor, Meow-Meow Fist, Spirit Turtle Talisman, Martyr, Star Crystal Greathammer | Attack speed + Martyr makes her a better tank | Red (Galahad slot) -0.38 vs default -0.30; Dark Gaia (Gaia slot) -0.36 vs -0.38; Otherworld (Asmodeus slot) +0.45 vs +0.49 (36 battles each) | Same as the default within noise; more self-healing, no more survival (`results/v8-kotori-*`) |
+
+## 2026-12-06 Round v9: D'Artagnan (30M, field `teams/`)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| D'Artagnan in every middle/back-row slot of the 7 teams (29 variants, raced, 14-42 battles each) | A TW meta unit with a Crit Resist shred, Deathrattle-scaled Ultimate and team Crit Damage on Awakening should upgrade some damage slot | Only Claude's Reflect (Ningrose slot) screened clearly up (+0.90 vs +0.72); Dark Gaia Crassus +0.08, Otherworld Lupin +0.04, Blue Azure +0.05; Green, Light, Red worse in every slot | She is a protected back-row damage dealer (700M+ when the front holds, dies at 12-37 s); weak fronts waste her (`experiments/v9/`, `results/v9-dart-*-30m.jsonl`) |
+| Confirm, Claude's Ningrose slot, fresh seeds 3-5, with Drake | The screen leader regresses | Fresh seeds: D'Artagnan +0.80, Drake +0.87, base +0.74; all 84: +0.85 / +0.87 / +0.72 | Real but small (+0.13), the same as Drake; her edge is vs Otherworld, Drake's in the mirror (`results/v9-confirm-claude-30m.jsonl`) |
+| Bug found | Team files with a top-level `"id"` (teams/otherworld-improved.json) override the file name in `loadTeams`, so all its variants got the same id and skipped each other's battles | Fixed in the variant generator (drops `id`); rerun | Variant files must not carry the base team's `id` |
