@@ -195,3 +195,11 @@ Set bonuses are `EquipmentsExSkill` rows with `Type 0` (`Attribute` "prop_value"
 - Effect (after the level 17 replacement): flat in-battle ATK (prop 121) = min(holder ATK x 0.48, target ATK) if the buff is a blessing (tag 14 Morale / 21 Fervor), otherwise x 0.42; 8 s, doesn't stack. Level 20 also casts Morale on all allies at battle start (which triggers it).
 - Artemis as holder gives nothing to others in the data: her ally buffs (Overdrive Haste/Bonus Damage `57022304`, Darkmoon `57022300/301`, `570212201/202`) are all category 1; her only category-2 buff (Moon Soul ATK) is on herself.
 - Azure Dragon (hero 4607) as holder: her shields (`46073302`, `46075301/302`, `460711201`, tag 101) are category 1, so applying them doesn't trigger Legacy. With talent L7 (flag buff `460713201`), when one of her shields on another ally is **broken** (event 26, `D5==2`), she gives the bearer Physical Defense Up (buff 209, category 5, PDef +35% 8 s): that triggers Legacy at the 42% rate. Deathrattle stacks (buff 119) are category 1 and don't.
+
+## Simulator input facts (checked while building sim/)
+
+- The website's engine runs as a Web Worker: `{type:"init"}`, then `{type:"run", job, match, seeds, record, meter, maxFrames}` -> one `result` per seed (`win, ms, frames, timeUp, units, totals`). `maxFrames` defaults to 10,000 (400 s); 0 builds the battle without running it. Arena battles last 120 s.
+- A side in an arena match: `{preset:"max"|"fresh", heroes:[...], wyrm:{id, star, level, spells, artifacts}, power, level, systems:{jobTrees, protagonist, atlas, relations, artifacts, friendship, towers, spells, howlkins, crown}}` (function `DS` in the engine chunk). Hero: `{id, pos, order, star, level, promotion, awake, awakeSkills, subJob, gear:[6 template ids], gems, relic:{id, rank, star, level}, odOff, topJob}`.
+- `pos` is the 1-based FormateIndex (1-9); a hero at 0 is silently dropped. In battle the unit's formate is pos-1 (0-2 front, 3-5 middle, 6-8 back; 9 = wyrm).
+- Artifact level = `TreasureList[].Grade` (0-20), compared against `Treasure.UnlockLogic` to pick the Mastery. The engine's max-account lists are shared between battles, so edits must clone them first.
+- `result.win` is false at time-up even when the left side has more HP left; use HP margin or damage for time-up battles.

@@ -8,6 +8,7 @@ Last updated 2026-12-06. Read `CLAUDE.md`, then `docs/mechanics-notes.md` (verif
 - **Damage model** (`model/damage_model.py`): hand-built expected-value model of Kurumi and Tohka with gear, wyrm, wyrmspell, subclass and ally options. Not the real engine.
 - **Team energy model** (`model/team_energy.py`): team Overdrive energy, regen, wyrm start energy, priority-order AI, High Priest / Executor, Blessed Boon, Tohka's talent. Produces Overdrive schedules that feed the damage model.
 - **Runs** (`model/runs/r3`-`r16`): each script reproduces one set of findings. `r15` (full teams, energy-limited) and `r16` (Spiritual Power ramp) are the current baseline.
+- **Headless simulator** (`sim/`, see `sim/README.md`): runs the website's own battle engine in Node. Scenario files describe both teams (heroes, slots, Overdrive order, subclasses, gear sets, NP rank, wyrm, wyrmspells, artifact levels, wyrmspell quality, howlkins, account systems). `sim/run.mjs` runs scenarios and variants over many seeds; `sim/sweep.mjs` changes one setting at a time and ranks settings by impact. About 8 s of CPU per 120 s battle (this cloud machine has 2 cores, so roughly 25 minutes per 220 battles).
 
 ## Current baseline (r15, maxed accounts)
 
@@ -15,7 +16,7 @@ Tohka (Arcane Duelist, 4 Haste, Last Whisper + Eagle, gold wyrm Radiant + Rallyi
 
 ## Open threads
 
-1. **Headless simulator.** The long-term goal: run the hideoutgacha engine itself (`local/engine.js`) under Node with custom artifact / howlkin / gear levels instead of only max/min, and replace the hand-built model. Not started.
+1. **Realistic baselines for the simulator.** Max-vs-max teams end at time-up with few deaths, so single settings are hard to separate from noise (baseline HP-margin sd about 0.38 per battle). Next: the person's real account levels for both teams, more seeds (baseline 12+, variants 8+), and possibly shorter fights. Not yet in the input format: individual gear substat lines, gem choices by name, per-howlkin levels.
 2. **Kurumi's team energy**: uses generic "Ally A/B" slots and the green wyrm; name the real allies to tighten it.
 3. **Generic ally slots** on Tohka's team (Ally A/B) decide how much energy competes with her.
 4. **Untested assumptions** worth checking in game: Kurumi's D6 marker buff lasts only 4 s in the data; Lord's Overdrive bonus is 100x smaller than described; whether all of Tohka's Enhanced Basic Attacks deal damage; Lilith's talent L7 has no Echo-of-Pain check in the data.

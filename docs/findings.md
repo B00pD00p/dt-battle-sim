@@ -118,6 +118,16 @@ Tohka team (Overdrive order): Tohka > Artemis (haste gear + Arcane set, free Ove
 
 1,000 SP (guaranteed crits) at a median of 35 s on gold (10-90%: 32-36 s) and 32 s on blue (31-34 s); average SP 238 / 521 / 847 at 10 / 20 / 30 s on gold, 271 / 598 / 912 on blue. Solo (ally OD every 6 s, no supports) it was about 50 s. Uses the live 40 SP per Awakening / 20 per blessing (the local wiki copy from 2026-11-30 still says 30 / 15; dtwiki now says 40 / 20).
 
+## First impact sweep with the real engine (sim/sweep.mjs, 2026-12-06)
+
+`scenarios/tohka-vs-kurumi.json`, both accounts maxed in the website's sense (all account systems max, artifacts level 20, UR wyrmspells, NP rank 1). Left: Xuan Wu, Hercules, Tohka (Arcane Duelist, 4 Haste, Last Whisper + Eagle), Artemis (Haste + Arcane), Scheherazade (High Priest), Ophelia; gold wyrm with Agility Aura, Rallying Roar, Radiant Smite. Right: Pompey, Azure Dragon, Lilith, Kurumi (Sharpshooter), Artemis, Chiron; green wyrm with Agility Aura, Wild Advance. 120 s, 4 seeds, left-side changes only.
+
+- Every battle ran to time-up (no team wipe); baseline HP margin +0.23 with sd 0.38 per battle, so only large effects are clear at 4 seeds.
+- Clear: howlkins off (left team wiped in about 16 s), all artifacts at level 10 instead of 20 (margin -1.06, own damage x0.15 relative to the enemy's), wyrmspell system off (-0.48).
+- Next tier, each about -0.3 to -0.4 but within about 2 standard errors: Elysian Cup / Mjolnir / Vajra / Eternal Spear at level 0, Agility Aura removed, Tohka without NP, Scheherazade without NP or as Friar, wyrmspells SSR instead of UR.
+- No measurable effect: Eye of Horus level 0 and Ophelia NP rank 6 gave battles identical to the baseline (for Eye of Horus, maxed accounts may already sit at the 1,500 Crit A cap; not checked).
+- Needs a rerun with more seeds and realistic (non-max) accounts before ranking the middle of the table.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

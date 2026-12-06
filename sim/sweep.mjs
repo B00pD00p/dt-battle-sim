@@ -52,6 +52,7 @@ if (isCli) {
   const seeds = Number(opt('--seeds', 8)), seconds = Number(opt('--seconds', 120));
   const workers = Number(opt('--workers', os.cpus().length)), budget = Number(opt('--budget', 0));
   const sideOpt = opt('--side', 'both');
+  const baseSeeds = Number(opt('--baseline-seeds', 0)) || seeds * 3;
   const file = args[0];
   const out = opt('--out', null) || path.join('results', path.basename(file, '.json') + '.sweep.jsonl');
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -65,37 +66,47 @@ if (isCli) {
   const stream = fs.createWriteStream(out, { flags: 'a' });
   const todo = cases.length * seeds - [...skip].filter(k => Number(k.split('|').pop()) < seeds).length;
   process.stderr.write(`${cases.length} cases x ${seeds} seeds; ${todo} battles to run\n`);
-  await runAll(cases, {
+  const onResult = (r, d, n) => { stream.write(JSON.stringify(r) + '\n'); process.stderr.write(`\r${d}/${n} battles, ${((Date.now() - t0) / 1000).toFixed(0)} s`); };
+  // the baseline gets extra seeds: every variant is compared with its mean, so its noise is shared by all rows
+  await runAll(cases.slice(0, 1), { seeds: baseSeeds, seconds, workers, skip, deadline: budget ? t0 + budget * 1000 : Infinity, onResult });
+  await runAll(cases.slice(1), {
     seeds, seconds, workers, skip,
     deadline: budget ? t0 + budget * 1000 : Infinity,
-    onResult: (r, d, n) => { stream.write(JSON.stringify(r) + '\n'); process.stderr.write(`\r${d}/${n} battles, ${((Date.now() - t0) / 1000).toFixed(0)} s`); },
+    onResult,
   });
   await new Promise(r => stream.end(r));
   process.stderr.write('\n');
-  report(out, cases, seeds);
+  report(out, cases, seeds, baseSeeds);
 }
 
-export function report(file, cases, seeds) {
-  const rows = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => r.seed < seeds);
+export function report(file, cases, seeds, baseSeeds = seeds) {
+  const rows = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
   const by = new Map();
-  for (const r of rows) { if (!by.has(r.name)) by.set(r.name, new Map()); by.get(r.name).set(r.seed, r); }
-  const base = by.get('baseline') || new Map();
+  for (const r of rows) {
+    if (r.seed >= (r.name === 'baseline' ? baseSeeds : seeds)) continue;
+    if (!by.has(r.name)) by.set(r.name, []);
+    by.get(r.name).push(r);
+  }
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const vr = a => a.length > 1 ? a.reduce((x, y) => x + (y - mean(a)) ** 2, 0) / (a.length - 1) : 0;
+  const lr = r => Math.log2(Math.max(1, r.leftDmg) / Math.max(1, r.rightDmg));
+  const base = by.get('baseline') || [];
+  if (!base.length) { console.log('no baseline results yet'); return []; }
+  const bm = base.map(r => r.margin), bd = base.map(lr);
+  console.log(`baseline: ${base.length} seeds, mean margin ${mean(bm).toFixed(3)} (sd ${Math.sqrt(vr(bm)).toFixed(3)}), left win rate ${mean(base.map(r => r.win ? 1 : 0)).toFixed(2)}`);
   const table = [];
   for (const cs of cases) {
     if (cs.name === 'baseline') continue;
-    const m = by.get(cs.name); if (!m) continue;
+    const rs = by.get(cs.name); if (!rs || !rs.length) continue;
     const sign = cs.side === 'right' ? -1 : 1;  // from the changed side's point of view
-    const diffs = [], wins = [], dr = [];
-    const lr = r => Math.log2(Math.max(1, r.leftDmg) / Math.max(1, r.rightDmg));
-    for (const [seed, r] of m) { const b = base.get(seed); if (!b) continue; diffs.push(sign * (r.margin - b.margin)); wins.push(sign * ((r.win ? 1 : 0) - (b.win ? 1 : 0))); dr.push(sign * (lr(r) - lr(b))); }
-    if (!diffs.length) continue;
-    const mean = diffs.reduce((a, b) => a + b, 0) / diffs.length;
-    const se = Math.sqrt(diffs.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, diffs.length - 1) / diffs.length);
-    table.push({ change: cs.name, n: diffs.length, 'Δ HP margin (own side)': +mean.toFixed(3), '± se': +se.toFixed(3), 'Δ win rate': +(wins.reduce((a, b) => a + b, 0) / wins.length).toFixed(2), 'Δ dmg ratio (x)': +(2 ** (dr.reduce((a, b) => a + b, 0) / dr.length)).toFixed(2) });
+    const m = rs.map(r => r.margin), d = rs.map(lr);
+    const dm = sign * (mean(m) - mean(bm));
+    const se = Math.sqrt(vr(m) / m.length + vr(bm) / bm.length);
+    table.push({ change: cs.name, n: rs.length, 'Δ HP margin (own side)': +dm.toFixed(3), '± se': +se.toFixed(3),
+      'Δ win rate': +(sign * (mean(rs.map(r => r.win ? 1 : 0)) - mean(base.map(r => r.win ? 1 : 0)))).toFixed(2),
+      'Δ dmg ratio (x)': +(2 ** (sign * (mean(d) - mean(bd)))).toFixed(2) });
   }
   table.sort((a, b) => Math.abs(b['Δ HP margin (own side)']) - Math.abs(a['Δ HP margin (own side)']));
-  const b = [...base.values()];
-  if (b.length) console.log(`baseline: ${b.length} seeds, mean margin ${(b.reduce((s, r) => s + r.margin, 0) / b.length).toFixed(3)}, left win rate ${(b.filter(r => r.win).length / b.length).toFixed(2)}`);
   console.table(table);
   return table;
 }

@@ -6,8 +6,9 @@ None of these files are stored in the repo. They belong to other sites, change w
 |---|---|---|
 | Game data `core.json.gz` (about 1.2 MB, 11.7 MB unpacked) | `https://www.hideoutgacha.com/data/dt-sim/core.json.gz`, loaded by the battle simulator page | Download it directly (open the URL in a browser and save it). The copy inside a HAR export came out corrupted once. The file has no gzip end marker; `build_local.py` handles that. |
 | Battle engine chunk (about 2 MB) | `https://www.hideoutgacha.com/_next/static/chunks/97801.<hash>.js` | The hash changes when the site redeploys. Find it in the browser's network tab on `/games/dragon-traveler/battle-simulator`, or save a HAR of that page. It's the large chunk containing `"Game.Table", "EnumProp"`. |
+| Runtime chunk `92619.<hash>.js` (about 22 KB) | `.../_next/static/chunks/92619.<hash>.js` | Loaded by the engine worker; needed by the headless simulator (`sim/`). In a HAR of the simulator page it's captured automatically. |
 | Page chunk (subclass, set and NP lists) | `.../app/games/dragon-traveler/battle-simulator/page-<hash>.js` | Same page. |
-| Extra data `Copy.0.json.gz` | `https://www.hideoutgacha.com/data/dt-sim/Copy.0.json.gz` | Loaded by the simulator; not used yet. |
+| Extra data `Copy.0.json.gz` | `https://www.hideoutgacha.com/data/dt-sim/Copy.0.json.gz` | A data shard the engine loads on demand (Copy table). Keep it in `local/site/`. |
 | Wiki data | `https://dtwiki.org/data/enUS/<name>.json`: `characters`, `wyrmspells`, `artifacts`, `howlkins`, `gear`, `gear-sets`, `subclasses`, `status-effects`, `noble-phantasm`, `golden-alliances`, `resources` | Live game text and numbers. Use this to spot values that changed since the simulator data was captured. Save `characters.json` to `local/wiki/`. |
 
 ## Getting the files into a Claude session
