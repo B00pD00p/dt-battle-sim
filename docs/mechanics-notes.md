@@ -1,0 +1,127 @@
+# Dragon Traveler battle mechanics notes
+
+Everything here was read out of the hideoutgacha.com battle-simulator engine (a transpiled copy of the game's C# battle logic) and its game data (`core.json`, captured 2026-11-28), and cross-checked with dtwiki.org. The engine is not stored in this repo; see `docs/data-sources.md`. "Prop N" means the engine's `EnumProp` id (list in `local/props.txt`). Line numbers refer to the prettier-formatted engine and drift by a few dozen lines between prettier versions, so search for the names instead.
+
+Values that changed in the live game since the data was captured are listed in `overrides/live-overrides.json`.
+
+## Engine basics
+
+- Logic runs in fixed **40 ms frames** (`LogicInterval 40`, fixed-point `FPDouble`). Everything lands on a multiple of 40 ms.
+- Battle start: status-enter raises `BattlefieldBegin` (event 1), then `CreateRole` (30) for every unit in creation order. Site entry is the next frame (40 ms) in arena-style modes, which raises `BattleBegin` (4) for player entities, then roles.
+- Same-frame order: listeners run by `trigger_order << 20 + UID`. Passives before skill effects; within each, creation order (team, then lineup).
+- Useful event ids: 1 BattlefieldBegin, 4 BattleBegin, 6 Attack_Cul_Before (damage about to be calculated), 8 Attack_After, 16 skill release, 17 skill end (`ASkillEnd`), 23 prop changed, 24 timer, 25 BuffAdd, 27 HPEmptyBefore, 30 CreateRole, 34 DieBefore, 36 Role_BirthFinish.
+- Action types: 2 damage (Prop_Export), 3 Prop_Modified, 4 AttackState_Add, 5 Buff_Add, 6 Buff_Destroy_Id, 7 Prj_Add, 8 Prj_Destroy, 9 Minion_Call, 15 ASkill_Interrupt, 16 Move, 17/18 ForceTarget, 19 Transformation, 20 Skill_Add, 27 Buff_Dispel, 28 Prop_Modified_EPU (one damage calc only), 29 Play_ASkill, 32 RoleAdd, 35 Slay, 40 ForceHp, 43 Random_Buff_Add, 47 Role_Clone.
+- Buff factor types: 1 timed actions, 2 / 17 stat change ("prop;value"), 5 BuffHalo (aura), 12 shield, 15 immunity to tags, 16 BuffTrigger (stat linked to a formula, table `BuffTrigger`).
+
+## Skill timing and attack speed
+
+- Active skills (`ASkill`) are a list of steps; each step has factors with `delay_time`, optional `loop_circle_time` and `exe_num_max`.
+- A factor with delay 0 fires on the cast's first tick. With delay d > 0 it fires on tick `ceil(d / (40 * s))`, so for a cast starting at 40 ms the effect lands at `40 + 40 * ceil(d / (40 s))` ms.
+- Loop timers drop leftover time each time they fire (`LoopCd.Clean`), so a loop interval is `ceil(interval / (40 s))` whole frames. Example: Poseidon's Ice Age pushes every 100 ms on paper, every 120 ms (3 frames) in practice.
+- Passive-skill delays run in real time: `40 * ceil(d / 40)` after the trigger frame.
+- **Cast speed** `s = Main_AS (prop 1006) x jitter x (1 + AS%/100)`, or `/ (1 - AS%/100)` when AS% is negative. `GetDeltaMsBySpeed` applies it.
+  - `Main_AS` in battle is the hero's base `AtkSpd`, which is 1 for every hero in the data.
+  - AS% is prop 151 and is clamped to +/-400 for speed. It holds both out-of-battle sources (gear substats, subclass attributes) and in-battle buffs. Formulas that read `S.P_151` directly (Kurumi's talent) see the unclamped value.
+  - Only skills with `attack_speed_flag = 1` on the ASkill scale. When they do, the whole timeline scales: effect timing and the end of the cast (animationstun). Vivienne's possession and Pan Junbao's opening taunt don't scale.
+- **Jitter** (prop 27 `AS_Random`) is rolled once per unit at creation, uniform in [0.95, 1.05]. Copies made from a source unit inherit it. The game has no revive action, so it never re-rolls mid-fight. Props 152/153 (min/max) are unused.
+- **Team cooldown**: after any ally's non-basic cast, active skills wait that skill's `team_cd` (Thor 500 ms).
+- Frame-step costs are not linear: to cut k frames from a wind-up of n frames you need `s >= d / (40 (n - k))`. Talos (400 ms, 10 frames): -1 frame +11.1% AS, -2 +25%, -3 +42.9%, -5 +100%.
+
+## Cooldowns and Haste
+
+- Haste is prop 730 (`SkillCD_Dec0`), base value 100 from `BattleConstAttr`. Cooldowns are divided by `(1 + Haste/100)` (internal factor floored at 0.5), and so is `cd_begin`, the initial cooldown. It applies to every battle-skill type except basic attacks, so Overdrive cooldowns too.
+- Gear "Haste" set: +10 per 2 pieces (4 pieces assumed +20). Judgment (Eagle Warrior Portrait) +12. Agility Aura UR +34. One substat line +3.
+
+## Stats
+
+- **In-battle ATK** (prop 61) = `Main_ATK (1001) x (1 + ATK_SkillPercent (120)/100) + 121`. Skill and buff ATK bonuses (Aleph, Morale, Adonai Melek, Rallying Roar, Arcane Duelist...) add together inside prop 120.
+- **Main_ATK** (formula 1001001, inputs 101, 78, 104, 105, 102, 103, 110, 111, 112): base ATK x StarMag x role multiplier x (1 + job%) x (1 + ATK%) + flat, then a second % and flat layer.
+  - Base ATK at level 1000 (`PostLevel.PostAttr`, by post): post 4 (warrior) 29,702; post 5 (archer) 34,454.
+  - Role multiplier (`Heroes.AttrTalent`): Kurumi 1.215, Tohka 1.22.
+  - StarMag (`HeroesStar`): star 19 = 2.12.
+- **Armor** (prop 62) = main armor x (1 + 420/100) + 421 when prop 420 >= 0, or main armor / (1 + |420|/100) when negative. Defense debuffs sum into 420.
+- **DefenseRate** (prop 28) = StarMag x LevelRate (`PostLevel`, 118.8 at level 1000) = about 251.9 at star 19.
+- Subclass bonuses: `HeroJob.TransferAttr` (e.g. Sharpshooter 105 ATK_Job +8 and 151 AS +16) and `BattleSkill.attribute` (Scout: `151_65` to `151_83` by level).
+- Gear substat lines (`EquipmentsExEntryValue`), value at top quality: ATK% +6, AS% +6, HP% +6, PDef% +9, MDef% +9, Crit +60, Crit Resist +60, Crit Damage +6%, Block +60, Haste +3. Gear pieces of the same slot have identical base stats across sets; only the set bonus differs.
+
+## Damage formula
+
+Each damage action has `other_param` (damage type), `other_param2` (formula id in `DamageTypeFunction` -> `UniversalFunction`) and `epu_flag` (1 = can crit, be dodged or blocked).
+
+- **Physical / magic (formula 1)**: value x defense factor x bonus factor x PvP factors x (other small terms).
+  - **Bonus factor** `x = S.801 + S.804 - T.901 - T.904` (Bonus Damage + Physical Damage - target Damage Reduction - Physical Damage Immunity, in % points): `1 + x/100` if x >= 0, else `1 / (1 - x/100)`. A unit with little Bonus Damage loses a lot to enemy damage reduction.
+  - **Defense factor**: floor `K = 125 x attacker DefenseRate` (about 31.5k at L1000 star 19). If armor >= K: `E = (Armor - K) x (1 - ignore/100) + K`, with `ignore = min(prop 430, prop 431 = 40)` (percentage defense ignore, capped at 40%). Then `E = max(E - Penetration(flat), K)` and the factor is `K / E`. Flat Penetration and target defense debuffs are outside the 40% cap.
+  - **Courage vs Justice** (921 vs 923, plus x10 of 931/933): `1 + diff x 0.002`, clamped to [0.87, 1.15]. Hope vs Intelligence (924 vs 922): clamped to [0.91, 1.10]. Howlkin "Belligerence" / "PvP DMG Reduction" feed these.
+- **Overdrive (formula 7)**: as formula 1, also x `(1 + (S.810 - T.910)/100)` (Overdrive Damage Boost: Judgment set, Radiant Smite, Holy Grail). Kurumi's Zayins (including Castle Zayins) are basic-attack skills on formula 1, so Overdrive boosts do nothing for them.
+- **True (formula 6)**: value x `(1 + (S.803 - T.903)/100)` (Holy vs Holy Res, min 0.05). No defense, bonus, PvP factor, crit, dodge or block.
+
+### Crit, dodge, block
+
+- Crit chance = `clamp((Crit - target Crit Resist) / 1500, 0, 1)`. Crit multiplier = `1.5 + Crit Damage%/100`.
+- Dodge chance = `max(0, Dodge - Accuracy) / (that + 3000)`.
+- Block chance = `max(0, Block - Break) / 1500`; a blocked hit is multiplied by 0.7.
+- Note 8 = guaranteed crit, checked before dodge, so it also can't be dodged (Tohka at 1,000 Spiritual Power). Note 9 = guaranteed dodge (no source in the data).
+- A dodged hit deals 0 but `Attack_After` still fires; `Buff_Add` actions run regardless of hit or miss (Kotori's Ignite lands through dodge).
+
+## Buffs
+
+- `gain_debuff` category: 1 hidden/neutral, 2 buff, 3 debuff, 4 unique status (Awakening), 5 stat buff (Attack Boost, Physical Defense Up, Attack Speed Up and "Major" versions), 6 stat debuff.
+- `Buff_P_10001` counts category-2 buffs on the unit, one per buff regardless of stacks. Used by Arcane Duelist and Lord. Morale, Fervor, Ophelia's Sanctuary and Xuan Wu's Mystic Sun count; stat buffs, shields, Grace, Awakening don't.
+- `BuffAdd` (event 25) fires on a fresh add **and** on a refresh/overlay of an existing buff. So "when inflicting X" triggers on every application (Kotori's diamond defense shred stacks on every Burn).
+- Dispel needs `couldBeDispel`, the dispeller's power >= the buff's `dispel_power`, and a matching category list (Lord dispels categories 2 and 5).
+- `mutex_type 7` = combo (e.g. Burn combines with its partner debuff). `destroy_event 1` = buff dies with its caster.
+- Notes 27 (HP lock) and 28 (immune to cost) block `HPEmptyBefore`; note 29 = immune to HP gain (Kotori), bypassed by ForceHp and Max-HP reset.
+- `Prop_Modified_EPU` (action 28) on event 6 changes a prop for that one damage calculation. `select_target_point` 2 = attacker, 3 = target.
+
+## Projectiles and movement
+
+- Projectile tags 1 and 2 are interceptable. Interceptors: Caesar, Honoka, Tohka's barrier (tags 1 or 2), Pan Junbao (tag 2). Kurumi's clone bullets are tagged 1 and 2.
+- `UniversalMove` move types include 9 Traction (pull) and 10 (knockback-style). Repeated pushes replace the running one. Push duration is divided by `(1 + Repel resist (752)/100)`, not by attack speed.
+
+## Wild Spirit Rage
+
+- Rage cap 1000. Rage gained = 15 per 1% of Max HP lost (prop 966), including self-inflicted ForceHp costs (Kurumi's bullets). Rage on attack (965) is 0.
+- Wild drains 4.5 Rage per tick every frame (6 for one range type), so a full bar lasts about 8.9 s. Rage still accrues during Wild, which extends it.
+
+## Start-of-battle ordering
+
+Four groups: battle-start passives at 0 ms; site-entry passives at 40 ms; fixed-delay passives (33 ms to 12 s); auto-cast skills that start casting at 40 ms and land per the cast formula above. Only the last group moves with attack speed or jitter. All Noble Phantasm start effects are passives. A full table is in the Discord write-up (auto-cast start skills) and can be regenerated with `analysis/startfx.py`, `startcasts.py`, `passtime.py`.
+
+## Unit notes
+
+**Kurumi** (hero 5611)
+- Basic attacks 66.7% / 75% (1,333 / 1,500 ms). Zafkiel's Bullets cost 30% current HP each: Zayin (skill_type 1, counts as a basic attack, pierces, cd 4 s), Aleph (+ATK, +AS, stacks 3, 6 s, cd 9 s), Dalet (heal 30%, +300 Rage, cd 12 s).
+- Time-Eating Castle: 10 s; basic attacks become Zayins (1,333 ms base cast, AS-scaled), 100% damage reduction, no bullets; triggers Aleph and Dalet after 4 s (and immediately if in Wild).
+- Talent: Bonus Damage += 0.5 x raw prop 151 (`BuffTrigger 561113401`). Wild: +27.2% defense ignore.
+- Clones: one per basic-attack-type hit per enemy hit while in Wild (pskill 56114001 on Attack_After); a random one of 16 short buffs fires one interceptable bullet 0.5 s later: true damage 5% target Max HP, capped at 75% ATK (live values). Clones don't spawn clones.
+- D6 Eclipse Shadow Clones: x1.3 via marker buff 95611201, which only lasts 4 s in the data (suspected bug).
+
+**Tohka** (hero 4614)
+- Basic attacks 50% / 75% (1,000 / 1,500 ms). Halvanhelev (Overdrive, cd 18 s, cast 4,633 ms not AS-scaled): 3 waves at about 1.07 / 1.53 / 2.13 s, each 960% x (1 + 0.7% x Spiritual Power) at max level (23,040% total at 1,000 SP); in Grace each wave adds true damage 7% current HP (cap 175% ATK).
+- Twin Slash (cd 12 s): 640%, +2 Awakening, then one Enhanced Basic Attack per Awakening consumed (max 9), 640% x (1 + 0.2% SP). In the data only one of the two enhanced variants has a damage action.
+- Spiritual Power: +40 per Awakening, +20 per Blessing (live). Awakening comes from any ally Overdrive, including her own. At 1,000 SP: guaranteed crits (note 8) and control immunity.
+- Her Enhanced Basic Attacks give blessings to other allies, not herself; on her own she gets blessings only from her barrier and Dragonmight. Grace = holding Morale and Fervor at once; ends after Halvanhelev.
+
+**Kotori** (hero 1610): note 29 heal immunity; self-heal is ForceHp (unaffected by healing amp/reduction); Regeneration Form removes Spiritual Power regen; diamond Burn shred (`16101217`, -2% PDef/MDef and -1% Healing Received per stack, 50 stacks) is permanent, undispellable, persists after her death, and stacks on every Burn application.
+
+**Poseidon**: Ice Age has no stun; it's 21 knockback pushes (120 ms each) whose spacing scales with AS in frame steps (120 / 80 / 40 ms at below +25% / +25-150% / +150% AS), plus 6 damage ticks and a 10 s -15% healing received debuff.
+
+## Subclasses (checked in data)
+
+- **Scout** (50202): +11% ATK (job), +65-83% AS (`attribute`), and -30 Bonus Damage on the unit's own basic-attack-type hits (event 6, attacker side). For Kurumi that includes every Zayin.
+- **Sharpshooter** (50304): +8% ATK, +16% AS; every 5 basic-attack-type casts (event 16, skill types 1 and 4; Zayins count), the next one gets +1,500 Crit and +90-144% Crit Damage.
+- **Lord** (40304): counts category-2 buffs, adds `count x (0.30 + 0.01 x (Lv-1))` to Bonus Damage on Overdrive hits (100x smaller than the description), then dispels categories 2 and 5 at skill end.
+- **Arcane Duelist** (40201): +10.5% ATK per category-2 buff, max 4.
+- **Sword Master** (40305): -2.7% defense per basic/skill on the current target, 10 stacks, primary target only.
+- **Champion** (40204): extra 44% ATK hit on each damage event per target.
+- **Swordsman** (40102): +6-10% defense ignore (inside the 40% cap).
+
+## Wyrmspells (checked in data)
+
+- Breach auras (e.g. Agility Aura) are a `BuffHalo` of radius 25 created at battle start: permanently active.
+- Wild Advance: +170% AS (UR) while in Wild. Holy Light Shield Bash: on entering Grace, +60% Crit Damage (SSR) for 10 s (buff allows 3 stacks). Radiant Smite: on entering Grace, next Overdrive +162% Overdrive Damage Boost (UR). Rallying Roar: when Dragonmight lands on a unit with Morale, +112% ATK (UR) for 6 s.
+- Dragonmight is the wyrm's skill (cd 15 s, start 6 s, cost 2): grants Fervor to allies in a small area.
+
+## Gear sets relevant to damage
+
+Penetration (Last Whisper): +20% ATK, 12% defense ignore (inside the 40% cap). Judgment (Eagle Warrior Portrait): +12 Haste, +20% Overdrive damage. Crit Damage: +18% per 2 pieces. Haste: +10 per 2 pieces.

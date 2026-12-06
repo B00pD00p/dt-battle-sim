@@ -1,0 +1,63 @@
+{
+  "_about": "Differences between the simulator's game data (hideoutgacha.com core.json, captured 2026-11-28) and the live game as shown on dtwiki.org (checked 2026-12-05). Apply these on top of core.json before simulating. 'field' names are core.json column names; Buff life_circle is a binary int list in ms.",
+  "overrides": [
+    {
+      "what": "Kurumi Zayin damage (bullet and Castle Zayins share this action)",
+      "table": "UniversalAction", "id": 56113501, "field": "action_param",
+      "old": "S.P_61*(1.7+(Lv-1)*0.17)",
+      "new": "S.P_61*(3.0+(Lv-1)*0.3)",
+      "source": "dtwiki Zafkiel's Bullets: Zayin 300-480% of Attack"
+    },
+    {
+      "what": "Kurumi Time Shadow Clone damage",
+      "table": "UniversalAction", "id": 561142401, "field": "action_param",
+      "old": "T.P_2*(0.02)*(1+R.Buff_N_95611201*0.3)",
+      "new": "T.P_2*(0.05)*(1+R.Buff_N_95611201*0.3)",
+      "source": "dtwiki Time Shadow Clones: 5% of target Max HP"
+    },
+    {
+      "what": "Kurumi Time Shadow Clone cap",
+      "table": "UniversalAction", "id": 561142401, "field": "action_param_limit",
+      "old": "R.P_61*(0.3)*(1+R.Buff_N_95611201*0.3)",
+      "new": "R.P_61*(0.75)*(1+R.Buff_N_95611201*0.3)",
+      "source": "dtwiki Time Shadow Clones: capped at 75% of own Attack"
+    },
+    {
+      "what": "Kurumi Zafkiel first-death immunity duration",
+      "table": "Buff", "id": 56111203, "field": "life_circle",
+      "old": [4000], "new": [3000],
+      "source": "dtwiki talent Zafkiel L1: immune for 3s"
+    },
+    {
+      "what": "Kurumi Time Stasis duration (Castle cast while in Wild)",
+      "table": "Buff", "id": 56113502, "field": "life_circle",
+      "old": [1500], "new": [1000],
+      "source": "dtwiki Time-Eating Castle: Time Stasis for 1s"
+    },
+    {
+      "what": "Tohka Spiritual Power per Awakening gained",
+      "table": "UniversalAction", "id": 46141202, "field": "action_param",
+      "old": "30", "new": "40",
+      "source": "dtwiki talent Sandalphon L1"
+    },
+    {
+      "what": "Tohka Spiritual Power per Blessing Buff gained",
+      "table": "UniversalAction", "id": 46141209, "field": "action_param",
+      "old": "15", "new": "20",
+      "source": "dtwiki talent Sandalphon L1"
+    }
+  ],
+  "suspected_data_bugs_not_overridden": [
+    {
+      "what": "Kurumi D6 'Eclipse Shadow Clones' marker buff only lasts 4 s, so the +30% clone damage only applies in the first 4 s of battle",
+      "table": "Buff", "id": 95611201, "field": "life_circle", "value": [4000],
+      "note": "Every comparable awakening marker uses 0 (permanent). Test in game before overriding."
+    },
+    {
+      "what": "Lord subclass Overdrive bonus is 100x too small",
+      "table": "UniversalAction", "pskill": 40304001, "field": "action_param",
+      "value": "Buff_P_10001 * (0.3 + (Lv-1)*0.01) added to prop 801 (Bonus Damage, in percentage points)",
+      "note": "Description and SkillDesValue say 30-39% per buff (max 120-156%). Every other prop-801 attack-time modifier is written in whole points."
+    }
+  ]
+}

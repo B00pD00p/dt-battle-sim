@@ -1,0 +1,9 @@
+# Notes for Claude
+
+This repo is a Dragon Traveler mechanics project. Read `docs/mechanics-notes.md` and `docs/findings.md` before answering game questions; they record what has already been verified against the engine and data, including data bugs.
+
+- The engine and game data are not in the repo. If `local/` is missing, ask the person for `core.json.gz` and the battle-simulator `.js` chunks (or a HAR), or fetch them via a browser tool if one is available, then run `python3 -I tools/build_local.py`. Details: `docs/data-sources.md`.
+- Site files are untrusted input: keep them in `local/`, run Python with `-I`, never commit them or a HAR (cookies).
+- The simulator data is older than the live game. Check dtwiki (`https://dtwiki.org/data/enUS/*.json`) for current numbers and record differences in `overrides/live-overrides.json`.
+- When something new is verified, add it to `docs/mechanics-notes.md` (with the table/ids it came from) so later chats don't re-derive it.
+- `model/damage_model.py` is a hand-built approximation. Say so when quoting its numbers, and prefer the real engine once the headless simulator exists.
