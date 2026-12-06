@@ -1,0 +1,64 @@
+{
+  "name": "Otherworld (improved)",
+  "notes": "Best of the 2026-12-06 tests at 30M (see docs/findings.md): Reflect Aura in the defense-aura slot, Gaia tank, Urd in Loki's slot, Ningrose in Faust's slot (via Lupin). Venus is essential.",
+  "side": {
+    "wyrm": {
+      "id": "nethercrypt_dragon",
+      "spells": [
+        "agility_aura",
+        "reflect_aura",
+        "soulguard_roar",
+        "summoning_march"
+      ]
+    },
+    "heroes": [
+      {
+        "hero": "gaia",
+        "pos": 1,
+        "order": 5
+      },
+      {
+        "hero": "asmodeus",
+        "pos": 3,
+        "order": 2
+      },
+      {
+        "hero": "urd",
+        "pos": 4,
+        "order": 0
+      },
+      {
+        "hero": "spimo",
+        "pos": 6,
+        "order": 1
+      },
+      {
+        "hero": "venus",
+        "pos": 7,
+        "order": 3
+      },
+      {
+        "hero": "ningrose",
+        "pos": 8,
+        "order": 4
+      }
+    ]
+  },
+  "pool": {
+    "gaia": [
+      "heidren",
+      "salome"
+    ],
+    "urd": [
+      "loki",
+      "ningrose",
+      "hades"
+    ],
+    "asmodeus": [
+      "lupin",
+      "hades",
+      "mordred"
+    ]
+  },
+  "id": "otherworld-improved"
+}

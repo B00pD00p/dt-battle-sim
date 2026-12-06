@@ -1,144 +1,198 @@
 {
-  "_about": [
-    "Account tiers for equal-power tests: a scenario's \"tier\" applies one of these to both teams.",
-    "Rarity keys are the data's quality numbers. Artifacts (Treasure): 2 N/common, 3 R, 4 SR, 5 SSR, 6 SSR+, 8 UR (Mjolnir, Elysian Cup), 9 UR+ (Eternal Spear).",
-    "Howlkins (Demon): 3-4 below SSR, 5 SSR, 6 SSR+, 8, 9. Caps: Level 10; Star 7 (q3, q4, q8) or 13 (q5, q6, q9); EffectLevel 11.",
-    "grid: artifact grid pages (8x8, and a 6x6 second page near max). Without an explicit wyrm artifact list, the loadout is the wyrm's default list, then other owned artifacts by rarity, keeping each one that fits. globalOnly drops artifacts not on global (Golden Apple).",
-    "subSpells: wyrmspells held in a UR wyrmspell's sub-slots (reduced effect). Which auras go there is a placeholder to confirm.",
-    "30m: from the user (2026-12-06) for about 30M power: common artifacts maxed, R/SR level 17, SSR level 5, SSR+ level 2, 1-2 UR artifacts unlocked (Elysian Cup assumed), only the 8x8 page. Howlkins and hero investment there are placeholders."
-  ],
-  "tiers": {
-    "max": {
-      "grid": {
-        "pages": [
-          [
-            8,
-            8
-          ],
-          [
-            6,
-            6
-          ]
-        ]
-      },
-      "account": {
-        "artifacts": {
-          "default": 20
-        },
-        "spellQuality": {
-          "default": 8
-        },
-        "subSpells": {
-          "agility_aura": [
-            "brutality_aura",
-            "swiftstorm_aura",
-            "leech_aura",
-            "attack_aura"
-          ]
-        }
-      }
+ "_about": [
+  "Account tiers for equal-power tests: a scenario's \"tier\" applies one of these to both teams.",
+  "Rarity keys are the data's quality numbers. Artifacts (Treasure): 2 N/common, 3 R, 4 SR, 5 SSR, 6 SSR+, 8 UR (Mjolnir, Elysian Cup), 9 UR+ (Eternal Spear). Howlkins (Demon): 3-4 common/SR, 5 SSR, 6 SSR+, 8-9 UR; star caps 7 (q3/4/8) or 13 (q5/6/9), effect level 11.",
+  "Howlkins: in the arena (copy 10 -> CopyType 6, Type 1) the battle uses each howlkin's effect level (the in-game '+N') and its FightAttr, not its stars or Level (engine initDemons). effect may be a list (assigned in turn); unowned drops that share of a rarity.",
+  "heroes: star (13 = Red 1, 19 = Diamond), promotion (grade I-V: 1-100, 101-250, 251-450, 451-700; 'IV 220' = 670), topJob (-1 = not unlocked), awake = Divinity, npAwake = Divinity for heroes with their own Noble Phantasm.",
+  "oaths: page level of the six class pages and six faction pages (relations system).",
+  "grid: artifact grid pages. subSpells: wyrmspells held in Agility Aura's 4 sub-slots (reduced effect), crit-leaning (user, 2026-12-06).",
+  "30m: from the user (2026-12-06). 55m: extrapolated by Claude from 30m and the user's 51-53M TW screenshots (units at grade IV 220). max: the simulator's max preset (Divinity 6, everything maxed; its howlkins cause stalemates)."
+ ],
+ "tiers": {
+  "max": {
+   "grid": {
+    "pages": [
+     [
+      8,
+      8
+     ],
+     [
+      6,
+      6
+     ]
+    ]
+   },
+   "account": {
+    "artifacts": {
+     "default": 20
     },
-    "high": {
-      "grid": {
-        "pages": [
-          [
-            8,
-            8
-          ],
-          [
-            6,
-            6
-          ]
-        ]
-      },
-      "account": {
-        "artifacts": {
-          "default": 20,
-          "byQuality": {
-            "6": 15,
-            "8": 10,
-            "9": 10
-          }
-        },
-        "howlkins": {
-          "byQuality": {
-            "6": {
-              "star": 9,
-              "level": 10,
-              "effect": 8
-            },
-            "8": {
-              "star": 5,
-              "level": 10,
-              "effect": 6
-            },
-            "9": {
-              "star": 7,
-              "level": 10,
-              "effect": 6
-            }
-          }
-        },
-        "spellQuality": {
-          "default": 8
-        },
-        "subSpells": {
-          "agility_aura": [
-            "brutality_aura",
-            "swiftstorm_aura",
-            "leech_aura",
-            "attack_aura"
-          ]
-        }
-      }
+    "spellQuality": {
+     "default": 8
     },
-    "30m": {
-      "grid": {
-        "pages": [
-          [
-            8,
-            8
-          ]
-        ]
-      },
-      "account": {
-        "artifacts": {
-          "default": 0,
-          "byQuality": {
-            "2": 20,
-            "3": 17,
-            "4": 17,
-            "5": 5,
-            "6": 2,
-            "8": "none",
-            "9": "none"
-          },
-          "the_elysian_cup": 1
-        },
-        "howlkins": {
-          "byQuality": {
-            "5": {
-              "star": 7,
-              "level": 10,
-              "effect": 6
-            },
-            "6": "none",
-            "8": "none",
-            "9": "none"
-          }
-        },
-        "spellQuality": {
-          "default": 8
-        },
-        "subSpells": {
-          "agility_aura": [
-            "brutality_aura",
-            "swiftstorm_aura",
-            "leech_aura",
-            "attack_aura"
-          ]
-        }
-      }
+    "subSpells": {
+     "agility_aura": [
+      "brutality_aura",
+      "crit_aura",
+      "critical_aura",
+      "swiftstorm_aura"
+     ]
     }
+   }
+  },
+  "55m": {
+   "grid": {
+    "pages": [
+     [
+      8,
+      8
+     ]
+    ]
+   },
+   "heroes": {
+    "star": 16,
+    "promotion": 670,
+    "topJob": -1,
+    "awake": 3,
+    "npAwake": 3
+   },
+   "account": {
+    "artifacts": {
+     "default": 0,
+     "byQuality": {
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 12,
+      "6": 8,
+      "8": 4,
+      "9": "none"
+     }
+    },
+    "howlkins": {
+     "byQuality": {
+      "3": {
+       "star": 7,
+       "effect": 9
+      },
+      "4": {
+       "star": 7,
+       "effect": 9
+      },
+      "5": {
+       "star": 9,
+       "effect": 9
+      },
+      "6": {
+       "star": 5,
+       "effect": 9
+      },
+      "8": {
+       "star": 4,
+       "effect": 11
+      },
+      "9": {
+       "star": 4,
+       "effect": 11
+      }
+     }
+    },
+    "oaths": {
+     "classLevel": 45,
+     "factionLevel": 80
+    },
+    "spellQuality": {
+     "default": 8
+    },
+    "subSpells": {
+     "agility_aura": [
+      "brutality_aura",
+      "crit_aura",
+      "critical_aura",
+      "swiftstorm_aura"
+     ]
+    }
+   }
+  },
+  "30m": {
+   "grid": {
+    "pages": [
+     [
+      8,
+      8
+     ]
+    ]
+   },
+   "heroes": {
+    "star": 13,
+    "promotion": 550,
+    "topJob": -1,
+    "awake": 1,
+    "npAwake": 3
+   },
+   "account": {
+    "artifacts": {
+     "default": 0,
+     "byQuality": {
+      "2": 20,
+      "3": 17,
+      "4": 17,
+      "5": 5,
+      "6": 2,
+      "8": "none",
+      "9": "none"
+     },
+     "the_elysian_cup": 1
+    },
+    "howlkins": {
+     "byQuality": {
+      "3": {
+       "star": 7,
+       "level": 6,
+       "effect": 6
+      },
+      "4": {
+       "star": 7,
+       "level": 6,
+       "effect": 6
+      },
+      "5": {
+       "star": 5,
+       "effect": 6
+      },
+      "6": {
+       "star": 2,
+       "effect": [
+        6,
+        9
+       ],
+       "unowned": 0.2
+      },
+      "8": {
+       "star": 2,
+       "effect": 9
+      },
+      "9": {
+       "star": 2,
+       "effect": 9
+      }
+     }
+    },
+    "oaths": {
+     "classLevel": 28,
+     "factionLevel": 60
+    },
+    "spellQuality": {
+     "default": 8
+    },
+    "subSpells": {
+     "agility_aura": [
+      "brutality_aura",
+      "crit_aura",
+      "critical_aura",
+      "swiftstorm_aura"
+     ]
+    }
+   }
   }
+ }
 }

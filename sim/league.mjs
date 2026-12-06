@@ -170,6 +170,29 @@ if (isCli) {
     const base = cases.filter(c => c.meta.change === 'baseline');
     const rows = reportOnly ? readDone(out) : await execute([[base, seeds * 3], [cases.filter(c => c.meta.change !== 'baseline'), seeds]], { seconds, workers, budget, out });
     impactReport(rows);
+  } else if (cmd === 'compare') {
+    // compare <team files...>: each team (variants of one team, say) attacks and defends against every field team
+    // that isn't the same team id; same seeds for all, so the rows are directly comparable.
+    const teams = args.slice(1).flatMap(a => loadTeams(a));
+    const field = loadTeams(fieldArg);
+    const cases = [];
+    for (const t of teams) for (const o of field) {
+      if (o.id === (t.base ?? t.id) || o.id === t.id) continue;
+      cases.push({ name: `${t.id} ATT ${o.id}`, meta: { team: t.id, opp: o.id, sign: 1 }, scenario: { tier, left: t.side, right: o.side } });
+      cases.push({ name: `${t.id} DEF ${o.id}`, meta: { team: t.id, opp: o.id, sign: -1 }, scenario: { tier, left: o.side, right: t.side } });
+    }
+    out = out || path.join('results', `compare-${tier}.jsonl`);
+    const rows = reportOnly ? readDone(out) : await execute([[cases, seeds]], { seconds, workers, budget, out });
+    const by = new Map();
+    for (const r of rows) { const k = r.meta.team; if (!by.has(k)) by.set(k, []); by.get(k).push(r); }
+    const table = [...by].map(([team, rs]) => {
+      const own = r => r.meta.sign * r.margin, win = r => (r.meta.sign > 0 ? r.win : !r.win) ? 1 : 0;
+      const row = { team, n: rs.length, 'own HP margin': +mean(rs.map(own)).toFixed(3), 'win %': Math.round(100 * mean(rs.map(win))),
+        'att win %': Math.round(100 * mean(rs.filter(r => r.meta.sign > 0).map(win))), 'def hold %': Math.round(100 * mean(rs.filter(r => r.meta.sign < 0).map(win))) };
+      for (const o of field) { const x = rs.filter(r => r.meta.opp === o.id); if (x.length) row[o.id] = +mean(x.map(own)).toFixed(2); }
+      return row;
+    });
+    console.table(table);
   } else {
     console.error('usage: node sim/league.mjs league <teams dir> | impact <team file> [--field dir] [options]; see the top of this file');
     process.exit(2);

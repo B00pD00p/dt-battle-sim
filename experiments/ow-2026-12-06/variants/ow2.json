@@ -1,0 +1,63 @@
+{
+ "name": "OW + Reflect + Gaia",
+ "notes": "Spimo, Loki, Asmodeus, tank Heidren (alternatives: Salome, Gaia), plus two of Venus / Lupin / Hel / Faust. Summoning March + Soulguard Roar.",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "loki",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "venus",
+    "pos": 7,
+    "order": 3
+   },
+   {
+    "hero": "faust",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ },
+ "pool": {
+  "heidren": [
+   "salome",
+   "gaia"
+  ],
+  "venus": [
+   "lupin",
+   "hel"
+  ],
+  "faust": [
+   "lupin",
+   "hel"
+  ]
+ },
+ "id": "ow2",
+ "base": "otherworld-summons"
+}

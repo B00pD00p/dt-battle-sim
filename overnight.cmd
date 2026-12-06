@@ -5,7 +5,7 @@ rem Battles run at low priority on all but two cores, so the PC stays usable.
 cd /d "%~dp0"
 where node >nul 2>nul || (echo Node.js is not installed. Install the LTS version from https://nodejs.org and run this again. & pause & exit /b 1)
 if not exist results mkdir results
-for %%T in (max high 30m) do (
+for %%T in (30m 55m max) do (
   echo League, tier %%T
   node sim\league.mjs league teams --tier %%T --seeds 16 > results\league-%%T.txt
 )

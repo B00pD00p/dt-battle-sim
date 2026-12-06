@@ -39,9 +39,15 @@ function buildGear(spec, heroDefault) {
   return out;
 }
 
-function buildHero(h, i) {
+function buildHero(h, i, defaults = {}) {
   const c = catalog();
   const meta = lookup('hero', h.hero ?? h.id);
+  // tier hero investment (star, promotion, topJob, awake; npAwake for heroes that own a Noble Phantasm), unless the hero sets it
+  const hasNp = c.relic(meta.relic)?.owner === meta.id;
+  const d = { ...defaults };
+  if (hasNp && d.npAwake !== undefined) d.awake = d.npAwake;
+  delete d.npAwake;
+  h = { ...d, ...h };
   // pos: formation slot 0-8 in scenarios (0-2 front, 3-5 middle, 6-8 back); the engine's FormateIndex is 1-based
   // and silently drops a hero at 0.
   const slot = h.pos ?? i;
@@ -76,7 +82,7 @@ function buildWyrm(w) {
 }
 
 export function buildSide(side) {
-  const out = { preset: side.preset ?? 'max', heroes: side.heroes.map(buildHero) };
+  const out = { preset: side.preset ?? 'max', heroes: side.heroes.map((h, i) => buildHero(h, i, side.heroDefaults)) };
   if (side.power !== undefined) out.power = side.power;
   if (side.level !== undefined) out.level = side.level;
   if (side.systems) out.systems = side.systems;
@@ -108,7 +114,8 @@ function withTier(side, tier) {
   if (!tier) return side;
   const t = tiers()[tier];
   if (!t) throw new Error(`unknown tier ${tier}; tiers: ${Object.keys(tiers()).join(', ')}`);
-  const out = { ...side, account: { ...structuredClone(t.account || {}), ...(side.account || {}) }, systems: { ...(t.systems || {}), ...(side.systems || {}) } };
+  const out = { ...side, account: { ...structuredClone(t.account || {}), ...(side.account || {}) }, systems: { ...(t.systems || {}), ...(side.systems || {}) }, heroDefaults: { ...(t.heroes || {}), ...(side.heroDefaults || {}) } };
+  if (t.wyrm && side.wyrm !== null) out.wyrm = { ...(t.wyrm || {}), ...(side.wyrm || {}) };
   const owned = a => { const l = artifactLevel(out.account.artifacts, a); return l === 'none' ? -1 : l; };
   // artifact grid: pick (or check) the equipped artifacts so they fit the tier's grid pages
   if (t.grid) {
@@ -122,7 +129,7 @@ function withTier(side, tier) {
     } else if (wyrm) {
       const all = (Array.isArray(c.DF.artifacts) ? c.DF.artifacts : Object.values(c.DF.artifacts)).slice().sort((x, y) => y.quality - x.quality);
       const cands = [...wyrm.artifacts, ...all.map(a => a.id)];
-      out.wyrm = { ...(side.wyrm || { id: wyrm.id }), artifacts: packLoadout(cands, { pages: t.grid.pages, rotate: t.grid.rotate, levelOf: lvl, globalOnly }) };
+      out.wyrm = { ...(out.wyrm || side.wyrm || { id: wyrm.id }), artifacts: packLoadout(cands, { pages: t.grid.pages, rotate: t.grid.rotate, levelOf: lvl, globalOnly }) };
     }
   }
   return out;
@@ -212,6 +219,17 @@ export function applyAccount(player, account) {
       for (const d of player.DemonList) {
         let cap = account.howlkins.byQuality?.[q.get(d.Tid)] ?? account.howlkins;
         if (cap === 'none') continue;
+        // a share of a rarity not unlocked yet: drop every n-th howlkin of that rarity (by id), e.g. unowned 0.2
+        if (cap.unowned) {
+          const same = player.DemonList.filter(x => q.get(x.Tid) === q.get(d.Tid)).map(x => x.Tid).sort((a, b) => a - b);
+          const k = same.indexOf(d.Tid);
+          if (Math.floor((k + 1) * cap.unowned) > Math.floor(k * cap.unowned)) continue;
+        }
+        // effect levels as a list: assign them in turn by id (e.g. [6, 9] = half at +6, half at +9)
+        if (Array.isArray(cap.effect)) {
+          const same = player.DemonList.filter(x => q.get(x.Tid) === q.get(d.Tid)).map(x => x.Tid).sort((a, b) => a - b);
+          cap = { ...cap, effect: cap.effect[same.indexOf(d.Tid) % cap.effect.length] };
+        }
         if (cap !== 'max') {
           if (cap.star !== undefined) d.Star = Math.min(d.Star, cap.star);
           if (cap.level !== undefined) d.Level = Math.min(d.Level, cap.level);
@@ -220,6 +238,20 @@ export function applyAccount(player, account) {
         kept.push(d);
       }
       player.DemonList = kept;
+    }
+  }
+  // Oaths (the "relations" system): page Level for the six class pages (NewRelation Param 1-6) and the six faction
+  // pages (Param 101-106); promotions follow the level (highest NewRelationPromote with LevelMin <= level).
+  if (account.oaths && player.NewRelation?.PageList) {
+    const rel = new Map(tables().rows('NewRelation').map(r => [r.id, r.Param]));
+    const promos = tables().rows('NewRelationPromote');
+    for (const pg of player.NewRelation.PageList) {
+      const param = rel.get(pg.Id);
+      const lv = param >= 100 ? account.oaths.factionLevel : account.oaths.classLevel;
+      if (lv === undefined) continue;
+      pg.Level = lv;
+      const best = promos.filter(r => r.LevelMin <= lv).reduce((a, r) => (r.id > a ? r.id : a), 0);
+      pg.AttrPromoteList = (pg.AttrPromoteList || []).map(a => ({ ...a, PromoteLv: Math.min(a.PromoteLv, best) })).filter(a => a.PromoteLv > 0);
     }
   }
   // Wyrmspell sub-slots: a UR wyrmspell can hold other wyrmspells of its slot type, which work at reduced effect

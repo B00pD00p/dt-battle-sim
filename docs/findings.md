@@ -8,7 +8,9 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 - Simulated matches (user, 2026-12-06): unless stated otherwise both teams are at roughly equal power: an account-level change (artifact levels, wyrmspell quality, howlkins, account systems) is applied to both sides. One-sided tests are for items and builds: an artifact equipped vs taken off, a wyrmspell, a unit's build, a unit swapped in or out.
 - Builds (user, 2026-12-06): unless stated otherwise every unit uses hideoutgacha's recommended build (the simulator's default), and every unit with a Noble Phantasm has it with the Divinity 3 effect active, at the lowest rank.
 - Arena outcome (user, 2026-12-06): the attacker must wipe the defender; at time-out the defender wins. Report time-outs separately. In the simulator, left = attacker.
-- Account tiers (user, 2026-12-06): accounts max low-rarity artifacts and howlkins before they get the SSR+ ones, so lower tiers cut the high rarities first (`sim/tiers.json`: max / high / mid, numbers still to be tuned).
+- Account tiers (user, 2026-12-06): accounts max low-rarity artifacts and howlkins before they get the SSR+ ones. Simulate three tiers: `30m` (user's numbers: common/R/SR artifacts 20/17/17, SSR 5, SSR+ 2, one UR unlocked; common/SR howlkins max stars +6, SSR 5 stars +6, SSR+ 2 stars +6/+9 with 1/5 not unlocked, UR 2 stars +9; units grade IV, Divinity 1 or 3 with a Noble Phantasm; oaths 28 class / 60 faction), `55m` (extrapolated) and `max`; check the higher ones less often if they agree. Occasionally test Divinity 6 on units with impactful effects there. Team strength = performance relative to power: flag teams that beat much stronger teams or lose to much weaker ones.
+- Agility Aura sub-slots: most accounts have all 4 on Agility Aura only; picks are crit-leaning (user).
+- When improving a team: change things for a stated reason based on earlier numbers, several at once if still comparable (user, 2026-12-06).
 - Meta teams to start from (user, 2026-12-06), in `teams/`: Light Zeus (Vivian on Zeus, Xuan Wu / Athena / Caesar tank, Ophelia and Scheherazade, Poseidon / Hitomi / Talos for the early Overdrive, wyrmspells for Zeus); Dark Gaia (Gaia or Pompey, Arachne, Hypnos, Artemis, two of Ningrose / Crassus / Lilith); Otherworld summons (Spimo, Loki, Asmodeus, Heidren / Salome / Gaia, two of Venus / Lupin / Hel / Faust; Summoning March + Soulguard Roar); Green Kurumi (Kurumi, Artemis, Lilith, Prometheus / Athena, two of Arachne / Chiron / Venus / Hitomi; Wild Advance + Invigorating Roar). Ignore Honoka and the DoA collab units (may never reach global). Not yet added: red, blue, D'Artagnan (TW meta), a dispel Otherworld team.
 
 - Both units: Last Whisper, Eagle Warrior Portrait, 4 Haste armor pieces, UR Agility Aura, max skills, talent 7, D6, level 1000, star 19.
@@ -152,6 +154,20 @@ Four teams from `teams/` (formations and Overdrive orders are first guesses, not
 - The time-outs at max come from the max preset's howlkins (all 190 maxed), not from the teams: see mechanics-notes. Max-tier results aren't representative.
 - 30M tier (user's description of artifacts; howlkins and hero investment still placeholders; 8x8 artifact grid; Agility Aura with 4 sub-slot auras; Light Zeus fixed to Zeus first in Overdrive order on Last Whisper + Eagle with Vivian directly in front of him), 2 seeds: Dark Gaia attack 83% / defense 100% / margin +0.83; Light Zeus 33% / 67% / +0.08; Green Kurumi 33% / 67% / -0.22; Otherworld 0% / 17% / -0.69. Almost no time-outs; fights end in 15-85 s.
 - Light Zeus vs Dark Gaia at 30M: Light is wiped in 13-17 s and Zeus dies at about 10 s having dealt 26M, so Zeus never reaches his Overdrives. Whether Vivian's possession lands isn't checked yet.
+
+## Otherworld improvement and Reflect Aura (2026-12-06, 30M tier, sim/league.mjs impact / compare)
+
+Field: Dark Gaia, Green Kurumi, Light Zeus (teams/). Own HP margin averaged over attacking and defending; 2-3 battles per opponent per side, so differences under about 0.1 are noise.
+
+- Diagnosis: Otherworld dealt 0.3-0.9B per fight vs 1.5-3.6B from opponents; Spimo and Venus out-heal (up to 6.4B) but nothing kills; Loki dies first (8-28 s).
+- Round 1 (one change at a time, attacking): Reflect Aura in the empty defense-aura slot +0.95; Gaia for Heidren +0.23 (better vs every opponent); Lupin for Faust +0.12; Hel for Venus +0.10. Subclasses, NP on/off, roar/special swaps, artifacts: all within about 0.17.
+- Round 2 (stacked): baseline -0.70 (17% wins) -> +Reflect +0.20 (56%) -> +Gaia +0.30 (67%) -> +Lupin +0.34 (67%) -> +Hel +0.29 (Hel worse vs Dark).
+- Reflect Aura is generic, so the field was given it too: improved Otherworld still +0.37. League with Reflect on every team (30M): Dark Gaia 58% attack / 100% hold / +0.58; improved Otherworld 25% / 100% / +0.29; Otherworld baseline 25% / 92% / +0.15; Green 17% / 75% / -0.17; Light 0% / 8% / -0.84 (Light's burst gets reflected).
+- Round 3 (Loki's slot, field with Reflect): Urd +0.71, Ningrose +0.60 vs ow3 +0.37; Apollo, Hades, Jing no gain.
+- Round 4 (Urd plus Ningrose replacing a third unit): replacing Lupin +0.78 (83% wins, 67% attack, positive vs all three); replacing Asmodeus +0.72; replacing Venus +0.35 (Dark -0.79: Venus is essential).
+- 55M check: baseline +0.12, ow3 +0.44, Urd + Ningrose +0.55 (Dark -0.07).
+- Result: `teams/otherworld-improved.json` (Gaia, Asmodeus, Urd, Spimo, Venus, Ningrose; Reflect Aura). Variants and the Reflect field are in `experiments/ow-2026-12-06/`.
+- Light Zeus with the new tiers and Zeus first in Overdrive order: Zeus now deals about 1.4B per fight at 30M (was 26-287M).
 
 ## Stat priorities (per gear substat line)
 
