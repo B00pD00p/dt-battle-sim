@@ -58,7 +58,8 @@ class Log(dict):
 # ---------------- Kurumi (Scout) ----------------
 def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_entry=4.2,
            wild_up=0.9, punish=0.25, od_every=0, ext_buffs=0, crit_add=0, as_cap=400, frames=True, crit_res=None,
-           team=(), lilith_echo=0.5, artemis_every=12.0, artemis_first=5.0):
+           team=(), lilith_echo=0.5, artemis_every=12.0, artemis_first=5.0, od_times=None, art_times=None):
+    # od_times / art_times: Overdrive times from model/team_energy.py (energy-limited); None = cooldown-limited
     # team: allies whose effects on Kurumi are modeled: 'lilith', 'artemis', 'chiron'
     #  lilith  (talent L7, 360813001): +50 Bonus Damage (prop 801, per damage calc) while Kurumi is in Wild. Live text needs the
     #          target to carry [Echo of Pain]; the simulator data doesn't check it. lilith_echo = fraction of hits that qualify.
@@ -69,7 +70,8 @@ def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_e
     #          S.P_61*1.7 magic damage (Kurumi's own ATK, 500 ms later); +25 AS (bond target in Wild) +25 AS (Wild allies).
     scout = sub == 'scout'
     team = set(team)
-    art_od = [artemis_first + i * artemis_every for i in range(40)] if 'artemis' in team else []
+    art_od = (list(art_times) if art_times is not None else [artemis_first + i * artemis_every for i in range(40)]) if 'artemis' in team else []
+    od_q = sorted(od_times) if od_times is not None else None
     volleys = sorted(([0.0, 12.0] + [x for t0 in art_od for x in (t0, t0 + 6)]) if 'artemis' in team else [])
     def art_buff(): return any(t0 <= t < t0 + 9 for t0 in art_od)
     def pdd_prob():
@@ -157,7 +159,8 @@ def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_e
                     m, atk, _ = mults(False); log.add('subclass: Arrowslinger', 1.05 * m)
                 busy = t + q(dur / s); pend.append((t + q(dl / s), label, ratio, n_t, sharp))
                 if 'chiron' in team: pend.append((t + 0.5, 'orb', 0, 1, False))
-            if t >= cd['od']:
+            if (t >= cd['od']) if od_q is None else (bool(od_q) and od_q[0] <= t):
+                if od_q is not None: od_q.pop(0)
                 cd['od'] = t + max(24 / cdfn(), od_every); busy = t + 1.833; castle_end = t + 11.833
                 if wild(): aleph.append(t + 7.833)
                 trig.append(t + 5.833)
@@ -180,7 +183,7 @@ def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_e
 def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=True,
           ally_od_every=6.0, t_ts=2, t_enh=2, t_od=4, dm_hit=0.5, od_every=0, buffs=None, extra_buffs=0, lord_data=False, gear='haste',
           dcall=None, wcry=None, wa='pj', wyrm=None, cost_tax=0, costly_bane=False, ally_per_od=None,
-          team=(), xw_shield=0.5, sch_pick=1/3):
+          team=(), xw_shield=0.5, sch_pick=1/3, sched=None, np_peerless=False):
     # dcall: Dragon's Call slot 'radiant' | 'efficiency' | 'legacy' | 'none'; wcry: Wildcry slot 'rallying' | 'aether' | 'blessed' | 'none'
     # gear: the 4 armor pieces, 'haste' (2x Haste set, +20) | 'cd' (2x Crit Damage set, +36%) | 'mix' (one of each)
     # wa: weapon + accessory. 'pj' = Last Whisper (Penetration: +20% ATK, 12% ignore) + Eagle Warrior Portrait
@@ -198,6 +201,23 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
     #  scheherazade  Blessed Boon (26015, cd 16 s, 5% skill haste): next Overdrive cost -1 to the ally with the highest
     #          current cost; sch_pick = chance that's Tohka when she has no -1 layer yet.
     team = set(team)
+    # sched: events from model/team_energy.run (team='tohka_team'): her Overdrive times, every ally Overdrive (Awakening),
+    #  Blessed Boons on her (cost -reps, 35% Max HP shield 8 s), Scheherazade Overdrives (Wish Granted, NP rank 6: 45% per
+    #  activation, 2-3 activations, Morale + Fervor to all), Artemis Overdrives (Phantom Hunt volleys at t, t+6: 50% Physical
+    #  Defense Down -35% 8 s on each enemy). With sched, Scheherazade's boon comes from the schedule, not sch_pick.
+    # np_peerless: Night Tale Lamp rank 6: +35 Overdrive Damage Boost per Morale and per Fervor on her (BuffTrigger 260198402).
+    od_q = ally_ev = boon_q = sch_q = None; volleys = []
+    if sched is not None:
+        nm_ = sched['names']; C = sched['casts']
+        od_q = list(C[nm_.index('Tohka')])
+        ally_ev = sorted(x for i, cs in enumerate(C) if nm_[i] != 'Tohka' for x in cs)
+        boon_q = list(sched['boon_tohka'])
+        sch_q = list(C[nm_.index('Scheherazade')]) if 'Scheherazade' in nm_ else []
+        if 'Artemis' in nm_:
+            volleys = sorted([0.0, 12.0] + [x for t0 in C[nm_.index('Artemis')] for x in (t0, t0 + 6)])
+    def pdd_prob():
+        k = sum(1 for v in volleys if v <= t < v + 8)
+        return 1 - 0.5 ** k
     if wyrm is None:
         wyrm = 'blue' if (dcall in ('efficiency', 'legacy') or wcry in ('aether', 'blessed')) else 'gold'
     job = {'swordsman': .06, 'duelist': .11, 'champion': .11, 'vanguard': 0, 'lord': .08, 'swordmaster': 0, 'none': 0}[sub]
@@ -214,12 +234,12 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
     cd = {'ts': 3 / cdf, 'bar': 4 / cdf, 'od': 6.5 / cdf}
     awk = enh = ei = bi = 0
     st_ = dict(morale=-1, fervor=-1, grace=False, roar=-1, arc=-1, radiant=False, pd40=-1, major=-1,
-               cost_layers=0, legacy=0, last_od='A', aether=-1, _em=False, _cb=False, msun=False)
+               cost_layers=0, legacy=0, last_od='A', aether=-1, _em=False, _cb=False, msun=False, shield=-1)
     # ally_per_od: ally Overdrives (each = 1 Awakening for her) per Tohka Overdrive. Before her first Overdrive they come at
     # her base rate; after each of her Overdrives, k of them (k = 2 or 3 at random for 2.5) spread over her next cooldown.
     ally_q = []
     if ally_per_od: ally_od_every = 18 / cdf / ally_per_od
-    next_ally = ally_od_every or 1e9
+    next_ally = 1e9 if sched is not None else (ally_od_every or 1e9)
     dm_every = 15 / cdf; next_dm = 6 / cdf
     next_xw = 8.0; next_sch = 16 / (1 + (5 + 34) / 100)
     def gain_sp(x):
@@ -253,10 +273,13 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
         sure = SP >= 1000
         cc = max(0, min(1, (st['crit'] - ENEMY['crit_res']) / 1500))
         base_m = atk * bonus_factor(pts) * st['courage'] * hit_mult(st, cc, 0.5 + gcd, sure, accuracy=X.get('acc', 0))
-        dfac = (1 - 1 / n_t) * def_factor(st, ign, shred) + (1 / n_t) * def_factor(st, ign, shred + sm)
+        def _df(sh): return (1 - 1 / n_t) * def_factor(st, ign, sh) + (1 / n_t) * def_factor(st, ign, sh + sm)
+        pd = pdd_prob() if volleys else 0
+        dfac = (1 - pd) * _df(shred) + pd * _df(shred + 0.35)
         m = base_m * dfac
         if kind == 'od':
-            m *= max(0.2, 1 + (od_set + X.get('od', 0) + (162 if st_['_rs'] else 0) + (135 if st_['_em'] else 0)
+            peer = (35 * (st_['morale'] > t) + 35 * (st_['fervor'] > t)) if np_peerless else 0
+            m *= max(0.2, 1 + (od_set + peer + X.get('od', 0) + (162 if st_['_rs'] else 0) + (135 if st_['_em'] else 0)
                              - (100 if st_['_cb'] else 0)) / 100)
         v = ratio * n_t * m
         champ = 0
@@ -266,16 +289,23 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
         return v, atk, champ
     st_['_rs'] = False
     while t < T:
+        if sched is not None:
+            while ally_ev and ally_ev[0] <= t: ally_ev.pop(0); gain_awk(1); st_['last_od'] = 'A'
+            while boon_q and boon_q[0][0] <= t:
+                st_['cost_layers'] = min(10, st_['cost_layers'] + boon_q.pop(0)[1]); st_['shield'] = t + 8
+            while sch_q and sch_q[0] <= t:
+                sch_q.pop(0)
+                if random.random() < 1 - 0.55 ** (2 + (random.random() < 0.30)): blessing('M'); blessing('F')
         if ally_per_od:
             while ally_q and ally_q[0] <= t: ally_q.pop(0); gain_awk(1); st_['last_od'] = 'A'
         if t >= next_ally: gain_awk(1); next_ally += ally_od_every; st_['last_od'] = 'A'
         if 'xuanwu' in team and t >= next_xw:
             next_xw += 8.0
-            st_['msun'] = random.random() < xw_shield
+            st_['msun'] = st_['shield'] > t or random.random() < xw_shield
             if st_['msun']:
                 hm, hf = st_['morale'] > t, st_['fervor'] > t
                 blessing('F' if (hm and not hf) else 'M' if (hf and not hm) else random.choice('MF'))
-        if 'scheherazade' in team and t >= next_sch:
+        if 'scheherazade' in team and sched is None and t >= next_sch:
             next_sch += 16 / (1 + (5 + 34) / 100)
             if st_['cost_layers'] == 0 and random.random() < sch_pick: st_['cost_layers'] = 1
         if t >= next_dm:
@@ -309,7 +339,8 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
                 v, atk, ch = dmg(r, n_t, 'basic'); log.add('basic attacks', v)
             if ch: log.add('subclass: Champion procs', ch)
         if t >= busy:
-            if t >= cd['od']:
+            if (t >= cd['od']) if od_q is None else (bool(od_q) and od_q[0] <= t):
+                if od_q is not None: od_q.pop(0)
                 cd['od'] = t + max(18 / cdf, od_every); busy = t + 4.633
                 if ally_per_od:
                     next_ally = 1e9; I = cd['od'] - t

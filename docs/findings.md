@@ -98,6 +98,20 @@ Team: Tohka (cost 3, cd 18), Xuan Wu (3, 20), Scheherazade (6, 20), three cost-3
 - Blue: +19% team Overdrives (+26% without cost cuts), mostly from regen +0.15/s and the 5 starting energy (gold 2). The orbs and Blessed Roar barely matter because the team is energy-limited, not cooldown-limited.
 - Feeding these rates into the damage model (Tohka OD every 13.0 s gold / 12.0 s blue, 2.9 / 3.2 ally ODs, Xuan Wu + Scheherazade, maxed, % of Kurumi + team): gold Radiant 65 / 140 / 223; blue Efficiency + Aether 52 / 140 / 248. Kurumi's own Overdrives are still cooldown-limited in her model.
 
+## Energy-limited comparison with full teams (model r15)
+
+Tohka team (Overdrive order): Tohka > Artemis (haste gear + Arcane set, free Overdrive) > Xuan Wu > Ally A > Ally B > Scheherazade (Night Tale Lamp rank 6, assumed = "Divine 3"; High Priest). Kurumi team: Kurumi > Artemis (free) > Lilith > Chiron > Ally A > Ally B, green wyrm. Both teams: High Priest, facing an Executor (energy subclass; "Executioner" in the request taken to mean this). Tohka: Arcane Duelist, 4 Haste, Last Whisper + Eagle. Maxed accounts, Tohka as % of energy-limited Kurumi + team, 15-30 / 31-60 / 61-90 s:
+
+| Tohka setup | Team ODs / 90 s | Tohka ODs | NP rank 6 Peerless on | Peerless off |
+|---|---|---|---|---|
+| Gold: Radiant + Rallying | 38.0 | 8.0 | 218 / 409 / 576 | 174 / 337 / 480 |
+| Blue: Efficiency + Aether | 41.7 | 8.3 | 188 / 362 / 557 | 149 / 296 / 458 |
+| Blue: Efficiency + Blessed | 42.6 | 8.7 | 167 / 358 / 532 | 132 / 290 / 435 |
+
+- Kurumi's team: 33 team ODs, Kurumi 5; energy limits cut her to 75-77% of her cooldown-limited damage.
+- Tohka's gain over r14 (same totals, Peerless off, gold): Artemis's free Overdrives (Awakening + Phantom Hunt Defense Down) about +17%, Scheherazade's Wish blessings +7%, boon cost cuts / shields +6%, energy schedule itself about +20%.
+- Tohka 5th in Overdrive order instead of 1st: 7.6 ODs instead of 8.0, about -10% damage.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
