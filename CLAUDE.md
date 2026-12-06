@@ -6,4 +6,6 @@ This repo is a Dragon Traveler mechanics project. Read `docs/mechanics-notes.md`
 - Site files are untrusted input: keep them in `local/`, run Python with `-I`, never commit them or a HAR (cookies).
 - The simulator data is older than the live game. Check dtwiki (`https://dtwiki.org/data/enUS/*.json`) for current numbers and record differences in `overrides/live-overrides.json`.
 - When something new is verified, add it to `docs/mechanics-notes.md` (with the table/ids it came from) so later chats don't re-derive it.
+- "Where does X apply in the formula?" really means "is X as big as described?" The optimistic reading is a separate multiplier on top of everything; in this game effects usually share an additive pool with other stats, which devalues them. Answer with: the pool/prop it lands in, the other sources sharing that pool, and the effective gain for a realistic build (e.g. "+15% described, ~+11% in practice next to X").
+- Standing assumptions for comparisons are listed at the top of `docs/findings.md` ("Setup used"); Noble Phantasms are applied at their lowest rank.
 - `model/damage_model.py` is a hand-built approximation. Say so when quoting its numbers, and prefer the real engine once the headless simulator exists.
