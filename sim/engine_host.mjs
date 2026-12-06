@@ -13,6 +13,30 @@ function findFile(dir, re) {
   return path.join(dir, f);
 }
 
+// Speed patches. Each one leaves the battle logic untouched (checked by sim/check_speedups.mjs: results must be
+// identical with DT_NO_SPEEDUPS=1). They remove garbage the transpiled C# containers create:
+// - HashSet<int>.Clear rebuilt every slot of the backing array (new struct per slot) on every clear, even when
+//   nothing had been added. Slots at index >= count are never read before Add overwrites them, so only the used
+//   slots are reset, and an empty set skips the work.
+// - Lookups copied each hash entry (a C# struct copy, `_cp()`) just to read it. Read-only loops now read in place.
+const SPEEDUPS = [
+  ['Clear(){this._num=0,this._count=0,this._freeLink=-1,ew(this._buckets,0,this._buckets.length,0),ew(this._link,0,this._link.length,()=>new pY),this._operation=this._operation+1|0}',
+   'Clear(){let c=this._count;this._num=0,this._count=0,this._freeLink=-1,0!==c&&(ew(this._buckets,0,this._buckets.length,0),ew(this._link,0,c,()=>new pY)),this._operation=this._operation+1|0}'],
+  ['if((_=this._link[l]._cp()).hash_===i&&this._KeyEquals(', 'if((_=this._link[l]).hash_===i&&this._KeyEquals('],
+  ['if((l=this._link[o]._cp()).hash_===e&&this._KeyEquals(tJ(l.key),tJ(t)))return o;', 'if((l=this._link[o]).hash_===e&&this._KeyEquals(tJ(l.key),tJ(t)))return o;'],
+  ['if((o=this._link[e]._cp()).next_>=-1&&', 'if((o=this._link[e]).next_>=-1&&'],
+  ['if((l=this._link[o]._cp()).hash_===e&&l.key===t)return!0;', 'if((l=this._link[o]).hash_===e&&l.key===t)return!0;'],
+  ['if((l=this._link[o]._cp()).hash_===e&&l.key===t)return!1;', 'if((l=this._link[o]).hash_===e&&l.key===t)return!1;'],
+];
+function applySpeedups(src) {
+  for (const [a, b] of SPEEDUPS) {
+    const n = src.split(a).length - 1;
+    if (n !== 1) throw new Error(`speedup patch matched ${n} times (engine changed?); run with DT_NO_SPEEDUPS=1 or update sim/engine_host.mjs: ${a.slice(0, 60)}`);
+    src = src.replace(a, b);
+  }
+  return src;
+}
+
 export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'site'), log = false } = {}) {
   const listeners = [];
   const self = globalThis.self = globalThis;
@@ -39,6 +63,7 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
   if (!src.includes(anchor)) throw new Error('engine changed: arena anchor not found; update sim/engine_host.mjs');
   src = src.replace(anchor, '{copy:10,players:globalThis.__dtPlayers([t,DS(o.right,0x3b9aca02,2)],o)}');
   globalThis.__dtPlayers = globalThis.__dtPlayers || ((players) => players);
+  if (!process.env.DT_NO_SPEEDUPS) src = applySpeedups(src);
   vm.runInThisContext(src, { filename: 'engine.js' });
   await new Promise(r => setTimeout(r, 0));
   const send = data => self.onmessage({ data });

@@ -14,7 +14,9 @@ A scenario file is either one scenario or `{ "base": {...}, "variants": [{ "name
 
     node sim/sweep.mjs scenarios/tohka-vs-kurumi.json --seeds 8 [--side left] [--budget 540]
 
-Builds the variants for you: each equipped artifact at level 0, all artifacts at 10, each wyrmspell removed, wyrmspells SSR instead of UR, each account system (howlkins, artifacts, job trees, atlas...) off, and per hero NP rank 6, no NP and each alternative subclass. Every variant runs on the same seeds as the baseline; the table ranks changes by effect on the HP margin and on the damage ratio, from the changed side's point of view. `--budget` stops starting new battles after N seconds; rerun the same command to resume from `results/<name>.sweep.jsonl`.
+Builds the variants for you. Changes to one side: each equipped artifact taken off, each wyrmspell removed, and per hero NP rank 6, no NP, each alternative subclass, and a swap for each unit listed in the scenario's `"pool": {"left": [...], "right": [...]}`. Changes to both sides at once, so the teams stay at equal power (`--no-power` skips them): all artifacts at 10 and at 0, wyrmspells SSR, each account system (howlkins, artifacts, job trees, atlas...) off; these show which team scales better with account level. The baseline runs on 3x the seeds; the table ranks changes by effect on the HP margin and on the damage ratio, from the changed side's point of view (the left's for "both"). `--budget` stops starting new battles after N seconds; rerun the same command to resume from `results/<name>.sweep.jsonl`.
+
+Speed: about 6-7 s of CPU per 120 s battle after the engine patches in `engine_host.mjs` (1.35x; results unchanged, check with `node sim/check_speedups.mjs`; `DT_NO_SPEEDUPS=1` turns them off). Battles that end early cost less.
 
 ## Scenario format
 

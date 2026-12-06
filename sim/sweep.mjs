@@ -2,7 +2,8 @@
 // One-at-a-time impact sweep: starts from a baseline scenario, changes one setting at a time on each side, runs
 // every variant over the same seeds, and ranks settings by how much they move the result.
 //   node sim/sweep.mjs scenarios/tohka-vs-kurumi.json --seeds 8 [--seconds 120] [--side left|right|both]
-//        [--out results/sweep.jsonl] [--budget 540]      (--budget: stop starting new battles after N seconds; rerun to resume)
+//        [--out results/sweep.jsonl] [--budget 540] [--no-power]  (--budget: stop starting new battles after N seconds; rerun to resume)
+// A scenario may list replacement candidates per side: "pool": { "left": ["hero", ...], "right": [...] }.
 // Result per battle: margin = left team HP% left - right team HP% left (from -1 to +1). Ranking uses the change in mean
 // margin vs the baseline, from the side's own point of view. 'Δ dmg ratio' = change in (own damage / enemy damage),
 // geometric mean over seeds: a continuous signal when nobody dies before time-up.
@@ -14,24 +15,36 @@ import { catalog } from './catalog.mjs';
 
 const SYSTEMS = ['jobTrees', 'protagonist', 'atlas', 'relations', 'artifacts', 'friendship', 'towers', 'spells', 'howlkins', 'crown'];
 
-export function variants(base, sides = ['left', 'right']) {
+// Variant kinds:
+// - one side changed (item tests): an equipped artifact taken off, a wyrmspell removed, a hero's NP off or at rank 6,
+//   each alternative subclass, and each hero swapped for each unit in the scenario's "pool" for that side.
+// - both sides changed (power level): artifact levels, wyrmspell quality, howlkins, account systems. Teams stay at
+//   equal power, so these show which team scales better, not which side is stronger. Reported from the left's view.
+export function variants(base, sides = ['left', 'right'], { pool = {}, power = true } = {}) {
   const c = catalog();
   const out = [];
-  const add = (name, side, fn) => { const sc = structuredClone(base); fn(sc[side], sc); out.push({ name: `${side}: ${name}`, side, scenario: sc }); };
+  const add = (name, side, fn) => {
+    const sc = structuredClone(base);
+    if (side === 'both') { fn(sc.left, sc); fn(sc.right, sc); } else fn(sc[side], sc);
+    out.push({ name: `${side}: ${name}`, side, scenario: sc });
+  };
   for (const side of sides) {
     const s = base[side];
     const wyrm = c.wyrm(s.wyrm?.id);
-    const arts = (s.wyrm?.artifacts ?? wyrm?.artifacts ?? []).map(a => c.artifact(a)).filter(Boolean);
-    for (const a of arts) add(`artifact ${a.name} lv 0`, side, x => { x.account = x.account || {}; x.account.artifacts = { ...(typeof x.account.artifacts === 'object' ? x.account.artifacts : { default: x.account.artifacts ?? 20 }), [a.id]: 0 }; });
-    add('all artifacts lv 10', side, x => { x.account = { ...(x.account || {}), artifacts: { default: 10 } }; });
+    const equipped = s.wyrm?.artifacts ?? wyrm?.artifacts ?? [];
+    equipped.forEach((id, i) => {
+      const a = c.artifact(id); if (!a) return;
+      add(`artifact ${a.name} taken off`, side, x => {
+        const w = x.wyrm = x.wyrm || { id: wyrm.id };
+        w.artifacts = equipped.filter((_, j) => j !== i);
+      });
+    });
     const spells = s.wyrm?.spells ?? wyrm?.spells ?? [];
     spells.forEach((sp, i) => {
       const meta = sp ? c.spell(sp) : null;
       if (!meta) return;
       add(`wyrmspell ${meta.name} removed`, side, x => { const w = x.wyrm = x.wyrm || { id: wyrm.id }; w.spells = (w.spells ?? spells).slice(); w.spells[i] = 0; });
     });
-    add('wyrmspells SSR instead of UR', side, x => { x.account = { ...(x.account || {}), spellQuality: { default: 5 } }; });
-    for (const sys of SYSTEMS) add(`account system ${sys} off`, side, x => { x.systems = { ...(x.systems || {}), [sys]: false }; });
     s.heroes.forEach((h, i) => {
       const meta = c.hero(h.hero ?? h.id);
       const nm = meta.slug;
@@ -40,7 +53,18 @@ export function variants(base, sides = ['left', 'right']) {
       const cur = h.subclass !== undefined ? c.subclass(h.subclass)?.id : meta.subclass;
       const options = [...new Set([meta.subclass, ...(meta.subclasses || [])])].filter(id => id && id !== cur);
       for (const id of options) add(`${nm} subclass ${c.subclass(id)?.name ?? id}`, side, x => { x.heroes[i].subclass = id; });
+      const onTeam = new Set(s.heroes.map(x => c.hero(x.hero ?? x.id).slug));
+      for (const cand of pool[side] || []) {
+        const cm = c.hero(cand); if (!cm || onTeam.has(cm.slug)) continue;
+        add(`${nm} -> ${cm.slug}`, side, x => { x.heroes[i] = { hero: cm.slug, pos: h.pos, order: h.order }; });
+      }
     });
+  }
+  if (power) {
+    add('both artifacts lv 10', 'both', x => { x.account = { ...(x.account || {}), artifacts: { default: 10 } }; });
+    add('both artifacts lv 0', 'both', x => { x.account = { ...(x.account || {}), artifacts: { default: 0 } }; });
+    add('both wyrmspells SSR', 'both', x => { x.account = { ...(x.account || {}), spellQuality: { default: 5 } }; });
+    for (const sys of SYSTEMS) add(`both account system ${sys} off`, 'both', x => { x.systems = { ...(x.systems || {}), [sys]: false }; });
   }
   return out;
 }
@@ -58,7 +82,7 @@ if (isCli) {
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
   const base = doc.base || doc;
   const sides = sideOpt === 'both' ? ['left', 'right'] : [sideOpt];
-  const cases = [{ name: 'baseline', side: null, scenario: base }, ...variants(base, sides)];
+  const cases = [{ name: 'baseline', side: null, scenario: base }, ...variants(base, sides, { pool: doc.pool || {}, power: !args.includes('--no-power') })];
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const done = fs.existsSync(out) ? fs.readFileSync(out, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
   const skip = new Set(done.map(r => `${r.name}|${r.seed}`));
@@ -98,7 +122,7 @@ export function report(file, cases, seeds, baseSeeds = seeds) {
   for (const cs of cases) {
     if (cs.name === 'baseline') continue;
     const rs = by.get(cs.name); if (!rs || !rs.length) continue;
-    const sign = cs.side === 'right' ? -1 : 1;  // from the changed side's point of view
+    const sign = cs.side === 'right' ? -1 : 1;  // from the changed side's point of view ('both': the left's)
     const m = rs.map(r => r.margin), d = rs.map(lr);
     const dm = sign * (mean(m) - mean(bm));
     const se = Math.sqrt(vr(m) / m.length + vr(bm) / bm.length);

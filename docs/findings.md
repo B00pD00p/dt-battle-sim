@@ -5,6 +5,7 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 ## Setup used
 
 - Standing assumptions (user, 2026-12-06): Tohka is always built 4 Haste armor + Last Whisper + Eagle Warrior Portrait. Both teams always have a maxed (UR) Agility Aura. Wyrmspells are faction-locked. Tohka's allies: Xuan Wu + Scheherazade, 2-3 ally Overdrives per Tohka Overdrive. Noble Phantasm effects are always applied at their lowest rank. "Executioner" in requests means the Executor priest subclass (enemy energy regen). Kurumi's allies: Lilith, Artemis, Chiron.
+- Simulated matches (user, 2026-12-06): unless stated otherwise both teams are at roughly equal power: an account-level change (artifact levels, wyrmspell quality, howlkins, account systems) is applied to both sides. One-sided tests are for items and builds: an artifact equipped vs taken off, a wyrmspell, a unit's build, a unit swapped in or out.
 
 - Both units: Last Whisper, Eagle Warrior Portrait, 4 Haste armor pieces, UR Agility Aura, max skills, talent 7, D6, level 1000, star 19.
 - Kurumi: Wild Advance (UR), Sharpshooter or Scout. Tohka: Radiant Smite (UR), Rallying Roar (UR), Arcane Duelist unless noted.
