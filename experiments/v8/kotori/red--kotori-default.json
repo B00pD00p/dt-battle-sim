@@ -1,0 +1,49 @@
+{
+ "name": "red-poseidon: Kotori (default) for galahad",
+ "notes": "From the user (2026-12-06): Poseidon, Hera, Galahad, Aibell + two of Saad / Zeus / Lupin / Morgana. Wyrmspells not settled: red UR roars Surging / Charging, UR specials Scorching Devastation / Winter's Wrath; Reflect in the defense slot like the rest of the field. Pool (any slot): Salome, Kotori (tanks, for 2-tank setups), Zeus, Lupin (for no-tank setups).",
+ "side": {
+  "wyrm": {
+   "id": "blazing_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "surging_roar",
+    "scorching_devastation"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "saad",
+    "pos": 0,
+    "order": 3
+   },
+   {
+    "pos": 1,
+    "order": 5,
+    "hero": "kotori-itsuka"
+   },
+   {
+    "hero": "poseidon",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "aibell",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "hera",
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "morgana",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ },
+ "id": "red--kotori-default",
+ "base": "red-poseidon"
+}

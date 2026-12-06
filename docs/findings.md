@@ -16,6 +16,9 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 - When improving a team: change things for a stated reason based on earlier numbers, several at once if still comparable (user, 2026-12-06).
 - Three teams at once (user, 2026-12-06): in PvE and PvP players usually field three teams side by side, so stacking the strongest units (newer generations such as Gaia and Hypnos, plus the long-standing EX Artemis) into one team weakens the other two. Claude's Reflect does exactly that: it shows the ceiling of one all-in team, not a balanced account. Balancing three teams is postponed (docs/TODO.md).
 - Local optima (user, 2026-12-06): improving a team one change at a time can get stuck short of strong options that need several changes at once. Mix in radical steps: teams designed from scratch, larger multi-unit swaps, occasional random restarts.
+- Server (user, 2026-12-06): Gaia, Hypnos and Zeus are not on global yet; teams using them were TW meta teams tested against the global meta. Claude's Reflect (Gaia, Hypnos) is therefore a TW-level team.
+- Relics (user, 2026-12-06): a unit's own Noble Phantasm is always its best relic (hideoutgacha's builds can predate the NP and aren't updated). Units without one get a generic SSR relic (the simulator default, or a better fit). `sim/scenario.mjs` now defaults to the own NP.
+- Powercrept, leave out of swap searches (user, 2026-12-06): Ifrit, Gabriell, Quetzal, Biqisi, Helveil.
 - Meta teams to start from (user, 2026-12-06), in `teams/`: Light Zeus (Vivian on Zeus, Xuan Wu / Athena / Caesar tank, Ophelia and Scheherazade, Poseidon / Hitomi / Talos for the early Overdrive, wyrmspells for Zeus); Dark Gaia (Gaia or Pompey, Arachne, Hypnos, Artemis, two of Ningrose / Crassus / Lilith); Otherworld summons (Spimo, Loki, Asmodeus, Heidren / Salome / Gaia, two of Venus / Lupin / Hel / Faust; Summoning March + Soulguard Roar); Green Kurumi (Kurumi, Artemis, Lilith, Prometheus / Athena, two of Arachne / Chiron / Venus / Hitomi; Wild Advance + Invigorating Roar). Ignore Honoka and the DoA collab units (may never reach global). Not yet added: red, blue, D'Artagnan (TW meta), a dispel Otherworld team.
 
 - Both units: Last Whisper, Eagle Warrior Portrait, 4 Haste armor pieces, UR Agility Aura, max skills, talent 7, D6, level 1000, star 19.
@@ -207,6 +210,10 @@ Field = `teams/` (7 teams). Margins are own HP margin averaged over attack and d
 - Salome and Urd also screened positive in Red (+0.13, +0.14); Urd positive in both hosts.
 - Weak as generic swaps in both hosts (drop from future searches unless testing their own synergy team): Vivian, Titania, Biqisi, Helveil, Xuan Wu, Kotori, Heidren, Dvalin, Quetzal, Ifrit, Gabriell, Pompey. Scheherazade and Ophelia also rank low as swaps but are synergy pieces for Light / Tohka.
 - Caveats: about ±0.11-0.16 per unit per host; class-matched slots favour some units (e.g. warriors in a mage slot that wanted a front-liner); one tier (30M).
+
+## Kotori build test (2026-12-06, 30M)
+
+User's build: 4 Attack Speed armor, Invincible Meow-Meow Fist (Swift Strike, the "cat's paw"), Spirit Turtle Talisman (Longevity), Martyr, Star Crystal Greathammer. Versus her default build in the same slot, 36 battles each: Red for Galahad -0.38 vs -0.30; Dark Gaia for Gaia -0.36 vs -0.38; improved Otherworld for Asmodeus +0.45 vs +0.49 (Otherworld base about +0.63). No difference beyond noise (about ±0.1). The new build heals herself far more (54-209M vs 3-28M per fight) but deals and survives about the same. Kotori is still a below-average swap in every slot tried.
 
 ## Stat priorities (per gear substat line)
 

@@ -51,3 +51,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Unit screen, 2 hosts | A class-matched drop-in across all 79 quality 6-7 units finds units we've overlooked | Red host: every swap loses to Hera / Saad / Morgana (synergy); Dark host: Crassus slot improves with any strong melee; Gaia / Hypnos irreplaceable | One host misleads (synergies); combine hosts and confirm on fresh seeds (`v7-screen-red-30m`, `v7-screen-dark-30m`, `experiments/v7/v7-screen-combined.txt`) |
 | Confirm (fresh seeds) | Screen leaders regress (winner's curse) | Dark Gaia Crassus slot: Drake +0.38, Azure Dragon +0.23, Hercules +0.22 (seeds 2-3); Claude's Ningrose slot: Drake +0.85 vs +0.72 (70 battles), Hades +0.77, Hercules / Azure / Sigurd below base | Drake holds up; the others are host-specific (`v7-confirm-dark-30m`, `v7-confirm-claude2-30m`) |
 | Drake in Otherworld | He's Otherworld faction with anti-heal; should fit | Lupin's slot +0.86 vs +0.63, Asmodeus's +0.76, Venus's -0.03 (36 battles) | Third team where Drake helps; Venus stays (`v7-ow-drake-30m`, PC) |
+
+## 2026-12-06 Kotori build (30M, field `teams/`, own-NP defaults)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Kotori: Attack Speed armor, Meow-Meow Fist, Spirit Turtle Talisman, Martyr, Star Crystal Greathammer | Attack speed + Martyr makes her a better tank | Red (Galahad slot) -0.38 vs default -0.30; Dark Gaia (Gaia slot) -0.36 vs -0.38; Otherworld (Asmodeus slot) +0.45 vs +0.49 (36 battles each) | Same as the default within noise; more self-healing, no more survival (`results/v8-kotori-*`) |

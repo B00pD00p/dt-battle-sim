@@ -43,13 +43,15 @@ function buildHero(h, i, defaults = {}) {
   const c = catalog();
   const meta = lookup('hero', h.hero ?? h.id);
   // tier hero investment (star, promotion, topJob, awake; npAwake for heroes that own a Noble Phantasm), unless the hero sets it
-  // Owning a Noble Phantasm decides Divinity, not which relic is equipped: Lilith, Loki, Catherine and Mimir
-  // default to a generic relic (hideoutgacha's pick) but still own theirs.
+  // Owning a Noble Phantasm decides Divinity, not which relic is equipped.
   const hasNp = c.DF.relics.some(r => r.owner === meta.id);
   const d = { ...defaults };
   if (hasNp && d.npAwake !== undefined) d.awake = d.npAwake;
   delete d.npAwake;
+  // merge NP settings so a hero naming only its NP id keeps the tier's rank / star / level
+  const npMerged = h.np === false || h.np === null ? h.np : (d.np || h.np) ? { ...(d.np || {}), ...(h.np || {}) } : undefined;
   h = { ...d, ...h };
+  if (npMerged !== undefined) h.np = npMerged;
   // pos: formation slot 0-8 in scenarios (0-2 front, 3-5 middle, 6-8 back); the engine's FormateIndex is 1-based
   // and silently drops a hero at 0.
   const slot = h.pos ?? i;
@@ -63,7 +65,10 @@ function buildHero(h, i, defaults = {}) {
   if (h.np === false || h.np === null) out.relic = null;
   else {
     const np = h.np || {};
-    const relicId = np.id !== undefined ? lookup('relic', np.id).id : meta.relic;
+    // Default: the hero's own Noble Phantasm when it has one (always its best relic, user 2026-12-06; hideoutgacha's
+    // builds sometimes predate the NP), otherwise the site's generic relic.
+    const own = c.DF.relics.find(r => r.owner === meta.id);
+    const relicId = np.id !== undefined ? lookup('relic', np.id).id : (own ? own.id : meta.relic);
     if (relicId) {
       out.relic = { id: relicId, rank: np.rank ?? 1, star: np.star ?? c.caps.relicStar, level: np.level ?? c.caps.relicLevel };
     }
