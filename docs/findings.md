@@ -133,6 +133,20 @@ Tohka team (Overdrive order): Tohka > Artemis (haste gear + Arcane set, free Ove
 - No measurable effect: Eye of Horus level 0 and Ophelia NP rank 6 gave battles identical to the baseline (for Eye of Horus, maxed accounts may already sit at the 1,500 Crit A cap; not checked).
 - Needs a rerun with more seeds and realistic (non-max) accounts before ranking the middle of the table.
 
+## First meta league (sim/league.mjs, 2026-12-06, preliminary)
+
+Four teams from `teams/` (formations and Overdrive orders are first guesses, not checked against the game), hideoutgacha builds, 4 seeds per matchup, left = attacker, defender wins at time-out.
+
+| Team | Tier max: attack win / defense hold / avg HP margin | Tier mid: same |
+|---|---|---|
+| Dark Gaia | 50% / 100% / +0.82 | 75% / 100% / +0.73 |
+| Light Zeus | 17% / 67% / -0.00 | 17% / 17% / -0.51 |
+| Green Kurumi | 8% / 92% / -0.24 | 50% / 42% / -0.20 |
+| Otherworld Summons | 0% / 67% / -0.58 | 42% / 58% / -0.02 |
+
+- Maxed accounts: most non-Dark fights time out (the defender holds). Mid tier: fights end in 20-55 s.
+- Light Zeus vs Dark Gaia: Light is wiped in about 41-44 s at max. Zeus deals little (95-231M vs Poseidon's 718-878M) and dies at 21-33 s, so the Vivian possession or the formation may not be set up right. Check before trusting Light's results.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
