@@ -40,7 +40,11 @@ function buildGear(spec, heroDefault) {
 function buildHero(h, i) {
   const c = catalog();
   const meta = lookup('hero', h.hero ?? h.id);
-  const out = { id: meta.id, pos: h.pos ?? i, order: h.order ?? i };
+  // pos: formation slot 0-8 in scenarios (0-2 front, 3-5 middle, 6-8 back); the engine's FormateIndex is 1-based
+  // and silently drops a hero at 0.
+  const slot = h.pos ?? i;
+  if (!(slot >= 0 && slot <= 8)) throw new Error(`hero ${meta.slug}: pos must be 0-8`);
+  const out = { id: meta.id, pos: slot + 1, order: h.order ?? i };
   for (const k of ['star', 'level', 'promotion', 'awake', 'awakeSkills', 'odOff', 'topJob']) if (h[k] !== undefined) out[k] = h[k];
   if (h.subclass !== undefined) out.subJob = typeof h.subclass === 'number' ? h.subclass : lookup('subclass', h.subclass).id;
   out.gear = buildGear(h.gear, meta.gear);

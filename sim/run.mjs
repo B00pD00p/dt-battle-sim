@@ -23,6 +23,7 @@ export function summarize(result) {
     s.n++; s.hp += t.hpEnd; s.hpMax += u.hpMax; if (t.fellAt !== null) s.dead++;
   }
   const frac = s => s.hpMax ? s.hp / s.hpMax : 0;
+  if (!result.units.some(u => u.self && u.formate !== 9) || !result.units.some(u => !u.self && u.formate !== 9)) throw new Error('a side has no heroes in the battle');
   return {
     win: result.win, ms: result.ms, timeUp: result.timeUp,
     leftHp: +frac(sides.left).toFixed(4), rightHp: +frac(sides.right).toFixed(4),
