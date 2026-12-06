@@ -181,3 +181,9 @@ Set bonuses are `EquipmentsExSkill` rows with `Type 0` (`Attribute` "prop_value"
 - Main_ATK uses the same layout as Main_HPMAX: [base x StarMag x role x (1 + ATK_Job 105) x (1 + ATK_Percent 102) + flat 103] x (1 + ATK_Percent2 110) + flat 111/112; in battle x (1 + ATK_SkillPercent 120) + 121.
 - Pool 102 (ATK%) / 302 (HP%): gear substat lines (6% each), gear gems (`EquipmentsGemValue` -> `EquipmentsExSkill` 102xxxxxx / 302xxxxxx, up to 36% each), set bonuses (Penetration 102 +20, ATK set +10, Arcane 302 +15, HP sets +10/+20), talents worded "Increases Attack/HP by X%" (Tohka 102 +10, Kurumi 102 +15), and the team artifacts Wings of Icarus (3202: 102 +3 -> +14 at level 20) and Sisyphus Monolith (3201: 302 +3 -> +14), Mastery 3202x / 3201x, MasteryFactor type 1 (all allied heroes).
 - Separate multipliers: subclass bonuses (105 / 305 via HeroJob.TransferAttr), howlkin / artifact-part / oath % (110 / 310), in-battle buffs (120 / 320: Morale, Rallying Roar, Spiritual Power, Dreamcatcher, "In battle, increases HP" passives).
+
+## Crit pools (checked in engine `SumCrit`/`SumaCrit` and the `Prop` table)
+
+- Crit used in the crit-chance formula = SumCrit (prop 66) = min(Crit A 601, 1500) + Crit B 605. Crit Resist = SumaCrit (67) = min(602, 1500) + 606. Prop descriptions: 601 "暴击值A", 605 "暴击值B". Crit Damage A (603) is capped at 150.
+- Pool A (601/602): account and gear sources (gear Crit / Crit Resist lines, artifacts such as Eye of Horus). Pool B (605/606): in-battle buffs and debuffs (e.g. buff factor 200501 +750, UA 34022201 +1200), uncapped.
+- Eye of Horus (3501, Mastery 3501x, all allied heroes): Crit A +150 -> +300 and Crit Resist A 0 -> +150 at level 20. Flat points: +300 = +20% crit chance unless pool A reaches 1,500, crit chance is already 100%, or the enemy's resist exceeds your crit.
