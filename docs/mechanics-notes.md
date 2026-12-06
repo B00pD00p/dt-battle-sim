@@ -167,3 +167,10 @@ Set bonuses are `EquipmentsExSkill` rows with `Type 0` (`Attribute` "prop_value"
 - High Priest (subclass `20301`): battle start +1 team energy (100 ms), then +1 every 9.5 s at level 1 down to 6.8 s at level 10 (buff `20301301` loops). Energy Recovery subclasses don't stack.
 - Executor (`20303`, priest): at battle start the enemy team's regen (prop 15) -(0.35 + 0.02 x (Lv-1)) for **8 s only** (buff `20303301`), i.e. 2.8-4.2 energy total. "Executioner" (`30303`, assassin) is the kill-stacking ATK / Crit Damage subclass, unrelated to energy.
 - Night Tale Lamp (Scheherazade NP `855128`, 6 ranks; BattleLogic per rank `[rank, wish, boon, peerless]`): rank 6 = `260193` / `260195` / `260198`. Peerless `260198`: at battle start every ally gets BuffTriggers +35 prop 810 (Overdrive Damage Boost) and +35 prop 722 (shield efficiency) per Morale and per Fervor held. Rank 6 Wish Granted: Morale + Fervor chance 45%. Rank 6 Blessed Boon: also targets the highest-ATK ally (not herself), +35% Max HP shield 8 s.
+
+## Max HP formula (checked in engine, formula `1001001` via AttrFormula 1002, and `_GetHpMaxFinal`)
+
+- Main_HPMAX (prop 1002) = [HP_Base(301) x StarMag(78) x HP_Role(304) x (1 + HP_Job(305)/100) x (1 + HP_Percent(302)/100) + HP_Other(303)] x (1 + HP_Percent2(310)/100) + HP_Other2(311) + HP_Other3(312) x StarMag / StarMag(const star); minimum 1.
+- In battle: Max HP = Main_HPMAX x (1 + HP_SkillPercent(320)/100) + HP_SkillOther(321).
+- Sources: gear-set and talent HP% (Arcane set `302_15`, Chiron `302_15`, etc.) go to 302; artifact treasure-part % lines (`310-1`) go to 310; Dreamcatcher (artifact 3607; Treasure BattleLogic entries are `Mastery` ids, here 36071-36078) adds 320 +15 to all heroes (MasteryFactor type 1) and 320 +15/+45 to wyrms (type 9). Many skill/relic HP effects also use 320 (361 BattleSkill.attribute entries).
+- So Dreamcatcher's 15% stacks additively with other 320 sources and multiplies with gear/set/talent HP% (302) and treasure HP% (310).
