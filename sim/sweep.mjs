@@ -4,7 +4,8 @@
 //   node sim/sweep.mjs scenarios/tohka-vs-kurumi.json --seeds 8 [--seconds 120] [--side left|right|both]
 //        [--out results/sweep.jsonl] [--budget 540]      (--budget: stop starting new battles after N seconds; rerun to resume)
 // Result per battle: margin = left team HP% left - right team HP% left (from -1 to +1). Ranking uses the change in mean
-// margin vs the baseline, from the side's own point of view.
+// margin vs the baseline, from the side's own point of view. 'Δ dmg ratio' = change in (own damage / enemy damage),
+// geometric mean over seeds: a continuous signal when nobody dies before time-up.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -84,12 +85,13 @@ export function report(file, cases, seeds) {
     if (cs.name === 'baseline') continue;
     const m = by.get(cs.name); if (!m) continue;
     const sign = cs.side === 'right' ? -1 : 1;  // from the changed side's point of view
-    const diffs = [], wins = [];
-    for (const [seed, r] of m) { const b = base.get(seed); if (!b) continue; diffs.push(sign * (r.margin - b.margin)); wins.push(sign * ((r.win ? 1 : 0) - (b.win ? 1 : 0))); }
+    const diffs = [], wins = [], dr = [];
+    const lr = r => Math.log2(Math.max(1, r.leftDmg) / Math.max(1, r.rightDmg));
+    for (const [seed, r] of m) { const b = base.get(seed); if (!b) continue; diffs.push(sign * (r.margin - b.margin)); wins.push(sign * ((r.win ? 1 : 0) - (b.win ? 1 : 0))); dr.push(sign * (lr(r) - lr(b))); }
     if (!diffs.length) continue;
     const mean = diffs.reduce((a, b) => a + b, 0) / diffs.length;
     const se = Math.sqrt(diffs.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, diffs.length - 1) / diffs.length);
-    table.push({ change: cs.name, n: diffs.length, 'Δ HP margin (own side)': +mean.toFixed(3), '± se': +se.toFixed(3), 'Δ win rate': +(wins.reduce((a, b) => a + b, 0) / wins.length).toFixed(2) });
+    table.push({ change: cs.name, n: diffs.length, 'Δ HP margin (own side)': +mean.toFixed(3), '± se': +se.toFixed(3), 'Δ win rate': +(wins.reduce((a, b) => a + b, 0) / wins.length).toFixed(2), 'Δ dmg ratio (x)': +(2 ** (dr.reduce((a, b) => a + b, 0) / dr.length)).toFixed(2) });
   }
   table.sort((a, b) => Math.abs(b['Δ HP margin (own side)']) - Math.abs(a['Δ HP margin (own side)']));
   const b = [...base.values()];
