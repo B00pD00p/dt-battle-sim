@@ -11,9 +11,15 @@ import path from 'node:path';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 // One battle engine per worker uses about 0.4 GB, so don't start more workers than free memory allows.
+// Leaves two cores free, and runs at low priority (below), so the PC stays usable while a batch runs.
 export function defaultWorkers() {
-  return Math.max(1, Math.min(os.cpus().length, Math.floor(os.freemem() / 0.5e9)));
+  return Math.max(1, Math.min(os.cpus().length - 2, Math.floor(os.freemem() / 0.5e9)));
 }
+function lowPriority() {
+  if (process.env.DT_NORMAL_PRIORITY) return;
+  try { os.setPriority(0, os.constants.priority.PRIORITY_LOW); } catch { /* not allowed here: ignore */ }
+}
+lowPriority();
 
 export function summarize(result) {
   const sides = { left: { hp: 0, hpMax: 0, dmg: 0, dead: 0, n: 0 }, right: { hp: 0, hpMax: 0, dmg: 0, dead: 0, n: 0 } };

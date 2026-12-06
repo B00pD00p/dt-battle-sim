@@ -13,7 +13,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { runAll, defaultWorkers } from './run.mjs';
 import { catalog } from './catalog.mjs';
-import { tiers } from './scenario.mjs';
+import { tiers, resolveSide, artifactLevel } from './scenario.mjs';
+import { fits, sizeOf, isGlobal } from './grid.mjs';
 
 const SYSTEMS = ['jobTrees', 'protagonist', 'atlas', 'relations', 'artifacts', 'friendship', 'towers', 'spells', 'howlkins', 'crown'];
 
@@ -33,7 +34,9 @@ export function variants(base, sides = ['left', 'right'], { pool = {}, power = t
   for (const side of sides) {
     const s = base[side];
     const wyrm = c.wyrm(s.wyrm?.id);
-    const equipped = s.wyrm?.artifacts ?? wyrm?.artifacts ?? [];
+    // the loadout actually used (a tier may pick it to fit its artifact grid)
+    const res = resolveSide(s, base.tier);
+    const equipped = (res.wyrm?.artifacts ?? wyrm?.artifacts ?? []).map(a => c.artifact(a).id);
     equipped.forEach((id, i) => {
       const a = c.artifact(id); if (!a) return;
       add(`artifact ${a.name} taken off`, side, x => {
@@ -41,6 +44,15 @@ export function variants(base, sides = ['left', 'right'], { pool = {}, power = t
         w.artifacts = equipped.filter((_, j) => j !== i);
       });
     });
+    // owned artifacts that would still fit next to the loadout
+    const t = base.tier ? tiers()[base.tier] : null;
+    if (t?.grid) for (const a of (Array.isArray(c.DF.artifacts) ? c.DF.artifacts : Object.values(c.DF.artifacts))) {
+      if (equipped.includes(a.id) || !isGlobal(a.id)) continue;
+      const lv = artifactLevel(res.account?.artifacts, a.id);
+      if (lv === 'none' || lv <= 0) continue;
+      if (!fits([...equipped, a.id].map(sizeOf), t.grid.pages, t.grid)) continue;
+      add(`artifact ${a.name} added`, side, x => { const w = x.wyrm = x.wyrm || { id: wyrm.id }; w.artifacts = [...equipped, a.id]; });
+    }
     const spells = s.wyrm?.spells ?? wyrm?.spells ?? [];
     spells.forEach((sp, i) => {
       const meta = sp ? c.spell(sp) : null;

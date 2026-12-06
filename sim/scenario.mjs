@@ -2,6 +2,7 @@
 // per-side account settings (artifact levels, howlkins, wyrmspell quality) through the engine hook.
 import fs from 'node:fs';
 import { catalog, tables } from './catalog.mjs';
+import { packLoadout, sizeOf, fits, isGlobal } from './grid.mjs';
 
 const ARMOR_PARTS = [1, 2, 3, 4];
 
@@ -92,12 +93,42 @@ export function tiers() {
   if (!_tiers) _tiers = JSON.parse(fs.readFileSync(new URL('./tiers.json', import.meta.url), 'utf8')).tiers;
   return _tiers;
 }
+// Level an account gives an artifact: named > rarity (byQuality) > default; undefined = engine's max (20).
+export function artifactLevel(spec, art) {
+  const c = catalog();
+  const a = c.artifact(art);
+  if (spec === undefined || spec === null) return 20;
+  if (typeof spec === 'number') return spec;
+  for (const [k, v] of Object.entries(spec)) if (k !== 'default' && k !== 'byQuality' && c.artifact(k)?.id === a.id) return v;
+  if (spec.byQuality?.[a.quality] !== undefined) return spec.byQuality[a.quality];
+  return spec.default ?? 20;
+}
+
 function withTier(side, tier) {
   if (!tier) return side;
   const t = tiers()[tier];
   if (!t) throw new Error(`unknown tier ${tier}; tiers: ${Object.keys(tiers()).join(', ')}`);
-  return { ...side, account: { ...structuredClone(t.account || {}), ...(side.account || {}) }, systems: { ...(t.systems || {}), ...(side.systems || {}) } };
+  const out = { ...side, account: { ...structuredClone(t.account || {}), ...(side.account || {}) }, systems: { ...(t.systems || {}), ...(side.systems || {}) } };
+  const owned = a => { const l = artifactLevel(out.account.artifacts, a); return l === 'none' ? -1 : l; };
+  // artifact grid: pick (or check) the equipped artifacts so they fit the tier's grid pages
+  if (t.grid) {
+    const c = catalog();
+    const wyrm = c.wyrm(side.wyrm?.id);
+    const lvl = owned;
+    const globalOnly = t.globalOnly !== false;
+    if (side.wyrm?.artifacts) {
+      const ids = side.wyrm.artifacts.map(a => c.artifact(a).id);
+      if (!fits(ids.map(sizeOf), t.grid.pages, t.grid)) throw new Error(`artifacts don't fit the ${tier} grid: ${side.wyrm.artifacts.join(', ')}`);
+    } else if (wyrm) {
+      const all = (Array.isArray(c.DF.artifacts) ? c.DF.artifacts : Object.values(c.DF.artifacts)).slice().sort((x, y) => y.quality - x.quality);
+      const cands = [...wyrm.artifacts, ...all.map(a => a.id)];
+      out.wyrm = { ...(side.wyrm || { id: wyrm.id }), artifacts: packLoadout(cands, { pages: t.grid.pages, rotate: t.grid.rotate, levelOf: lvl, globalOnly }) };
+    }
+  }
+  return out;
 }
+
+export function resolveSide(side, tier) { return withTier(side, tier); }
 
 export function buildMatch(sc) {
   return { left: buildSide(withTier(sc.left, sc.tier)), right: buildSide(withTier(sc.right, sc.tier)) };
@@ -138,11 +169,17 @@ export function applyAccount(player, account) {
     }
     const spec = typeof account.artifacts === 'object' ? { ...named, default: account.artifacts.default } : account.artifacts;
     const byQ = typeof account.artifacts === 'object' ? account.artifacts.byQuality || {} : {};
+    const drop = new Set();
     for (const t of player.TreasureList) {
-      // precedence: named artifact > its rarity (byQuality, Treasure quality 2-9) > default
+      // precedence: named artifact > its rarity (byQuality, Treasure quality 2-9) > default; "none" = not owned
       let g = typeof spec === 'object' && spec[t.Tid] !== undefined ? spec[t.Tid] : byQ[c.artifact(t.Tid)?.quality];
       if (g === undefined) g = levelFor(spec, t.Tid);
-      if (g !== undefined) t.Grade = Math.max(0, Math.min(20, g));
+      if (g === 'none') drop.add(t.Tid);
+      else if (g !== undefined) t.Grade = Math.max(0, Math.min(20, g));
+    }
+    if (drop.size) {
+      player.TreasureList = player.TreasureList.filter(t => !drop.has(t.Tid));
+      if (player.TreasurePartList) player.TreasurePartList = player.TreasurePartList.filter(t => !drop.has(tables().rows('TreasurePart').find(r => r.id === t.Tid)?.Belong));
     }
   }
   if (account.artifactParts !== undefined && player.TreasurePartList) {
@@ -183,6 +220,17 @@ export function applyAccount(player, account) {
         kept.push(d);
       }
       player.DemonList = kept;
+    }
+  }
+  // Wyrmspell sub-slots: a UR wyrmspell can hold other wyrmspells of its slot type, which work at reduced effect
+  // (their MythMagic.ChildSkill). { "agility_aura": ["brutality_aura", ...] } -> SlotMagicList on that spell.
+  if (account.subSpells && player.MagicsList) {
+    for (const [host, subs] of Object.entries(account.subSpells)) {
+      const hid = lookup('spell', host).id;
+      const m = player.MagicsList.find(x => x.Tid === hid);
+      if (!m) throw new Error(`account has no wyrmspell ${host}`);
+      const ids = subs.map(x => lookup('spell', x).id);
+      m.SlotMagicList = ids.map((id, i) => ({ IKey: i + 1, IValue: id }));
     }
   }
   if (account.patch) Object.assign(player, account.patch);

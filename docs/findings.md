@@ -147,6 +147,12 @@ Four teams from `teams/` (formations and Overdrive orders are first guesses, not
 - Maxed accounts: most non-Dark fights time out (the defender holds). Mid tier: fights end in 20-55 s.
 - Light Zeus vs Dark Gaia: Light is wiped in about 41-44 s at max. Zeus deals little (95-231M vs Poseidon's 718-878M) and dies at 21-33 s, so the Vivian possession or the formation may not be set up right. Check before trusting Light's results.
 
+### Update: stalemates and the 30M tier (2026-12-06)
+
+- The time-outs at max come from the max preset's howlkins (all 190 maxed), not from the teams: see mechanics-notes. Max-tier results aren't representative.
+- 30M tier (user's description of artifacts; howlkins and hero investment still placeholders; 8x8 artifact grid; Agility Aura with 4 sub-slot auras; Light Zeus fixed to Zeus first in Overdrive order on Last Whisper + Eagle with Vivian directly in front of him), 2 seeds: Dark Gaia attack 83% / defense 100% / margin +0.83; Light Zeus 33% / 67% / +0.08; Green Kurumi 33% / 67% / -0.22; Otherworld 0% / 17% / -0.69. Almost no time-outs; fights end in 15-85 s.
+- Light Zeus vs Dark Gaia at 30M: Light is wiped in 13-17 s and Zeus dies at about 10 s having dealt 26M, so Zeus never reaches his Overdrives. Whether Vivian's possession lands isn't checked yet.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

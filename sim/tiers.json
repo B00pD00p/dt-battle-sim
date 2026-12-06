@@ -1,26 +1,143 @@
 {
   "_about": [
     "Account tiers for equal-power tests: a scenario's \"tier\" applies one of these to both teams.",
-    "Rarity keys are the data's quality numbers. Artifacts (Treasure): 2-4 below SSR, 5 SSR, 6 SSR+, 8 UR (Mjolnir, Elysian Cup), 9 (Eternal Spear).",
+    "Rarity keys are the data's quality numbers. Artifacts (Treasure): 2 N/common, 3 R, 4 SR, 5 SSR, 6 SSR+, 8 UR (Mjolnir, Elysian Cup), 9 UR+ (Eternal Spear).",
     "Howlkins (Demon): 3-4 below SSR, 5 SSR, 6 SSR+, 8, 9. Caps: Level 10; Star 7 (q3, q4, q8) or 13 (q5, q6, q9); EffectLevel 11.",
-    "Accounts max low-rarity artifacts and howlkins first, so lower tiers cut the high rarities. The numbers are placeholders to adjust."
+    "grid: artifact grid pages (8x8, and a 6x6 second page near max). Without an explicit wyrm artifact list, the loadout is the wyrm's default list, then other owned artifacts by rarity, keeping each one that fits. globalOnly drops artifacts not on global (Golden Apple).",
+    "subSpells: wyrmspells held in a UR wyrmspell's sub-slots (reduced effect). Which auras go there is a placeholder to confirm.",
+    "30m: from the user (2026-12-06) for about 30M power: common artifacts maxed, R/SR level 17, SSR level 5, SSR+ level 2, 1-2 UR artifacts unlocked (Elysian Cup assumed), only the 8x8 page. Howlkins and hero investment there are placeholders."
   ],
   "tiers": {
     "max": {
-      "account": { "artifacts": { "default": 20 }, "spellQuality": { "default": 8 } }
-    },
-    "high": {
+      "grid": {
+        "pages": [
+          [
+            8,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      },
       "account": {
-        "artifacts": { "default": 20, "byQuality": { "6": 15, "8": 10, "9": 10 } },
-        "howlkins": { "byQuality": { "6": { "star": 9, "level": 10, "effect": 8 }, "8": { "star": 5, "level": 10, "effect": 6 }, "9": { "star": 7, "level": 10, "effect": 6 } } },
-        "spellQuality": { "default": 8 }
+        "artifacts": {
+          "default": 20
+        },
+        "spellQuality": {
+          "default": 8
+        },
+        "subSpells": {
+          "agility_aura": [
+            "brutality_aura",
+            "swiftstorm_aura",
+            "leech_aura",
+            "attack_aura"
+          ]
+        }
       }
     },
-    "mid": {
+    "high": {
+      "grid": {
+        "pages": [
+          [
+            8,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      },
       "account": {
-        "artifacts": { "default": 20, "byQuality": { "5": 10, "6": 5, "8": 0, "9": 0 } },
-        "howlkins": { "byQuality": { "5": { "star": 7, "level": 10, "effect": 6 }, "6": "none", "8": "none", "9": "none" } },
-        "spellQuality": { "default": 8 }
+        "artifacts": {
+          "default": 20,
+          "byQuality": {
+            "6": 15,
+            "8": 10,
+            "9": 10
+          }
+        },
+        "howlkins": {
+          "byQuality": {
+            "6": {
+              "star": 9,
+              "level": 10,
+              "effect": 8
+            },
+            "8": {
+              "star": 5,
+              "level": 10,
+              "effect": 6
+            },
+            "9": {
+              "star": 7,
+              "level": 10,
+              "effect": 6
+            }
+          }
+        },
+        "spellQuality": {
+          "default": 8
+        },
+        "subSpells": {
+          "agility_aura": [
+            "brutality_aura",
+            "swiftstorm_aura",
+            "leech_aura",
+            "attack_aura"
+          ]
+        }
+      }
+    },
+    "30m": {
+      "grid": {
+        "pages": [
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      "account": {
+        "artifacts": {
+          "default": 0,
+          "byQuality": {
+            "2": 20,
+            "3": 17,
+            "4": 17,
+            "5": 5,
+            "6": 2,
+            "8": "none",
+            "9": "none"
+          },
+          "the_elysian_cup": 1
+        },
+        "howlkins": {
+          "byQuality": {
+            "5": {
+              "star": 7,
+              "level": 10,
+              "effect": 6
+            },
+            "6": "none",
+            "8": "none",
+            "9": "none"
+          }
+        },
+        "spellQuality": {
+          "default": 8
+        },
+        "subSpells": {
+          "agility_aura": [
+            "brutality_aura",
+            "swiftstorm_aura",
+            "leech_aura",
+            "attack_aura"
+          ]
+        }
       }
     }
   }

@@ -14,5 +14,5 @@ Single runs, from a terminal in this folder:
     node sim\league.mjs impact teams\light-zeus.json --tier max --seeds 4 [--defense]
     node sim\league.mjs impact teams\light-zeus.json --report     (print the report of what has run so far)
 
-Workers default to one per core, limited by free memory (about 0.4 GB each); `--workers N` overrides.
+Workers default to all cores but two, limited by free memory (about 0.4 GB each), and run at low priority so the PC stays usable; `--workers N` overrides, `set DT_NORMAL_PRIORITY=1` turns low priority off.
 `local\site\` holds the site's engine and data files; they stay on this PC and are not part of the repo.
