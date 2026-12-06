@@ -153,3 +153,10 @@ Set bonuses are `EquipmentsExSkill` rows with `Type 0` (`Attribute` "prop_value"
 
 - **Xuan Wu** (hero 1607), Dance of Duality (`16074`): loops every 8 s over **all** allies with a shield (condition 190, `T.Buff_T_101>=1`, tag 101 = shield): gives Fervor (`2004`) to those with only Morale, Morale (`2002`) to those with only Fervor, and a random one to those with neither or both (action 43). The wiki text says one shielded ally. Morale in the data: +15 ATK% and +15 DR; Fervor: +15 PDef/MDef and +15 Bonus Damage, 8 s. Mystic Sun (talent) counts as a category-2 buff for Arcane Duelist / Lord.
 - **Scheherazade** (hero 2601), Blessed Boon (`26015`, cd 24-16 s): next Overdrive cost -1 (buff 102) on herself and 1 ally chosen by highest current Overdrive cost (select `26015001`). Wish Fulfillment can repeat skill effects 2-3 times.
+
+## Team energy (checked in engine and data)
+
+- Overdrives (cost_type 12) spend shared team energy (prop 12 TeamPower = the team entity's prop 8). Max = `CopyModel.TeamPower` = 20 in every mode; start = `CopyModel.InitialTeamPower` (0) + attr 991 `GPR_Init`, which the battle setup fills from the wyrm's `Myths.PprMax`: blue 5, gold 2, green 3, black 3.
+- Regen (`TeamPowerSpeedSystem`): `Common_TeamPowerRecover_Hero` = [0.43, 0.462, 0.494, 0.526, 0.558, 0.59, 0.623] per second, indexed by live heroes (6 -> 0.623), plus the team's prop 11 (attr 992 `GPR_Speed`, and Prop_Export to prop 15 `TeamPowerRecoverSpeed`). Blue wyrm opening (`83031201`): prop 15 +0.1 in the data (dtwiki: +0.15). Losing heroes lowers regen.
+- Release check: energy >= cost + prop 80 (or cost + prop 80 <= 0), own cooldown, and the team public cooldown: no ally Overdrive within the last `team_cd` ms (Tohka 1,120, Kurumi 1,000; capped at 3,000).
+- At 0.62/s and cost 3, a 6-hero team affords about one Overdrive per 5 s, far fewer than cooldowns allow (~0.5/s). Overdrives are energy-limited, so cost cuts matter more than cooldown cuts. Wyrm skills use the wyrm's own energy (cost_type 8), not team energy.

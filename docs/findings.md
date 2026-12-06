@@ -82,6 +82,22 @@ Subclasses, blue Efficiency + Aether, 2.5 ally ODs: Arcane Duelist 49 / 132 / 24
 
 - Assumptions that matter: Tohka shielded at half of Xuan Wu's 8 s ticks (25%: Duelist 44 / 109 / 209; 75%: 53 / 154 / 286); Scheherazade's Blessed Boon picks Tohka 1/3 of the time when she has no cost layer (never: 38 / 113 / 235; always: 75 / 159 / 267).
 
+## Gold vs blue wyrm: team Overdrive count (model/team_energy.py)
+
+Team: Tohka (cost 3, cd 18), Xuan Wu (3, 20), Scheherazade (6, 20), three cost-3 allies; AI fires any affordable Overdrive at once. Overdrives per 90 s (0-30 / 30-60 / 60-90 s):
+
+| Wyrm | Team ODs | Tohka ODs | Ally ODs per Tohka OD |
+|---|---|---|---|
+| Gold | 7.9 / 9.4 / 9.6 = 26.9 | 6.9 | 2.9 |
+| Blue (+0.15/s live) | 10.4 / 10.6 / 11.0 = 32.0 | 7.5 | 3.2 |
+| Blue (+0.10/s data) | 30.8 | 7.3 | 3.2 |
+| Blue + Blessed Roar | 32.2 | 7.6 | 3.2 |
+| Gold, no cost cuts (no Scheherazade boon, no Tohka talent) | 19.0 | 4.3 | 3.4 |
+| Blue, no cost cuts | 24.0 | 5.8 | 3.1 |
+
+- Blue: +19% team Overdrives (+26% without cost cuts), mostly from regen +0.15/s and the 5 starting energy (gold 2). The orbs and Blessed Roar barely matter because the team is energy-limited, not cooldown-limited.
+- Feeding these rates into the damage model (Tohka OD every 13.0 s gold / 12.0 s blue, 2.9 / 3.2 ally ODs, Xuan Wu + Scheherazade, maxed, % of Kurumi + team): gold Radiant 65 / 140 / 223; blue Efficiency + Aether 52 / 140 / 248. Kurumi's own Overdrives are still cooldown-limited in her model.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
