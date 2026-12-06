@@ -7,7 +7,8 @@
   "oaths: page level of the six class pages and six faction pages (relations system).",
   "grid: artifact grid pages. subSpells: wyrmspells held in Agility Aura's 4 sub-slots (reduced effect), crit-leaning (user, 2026-12-06).",
   "30m: from the user (2026-12-06). 55m: extrapolated by Claude from 30m and the user's 51-53M TW screenshots (units at grade IV 220). max: the simulator's max preset (Divinity 6, everything maxed; its howlkins cause stalemates).",
-  "30m update (user, 2026-12-06): heroes all Diamond (star 19); Divinity 1, 3 with a Noble Phantasm; relics rank 1 with 4 stars; wyrm Red 4 (star 16); wyrmspells UR; Class Destinies max; codex 30%; artifact parts at their artifact's level. Runestones (multiply the four artifact attributes to about 1200) and the Dragon Crown are not modeled yet (crown at max). 55m extrapolated the same way."
+  "30m update (user, 2026-12-06): heroes all Diamond (star 19); Divinity 1, 3 with a Noble Phantasm; relics rank 1 with 4 stars; wyrm Red 4 (star 16); wyrmspells UR; Class Destinies max; codex 30%; artifact parts at their artifact's level. Runestones (multiply the four artifact attributes to about 1200) and the Dragon Crown are not modeled yet (crown at max). 55m extrapolated the same way.",
+  "stellar (user, 2026-12-06): 'stellar power' level 47 with about 17,000 ATK / HP / PDef / MDef at 30M matches the wyrm title system: title 47 (5,568 ATK) + title attribute level 477 (11,415 ATK) = 16,983 ATK and PDef / MDef; HP comes out at 169,825 (the data's HP track is 10x). 55m: title 56, level 560 (guess). The Dragon Crown (crown system) is a different thing and stays at max."
  ],
  "tiers": {
   "max": {
@@ -117,7 +118,11 @@
      ]
     },
     "artifactParts": "match",
-    "codex": 0.6
+    "codex": 0.6,
+    "stellar": {
+     "title": 56,
+     "attrLevel": 560
+    }
    },
    "wyrm": {
     "star": 17
@@ -207,7 +212,11 @@
      ]
     },
     "artifactParts": "match",
-    "codex": 0.3
+    "codex": 0.3,
+    "stellar": {
+     "title": 47,
+     "attrLevel": 477
+    }
    },
    "wyrm": {
     "star": 16

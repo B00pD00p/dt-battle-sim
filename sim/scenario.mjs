@@ -265,6 +265,13 @@ export function applyAccount(player, account) {
       pg.AttrPromoteList = (pg.AttrPromoteList || []).map(a => ({ ...a, PromoteLv: Math.min(a.PromoteLv, best) })).filter(a => a.PromoteLv > 0);
     }
   }
+  // Stellar power (user's name; the wyrm title system): MythsTitleId = title level, MythsAttrLvList = the three title
+  // attribute tracks (1 ATK, 2 HP, 3 PDef+MDef), ids 10000/20000/30000 + level. Title 47 + level 477 = about 17,000
+  // ATK / PDef / MDef and 170,000 HP.
+  if (account.stellar) {
+    if (account.stellar.title !== undefined) player.MythsTitleId = account.stellar.title;
+    if (account.stellar.attrLevel !== undefined) player.MythsAttrLvList = [1, 2, 3].map(k => ({ IKey: k, IValue: k * 10000 + account.stellar.attrLevel }));
+  }
   // Wyrmspell sub-slots: a UR wyrmspell can hold other wyrmspells of its slot type, which work at reduced effect
   // (their MythMagic.ChildSkill). { "agility_aura": ["brutality_aura", ...] } -> SlotMagicList on that spell.
   if (account.subSpells && player.MagicsList) {
