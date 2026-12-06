@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+// One-at-a-time impact sweep: starts from a baseline scenario, changes one setting at a time on each side, runs
+// every variant over the same seeds, and ranks settings by how much they move the result.
+//   node sim/sweep.mjs scenarios/tohka-vs-kurumi.json --seeds 8 [--seconds 120] [--side left|right|both]
+//        [--out results/sweep.jsonl] [--budget 540]      (--budget: stop starting new battles after N seconds; rerun to resume)
+// Result per battle: margin = left team HP% left - right team HP% left (from -1 to +1). Ranking uses the change in mean
+// margin vs the baseline, from the side's own point of view.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { runAll } from './run.mjs';
+import { catalog } from './catalog.mjs';
+
+const SYSTEMS = ['jobTrees', 'protagonist', 'atlas', 'relations', 'artifacts', 'friendship', 'towers', 'spells', 'howlkins', 'crown'];
+
+export function variants(base, sides = ['left', 'right']) {
+  const c = catalog();
+  const out = [];
+  const add = (name, side, fn) => { const sc = structuredClone(base); fn(sc[side], sc); out.push({ name: `${side}: ${name}`, side, scenario: sc }); };
+  for (const side of sides) {
+    const s = base[side];
+    const wyrm = c.wyrm(s.wyrm?.id);
+    const arts = (s.wyrm?.artifacts ?? wyrm?.artifacts ?? []).map(a => c.artifact(a)).filter(Boolean);
+    for (const a of arts) add(`artifact ${a.name} lv 0`, side, x => { x.account = x.account || {}; x.account.artifacts = { ...(typeof x.account.artifacts === 'object' ? x.account.artifacts : { default: x.account.artifacts ?? 20 }), [a.id]: 0 }; });
+    add('all artifacts lv 10', side, x => { x.account = { ...(x.account || {}), artifacts: { default: 10 } }; });
+    const spells = s.wyrm?.spells ?? wyrm?.spells ?? [];
+    spells.forEach((sp, i) => {
+      const meta = sp ? c.spell(sp) : null;
+      if (!meta) return;
+      add(`wyrmspell ${meta.name} removed`, side, x => { const w = x.wyrm = x.wyrm || { id: wyrm.id }; w.spells = (w.spells ?? spells).slice(); w.spells[i] = 0; });
+    });
+    add('wyrmspells SSR instead of UR', side, x => { x.account = { ...(x.account || {}), spellQuality: { default: 5 } }; });
+    for (const sys of SYSTEMS) add(`account system ${sys} off`, side, x => { x.systems = { ...(x.systems || {}), [sys]: false }; });
+    s.heroes.forEach((h, i) => {
+      const meta = c.hero(h.hero ?? h.id);
+      const nm = meta.slug;
+      add(`${nm} NP rank 6`, side, x => { x.heroes[i].np = { ...(x.heroes[i].np || {}), rank: 6 }; });
+      add(`${nm} no NP`, side, x => { x.heroes[i].np = false; });
+      const cur = h.subclass !== undefined ? c.subclass(h.subclass)?.id : meta.subclass;
+      const options = [...new Set([meta.subclass, ...(meta.subclasses || [])])].filter(id => id && id !== cur);
+      for (const id of options) add(`${nm} subclass ${c.subclass(id)?.name ?? id}`, side, x => { x.heroes[i].subclass = id; });
+    });
+  }
+  return out;
+}
+
+const isCli = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+if (isCli) {
+  const args = process.argv.slice(2);
+  const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
+  const seeds = Number(opt('--seeds', 8)), seconds = Number(opt('--seconds', 120));
+  const workers = Number(opt('--workers', os.cpus().length)), budget = Number(opt('--budget', 0));
+  const sideOpt = opt('--side', 'both');
+  const file = args[0];
+  const out = opt('--out', null) || path.join('results', path.basename(file, '.json') + '.sweep.jsonl');
+  const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const base = doc.base || doc;
+  const sides = sideOpt === 'both' ? ['left', 'right'] : [sideOpt];
+  const cases = [{ name: 'baseline', side: null, scenario: base }, ...variants(base, sides)];
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  const done = fs.existsSync(out) ? fs.readFileSync(out, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
+  const skip = new Set(done.map(r => `${r.name}|${r.seed}`));
+  const t0 = Date.now();
+  const stream = fs.createWriteStream(out, { flags: 'a' });
+  const todo = cases.length * seeds - [...skip].filter(k => Number(k.split('|').pop()) < seeds).length;
+  process.stderr.write(`${cases.length} cases x ${seeds} seeds; ${todo} battles to run\n`);
+  await runAll(cases, {
+    seeds, seconds, workers, skip,
+    deadline: budget ? t0 + budget * 1000 : Infinity,
+    onResult: (r, d, n) => { stream.write(JSON.stringify(r) + '\n'); process.stderr.write(`\r${d}/${n} battles, ${((Date.now() - t0) / 1000).toFixed(0)} s`); },
+  });
+  await new Promise(r => stream.end(r));
+  process.stderr.write('\n');
+  report(out, cases, seeds);
+}
+
+export function report(file, cases, seeds) {
+  const rows = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => r.seed < seeds);
+  const by = new Map();
+  for (const r of rows) { if (!by.has(r.name)) by.set(r.name, new Map()); by.get(r.name).set(r.seed, r); }
+  const base = by.get('baseline') || new Map();
+  const table = [];
+  for (const cs of cases) {
+    if (cs.name === 'baseline') continue;
+    const m = by.get(cs.name); if (!m) continue;
+    const sign = cs.side === 'right' ? -1 : 1;  // from the changed side's point of view
+    const diffs = [], wins = [];
+    for (const [seed, r] of m) { const b = base.get(seed); if (!b) continue; diffs.push(sign * (r.margin - b.margin)); wins.push(sign * ((r.win ? 1 : 0) - (b.win ? 1 : 0))); }
+    if (!diffs.length) continue;
+    const mean = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+    const se = Math.sqrt(diffs.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, diffs.length - 1) / diffs.length);
+    table.push({ change: cs.name, n: diffs.length, 'Δ HP margin (own side)': +mean.toFixed(3), '± se': +se.toFixed(3), 'Δ win rate': +(wins.reduce((a, b) => a + b, 0) / wins.length).toFixed(2) });
+  }
+  table.sort((a, b) => Math.abs(b['Δ HP margin (own side)']) - Math.abs(a['Δ HP margin (own side)']));
+  const b = [...base.values()];
+  if (b.length) console.log(`baseline: ${b.length} seeds, mean margin ${(b.reduce((s, r) => s + r.margin, 0) / b.length).toFixed(3)}, left win rate ${(b.filter(r => r.win).length / b.length).toFixed(2)}`);
+  console.table(table);
+  return table;
+}

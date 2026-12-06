@@ -1,0 +1,71 @@
+// Runs the hideoutgacha battle-simulator engine (a Web Worker bundle) headless in Node.
+// Usage: import { startEngine } from './engine_host.mjs'; const eng = await startEngine(); await eng.run(match, seeds, opts)
+// Site files are read from $DT_LOCAL/site (engine chunks) and $DT_LOCAL/site (data/*.json.gz); see docs/data-sources.md.
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const LOCAL = process.env.DT_LOCAL || path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'local');
+
+function findFile(dir, re) {
+  const f = fs.readdirSync(dir).find(n => re.test(n));
+  if (!f) throw new Error(`no file matching ${re} in ${dir}`);
+  return path.join(dir, f);
+}
+
+export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'site'), log = false } = {}) {
+  const listeners = [];
+  const self = globalThis.self = globalThis;
+  self.postMessage = msg => { for (const l of listeners.slice()) l(msg); };
+  self.importScripts = (...urls) => {
+    for (const u of urls) {
+      const base = u.split('/').pop();
+      const file = path.join(siteDir, base);
+      vm.runInThisContext(fs.readFileSync(file, 'utf8'), { filename: base });
+    }
+  };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, ...rest) => {
+    const m = String(url).match(/\/data\/dt-sim\/([^?]+)/);
+    if (!m) return realFetch(url, ...rest);
+    const file = path.join(siteDir, m[1]);
+    if (!fs.existsSync(file)) return new Response(null, { status: 404 });
+    return new Response(fs.readFileSync(file));
+  };
+  let src = fs.readFileSync(findFile(siteDir, /^97801\..*\.js$/), 'utf8');
+  // Hook: lets us edit each side's account data (artifact levels, howlkins, wyrmspell quality...) after the
+  // engine builds it from the match, before the battle is created. See sim/account.mjs.
+  const anchor = '{copy:10,players:[t,DS(o.right,0x3b9aca02,2)]}';
+  if (!src.includes(anchor)) throw new Error('engine changed: arena anchor not found; update sim/engine_host.mjs');
+  src = src.replace(anchor, '{copy:10,players:globalThis.__dtPlayers([t,DS(o.right,0x3b9aca02,2)],o)}');
+  globalThis.__dtPlayers = globalThis.__dtPlayers || ((players) => players);
+  vm.runInThisContext(src, { filename: 'engine.js' });
+  await new Promise(r => setTimeout(r, 0));
+  const send = data => self.onmessage({ data });
+  const ready = new Promise((resolve, reject) => {
+    const l = msg => {
+      if (msg.type === 'ready') { listeners.splice(listeners.indexOf(l), 1); resolve(); }
+      else if (msg.type === 'error' && msg.job === -1) { listeners.splice(listeners.indexOf(l), 1); reject(new Error(msg.message)); }
+    };
+    listeners.push(l);
+  });
+  send({ type: 'init', preload });
+  await ready;
+  let job = 0;
+  async function run(match, seeds = [0], { record = false, meter = false, maxFrames = 10000 } = {}) {
+    const id = ++job; const results = [];
+    await new Promise((resolve, reject) => {
+      const l = msg => {
+        if (msg.job !== id) return;
+        if (msg.type === 'result') results.push({ seed: msg.seed, result: msg.result });
+        else if (msg.type === 'done') { listeners.splice(listeners.indexOf(l), 1); resolve(); }
+        else if (msg.type === 'error') { listeners.splice(listeners.indexOf(l), 1); reject(new Error(msg.message)); }
+        else if (log) console.error('engine:', msg.type, msg);
+      };
+      listeners.push(l);
+      send({ type: 'run', job: id, match, seeds, record, meter, maxFrames });
+    });
+    return results;
+  }
+  return { run, self };
+}
