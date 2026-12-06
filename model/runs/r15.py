@@ -1,3 +1,4 @@
+# Noble Phantasms at their lowest rank (Night Tale Lamp rank 1: Peerless 25 per blessing, Wish 30%).
 # Energy-limited comparison. Tohka team: Tohka > Artemis (Arcane set + haste, free Overdrive) > Xuan Wu > Ally A > Ally B >
 # Scheherazade (Night Tale Lamp rank 6, High Priest). Kurumi team: Kurumi > Artemis (free) > Lilith > Chiron > Ally A > Ally B
 # on the green wyrm. Both teams have a High Priest and face an Executor unless noted. Tohka: 4 Haste, Last Whisper + Eagle.
@@ -27,8 +28,8 @@ for HP_EX in ((True, True), (False, False)):
     for wy, dc, wc in (('gold','radiant','rallying'), ('blue','efficiency','aether'), ('blue','efficiency','blessed')):
         evs = [E.run(team=E.tohka_team(), wyrm=wy, blessed=(wc=='blessed'), high_priest=hp, enemy_executor=ex, seed=sd) for sd in range(N)]
         tot = sum(sum(len(c) for c in e['casts']) for e in evs)/N; to = sum(odcount(e,'Tohka') for e in evs)/N
-        for peer in (True, False):
+        for peer in (25, 0):
             v = band(M.tohka, N, lambda sd: dict(sched=evs[sd]), maxed=True, sub='duelist', gear='haste', wa='pj',
                      dcall=dc, wcry=wc, team=('xuanwu','scheherazade'), np_peerless=peer)
-            print('  %-4s %-10s %-8s team ODs %4.1f Tohka %3.1f  NP rank 6 %-5s  %s' % (wy, dc, wc, tot, to, peer,
+            print('  %-4s %-10s %-8s team ODs %4.1f Tohka %3.1f  Peerless %2d  %s' % (wy, dc, wc, tot, to, peer,
                   ' '.join('%5.0f%%' % (100*v[i]/K[i]) for i in range(3))))

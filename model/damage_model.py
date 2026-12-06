@@ -12,6 +12,7 @@ ENEMY = dict(armor=140_000, dr=20, phys_imm=35, crit_res=200, dodge=300, block=2
 HASTE_GEAR = 20 + 12
 X = {}   # extra stats for marginal tests
 TL = None
+SPTL = None   # Tohka Spiritual Power per second, when a list
 OD_BOOST = 20
 
 def atk_stats(unit, maxed, job_atk, pen_set=True):
@@ -183,7 +184,7 @@ def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_e
 def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=True,
           ally_od_every=6.0, t_ts=2, t_enh=2, t_od=4, dm_hit=0.5, od_every=0, buffs=None, extra_buffs=0, lord_data=False, gear='haste',
           dcall=None, wcry=None, wa='pj', wyrm=None, cost_tax=0, costly_bane=False, ally_per_od=None,
-          team=(), xw_shield=0.5, sch_pick=1/3, sched=None, np_peerless=False):
+          team=(), xw_shield=0.5, sch_pick=1/3, sched=None, np_peerless=0, sch_wish=0.30):
     # dcall: Dragon's Call slot 'radiant' | 'efficiency' | 'legacy' | 'none'; wcry: Wildcry slot 'rallying' | 'aether' | 'blessed' | 'none'
     # gear: the 4 armor pieces, 'haste' (2x Haste set, +20) | 'cd' (2x Crit Damage set, +36%) | 'mix' (one of each)
     # wa: weapon + accessory. 'pj' = Last Whisper (Penetration: +20% ATK, 12% ignore) + Eagle Warrior Portrait
@@ -205,7 +206,8 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
     #  Blessed Boons on her (cost -reps, 35% Max HP shield 8 s), Scheherazade Overdrives (Wish Granted, NP rank 6: 45% per
     #  activation, 2-3 activations, Morale + Fervor to all), Artemis Overdrives (Phantom Hunt volleys at t, t+6: 50% Physical
     #  Defense Down -35% 8 s on each enemy). With sched, Scheherazade's boon comes from the schedule, not sch_pick.
-    # np_peerless: Night Tale Lamp rank 6: +35 Overdrive Damage Boost per Morale and per Fervor on her (BuffTrigger 260198402).
+    # np_peerless: Night Tale Lamp Peerless, Overdrive Damage Boost per Morale and per Fervor on her: 25 at rank 1 (260196402),
+    #   35 at rank 6 (260198402); 0 = off. sch_wish: Wish Granted Morale+Fervor chance per activation (no NP 15%, rank 1 30%, rank 6 45%).
     od_q = ally_ev = boon_q = sch_q = None; volleys = []
     if sched is not None:
         nm_ = sched['names']; C = sched['casts']
@@ -278,7 +280,7 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
         dfac = (1 - pd) * _df(shred) + pd * _df(shred + 0.35)
         m = base_m * dfac
         if kind == 'od':
-            peer = (35 * (st_['morale'] > t) + 35 * (st_['fervor'] > t)) if np_peerless else 0
+            peer = np_peerless * ((st_['morale'] > t) + (st_['fervor'] > t))
             m *= max(0.2, 1 + (od_set + peer + X.get('od', 0) + (162 if st_['_rs'] else 0) + (135 if st_['_em'] else 0)
                              - (100 if st_['_cb'] else 0)) / 100)
         v = ratio * n_t * m
@@ -295,7 +297,7 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
                 st_['cost_layers'] = min(10, st_['cost_layers'] + boon_q.pop(0)[1]); st_['shield'] = t + 8
             while sch_q and sch_q[0] <= t:
                 sch_q.pop(0)
-                if random.random() < 1 - 0.55 ** (2 + (random.random() < 0.30)): blessing('M'); blessing('F')
+                if random.random() < 1 - (1 - sch_wish) ** (2 + (random.random() < 0.30)): blessing('M'); blessing('F')
         if ally_per_od:
             while ally_q and ally_q[0] <= t: ally_q.pop(0); gain_awk(1); st_['last_od'] = 'A'
         if t >= next_ally: gain_awk(1); next_ally += ally_od_every; st_['last_od'] = 'A'
@@ -372,6 +374,7 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
                 d, dl, r = [(1.0, 0.467, 0.5), (1.5, 0.467, 0.75)][bi % 2]; bi += 1
                 busy = t + d / s; pend.append((t + dl / s, 'b', r, 1, 'basic', 0))
         if TL is not None and abs(t - round(t)) < 1e-9: TL.append(sum(log.values()))
+        if SPTL is not None and abs(t - round(t)) < 1e-9: SPTL.append(SP)
         t = round(t + DT, 4)
     return log
 

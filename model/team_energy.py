@@ -23,7 +23,7 @@ def kurumi_team():
             hero('Chiron', 3, 20, 54), hero('Ally A', 3, 20, 54), hero('Ally B', 3, 20, 54)]
 
 def run(T=90, team=None, wyrm='gold', blue_regen=0.15, blessed=False, high_priest=True, hp_every=6.8,
-        enemy_executor=True, exec_rate=0.53, exec_time=8.0, sch_boon=True, np_rank6=True, boon_atk_tohka=0.5,
+        enemy_executor=True, exec_rate=0.53, exec_time=8.0, sch_boon=True, np_extra_target=True, boon_atk_tohka=0.5,
         tohka_talent=True, team_cd=1.1, first_cd=6.0, enemy_tax_every=0, seed=None):
     rnd = random.Random(seed)
     team = team or tohka_team()
@@ -48,13 +48,13 @@ def run(T=90, team=None, wyrm='gold', blue_regen=0.15, blessed=False, high_pries
             if wyrm == 'blue':
                 for _ in range(3): cd[rnd.randrange(n)] -= 1
                 if blessed and last_od is not None: cd[last_od] -= 3
-        if t >= next_boon:      # Blessed Boon: self + highest-cost ally (+ highest-ATK ally at NP rank 6), repeated by Wish Fulfillment
+        if t >= next_boon:      # Blessed Boon: self + highest-cost ally (+ highest-ATK ally with Night Tale Lamp, any rank), repeated by Wish Fulfillment
             next_boon += 16 / 1.39
             reps = 1 + (rnd.random() < 0.76) + (rnd.random() < 0.30)
             others = [i for i in range(n) if i != sch and not team[i]['free']]
             hi = max(team[i]['cost'] + layers[i] for i in others)
             tg = {rnd.choice([i for i in others if team[i]['cost'] + layers[i] == hi])}
-            if np_rank6 and toh is not None and rnd.random() < boon_atk_tohka: tg.add(toh)
+            if np_extra_target and toh is not None and rnd.random() < boon_atk_tohka: tg.add(toh)
             for _ in range(reps):
                 for i in tg | {sch}: layers[i] = max(-10, layers[i] - 1)
             if toh in tg: ev['boon_tohka'].append((t, reps))

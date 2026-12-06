@@ -4,7 +4,7 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 
 ## Setup used
 
-- Standing assumptions (user, 2026-12-06): Tohka is always built 4 Haste armor + Last Whisper + Eagle Warrior Portrait. Both teams always have a maxed (UR) Agility Aura. Wyrmspells are faction-locked. Tohka's allies: Xuan Wu + Scheherazade, 2-3 ally Overdrives per Tohka Overdrive. Kurumi's allies: Lilith, Artemis, Chiron.
+- Standing assumptions (user, 2026-12-06): Tohka is always built 4 Haste armor + Last Whisper + Eagle Warrior Portrait. Both teams always have a maxed (UR) Agility Aura. Wyrmspells are faction-locked. Tohka's allies: Xuan Wu + Scheherazade, 2-3 ally Overdrives per Tohka Overdrive. Noble Phantasm effects are always applied at their lowest rank. "Executioner" in requests means the Executor priest subclass (enemy energy regen). Kurumi's allies: Lilith, Artemis, Chiron.
 
 - Both units: Last Whisper, Eagle Warrior Portrait, 4 Haste armor pieces, UR Agility Aura, max skills, talent 7, D6, level 1000, star 19.
 - Kurumi: Wild Advance (UR), Sharpshooter or Scout. Tohka: Radiant Smite (UR), Rallying Roar (UR), Arcane Duelist unless noted.
@@ -100,17 +100,21 @@ Team: Tohka (cost 3, cd 18), Xuan Wu (3, 20), Scheherazade (6, 20), three cost-3
 
 ## Energy-limited comparison with full teams (model r15)
 
-Tohka team (Overdrive order): Tohka > Artemis (haste gear + Arcane set, free Overdrive) > Xuan Wu > Ally A > Ally B > Scheherazade (Night Tale Lamp rank 6, assumed = "Divine 3"; High Priest). Kurumi team: Kurumi > Artemis (free) > Lilith > Chiron > Ally A > Ally B, green wyrm. Both teams: High Priest, facing an Executor (energy subclass; "Executioner" in the request taken to mean this). Tohka: Arcane Duelist, 4 Haste, Last Whisper + Eagle. Maxed accounts, Tohka as % of energy-limited Kurumi + team, 15-30 / 31-60 / 61-90 s:
+Tohka team (Overdrive order): Tohka > Artemis (haste gear + Arcane set, free Overdrive) > Xuan Wu > Ally A > Ally B > Scheherazade (Night Tale Lamp rank 1 = lowest; High Priest). Kurumi team: Kurumi > Artemis (free) > Lilith > Chiron > Ally A > Ally B, green wyrm. Both teams: High Priest, facing an Executor. Tohka: Arcane Duelist, 4 Haste, Last Whisper + Eagle. Maxed accounts, Tohka as % of energy-limited Kurumi + team, 15-30 / 31-60 / 61-90 s:
 
-| Tohka setup | Team ODs / 90 s | Tohka ODs | NP rank 6 Peerless on | Peerless off |
+| Tohka setup | Team ODs / 90 s | Tohka ODs | NP Peerless (25/blessing) | NP Peerless off |
 |---|---|---|---|---|
-| Gold: Radiant + Rallying | 38.0 | 8.0 | 218 / 409 / 576 | 174 / 337 / 480 |
-| Blue: Efficiency + Aether | 41.7 | 8.3 | 188 / 362 / 557 | 149 / 296 / 458 |
-| Blue: Efficiency + Blessed | 42.6 | 8.7 | 167 / 358 / 532 | 132 / 290 / 435 |
+| Gold: Radiant + Rallying | 38.0 | 8.0 | 205 / 376 / 537 | 174 / 327 / 470 |
+| Blue: Efficiency + Aether | 41.7 | 8.3 | 173 / 333 / 511 | 146 / 288 / 445 |
+| Blue: Efficiency + Blessed | 42.6 | 8.7 | 155 / 328 / 484 | 130 / 282 / 420 |
 
 - Kurumi's team: 33 team ODs, Kurumi 5; energy limits cut her to 75-77% of her cooldown-limited damage.
-- Tohka's gain over r14 (same totals, Peerless off, gold): Artemis's free Overdrives (Awakening + Phantom Hunt Defense Down) about +17%, Scheherazade's Wish blessings +7%, boon cost cuts / shields +6%, energy schedule itself about +20%.
+- Tohka's gain over r14 (gold, Peerless off): Artemis's free Overdrives (Awakening + Phantom Hunt Defense Down) about +17%, Scheherazade's Wish blessings +7%, boon cost cuts / shields +6%, the energy schedule itself about +20%.
 - Tohka 5th in Overdrive order instead of 1st: 7.6 ODs instead of 8.0, about -10% damage.
+
+## Spiritual Power ramp in the r15 setup (model r16)
+
+1,000 SP (guaranteed crits) at a median of 35 s on gold (10-90%: 32-36 s) and 32 s on blue (31-34 s); average SP 238 / 521 / 847 at 10 / 20 / 30 s on gold, 271 / 598 / 912 on blue. Solo (ally OD every 6 s, no supports) it was about 50 s. Uses the live 40 SP per Awakening / 20 per blessing (the local wiki copy from 2026-11-30 still says 30 / 15; dtwiki now says 40 / 20).
 
 ## Stat priorities (per gear substat line)
 
