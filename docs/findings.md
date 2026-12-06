@@ -10,7 +10,7 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 - Kurumi: Wild Advance (UR), Sharpshooter or Scout. Tohka: Radiant Smite (UR), Rallying Roar (UR), Arcane Duelist unless noted.
 - Howlkins and artifacts either "maxed" (flat ATK, ATK%, Crit, PvP Physical Damage, Penetration from maxed howlkins plus artifact class treasures) or "minimized" (none; PvP Justice penalty 0.87).
 - Enemy: estimated near-max unit. Physical Defense 140k, 55 damage-reduction points (20 DR + 35 PvP Physical Damage Immunity), Crit Resist 200, Dodge 300, Block 200, Max HP 1.5M, Holy Res 0.
-- 6v6: Zayin pierces 2 targets, Halvanhelev hits 4, Twin Slash and Enhanced Basic Attacks hit 2. Overdrives fire whenever off cooldown (team energy not modeled).
+- 6v6: Zayin pierces 2 targets, Halvanhelev hits 4, Twin Slash and Enhanced Basic Attacks hit 2. Runs before r15 fire Overdrives whenever off cooldown; r15 and later use the team energy model (`model/team_energy.py`).
 
 ## Kurumi vs Tohka
 
