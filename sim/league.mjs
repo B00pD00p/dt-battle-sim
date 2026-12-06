@@ -174,6 +174,22 @@ if (isCli) {
     const base = cases.filter(c => c.meta.change === 'baseline');
     const rows = reportOnly ? readDone(out) : await execute([[base, seeds * 3], [cases.filter(c => c.meta.change !== 'baseline'), seeds]], { seconds, workers, budget, out });
     impactReport(rows);
+  } else if (cmd === 'variants') {
+    // variants <team file> --dir <out dir> [--only pool,od,subclass,np,spell,artifact]: writes one team file per
+    // one-change variant (plus the base), ready for `compare --race`.
+    const [team] = loadTeams(target);
+    const dir = opt('--dir', path.join('experiments', 'variants', team.id));
+    const only = (opt('--only', '') || '').split(',').filter(Boolean);
+    const kinds = { pool: /^[a-z-]+ -> /, od: / OD (off|first)$/, subclass: / subclass /, np: / (no NP|NP rank 6)$/, spell: /^wyrmspell /, artifact: /^artifact / };
+    const vs = variants({ tier, left: team.side, right: team.side }, ['left'], { pool: { left: team.pool || [] }, power: false })
+      .map(v => ({ ...v, change: v.name.replace(/^left: /, '') }))
+      .filter(v => !only.length || only.some(k => kinds[k].test(v.change)));
+    fs.mkdirSync(dir, { recursive: true });
+    const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const write = (id, name, side) => fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify({ id, base: team.id, name, side }, null, 1) + '\n');
+    write(team.id + '--base', team.name + ' (base)', team.side);
+    for (const v of vs) write(team.id + '--' + slug(v.change), v.change, v.scenario.left);
+    console.log(`${vs.length + 1} team files in ${dir}`);
   } else if (cmd === 'compare') {
     // compare <team files...>: each team (variants of one team, say) attacks and defends against every field team
     // that isn't the same team id; same seeds for all, so the rows are directly comparable.
@@ -190,18 +206,19 @@ if (isCli) {
     if (reportOnly) rows = readDone(out);
     else if (race) {
       // Racing: one seed round at a time; after each round drop variants whose mean own margin is clearly below the
-      // best (by more than 2 x 0.45 / sqrt(battles), 0.45 being the typical per-battle spread). Saves the battles
-      // that would only confirm a loser. The first two rounds always run for everyone.
+      // best (by more than 2.5 x 0.45 / sqrt(battles) after the first round, 2x after that; 0.45 is the typical
+      // per-battle spread). Saves the battles that would only confirm a loser.
       const alive = new Set(teams.map(t => t.id));
       const raceDeadline = budget ? Date.now() + budget * 1000 : Infinity;
       const own = r => r.meta.sign * r.margin;
       for (let s = 1; s <= seeds; s++) {
         rows = await execute([[cases.filter(c => alive.has(c.meta.team)), s]], { seconds, workers, budget, out, deadline: raceDeadline });
         if (Date.now() > raceDeadline) break;
-        if (s < 2 || alive.size <= 1) continue;
+        if (alive.size <= 1) continue;
         const stat = [...alive].map(id => { const rs = rows.filter(r => r.meta.team === id); return { id, n: rs.length, m: mean(rs.map(own)) }; });
         const best = Math.max(...stat.map(x => x.m));
-        for (const x of stat) if (x.m < best - 2 * 0.45 / Math.sqrt(x.n)) { alive.delete(x.id); process.stderr.write(`race: dropped ${x.id} after ${x.n} battles (${x.m.toFixed(2)} vs best ${best.toFixed(2)})\n`); }
+        const k = s < 2 ? 2.5 : 2;  // looser after the first round
+        for (const x of stat) if (x.m < best - k * 0.45 / Math.sqrt(x.n)) { alive.delete(x.id); process.stderr.write(`race: dropped ${x.id} after ${x.n} battles (${x.m.toFixed(2)} vs best ${best.toFixed(2)})\n`); }
       }
       rows = readDone(out).filter(r => teams.some(t => t.id === r.meta.team));
     } else rows = await execute([[cases, seeds]], { seconds, workers, budget, out });

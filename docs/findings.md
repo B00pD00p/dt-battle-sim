@@ -173,6 +173,15 @@ Field: Dark Gaia, Green Kurumi, Light Zeus (teams/). Own HP margin averaged over
 - Result: `teams/otherworld-improved.json` (Gaia, Asmodeus, Urd, Spimo, Venus, Lupin; Reflect Aura). Variants and the Reflect field are in `experiments/ow-2026-12-06/`.
 - Light Zeus with the new tiers and Zeus first in Overdrive order: Zeus now deals about 1.4B per fight at 30M (was 26-287M).
 
+## Round v5: red slots, Blue Tohka, a designed team (2026-12-06, 30M)
+
+Details per round in `experiments/LOG.md`.
+
+- Red (Poseidon, Hera, Galahad, Aibell, Saad, Morgana): near its best as is; Overdrive off on Morgana or Galahad +0.06, two-tank and no-tank setups worse. Racing showed the winner's curse: the leader after 8 battles (+0.40) ended at +0.13.
+- Blue Tohka (Xuan Wu, Tohka, Azure Dragon, Artemis, Scheherazade, Ophelia; Efficiency Mastery + Aether Roar): about 0 (beats Green and Light, loses to Dark and Otherworld); light wyrm and Drain change little.
+- Claude's Reflect (Gaia, Hypnos, Urd, Artemis, Ningrose, Spimo; Otherworld wyrm, Reflect): +0.81, 88% wins, positive vs all five other teams (Dark +0.92, improved Otherworld +0.23), confirmed over 50 battles. Built from parts that measured well elsewhere, so it inherits their tuning.
+- Bias control (user's concern): `experiments/overnight-plan.txt` gives every team the same standard screen before teams are compared again.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

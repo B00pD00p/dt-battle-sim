@@ -3,9 +3,9 @@
 The simulator runs the hideoutgacha battle engine under Node.js. On Windows it can use every core.
 
 1. Install Node.js (the LTS version) from https://nodejs.org. Default options are fine.
-2. Double-click `overnight.cmd` in this folder. It runs the standard batch (league at three tiers, then impact tests
-   for every team in `teams\`) and writes reports to `results\*.txt` and raw results to `results\*.jsonl`.
-   Stopping it is safe: run it again and it skips battles that already finished.
+2. Double-click `overnight.cmd` in this folder. It runs the commands in `experiments\overnight-plan.txt` in order: a
+   planned batch with a note on what each block should teach. Reports go to `results\*.txt`, raw results to
+   `results\*.jsonl`. Stopping it is safe: run it again and it skips battles that already finished.
 3. Keep the PC plugged in and set it not to sleep while it runs (Settings > System > Power).
 
 Single runs, from a terminal in this folder:

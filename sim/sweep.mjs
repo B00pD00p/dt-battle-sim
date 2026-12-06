@@ -83,6 +83,10 @@ export function variants(base, sides = ['left', 'right'], { pool = {}, power = t
     s.heroes.forEach((h, i) => {
       const meta = c.hero(h.hero ?? h.id);
       const nm = meta.slug;
+      // Overdrive: this hero's Overdrive switched off, or moved to the front of the order
+      add(`${nm} OD off`, side, x => { x.heroes[i].odOff = true; });
+      if ((h.order ?? i) !== Math.min(...s.heroes.map((y, j) => y.order ?? j)))
+        add(`${nm} OD first`, side, x => { const lo = Math.min(...x.heroes.map((y, j) => y.order ?? j)); x.heroes[i].order = lo - 1; });
       add(`${nm} NP rank 6`, side, x => { x.heroes[i].np = { ...(x.heroes[i].np || {}), rank: 6 }; });
       add(`${nm} no NP`, side, x => { x.heroes[i].np = false; });
       const cur = h.subclass !== undefined ? c.subclass(h.subclass)?.id : meta.subclass;
