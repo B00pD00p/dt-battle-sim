@@ -56,7 +56,17 @@ export function variants(base, sides = ['left', 'right'], { pool = {}, power = t
     const spells = s.wyrm?.spells ?? wyrm?.spells ?? [];
     spells.forEach((sp, i) => {
       const meta = sp ? c.spell(sp) : null;
-      if (!meta) return;
+      if (!meta) {
+        // empty slot (slot i holds type i+1): try each wyrmspell the wyrm can put there; auras only the UR-capable ones
+        const fac = new Set(wyrm.factions || []);
+        for (const alt of c.DF.spells) {
+          if (alt.type !== i + 1 || alt.qualities.includes(9)) continue;
+          if (alt.faction && !fac.has(alt.faction)) continue;
+          if (alt.type <= 2 && !alt.qualities.includes(8)) continue;
+          add(`wyrmspell slot ${i + 1} + ${alt.name}`, side, x => { const w = x.wyrm = x.wyrm || { id: wyrm.id }; w.spells = (w.spells ?? spells).slice(); w.spells[i] = alt.id; });
+        }
+        return;
+      }
       add(`wyrmspell ${meta.name} removed`, side, x => { const w = x.wyrm = x.wyrm || { id: wyrm.id }; w.spells = (w.spells ?? spells).slice(); w.spells[i] = 0; });
       // same-slot alternatives the wyrm can use (faction-locked: generic or the wyrm's own faction); auras (types 1-2)
       // only when the slot isn't Agility Aura, which is a standing assumption
