@@ -18,9 +18,6 @@ for MX in (True, False):
         for wa in ('pj','arcane'):
             for g in ('haste','mix','cd'):
                 line(f'{dc}+{wc}  {"LW+Eagle" if wa=="pj" else "Arcane 2pc"}  armor {g}', K, dcall=dc, wcry=wc, gear=g, wa=wa)
-    print(' -- reference: Efficiency+Aether if they could sit on the gold wyrm (keeps Fervor)')
-    for wa in ('pj','arcane'):
-        line(f'efficiency+aether  {"LW+Eagle" if wa=="pj" else "Arcane 2pc"}  armor haste  [gold]', K, dcall='efficiency', wcry='aether', gear='haste', wa=wa, wyrm='gold')
     print(' -- enemy cost-up stacks on Tohka at each Overdrive (armor haste)')
     for tax in (1,2):
         for cb in (False, True):

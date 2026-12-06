@@ -57,16 +57,34 @@ class Log(dict):
 
 # ---------------- Kurumi (Scout) ----------------
 def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_entry=4.2,
-           wild_up=0.9, punish=0.25, od_every=0, ext_buffs=0, crit_add=0, as_cap=400, frames=True, crit_res=None):
+           wild_up=0.9, punish=0.25, od_every=0, ext_buffs=0, crit_add=0, as_cap=400, frames=True, crit_res=None,
+           team=(), lilith_echo=0.5, artemis_every=12.0, artemis_first=5.0):
+    # team: allies whose effects on Kurumi are modeled: 'lilith', 'artemis', 'chiron'
+    #  lilith  (talent L7, 360813001): +50 Bonus Damage (prop 801, per damage calc) while Kurumi is in Wild. Live text needs the
+    #          target to carry [Echo of Pain]; the simulator data doesn't check it. lilith_echo = fraction of hits that qualify.
+    #  artemis (Overdrive Darkmoon Embrace, live): ranged allies +25 Haste, +52 Bonus Damage for 6 s x1.5 (talent L4) = 9 s,
+    #          every artemis_every s. Phantom Hunt volleys (darkmoon enter/exit: battle start 0/12 s, each Overdrive t/t+6 s)
+    #          give each enemy a 50% chance of Physical Defense Down (-35%, 8 s).
+    #  chiron  (talent 250313, Hero Mentor 25034): light orb on the highest-ATK ally: each enemy-targeted cast fires an arrow
+    #          S.P_61*1.7 magic damage (Kurumi's own ATK, 500 ms later); +25 AS (bond target in Wild) +25 AS (Wild allies).
     scout = sub == 'scout'
+    team = set(team)
+    art_od = [artemis_first + i * artemis_every for i in range(40)] if 'artemis' in team else []
+    volleys = sorted(([0.0, 12.0] + [x for t0 in art_od for x in (t0, t0 + 6)]) if 'artemis' in team else [])
+    def art_buff(): return any(t0 <= t < t0 + 9 for t0 in art_od)
+    def pdd_prob():
+        k = sum(1 for v in volleys if v <= t < v + 8)
+        return 1 - 0.5 ** k
     job = {'scout': .11, 'hunter': .11, 'sharpshooter': .08, 'lightranger': .08, 'bloodhunter': .08,
            'tracker': 0, 'ranger': 0, 'guerrilla': 0, 'arrowslinger': .06, 'sniper': 0}[sub]
     st = atk_stats('K', maxed, job); A = st['atk']
     sub_as = {'scout': 83, 'sharpshooter': 16}.get(sub, 0)
     nhits = [0]; ncast = [0]; sharp_next = [False]; lr_ready = [0.0]; crits = [0.0]; ranger_until = [-1]; ranger_debuff = [-1]
     track = [0.0]
-    cdf = 1 + (HASTE_GEAR + X.get('haste', 0) + (34 if agility else 0)) / 100
+    cdf0 = 1 + (HASTE_GEAR + X.get('haste', 0) + (34 if agility else 0)) / 100
     t = 0; busy = 0; log = Log(); pend = []; aleph = []; castle_end = -1; trig = []
+    def cdfn(): return cdf0 + (0.25 if art_buff() else 0)
+    cdf = cdf0
     cd = {'z': 2 / cdf, 'a': 5 / cdf, 'd': 7 / cdf, 'od': 9 / cdf}; bi = 0
     wild = lambda: t >= wild_entry
     SN = sub == 'sniper'
@@ -74,8 +92,9 @@ def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_e
         n = min(3, len([x for x in aleph if x > t]))
         a = (34 if agility else 0) + 10 + 8 + 48 * n + sub_as + (10.9 if SN else 0) + X.get('as', 0)
         if wild(): a += (170 if wild_adv else 0) * wild_up
+        if wild() and 'chiron' in team: a += 50
         return a, n
-    def mults(basic_type, sharp=False):
+    def mults(basic_type, sharp=False, magic=False):
         a, n = asp()
         atkp = 15 + 32 * n + 12 * 0.3
         if sub == 'hunter': atkp += 1.25 * min(20, nhits[0])
@@ -84,7 +103,9 @@ def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_e
         if sub == 'ranger' and ranger_until[0] > t: atkp += 47
         if SN: atkp += 7.3
         atk = A * (1 + atkp / 100)
-        pts = 0.5 * a + st['phys'] - (30 if (scout and basic_type) else 0) + (7.3 if SN else 0)
+        pts = 0.5 * a + (0 if magic else st['phys']) - (30 if (scout and basic_type) else 0) + (7.3 if SN else 0)
+        if 'lilith' in team and wild(): pts += 50 * lilith_echo
+        if art_buff(): pts += 52
         shred = punish
         if sub == 'ranger' and ranger_debuff[0] > t: pts += 7.5; shred += 0.0875
         crit = st['crit'] + (145 if SN else 0) + crit_add
@@ -93,7 +114,9 @@ def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_e
         cdm = 0.98 + (0.109 if SN else 0) + X.get('cdmg', 0) / 100
         if sharp: cc, cdm = 1.0, cdm + 1.44
         ign = 12 + (27.2 if wild() else 0) + X.get('ign', 0)
-        m = atk * bonus_factor(pts) * def_factor(st, ign, shred) * st['courage'] \
+        pd = pdd_prob() if volleys else 0
+        dfa = (1 - pd) * def_factor(st, ign, shred) + pd * def_factor(st, ign, shred + 0.35)
+        m = atk * bonus_factor(pts) * dfa * st['courage'] \
             * hit_mult(st, cc, cdm, False, accuracy=1020)
         return m, atk, cc
     def clone(n_t, atk):
@@ -117,6 +140,8 @@ def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_e
     while t < T:
         for p in [p for p in pend if p[0] <= t]:
             pend.remove(p); k, r, n_t, sharp = p[1:]
+            if k == 'orb':
+                m, atk, cc = mults(False, magic=True); log.add('ally: Chiron orb arrows', 1.7 * m); continue
             m, atk, cc = mults(True, sharp)
             log.add(k, r * n_t * m); clone(n_t, atk); on_hit(n_t, cc, True)
         for x in [x for x in trig if x <= t]: trig.remove(x); aleph.append(t + 6)
@@ -131,18 +156,19 @@ def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_e
                 if sub == 'arrowslinger' and ncast[0] % 5 == 0:
                     m, atk, _ = mults(False); log.add('subclass: Arrowslinger', 1.05 * m)
                 busy = t + q(dur / s); pend.append((t + q(dl / s), label, ratio, n_t, sharp))
+                if 'chiron' in team: pend.append((t + 0.5, 'orb', 0, 1, False))
             if t >= cd['od']:
-                cd['od'] = t + max(24 / cdf, od_every); busy = t + 1.833; castle_end = t + 11.833
+                cd['od'] = t + max(24 / cdfn(), od_every); busy = t + 1.833; castle_end = t + 11.833
                 if wild(): aleph.append(t + 7.833)
                 trig.append(t + 5.833)
             elif t < castle_end:
                 cast_basic('overdrive: Castle Zayins', 4.80, 0.433, 1.333, tz)
             elif t >= cd['z']:
-                cd['z'] = t + 4 / cdf; cast_basic('skill: Zayin bullet', 4.80, 1.2, 2.0, tz)
+                cd['z'] = t + 4 / cdfn(); cast_basic('skill: Zayin bullet', 4.80, 1.2, 2.0, tz)
             elif t >= cd['a']:
-                cd['a'] = t + 9 / cdf; busy = t + q(2.0 / s); aleph.append(t + q(1.4 / s) + 6)
+                cd['a'] = t + 9 / cdfn(); busy = t + q(2.0 / s); aleph.append(t + q(1.4 / s) + 6)
             elif t >= cd['d']:
-                cd['d'] = t + 12 / cdf; busy = t + q(2.0 / s)
+                cd['d'] = t + 12 / cdfn(); busy = t + q(2.0 / s)
             else:
                 d, dl, r = [(1.333, 0.433, 0.667), (1.5, 0.5, 0.75)][bi % 2]; bi += 1
                 cast_basic('basic attacks', r, dl, d, 1)
@@ -153,7 +179,7 @@ def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_e
 # ---------------- Tohka ----------------
 def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=True,
           ally_od_every=6.0, t_ts=2, t_enh=2, t_od=4, dm_hit=0.5, od_every=0, buffs=None, extra_buffs=0, lord_data=False, gear='haste',
-          dcall=None, wcry=None, wa='pj', wyrm=None, cost_tax=0, costly_bane=False):
+          dcall=None, wcry=None, wa='pj', wyrm=None, cost_tax=0, costly_bane=False, ally_per_od=None):
     # dcall: Dragon's Call slot 'radiant' | 'efficiency' | 'legacy' | 'none'; wcry: Wildcry slot 'rallying' | 'aether' | 'blessed' | 'none'
     # gear: the 4 armor pieces, 'haste' (2x Haste set, +20) | 'cd' (2x Crit Damage set, +36%) | 'mix' (one of each)
     # wa: weapon + accessory. 'pj' = Last Whisper (Penetration: +20% ATK, 12% ignore) + Eagle Warrior Portrait
@@ -181,6 +207,10 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
     awk = enh = ei = bi = 0
     st_ = dict(morale=-1, fervor=-1, grace=False, roar=-1, arc=-1, radiant=False, pd40=-1, major=-1,
                cost_layers=0, legacy=0, last_od='A', aether=-1, _em=False, _cb=False)
+    # ally_per_od: ally Overdrives (each = 1 Awakening for her) per Tohka Overdrive. Before her first Overdrive they come at
+    # her base rate; after each of her Overdrives, k of them (k = 2 or 3 at random for 2.5) spread over her next cooldown.
+    ally_q = []
+    if ally_per_od: ally_od_every = 18 / cdf / ally_per_od
     next_ally = ally_od_every or 1e9
     dm_every = 15 / cdf; next_dm = 6 / cdf
     def gain_sp(x):
@@ -226,6 +256,8 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
         return v, atk, champ
     st_['_rs'] = False
     while t < T:
+        if ally_per_od:
+            while ally_q and ally_q[0] <= t: ally_q.pop(0); gain_awk(1); st_['last_od'] = 'A'
         if t >= next_ally: gain_awk(1); next_ally += ally_od_every; st_['last_od'] = 'A'
         if t >= next_dm:
             if wyrm == 'gold' and random.random() < dm_hit:
@@ -260,6 +292,10 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
         if t >= busy:
             if t >= cd['od']:
                 cd['od'] = t + max(18 / cdf, od_every); busy = t + 4.633
+                if ally_per_od:
+                    next_ally = 1e9; I = cd['od'] - t
+                    k = int(ally_per_od) + (random.random() < ally_per_od - int(ally_per_od))
+                    ally_q = sorted(ally_q + [t + (i + 0.5) * I / k for i in range(k)])
                 st_['_rs'] = st_['radiant']; st_['radiant'] = False
                 nc = net_cost()
                 st_['_em'] = dcall == 'efficiency' and nc < 0; st_['_cb'] = costly_bane and nc > 0; st_['cost_layers'] = 0
@@ -268,19 +304,20 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
                 for w, dl in enumerate((1.067, 1.533, 2.133)): pend.append((t + dl, 'od', 9.60, t_od, 'od', w))
                 pend.append((t + 4.633, 'end', 0, 1, 'end_od', 0))
                 gain_awk(1)
-            elif enh > 0:
-                d = [1.2, 1.5][ei % 2]; busy = t + d / s
-                pend.append((t + 0.533 / s, 'enh', 6.40, t_enh, 'enh', ei)); ei += 1; enh -= 1
+            # ASkill priority (data): Overdrive 5 > barrier 4 > Twin Slash 3 > Enhanced Basic Attack 2 > basic 1
+            elif t >= cd['bar']:
+                cd['bar'] = t + 14 / cdf; busy = t + 1.0 / s; blessing(random.choice('MF'))
+                if st_['legacy'] > 0: st_['legacy'] -= 1    # Special skill end also uses an Arcane Legacy stack
             elif t >= cd['ts']:
                 cd['ts'] = t + 12 / cdf; busy = t + 1.0 / s
                 pend.append((t + 0.267 / s, 'ts', 6.40, t_ts, 'ts', 1 if st_['legacy'] > 0 else 0))
                 if st_['legacy'] > 0: st_['legacy'] -= 1
-                gain_awk(2); enh = min(9, awk); awk = 0; ei = 0
+                gain_awk(2); enh = min(9, enh + awk); awk = 0; ei = 0
                 if SP >= 800:                               # talent L4: next Overdrive cost -1 (stacks), Overdrive cd -1 s
                     st_['cost_layers'] = min(10, st_['cost_layers'] + 1); cd['od'] -= 1
-            elif t >= cd['bar']:
-                cd['bar'] = t + 14 / cdf; busy = t + 1.0 / s; blessing(random.choice('MF'))
-                if st_['legacy'] > 0: st_['legacy'] -= 1    # Special skill end also uses an Arcane Legacy stack
+            elif enh > 0:
+                d = [1.2, 1.5][ei % 2]; busy = t + d / s
+                pend.append((t + 0.533 / s, 'enh', 6.40, t_enh, 'enh', ei)); ei += 1; enh -= 1
             else:
                 d, dl, r = [(1.0, 0.467, 0.5), (1.5, 0.467, 0.75)][bi % 2]; bi += 1
                 busy = t + d / s; pend.append((t + dl / s, 'b', r, 1, 'basic', 0))

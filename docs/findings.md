@@ -22,25 +22,49 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 - Kurumi: Sharpshooter beats Scout by about 15-25% at normal crit chance (about 17%). At about 100% crit Scout is equal or slightly ahead; below the AS cap with high crit, Scout is about 8-11% ahead. Others (Hunter, Sniper, Light Ranger, Guerrilla, Bloodhunter, Tracker, Ranger, Arrowslinger) are 7-30% behind Scout.
 - Tohka: Arcane Duelist best (about +10-16% over Sword Master solo, +24-28% with Xuan Wu and Ophelia buffs). Lord is effectively +8% ATK only because of the data bug. Swordsman and Champion about +9%, Vanguard nothing.
 
-## Tohka wyrmspell and gear combinations (model r12)
+## Model fix 2026-12-06: Tohka's skill priority
 
-Corrected setup: the Arcane 2 pc goes in the weapon/accessory slots (replaces Last Whisper + Eagle Warrior Portrait, losing +20% ATK, 12% defense ignore, +12 Haste and +20 Overdrive Damage Boost). Wyrmspells need their faction's wyrm (dtwiki `exclusive_faction`), so Efficiency Mastery / Aether Roar / Blessed Roar run on the blue wyrm, which gives no Dragonmight Fervor but cuts ally Overdrive cooldowns. The r11 table (Arcane set as armor) was wrong and is removed.
+The data's ASkill priorities are Overdrive 5 > Spiritual Power Barrier 4 > Twin Slash 3 > Enhanced Basic Attack 2 > basic 1. The model used to run Enhanced Basic Attacks before the barrier and Twin Slash, which delayed her blessings (Grace) and Twin Slash. Fixed (and Twin Slash now adds to remaining Enhanced Basic Attack stacks, up to 9). Tohka numbers from before this fix (Kurumi vs Tohka timings, Tohka subclass and stat-priority results below) understate her and need a rerun.
 
-Tohka (Arcane Duelist) as % of Kurumi (Sharpshooter), maxed accounts, fights 15-30 / 31-60 / 61-90 s:
+## Tohka wyrmspell and gear combinations (model r12, after the fix)
+
+Wyrmspells are faction-locked (confirmed by the user): Radiant Smite / Rallying Roar need the gold wyrm; Efficiency Mastery / Aether Roar / Blessed Roar / Arcane Legacy need the blue wyrm (no Dragonmight Fervor; its orbs cut ally Overdrive cooldowns). The Arcane 2 pc takes the weapon/accessory slots (replaces Last Whisper + Eagle Warrior Portrait).
+
+Tohka (Arcane Duelist, ally Overdrive every 6 s) as % of Kurumi (Sharpshooter, no team), maxed accounts, fights 15-30 / 31-60 / 61-90 s:
 
 | Wyrm + wyrmspells | Weapon + accessory | Armor | % of Kurumi |
 |---|---|---|---|
-| Gold: Radiant Smite + Rallying Roar | Last Whisper + Eagle | 4 Haste | 79 / 164 / 271 |
-| Gold: Radiant Smite + Rallying Roar | Last Whisper + Eagle | 2 Haste + 2 Crit Damage | 81 / 152 / 278 |
-| Blue: Efficiency Mastery + Aether Roar | Last Whisper + Eagle | 4 Haste | 47 / 97 / 245 |
-| Blue: Efficiency Mastery + Aether Roar | Arcane 2 pc | 4 Haste | 82 / 130 / 233 |
-| Blue: Efficiency Mastery + Blessed Roar | Last Whisper + Eagle | 4 Haste | 47 / 108 / 249 |
-| (if allowed) Gold + Efficiency + Aether | Arcane 2 pc | 4 Haste | 93 / 165 / 306 |
+| Gold: Radiant Smite + Rallying Roar | Last Whisper + Eagle | 4 Haste | 132 / 192 / 360 |
+| Blue: Efficiency Mastery + Aether Roar | Last Whisper + Eagle | 4 Haste | 55 / 123 / 304 |
+| Blue: Efficiency Mastery + Aether Roar | Arcane 2 pc | 4 Haste | 92 / 143 / 256 |
+| Blue: Efficiency Mastery + Blessed Roar | Last Whisper + Eagle | 2 Haste + 2 Crit Damage | 48 / 108 / 318 |
 
-- The gold-wyrm Radiant build is best or tied in every band once the blue wyrm's missing Fervor is counted. The Arcane set helps the Efficiency build early (Efficiency/Aether on from the first Overdrive) but loses to Last Whisper + Eagle late, because talent L4 layers switch Efficiency on anyway after about 40 s.
-- One enemy cost-up layer per Overdrive (buff 121): the Arcane-set Efficiency build drops to 31 / 64 / 176 (the +1 cancels the set's -1, so early Overdrives lose Efficiency and Aether). The Radiant build is unaffected unless the enemy also runs Costly Bane (then 40 / 103 / 230).
-- Team energy is not modeled: cost changes here only switch effects on and off; they don't delay Overdrives.
-- Arcane Legacy only boosts Tohka's Twin Slash hit: worst Dragon's Call for her (r10).
+- One enemy cost-up layer per Overdrive (buff 121) cancels the Arcane set's -1 on early Overdrives; Radiant is unaffected unless the enemy also runs Costly Bane.
+- Team energy is not modeled: cost changes only switch effects on and off.
+
+## Kurumi with Lilith, Artemis and Chiron; Tohka with 2-3 ally Overdrives per own (model r13)
+
+Kurumi (Sharpshooter) gain, maxed, % of Kurumi alone (15-30 / 31-60 / 61-90 s):
+
+| Ally | Effect on Kurumi | Gain |
+|---|---|---|
+| Lilith | +50 Bonus Damage while Kurumi is in Wild (talent L7). Live text: only vs targets with Echo of Pain (assumed on 50% of hits); data: no Echo check | 110% (data rule: 120%) |
+| Artemis | Overdrive (every 12 s assumed): ranged allies +25 Haste, +52 Bonus Damage for 9 s; Phantom Hunt 50% Physical Defense Down (-35%, 8 s) per volley | 133-140% |
+| Chiron | Light orb on Kurumi (highest ATK): each enemy-targeted cast fires 170% of her ATK magic damage; +25 +25 AS in Wild | 127-131% |
+| All three | | 194 / 197 / 200 (185-216 across Echo 25-75%, Artemis every 10-15 s) |
+
+- Sharpshooter still beats Scout with this team (Scout 177-187%).
+
+Tohka (no team support modeled) as % of Kurumi + all three, maxed:
+
+| Build | Ally ODs per Tohka OD | % of Kurumi + team |
+|---|---|---|
+| Gold: Radiant + Rallying, Last Whisper + Eagle, 4 Haste | 2 | 73 / 96 / 170 |
+| Gold: Radiant + Rallying, Last Whisper + Eagle, 4 Haste | 3 | 89 / 131 / 194 |
+| Blue: Efficiency + Aether, Last Whisper + Eagle, 4 Haste | 2 | 28 / 67 / 159 |
+| Blue: Efficiency + Aether, Last Whisper + Eagle, 4 Haste | 3 | 35 / 109 / 192 |
+| Blue: Efficiency + Aether, Arcane 2 pc, 4 Haste | 3 | 54 / 93 / 143 |
+| Blue: Efficiency + Blessed, Last Whisper + Eagle, 4 Haste | 3 | 35 / 106 / 191 |
 
 ## Stat priorities (per gear substat line)
 
