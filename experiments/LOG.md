@@ -18,3 +18,12 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | 1 | Drain Aura (22% lifesteal) cancels Reflect (22%), so it should save Zeus | Drain -0.63 (17% wins), empty slot -0.73, Reflect -0.76; still -1 vs Dark and improved Otherworld, +0.13 vs Green | Drain neutralises reflect damage but Light still loses those matchups on raw strength; Reflect isn't Light's only problem (`results/v3-drain-test-30m.jsonl`) |
+
+## 2026-12-06 Round v4 at 30M (field `experiments/field-v4`: every team at its current best, all with Reflect except Light on Drain)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Kotori in Otherworld | Kotori (guardian, Otherworld/red) could replace a weak slot | Kotori for Asmodeus +0.79 vs base +0.70 (gain is vs Red: +0.81 vs +0.47); for Lupin +0.63; for Gaia +0.52 | Gaia stays the tank; Kotori as a second front-liner helps against Red only; 2 battles per side, so treat +0.09 as a lead, not a result (`results/v4-ow-30m.jsonl`) |
+| Light Zeus flex slots | Core Zeus / Vivian / Poseidon / Ophelia; the two flex picks decide survival | All six setups -0.38 to -0.70; every one loses ~-1 to Dark and improved Otherworld; Hitomi worst (-0.70) | Flex picks don't fix Light: Zeus dies at 10-14 s vs Dark / Otherworld before his Overdrives (`results/v4-light-30m.jsonl`) |
+| Zeus vs Poseidon damage | Is Poseidon still out-damaging Zeus? | In the fast losses yes (Poseidon 128-415M, Zeus 2-103M, dead by 10-19 s); when Zeus lives (Green, Red) he deals 358M-1.1B vs Poseidon's 42-99M | Light's problem is Zeus surviving to his Overdrives, not his damage |
+| Red team (new) | Poseidon / Hera / Galahad / Aibell + Saad + Morgana, red wyrm | Base +0.06 (50% wins): beats Green (+0.66), loses to Otherworld (-0.47); Charging Roar +0.13, Winter's Wrath +0.11 (noise); Zeus for Saad -0.31, Zeus for Morgana -0.75 | Mid-pack team; Morgana is load-bearing; Zeus doesn't fit (`results/v4-red-30m.jsonl`) |
