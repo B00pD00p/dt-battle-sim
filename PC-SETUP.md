@@ -1,0 +1,18 @@
+# Running the simulator on your PC
+
+The simulator runs the hideoutgacha battle engine under Node.js. On Windows it can use every core.
+
+1. Install Node.js (the LTS version) from https://nodejs.org. Default options are fine.
+2. Double-click `overnight.cmd` in this folder. It runs the standard batch (league at three tiers, then impact tests
+   for every team in `teams\`) and writes reports to `results\*.txt` and raw results to `results\*.jsonl`.
+   Stopping it is safe: run it again and it skips battles that already finished.
+3. Keep the PC plugged in and set it not to sleep while it runs (Settings > System > Power).
+
+Single runs, from a terminal in this folder:
+
+    node sim\league.mjs league teams --tier max --seeds 16
+    node sim\league.mjs impact teams\light-zeus.json --tier max --seeds 4 [--defense]
+    node sim\league.mjs impact teams\light-zeus.json --report     (print the report of what has run so far)
+
+Workers default to one per core, limited by free memory (about 0.4 GB each); `--workers N` overrides.
+`local\site\` holds the site's engine and data files; they stay on this PC and are not part of the repo.

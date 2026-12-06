@@ -1,5 +1,6 @@
 // Turns a readable scenario (names, gear sets, artifact levels...) into the simulator's match object, and applies
 // per-side account settings (artifact levels, howlkins, wyrmspell quality) through the engine hook.
+import fs from 'node:fs';
 import { catalog, tables } from './catalog.mjs';
 
 const ARMOR_PARTS = [1, 2, 3, 4];
@@ -84,8 +85,22 @@ export function buildSide(side) {
   return out;
 }
 
+// Account tiers (sim/tiers.json) keep both teams at equal power: scenario "tier": "<name>" applies that tier's account
+// settings to both sides; a side's own "account" keys override the tier's.
+let _tiers;
+export function tiers() {
+  if (!_tiers) _tiers = JSON.parse(fs.readFileSync(new URL('./tiers.json', import.meta.url), 'utf8')).tiers;
+  return _tiers;
+}
+function withTier(side, tier) {
+  if (!tier) return side;
+  const t = tiers()[tier];
+  if (!t) throw new Error(`unknown tier ${tier}; tiers: ${Object.keys(tiers()).join(', ')}`);
+  return { ...side, account: { ...structuredClone(t.account || {}), ...(side.account || {}) }, systems: { ...(t.systems || {}), ...(side.systems || {}) } };
+}
+
 export function buildMatch(sc) {
-  return { left: buildSide(sc.left), right: buildSide(sc.right) };
+  return { left: buildSide(withTier(sc.left, sc.tier)), right: buildSide(withTier(sc.right, sc.tier)) };
 }
 
 // ---------- account patches (engine hook) ----------
@@ -96,6 +111,12 @@ function spellStars() {
     if (!cur || r.StarNum > cur.StarNum) best.set(r.Quality, r);
   }
   return best;
+}
+
+let _hq;
+function howlkinQuality() {
+  if (!_hq) _hq = new Map(tables().rows('Demon').map(r => [r.id, r.Quality]));
+  return _hq;
 }
 
 function levelFor(spec, id, slug) {
@@ -112,12 +133,15 @@ export function applyAccount(player, account) {
   if (account.artifacts !== undefined && player.TreasureList) {
     const named = {};
     if (typeof account.artifacts === 'object') for (const [k, v] of Object.entries(account.artifacts)) {
-      if (k === 'default') continue;
+      if (k === 'default' || k === 'byQuality') continue;
       named[lookup('artifact', k).id] = v;
     }
     const spec = typeof account.artifacts === 'object' ? { ...named, default: account.artifacts.default } : account.artifacts;
+    const byQ = typeof account.artifacts === 'object' ? account.artifacts.byQuality || {} : {};
     for (const t of player.TreasureList) {
-      const g = levelFor(spec, t.Tid);
+      // precedence: named artifact > its rarity (byQuality, Treasure quality 2-9) > default
+      let g = typeof spec === 'object' && spec[t.Tid] !== undefined ? spec[t.Tid] : byQ[c.artifact(t.Tid)?.quality];
+      if (g === undefined) g = levelFor(spec, t.Tid);
       if (g !== undefined) t.Grade = Math.max(0, Math.min(20, g));
     }
   }
@@ -145,11 +169,20 @@ export function applyAccount(player, account) {
   if (account.howlkins !== undefined) {
     if (account.howlkins === 'none') { delete player.DemonList; delete player.DemonRelationLvList; }
     else if (typeof account.howlkins === 'object' && player.DemonList) {
+      // caps for all howlkins ({star, level, effect}), or per rarity: byQuality { "<Demon.Quality>": caps | "max" | "none" }
+      const q = howlkinQuality();
+      const kept = [];
       for (const d of player.DemonList) {
-        if (account.howlkins.star !== undefined) d.Star = Math.min(d.Star, account.howlkins.star);
-        if (account.howlkins.level !== undefined) d.Level = Math.min(d.Level, account.howlkins.level);
-        if (account.howlkins.effect !== undefined) d.EffectLevel = Math.min(d.EffectLevel, account.howlkins.effect);
+        let cap = account.howlkins.byQuality?.[q.get(d.Tid)] ?? account.howlkins;
+        if (cap === 'none') continue;
+        if (cap !== 'max') {
+          if (cap.star !== undefined) d.Star = Math.min(d.Star, cap.star);
+          if (cap.level !== undefined) d.Level = Math.min(d.Level, cap.level);
+          if (cap.effect !== undefined) d.EffectLevel = Math.min(d.EffectLevel, cap.effect);
+        }
+        kept.push(d);
       }
+      player.DemonList = kept;
     }
   }
   if (account.patch) Object.assign(player, account.patch);

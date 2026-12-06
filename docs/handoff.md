@@ -16,7 +16,7 @@ Tohka (Arcane Duelist, 4 Haste, Last Whisper + Eagle, gold wyrm Radiant + Rallyi
 
 ## Open threads
 
-1. **Realistic baselines for the simulator.** Max-vs-max teams end at time-up with few deaths, so single settings are hard to separate from noise (baseline HP-margin sd about 0.38 per battle). Next: the person's real account levels for both teams, more seeds (baseline 12+, variants 8+), and possibly shorter fights. Not yet in the input format: individual gear substat lines, gem choices by name, per-howlkin levels.
+1. **Meta testing with the simulator.** Four meta teams in `teams/`; `sim/league.mjs league` plays them against each other, `sim/league.mjs impact` ranks one team's items, builds and unit swaps against the field; `sim/tiers.json` sets equal-power account tiers by rarity. The person runs big batches on their PC (`overnight.cmd`, `PC-SETUP.md`, copy in their Documents\dt-battle-sim). Open: tune tier numbers, check formations and Overdrive orders against the game, add more teams, and screen many changes at once (fractional designs) instead of one at a time. Max-vs-max battles are noisy (HP-margin sd about 0.38).
 2. **Kurumi's team energy**: uses generic "Ally A/B" slots and the green wyrm; name the real allies to tighten it.
 3. **Generic ally slots** on Tohka's team (Ally A/B) decide how much energy competes with her.
 4. **Untested assumptions** worth checking in game: Kurumi's D6 marker buff lasts only 4 s in the data; Lord's Overdrive bonus is 100x smaller than described; whether all of Tohka's Enhanced Basic Attacks deal damage; Lilith's talent L7 has no Echo-of-Pain check in the data.

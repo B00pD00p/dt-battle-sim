@@ -1,10 +1,11 @@
 // Name lookups (heroes, subclasses, wyrms, wyrmspells, artifacts, gear, Noble Phantasms) from the simulator's
 // built-in catalog, plus the game tables the account patches need. Both come from the local site files.
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 
-const LOCAL = process.env.DT_LOCAL || path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'local');
+const LOCAL = process.env.DT_LOCAL || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'local');
 const SITE = path.join(LOCAL, 'site');
 
 function engineFile() {

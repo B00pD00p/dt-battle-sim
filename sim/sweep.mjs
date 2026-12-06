@@ -7,11 +7,13 @@
 // Result per battle: margin = left team HP% left - right team HP% left (from -1 to +1). Ranking uses the change in mean
 // margin vs the baseline, from the side's own point of view. 'Δ dmg ratio' = change in (own damage / enemy damage),
 // geometric mean over seeds: a continuous signal when nobody dies before time-up.
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { runAll } from './run.mjs';
+import { runAll, defaultWorkers } from './run.mjs';
 import { catalog } from './catalog.mjs';
+import { tiers } from './scenario.mjs';
 
 const SYSTEMS = ['jobTrees', 'protagonist', 'atlas', 'relations', 'artifacts', 'friendship', 'towers', 'spells', 'howlkins', 'crown'];
 
@@ -20,7 +22,7 @@ const SYSTEMS = ['jobTrees', 'protagonist', 'atlas', 'relations', 'artifacts', '
 //   each alternative subclass, and each hero swapped for each unit in the scenario's "pool" for that side.
 // - both sides changed (power level): artifact levels, wyrmspell quality, howlkins, account systems. Teams stay at
 //   equal power, so these show which team scales better, not which side is stronger. Reported from the left's view.
-export function variants(base, sides = ['left', 'right'], { pool = {}, power = true } = {}) {
+export function variants(base, sides = ['left', 'right'], { pool = {}, power = true, systems = false } = {}) {
   const c = catalog();
   const out = [];
   const add = (name, side, fn) => {
@@ -44,6 +46,17 @@ export function variants(base, sides = ['left', 'right'], { pool = {}, power = t
       const meta = sp ? c.spell(sp) : null;
       if (!meta) return;
       add(`wyrmspell ${meta.name} removed`, side, x => { const w = x.wyrm = x.wyrm || { id: wyrm.id }; w.spells = (w.spells ?? spells).slice(); w.spells[i] = 0; });
+      // same-slot alternatives the wyrm can use (faction-locked: generic or the wyrm's own faction); auras (types 1-2)
+      // only when the slot isn't Agility Aura, which is a standing assumption
+      if (meta.type <= 2 && meta.slug === 'agility_aura') return;
+      const fac = new Set(wyrm.factions || []);
+      for (const alt of c.DF.spells) {
+        if (alt.type !== meta.type || alt.id === meta.id || alt.qualities.includes(9)) continue;
+        if (alt.faction && !fac.has(alt.faction)) continue;
+        if (meta.type <= 2 && !alt.qualities.includes(8)) continue;  // auras: only the UR-capable ones
+        if (spells.some(x => x && c.spell(x)?.id === alt.id)) continue;
+        add(`wyrmspell ${meta.name} -> ${alt.name}`, side, x => { const w = x.wyrm = x.wyrm || { id: wyrm.id }; w.spells = (w.spells ?? spells).slice(); w.spells[i] = alt.id; });
+      }
     });
     s.heroes.forEach((h, i) => {
       const meta = c.hero(h.hero ?? h.id);
@@ -54,27 +67,29 @@ export function variants(base, sides = ['left', 'right'], { pool = {}, power = t
       const options = [...new Set([meta.subclass, ...(meta.subclasses || [])])].filter(id => id && id !== cur);
       for (const id of options) add(`${nm} subclass ${c.subclass(id)?.name ?? id}`, side, x => { x.heroes[i].subclass = id; });
       const onTeam = new Set(s.heroes.map(x => c.hero(x.hero ?? x.id).slug));
-      for (const cand of pool[side] || []) {
+      // pool: a list (try each unit in every slot) or { "<hero on the team>": [replacements for that slot] }
+      const pl = pool[side];
+      const cands = Array.isArray(pl) ? pl : (pl && (pl[nm] || pl[h.hero] || pl[h.id])) || [];
+      for (const cand of cands) {
         const cm = c.hero(cand); if (!cm || onTeam.has(cm.slug)) continue;
         add(`${nm} -> ${cm.slug}`, side, x => { x.heroes[i] = { hero: cm.slug, pos: h.pos, order: h.order }; });
       }
     });
   }
   if (power) {
-    add('both artifacts lv 10', 'both', x => { x.account = { ...(x.account || {}), artifacts: { default: 10 } }; });
-    add('both artifacts lv 0', 'both', x => { x.account = { ...(x.account || {}), artifacts: { default: 0 } }; });
-    add('both wyrmspells SSR', 'both', x => { x.account = { ...(x.account || {}), spellQuality: { default: 5 } }; });
-    for (const sys of SYSTEMS) add(`both account system ${sys} off`, 'both', x => { x.systems = { ...(x.systems || {}), [sys]: false }; });
+    for (const t of Object.keys(tiers())) if (t !== (base.tier ?? 'max')) add(`tier ${t}`, 'both', (x, sc) => { sc.tier = t; });
+    add('wyrmspells SSR', 'both', x => { x.account = { ...(x.account || {}), spellQuality: { default: 5 } }; });
+    if (systems) for (const sys of SYSTEMS) add(`account system ${sys} off`, 'both', x => { x.systems = { ...(x.systems || {}), [sys]: false }; });
   }
   return out;
 }
 
-const isCli = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+const isCli = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (isCli) {
   const args = process.argv.slice(2);
   const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
   const seeds = Number(opt('--seeds', 8)), seconds = Number(opt('--seconds', 120));
-  const workers = Number(opt('--workers', os.cpus().length)), budget = Number(opt('--budget', 0));
+  const workers = Number(opt('--workers', defaultWorkers())), budget = Number(opt('--budget', 0));
   const sideOpt = opt('--side', 'both');
   const baseSeeds = Number(opt('--baseline-seeds', 0)) || seeds * 3;
   const file = args[0];
@@ -82,7 +97,7 @@ if (isCli) {
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
   const base = doc.base || doc;
   const sides = sideOpt === 'both' ? ['left', 'right'] : [sideOpt];
-  const cases = [{ name: 'baseline', side: null, scenario: base }, ...variants(base, sides, { pool: doc.pool || {}, power: !args.includes('--no-power') })];
+  const cases = [{ name: 'baseline', side: null, scenario: base }, ...variants(base, sides, { pool: doc.pool || {}, power: !args.includes('--no-power'), systems: args.includes('--systems') })];
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const done = fs.existsSync(out) ? fs.readFileSync(out, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
   const skip = new Set(done.map(r => `${r.name}|${r.seed}`));

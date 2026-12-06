@@ -1,0 +1,57 @@
+{
+  "name": "Light Zeus",
+  "notes": "Vivian possesses Zeus. Poseidon gives the early Overdrive (alternatives: Hitomi, Talos). Tank alternatives: Athena, Caesar. Builds: hideoutgacha recommended (simulator defaults).",
+  "side": {
+    "wyrm": {
+      "id": "heavenglow_dragon",
+      "spells": [
+        "agility_aura",
+        0,
+        "rallying_roar",
+        "radiant_smite"
+      ]
+    },
+    "heroes": [
+      {
+        "hero": "xuanwu",
+        "pos": 1,
+        "order": 3
+      },
+      {
+        "hero": "vivian",
+        "pos": 3,
+        "order": 2
+      },
+      {
+        "hero": "zeus",
+        "pos": 4,
+        "order": 1
+      },
+      {
+        "hero": "poseidon",
+        "pos": 5,
+        "order": 0
+      },
+      {
+        "hero": "ophelia",
+        "pos": 6,
+        "order": 4
+      },
+      {
+        "hero": "scheherazade",
+        "pos": 7,
+        "order": 5
+      }
+    ]
+  },
+  "pool": {
+    "xuanwu": [
+      "athena",
+      "caesar"
+    ],
+    "poseidon": [
+      "hitomi",
+      "talos"
+    ]
+  }
+}

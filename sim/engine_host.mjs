@@ -2,10 +2,11 @@
 // Usage: import { startEngine } from './engine_host.mjs'; const eng = await startEngine(); await eng.run(match, seeds, opts)
 // Site files are read from $DT_LOCAL/site (engine chunks) and $DT_LOCAL/site (data/*.json.gz); see docs/data-sources.md.
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import vm from 'node:vm';
 
-const LOCAL = process.env.DT_LOCAL || path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'local');
+const LOCAL = process.env.DT_LOCAL || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'local');
 
 function findFile(dir, re) {
   const f = fs.readdirSync(dir).find(n => re.test(n));

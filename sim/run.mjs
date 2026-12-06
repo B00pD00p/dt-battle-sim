@@ -2,12 +2,18 @@
 // Batch runner. Runs scenarios (and variants of them) over many seeds in parallel worker threads.
 //   node sim/run.mjs scenarios/example.json [--seeds 20] [--workers 2] [--seconds 120] [--out results/x.jsonl]
 // A scenario file holds one scenario, or { "base": {...}, "variants": [{ "name": ..., "set": { "left.heroes.0.subclass": "Lord" } }] }.
+import { fileURLToPath } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const HERE = path.dirname(new URL(import.meta.url).pathname);
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+
+// One battle engine per worker uses about 0.4 GB, so don't start more workers than free memory allows.
+export function defaultWorkers() {
+  return Math.max(1, Math.min(os.cpus().length, Math.floor(os.freemem() / 0.5e9)));
+}
 
 export function summarize(result) {
   const sides = { left: { hp: 0, hpMax: 0, dmg: 0, dead: 0, n: 0 }, right: { hp: 0, hpMax: 0, dmg: 0, dead: 0, n: 0 } };
@@ -59,8 +65,8 @@ export function expand(file) {
 }
 
 if (!isMainThread) {
-  const { startEngine } = await import(path.join(HERE, 'engine_host.mjs'));
-  const { buildMatch, installHook } = await import(path.join(HERE, 'scenario.mjs'));
+  const { startEngine } = await import('./engine_host.mjs');
+  const { buildMatch, installHook } = await import('./scenario.mjs');
   const eng = await startEngine();
   installHook();
   parentPort.on('message', async job => {
@@ -75,7 +81,7 @@ if (!isMainThread) {
   parentPort.postMessage({ ready: true });
 }
 
-export async function runAll(cases, { seeds = 10, workers = os.cpus().length, seconds = 120, onResult = () => {}, skip = new Set(), deadline = Infinity } = {}) {
+export async function runAll(cases, { seeds = 10, workers = defaultWorkers(), seconds = 120, onResult = () => {}, skip = new Set(), deadline = Infinity } = {}) {
   // skip: Set of `${name}|${seed}` already done (resume). deadline: ms timestamp after which no new battles start.
   const jobs = [];
   for (let s = 0; s < seeds; s++) for (const c of cases) if (!skip.has(`${c.name}|${s}`)) jobs.push({ id: jobs.length, name: c.name, scenario: c.scenario, seed: s, maxFrames: Math.round(seconds * 1000 / 40) });
@@ -128,11 +134,11 @@ export function aggregate(results) {
   return out;
 }
 
-const isCli = isMainThread && process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+const isCli = isMainThread && process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (isCli) {
   const args = process.argv.slice(2);
   const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
-  const seeds = Number(opt('--seeds', 10)), workers = Number(opt('--workers', os.cpus().length));
+  const seeds = Number(opt('--seeds', 10)), workers = Number(opt('--workers', defaultWorkers()));
   const seconds = Number(opt('--seconds', 120)), out = opt('--out', null);
   const cases = args.flatMap(expand);
   const t0 = Date.now();

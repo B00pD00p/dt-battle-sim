@@ -10,11 +10,24 @@ Needs Node 18+ and the site files in `local/site/` (`97801.<hash>.js` engine, `9
 
 A scenario file is either one scenario or `{ "base": {...}, "variants": [{ "name": "...", "set": { "left.heroes.1.subclass": "Lord" } }] }` (dotted paths into the base). Output: one row per variant with left win rate, mean HP margin (left HP% left minus right HP% left, -1 to +1), deaths, damage.
 
+## Meta teams: league and impact
+
+Team files in `teams/` hold one side each (`{ name, notes, side, pool }`). `pool` lists replacements per slot (`{ "xuanwu": ["athena", "caesar"] }`) or for every slot (a plain list).
+
+    node sim/league.mjs league teams --tier max --seeds 16
+    node sim/league.mjs impact teams/light-zeus.json --tier max --seeds 4 [--defense]
+
+`league` plays every team against every other as attacker (left) and defender. Arena rule: the attacker must wipe the defender; at time-out the defender wins. It reports attack win %, time-outs and HP margin per matchup, then per team. `impact` makes one change at a time to one team (artifact taken off, wyrmspell removed or swapped for another the wyrm can use, NP rank 6 / none, each other subclass, pool swaps, other account tiers for both sides) and plays each against every other team; baselines get 3x the seeds. It ranks changes by the change in own HP margin averaged over the field, with the worst and best opponent. Add `--report` to print what has run so far; rerunning resumes.
+
+`"tier": "max" | "high" | "mid"` in a scenario applies `sim/tiers.json` to both sides. Tiers set artifact levels and howlkin caps by rarity (`byQuality`), since accounts max the low rarities first.
+
+On Windows: see `PC-SETUP.md` and `overnight.cmd`.
+
 ## Which settings matter most
 
     node sim/sweep.mjs scenarios/tohka-vs-kurumi.json --seeds 8 [--side left] [--budget 540]
 
-Builds the variants for you. Changes to one side: each equipped artifact taken off, each wyrmspell removed, and per hero NP rank 6, no NP, each alternative subclass, and a swap for each unit listed in the scenario's `"pool": {"left": [...], "right": [...]}`. Changes to both sides at once, so the teams stay at equal power (`--no-power` skips them): all artifacts at 10 and at 0, wyrmspells SSR, each account system (howlkins, artifacts, job trees, atlas...) off; these show which team scales better with account level. The baseline runs on 3x the seeds; the table ranks changes by effect on the HP margin and on the damage ratio, from the changed side's point of view (the left's for "both"). `--budget` stops starting new battles after N seconds; rerun the same command to resume from `results/<name>.sweep.jsonl`.
+Builds the variants for you. Changes to one side: each equipped artifact taken off, each wyrmspell removed, and per hero NP rank 6, no NP, each alternative subclass, and a swap for each unit listed in the scenario's `"pool": {"left": [...], "right": [...]}`. Changes to both sides at once, so the teams stay at equal power (`--no-power` skips them): each other account tier, wyrmspells SSR, and with `--systems` each account system (howlkins, artifacts, job trees, atlas...) off; these show which team scales better with account level. Wyrmspells are also swapped for each other one the wyrm can use in that slot. The baseline runs on 3x the seeds; the table ranks changes by effect on the HP margin and on the damage ratio, from the changed side's point of view (the left's for "both"). `--budget` stops starting new battles after N seconds; rerun the same command to resume from `results/<name>.sweep.jsonl`.
 
 Speed: about 6-7 s of CPU per 120 s battle after the engine patches in `engine_host.mjs` (1.35x; results unchanged, check with `node sim/check_speedups.mjs`; `DT_NO_SPEEDUPS=1` turns them off). Battles that end early cost less.
 
@@ -26,9 +39,10 @@ Speed: about 6-7 s of CPU per 120 s battle after the engine patches in `engine_h
   "wyrm": { "id": "heavenglow_dragon", "spells": ["agility_aura", 0, "rallying_roar", "radiant_smite"],
             "artifacts": ["wings_of_icarus", "eye_of_horus"] },        // optional; default = simulator's pick
   "account": {
-    "artifacts": { "default": 20, "dreamcatcher": 10 },               // artifact levels 0-20
+    "artifacts": { "default": 20, "dreamcatcher": 10, "byQuality": { "6": 15 } },  // levels 0-20; name > rarity > default
     "spellQuality": { "default": 8 },                                   // wyrmspell quality (8 = UR, 5 = SSR)
-    "howlkins": "none" | { "star": 3, "level": 50, "effect": 2 },     // caps on howlkin star/level/effect
+    "howlkins": "none" | { "star": 3, "level": 50, "effect": 2 }      // caps on howlkin star/level/effect
+              | { "byQuality": { "6": { "star": 9 }, "8": "none", "5": "max" } },   // per howlkin rarity
     "patch": { }                                                        // raw account fields (advanced)
   },
   "systems": { "atlas": false },          // switch whole account systems off

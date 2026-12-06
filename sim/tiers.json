@@ -1,0 +1,27 @@
+{
+  "_about": [
+    "Account tiers for equal-power tests: a scenario's \"tier\" applies one of these to both teams.",
+    "Rarity keys are the data's quality numbers. Artifacts (Treasure): 2-4 below SSR, 5 SSR, 6 SSR+, 8 UR (Mjolnir, Elysian Cup), 9 (Eternal Spear).",
+    "Howlkins (Demon): 3-4 below SSR, 5 SSR, 6 SSR+, 8, 9. Caps: Level 10; Star 7 (q3, q4, q8) or 13 (q5, q6, q9); EffectLevel 11.",
+    "Accounts max low-rarity artifacts and howlkins first, so lower tiers cut the high rarities. The numbers are placeholders to adjust."
+  ],
+  "tiers": {
+    "max": {
+      "account": { "artifacts": { "default": 20 }, "spellQuality": { "default": 8 } }
+    },
+    "high": {
+      "account": {
+        "artifacts": { "default": 20, "byQuality": { "6": 15, "8": 10, "9": 10 } },
+        "howlkins": { "byQuality": { "6": { "star": 9, "level": 10, "effect": 8 }, "8": { "star": 5, "level": 10, "effect": 6 }, "9": { "star": 7, "level": 10, "effect": 6 } } },
+        "spellQuality": { "default": 8 }
+      }
+    },
+    "mid": {
+      "account": {
+        "artifacts": { "default": 20, "byQuality": { "5": 10, "6": 5, "8": 0, "9": 0 } },
+        "howlkins": { "byQuality": { "5": { "star": 7, "level": 10, "effect": 6 }, "6": "none", "8": "none", "9": "none" } },
+        "spellQuality": { "default": 8 }
+      }
+    }
+  }
+}

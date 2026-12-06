@@ -1,0 +1,60 @@
+{
+  "name": "Green Kurumi",
+  "notes": "Kurumi carry with Artemis and Lilith, tank Prometheus (alternative: Athena), plus two of Arachne / Chiron / Venus / Hitomi. Wild Advance + Invigorating Roar.",
+  "side": {
+    "wyrm": {
+      "id": "jade_dragon",
+      "spells": [
+        "agility_aura",
+        0,
+        "invigorating_roar",
+        "wild_advance"
+      ]
+    },
+    "heroes": [
+      {
+        "hero": "prometheus",
+        "pos": 1,
+        "order": 5
+      },
+      {
+        "hero": "lilith",
+        "pos": 3,
+        "order": 2
+      },
+      {
+        "hero": "hitomi",
+        "pos": 4,
+        "order": 4
+      },
+      {
+        "hero": "kurumi-tokisaki",
+        "pos": 6,
+        "order": 0
+      },
+      {
+        "hero": "artemis",
+        "pos": 7,
+        "order": 1
+      },
+      {
+        "hero": "chiron",
+        "pos": 8,
+        "order": 3
+      }
+    ]
+  },
+  "pool": {
+    "prometheus": [
+      "athena"
+    ],
+    "hitomi": [
+      "arachne",
+      "venus"
+    ],
+    "chiron": [
+      "arachne",
+      "venus"
+    ]
+  }
+}
