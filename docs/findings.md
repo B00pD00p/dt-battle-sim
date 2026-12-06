@@ -4,6 +4,8 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 
 ## Setup used
 
+- Standing assumptions (user, 2026-12-06): Tohka is always built 4 Haste armor + Last Whisper + Eagle Warrior Portrait. Both teams always have a maxed (UR) Agility Aura. Wyrmspells are faction-locked. Tohka's allies: Xuan Wu + Scheherazade, 2-3 ally Overdrives per Tohka Overdrive. Kurumi's allies: Lilith, Artemis, Chiron.
+
 - Both units: Last Whisper, Eagle Warrior Portrait, 4 Haste armor pieces, UR Agility Aura, max skills, talent 7, D6, level 1000, star 19.
 - Kurumi: Wild Advance (UR), Sharpshooter or Scout. Tohka: Radiant Smite (UR), Rallying Roar (UR), Arcane Duelist unless noted.
 - Howlkins and artifacts either "maxed" (flat ATK, ATK%, Crit, PvP Physical Damage, Penetration from maxed howlkins plus artifact class treasures) or "minimized" (none; PvP Justice penalty 0.87).
@@ -65,6 +67,20 @@ Tohka (no team support modeled) as % of Kurumi + all three, maxed:
 | Blue: Efficiency + Aether, Last Whisper + Eagle, 4 Haste | 3 | 35 / 109 / 192 |
 | Blue: Efficiency + Aether, Arcane 2 pc, 4 Haste | 3 | 54 / 93 / 143 |
 | Blue: Efficiency + Blessed, Last Whisper + Eagle, 4 Haste | 3 | 35 / 106 / 191 |
+
+## Tohka with Xuan Wu + Scheherazade, and subclasses on the blue wyrm (model r14)
+
+Kurumi = Sharpshooter + Lilith/Artemis/Chiron. Tohka = 4 Haste, Last Whisper + Eagle. Maxed accounts, 15-30 / 31-60 / 61-90 s:
+
+| Tohka build | 2 ally ODs | 3 ally ODs |
+|---|---|---|
+| Gold Radiant + Rallying, Duelist, Xuan Wu + Scheherazade | 84 / 153 / 269 | 103 / 201 / 300 |
+| Blue Efficiency + Aether, Duelist, Xuan Wu + Scheherazade | 46 / 116 / 239 | 57 / 179 / 281 |
+| Blue Efficiency + Blessed, Duelist, Xuan Wu + Scheherazade | 43 / 116 / 236 | 54 / 171 / 273 |
+
+Subclasses, blue Efficiency + Aether, 2.5 ally ODs: Arcane Duelist 49 / 132 / 249; Swordsman 45 / 122 / 231; Champion 45 / 121 / 229; Lord (data) 42 / 113 / 215; Sword Master 41 / 112 / 212; Vanguard 41 / 111 / 210. Lord as described (39 Bonus Damage per buff) would be 70 / 192 / 366. Blessed Roar gives the same order, slightly lower.
+
+- Assumptions that matter: Tohka shielded at half of Xuan Wu's 8 s ticks (25%: Duelist 44 / 109 / 209; 75%: 53 / 154 / 286); Scheherazade's Blessed Boon picks Tohka 1/3 of the time when she has no cost layer (never: 38 / 113 / 235; always: 75 / 159 / 267).
 
 ## Stat priorities (per gear substat line)
 

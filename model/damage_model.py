@@ -179,7 +179,8 @@ def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_e
 # ---------------- Tohka ----------------
 def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=True,
           ally_od_every=6.0, t_ts=2, t_enh=2, t_od=4, dm_hit=0.5, od_every=0, buffs=None, extra_buffs=0, lord_data=False, gear='haste',
-          dcall=None, wcry=None, wa='pj', wyrm=None, cost_tax=0, costly_bane=False, ally_per_od=None):
+          dcall=None, wcry=None, wa='pj', wyrm=None, cost_tax=0, costly_bane=False, ally_per_od=None,
+          team=(), xw_shield=0.5, sch_pick=1/3):
     # dcall: Dragon's Call slot 'radiant' | 'efficiency' | 'legacy' | 'none'; wcry: Wildcry slot 'rallying' | 'aether' | 'blessed' | 'none'
     # gear: the 4 armor pieces, 'haste' (2x Haste set, +20) | 'cd' (2x Crit Damage set, +36%) | 'mix' (one of each)
     # wa: weapon + accessory. 'pj' = Last Whisper (Penetration: +20% ATK, 12% ignore) + Eagle Warrior Portrait
@@ -190,6 +191,13 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
     # costly_bane: enemy has UR Costly Bane (-100 Overdrive Damage Boost when her cost is above the original).
     if dcall is not None: radiant = dcall == 'radiant'
     if wcry is not None: roar = wcry == 'rallying'
+    # team: 'xuanwu', 'scheherazade' (simulator data):
+    #  xuanwu  Dance of Duality (16074): every 8 s each shielded ally gets the blessing it lacks (random if it has none or both);
+    #          xw_shield = chance Tohka is shielded at a tick. Mystic Sun (category-2 buff, counts for Arcane Duelist):
+    #          3 stacks to all at battle start (10 s, talent L7), then refreshed with his shields (same xw_shield uptime).
+    #  scheherazade  Blessed Boon (26015, cd 16 s, 5% skill haste): next Overdrive cost -1 to the ally with the highest
+    #          current cost; sch_pick = chance that's Tohka when she has no -1 layer yet.
+    team = set(team)
     if wyrm is None:
         wyrm = 'blue' if (dcall in ('efficiency', 'legacy') or wcry in ('aether', 'blessed')) else 'gold'
     job = {'swordsman': .06, 'duelist': .11, 'champion': .11, 'vanguard': 0, 'lord': .08, 'swordmaster': 0, 'none': 0}[sub]
@@ -206,13 +214,14 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
     cd = {'ts': 3 / cdf, 'bar': 4 / cdf, 'od': 6.5 / cdf}
     awk = enh = ei = bi = 0
     st_ = dict(morale=-1, fervor=-1, grace=False, roar=-1, arc=-1, radiant=False, pd40=-1, major=-1,
-               cost_layers=0, legacy=0, last_od='A', aether=-1, _em=False, _cb=False)
+               cost_layers=0, legacy=0, last_od='A', aether=-1, _em=False, _cb=False, msun=False)
     # ally_per_od: ally Overdrives (each = 1 Awakening for her) per Tohka Overdrive. Before her first Overdrive they come at
     # her base rate; after each of her Overdrives, k of them (k = 2 or 3 at random for 2.5) spread over her next cooldown.
     ally_q = []
     if ally_per_od: ally_od_every = 18 / cdf / ally_per_od
     next_ally = ally_od_every or 1e9
     dm_every = 15 / cdf; next_dm = 6 / cdf
+    next_xw = 8.0; next_sch = 16 / (1 + (5 + 34) / 100)
     def gain_sp(x):
         nonlocal SP; SP = min(1000, SP + x)
     def gain_awk(n=1):
@@ -224,7 +233,8 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
             if radiant: st_['radiant'] = True
     def nbuffs():
         if buffs is not None: return buffs
-        return min(4, (st_['morale'] > t) + (st_['fervor'] > t) + extra_buffs)
+        ms = ('xuanwu' in team) and (t < 10 or st_['msun'])
+        return min(4, (st_['morale'] > t) + (st_['fervor'] > t) + extra_buffs + ms)
     def dmg(ratio, n_t, kind, wave=0):
         g = 2 if st_['grace'] else 1
         nb = nbuffs(); BUFFSTAT.append(nb)
@@ -259,6 +269,15 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
         if ally_per_od:
             while ally_q and ally_q[0] <= t: ally_q.pop(0); gain_awk(1); st_['last_od'] = 'A'
         if t >= next_ally: gain_awk(1); next_ally += ally_od_every; st_['last_od'] = 'A'
+        if 'xuanwu' in team and t >= next_xw:
+            next_xw += 8.0
+            st_['msun'] = random.random() < xw_shield
+            if st_['msun']:
+                hm, hf = st_['morale'] > t, st_['fervor'] > t
+                blessing('F' if (hm and not hf) else 'M' if (hf and not hm) else random.choice('MF'))
+        if 'scheherazade' in team and t >= next_sch:
+            next_sch += 16 / (1 + (5 + 34) / 100)
+            if st_['cost_layers'] == 0 and random.random() < sch_pick: st_['cost_layers'] = 1
         if t >= next_dm:
             if wyrm == 'gold' and random.random() < dm_hit:
                 if roar and st_['morale'] > t: st_['roar'] = t + 6
