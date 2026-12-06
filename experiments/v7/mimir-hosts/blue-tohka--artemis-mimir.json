@@ -1,0 +1,53 @@
+{
+ "id": "blue-tohka--artemis-mimir",
+ "base": "blue-tohka",
+ "name": "artemis -> mimir",
+ "side": {
+  "wyrm": {
+   "id": "nymph_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "aether_roar",
+    "efficiency_mastery"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "tohka-yatogami",
+    "pos": 0,
+    "order": 0,
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   },
+   {
+    "hero": "xuanwu",
+    "pos": 1,
+    "order": 3
+   },
+   {
+    "hero": "azure-dragon",
+    "pos": 4,
+    "order": 4
+   },
+   {
+    "hero": "mimir",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 7,
+    "order": 5
+   },
+   {
+    "hero": "ophelia",
+    "pos": 8,
+    "order": 2
+   }
+  ]
+ }
+}

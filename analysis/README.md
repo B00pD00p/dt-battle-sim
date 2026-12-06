@@ -12,3 +12,6 @@ Run from anywhere with `python3 -I analysis/<script>.py`. All read `local/` via 
 - `dmgtypes.py`: damage types per action.
 - `wiki.py`: reads dtwiki character data.
 - `funcs.py`, `tables.py`, `list.py`: generic dumps of engine functions, tables and HAR listings.
+- `kitscan.py [--csv out.csv]`: static triage of every unit's dtwiki text: biggest ratios per skill type (ATK / HP / DEF / shield, "N times" multiplied out) and utility keyword counts. For choosing what to test, not a strength ranking.
+- `screen_report.py <results.jsonl> [--heroes <file>]`: one drop-in screen (`sim/league.mjs variants --only pool` + `compare`): margin, Δ vs the host base and the swapped unit's damage / healing / survival from the compact per-hero rows (`pu`).
+- `screen_combine.py [--heroes <file>] <host1.jsonl> <host2.jsonl>`: Δ per unit per host and the mean. Hero names come from `local/heroes.json` unless `--heroes` gives a catalog dump `[{id, slug, q, cls}]` (adds rarity and class).

@@ -41,3 +41,13 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | Replace Ningrose | She was picked for her damage on Dark Gaia; other damage units may do better here | Hades +0.93 (36 battles), Lupin +0.92 (28), Kurumi +0.87, base +0.84, Apollo +0.81; Arachne +0.90, Crassus +0.90, Hera +0.85, Lilith +0.84 (12-14 battles); Jing +0.75 | The slot is flexible; gains come almost entirely from the Otherworld matchup (Hades +0.89 vs Ningrose +0.27-0.40), the rest are near the ceiling (`results/v6-ningrose-*-30m.jsonl` on the PC) |
+
+## 2026-12-06 Round v7 at 30M: Mimir, and a screen of every unit (field `teams/`; Lilith / Loki now Divinity 3)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Mimir in existing teams | Her ratios look huge; she may upgrade a damage slot | Worse in every slot of Light (-0.66 to -0.86 vs -0.65), Blue (-0.48 / -0.71 vs -0.17), Red (-0.26 to -0.68 vs +0.05); Claude's Reflect, Ningrose slot: Flask +0.82, Star Crystal +0.78 vs +0.84 (48 battles) | She ramps and needs protection: 435M when she lives (Claude's), 12-36M when she dies at 12-23 s (Light, Red). Her own NP doubles her damage vs the site's pick (`results/v7-mimir-hosts-30m.jsonl`; the race wrongly compared different hosts, so only base-vs-variant within a host is meaningful) |
+| Mimir grace team | Caesar / Gabriell / Apollo / Scheherazade enable her {grace} | -0.96 to -0.99; variants -0.86 (back row), -0.60 (Artemis), Claude shell with Caesar for Hypnos +0.21 | Enablers are weak units and her damage didn't rise; not a new core (`v7-mimir-grace-30m`, `v7-grace-30m`) |
+| Unit screen, 2 hosts | A class-matched drop-in across all 79 quality 6-7 units finds units we've overlooked | Red host: every swap loses to Hera / Saad / Morgana (synergy); Dark host: Crassus slot improves with any strong melee; Gaia / Hypnos irreplaceable | One host misleads (synergies); combine hosts and confirm on fresh seeds (`v7-screen-red-30m`, `v7-screen-dark-30m`, `experiments/v7/v7-screen-combined.txt`) |
+| Confirm (fresh seeds) | Screen leaders regress (winner's curse) | Dark Gaia Crassus slot: Drake +0.38, Azure Dragon +0.23, Hercules +0.22 (seeds 2-3); Claude's Ningrose slot: Drake +0.85 vs +0.72 (70 battles), Hades +0.77, Hercules / Azure / Sigurd below base | Drake holds up; the others are host-specific (`v7-confirm-dark-30m`, `v7-confirm-claude2-30m`) |
+| Drake in Otherworld | He's Otherworld faction with anti-heal; should fit | Lupin's slot +0.86 vs +0.63, Asmodeus's +0.76, Venus's -0.03 (36 battles) | Third team where Drake helps; Venus stays (`v7-ow-drake-30m`, PC) |

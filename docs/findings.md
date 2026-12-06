@@ -184,6 +184,30 @@ Details per round in `experiments/LOG.md`.
 - Claude's Reflect (Gaia, Hypnos, Urd, Artemis, Ningrose, Spimo; Otherworld wyrm, Reflect): +0.81, 88% wins, positive vs all five other teams (Dark +0.92, improved Otherworld +0.23), confirmed over 50 battles. Built from parts that measured well elsewhere, so it inherits their tuning.
 - Bias control (user's concern): `experiments/overnight-plan.txt` gives every team the same standard screen before teams are compared again.
 
+## Round v7: Mimir, and a screen of every unit (2026-12-06, 30M, real engine)
+
+Field = `teams/` (7 teams). Margins are own HP margin averaged over attack and defense. Details and file names in `experiments/LOG.md`. Fix in this round: Lilith, Loki, Catherine and Mimir now get Divinity 3 (they own an NP but default to another relic; before, they ran at Divinity 1), so Dark Gaia and Green Kurumi in the field are a little stronger than in earlier rounds.
+
+**Mimir**
+- In existing teams she is worse than whoever she replaces: Light Zeus (base -0.65) -0.66 to -0.86 in Poseidon's or Scheherazade's slot; Blue Tohka (-0.17) -0.48 / -0.71 for Artemis; Red (+0.05) -0.26 to -0.68 for Saad or Hera (12 battles each). In Claude's Reflect, Ningrose's slot: +0.82 with her own NP, +0.78 with the site's Star Crystal Greatsword, vs Ningrose +0.84 (48 battles each): about equal, no gain.
+- Her damage depends on staying alive: 435M per fight in Claude's Reflect (Ningrose 420M), 87-198M in Blue Tohka, 12-36M in Light and Red, where she dies at 12-23 s. Her kit ramps (shield stacks, Awakening Timewheels), so the big ratios only pay out behind a team that holds.
+- Her own NP (Flask of the Well of Wisdom, rank 1) roughly doubles her damage over the site's recommended Star Crystal Greatsword (435M vs 221M in Claude's Reflect, 198M vs 87M in Blue). Use the Flask on her.
+- Grace team (proposal built on her Morale + Fervor kit: Caesar's shield line, Gabriell's Morale, Apollo's Fervor, Scheherazade, Ophelia, gold wyrm, Reflect): -0.96 to -0.99, no wins; with Mimir in the back row -0.86, with Artemis for Apollo -0.60; Caesar for Hypnos in Claude's shell +0.21 (base +0.84). The enablers are weak units, and her damage didn't go up with them (119-272M). Mimir is a Ningrose-level damage dealer when protected, not a new core.
+
+**Unit screen (method)**
+1. Static triage (`analysis/kitscan.py`, dtwiki text): biggest ratios per skill type and utility keywords (dispel, CC, Overdrive energy, team buffs, anti-heal, summons). It finds unusual kits but not strength: of its ratio leaders (Loki 5,950% Overdrive, Himiko 5,570%, Hercules 4,640%, Prometheus 6,600% Ultimate, Arachne 5,855%, Vermilion Bird), only Hercules stood out in battles. Ratios ignore cast frequency, survival and targets.
+2. Drop-in screen: each quality 6-7 unit (79, minus Honoka, Kasumi, Marie Rose, Tohka) replaces the class-matched slot of two host teams, 28 battles each (2 per opponent per side): Red (Saad for warriors/assassins, Galahad guardians, Aibell mages, Hera archers, Morgana priests) and Dark Gaia (Crassus, Gaia, Arachne, Ningrose, Hypnos). About 4,100 battles. `analysis/screen_report.py` and `screen_combine.py` give Δ vs the host's base and the unit's own damage / healing / survival. Full tables: `experiments/v7/v7-screen-combined.txt` (both hosts), `v7-screen-*-30m.report.txt` (per host, with damage / healing / survival), `kitscan-outliers.txt`.
+3. Confirm the leaders on fresh seeds and in a third host (winner's curse).
+
+**Unit screen (results)**
+- Load-bearing in both hosts: Gaia and Hypnos (nothing comes close in their slots); in Red also Hera (her faction-wide immunity to +cost layers), Saad and Morgana. Hosts with synergies like Red's punish every swap, so a single host is not enough.
+- Dark Gaia's Crassus slot is its weak spot: a second melee unit beats Crassus by +0.17 to +0.38 on fresh seeds (Drake +0.38, Azure Dragon +0.23, Hercules +0.22, Pinocchio +0.21, Saad / Sigurd / Hitomi +0.17); Kurumi for Ningrose +0.20.
+- **Drake** is the find: confirmed in three teams. Dark Gaia (Crassus slot) +0.27 over 56 battles; improved Otherworld, Lupin's slot, +0.86 vs +0.63 (36 battles; Asmodeus's slot +0.76, Venus's -0.03); Claude's Reflect, Ningrose's slot, +0.85 vs +0.72 (70 battles; Hades +0.77), with the highest damage in that slot (673M vs Ningrose 444M). Only negative in Red's Saad slot (Saad is load-bearing). His kit is unusual on several axes at once: bombs that deal 40% of current HP (capped), stacking -30% Healing Received (up to -90%), buff dispels, team-wide guaranteed crits and a free Overdrive at high Gold. His gains come most against the heal-heavy mirror (opponent healing 1.1B vs 2.4B per fight), which fits the anti-heal but isn't isolated. Open: is Drake on global? (dtwiki says no, but its global flag is wrong for several units the user plays.)
+- Hercules: big own numbers (365-537M damage, about 200M self-healing, alive at the end) but only helps in Dark Gaia (+0.27); in Claude's Reflect -0.04.
+- Salome and Urd also screened positive in Red (+0.13, +0.14); Urd positive in both hosts.
+- Weak as generic swaps in both hosts (drop from future searches unless testing their own synergy team): Vivian, Titania, Biqisi, Helveil, Xuan Wu, Kotori, Heidren, Dvalin, Quetzal, Ifrit, Gabriell, Pompey. Scheherazade and Ophelia also rank low as swaps but are synergy pieces for Light / Tohka.
+- Caveats: about ±0.11-0.16 per unit per host; class-matched slots favour some units (e.g. warriors in a mage slot that wanted a front-liner); one tier (30M).
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

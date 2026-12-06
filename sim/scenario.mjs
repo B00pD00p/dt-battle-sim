@@ -43,7 +43,9 @@ function buildHero(h, i, defaults = {}) {
   const c = catalog();
   const meta = lookup('hero', h.hero ?? h.id);
   // tier hero investment (star, promotion, topJob, awake; npAwake for heroes that own a Noble Phantasm), unless the hero sets it
-  const hasNp = c.relic(meta.relic)?.owner === meta.id;
+  // Owning a Noble Phantasm decides Divinity, not which relic is equipped: Lilith, Loki, Catherine and Mimir
+  // default to a generic relic (hideoutgacha's pick) but still own theirs.
+  const hasNp = c.DF.relics.some(r => r.owner === meta.id);
   const d = { ...defaults };
   if (hasNp && d.npAwake !== undefined) d.awake = d.npAwake;
   delete d.npAwake;

@@ -1,0 +1,48 @@
+{
+ "id": "otherworld-improved--venus-drake",
+ "base": "otherworld-improved",
+ "name": "venus -> drake",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "urd",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "drake",
+    "pos": 7,
+    "order": 3
+   },
+   {
+    "hero": "lupin",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ }
+}

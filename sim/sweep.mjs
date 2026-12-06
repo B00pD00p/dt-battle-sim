@@ -96,9 +96,12 @@ export function variants(base, sides = ['left', 'right'], { pool = {}, power = t
       // pool: a list (try each unit in every slot) or { "<hero on the team>": [replacements for that slot] }
       const pl = pool[side];
       const cands = Array.isArray(pl) ? pl : (pl && (pl[nm] || pl[h.hero] || pl[h.id])) || [];
+      // a candidate is a slug, or an object with hero build fields, e.g. { "hero": "mimir", "np": { "id": "..." } }
       for (const cand of cands) {
-        const cm = c.hero(cand); if (!cm || onTeam.has(cm.slug)) continue;
-        add(`${nm} -> ${cm.slug}`, side, x => { x.heroes[i] = { hero: cm.slug, pos: h.pos, order: h.order }; });
+        const spec = typeof cand === 'string' ? { hero: cand } : cand;
+        const cm = c.hero(spec.hero); if (!cm || onTeam.has(cm.slug)) continue;
+        const tag = spec.np === false ? ' no NP' : spec.np?.id ? ` + ${spec.np.id}` : '';
+        add(`${nm} -> ${cm.slug}${tag}`, side, x => { x.heroes[i] = { ...spec, hero: cm.slug, pos: h.pos, order: h.order }; });
       }
     });
   }

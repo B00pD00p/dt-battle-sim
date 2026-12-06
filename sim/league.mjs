@@ -53,8 +53,10 @@ async function execute(groups, { seconds, workers, budget, out, deadline: dl }) 
     await runAll(cases, {
       seeds, seconds, workers, skip, deadline: dl ?? (budget ? t0 + budget * 1000 : Infinity),
       onResult: r => {
-        const { units, ...slim } = r;  // per-unit detail is large; keep side totals only
-        stream.write(JSON.stringify({ ...slim, meta: cases.find(c => c.name === r.name).meta }) + '\n');
+        // per-unit detail is large; keep side totals plus a compact row per hero: [side, hero id, damage, healing, taken, fellAt]
+        const { units, ...slim } = r;
+        const pu = (units || []).map(u => [u.side, u.hero, u.dmg, u.heal, u.taken, u.fellAt ?? null]);
+        stream.write(JSON.stringify({ ...slim, pu, meta: cases.find(c => c.name === r.name).meta }) + '\n');
         process.stderr.write(`\r${++count}/${todo} battles, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
       },
     });
