@@ -151,17 +151,23 @@ def kurumi(T, maxed=True, agility=True, wild_adv=True, sub='scout', tz=2, wild_e
 
 # ---------------- Tohka ----------------
 def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=True,
-          ally_od_every=6.0, t_ts=2, t_enh=2, t_od=4, dm_hit=0.5, od_every=0, buffs=None, extra_buffs=0, lord_data=False, gear='haste'):
+          ally_od_every=6.0, t_ts=2, t_enh=2, t_od=4, dm_hit=0.5, od_every=0, buffs=None, extra_buffs=0, lord_data=False, gear='haste',
+          dcall=None, wcry=None):
+    # dcall: Dragon's Call slot 'radiant' | 'efficiency' | 'legacy' | 'none'; wcry: Wildcry slot 'rallying' | 'aether' | 'blessed' | 'none'
+    if dcall is not None: radiant = dcall == 'radiant'
+    if wcry is not None: roar = wcry == 'rallying'
     job = {'swordsman': .06, 'duelist': .11, 'champion': .11, 'vanguard': 0, 'lord': .08, 'swordmaster': 0, 'none': 0}[sub]
     st = atk_stats('T', maxed, job); A = st['atk']
-    gh, gcd = {'haste': (20, 0), 'cd': (0, 0.36), 'mix': (10, 0.18)}[gear]
+    gh, gcd = {'haste': (20, 0), 'cd': (0, 0.36), 'mix': (10, 0.18), 'arcane_haste': (10, 0), 'arcane_cd': (0, 0.18)}[gear]
+    perm_cost = gear.startswith('arcane')   # Arcane set (2 pc): Overdrive energy cost -1 for the whole fight (assumed to work like prop 80 -1)
     cdf = 1 + (gh + 12 + X.get('haste', 0) + (34 if agility else 0)) / 100
     s = 1 + ((34 if agility else 0) + X.get('as', 0)) / 100
     gcd += X.get('cdmg', 0) / 100
     t = 0; busy = 0; SP = 0; log = Log(); pend = []
     cd = {'ts': 3 / cdf, 'bar': 4 / cdf, 'od': 6.5 / cdf}
     awk = enh = ei = bi = 0
-    st_ = dict(morale=-1, fervor=-1, grace=False, roar=-1, arc=-1, radiant=False, pd40=-1, major=-1)
+    st_ = dict(morale=-1, fervor=-1, grace=False, roar=-1, arc=-1, radiant=False, pd40=-1, major=-1,
+               cost_layers=0, legacy=0, last_od='A', aether=-1, _em=False)
     next_ally = ally_od_every or 1e9
     dm_every = 15 / cdf; next_dm = 6 / cdf
     def gain_sp(x):
@@ -180,10 +186,12 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
         g = 2 if st_['grace'] else 1
         nb = nbuffs(); BUFFSTAT.append(nb)
         atkp = 10 + 0.096 * SP + (15 * g if st_['morale'] > t else 0) + (112 if roar and st_['roar'] > t else 0) \
-               + (12 if st_['arc'] > t else 0) + (10.5 * nb if sub == 'duelist' else 0)
+               + (12 if st_['arc'] > t else 0) + (10.5 * nb if sub == 'duelist' else 0) \
+               + (56 if st_['aether'] > t else 0)
         atk = A * (1 + atkp / 100)
         pts = (15 * g if st_['fervor'] > t else 0) + st['phys']
         if kind == 'od' and sub == 'lord': pts += nb * (0.39 if lord_data else 39)
+        if kind == 'ts_legacy': pts += 102           # Arcane Legacy (SSR): Ultimate/Special skill damage only
         ign = 12 + (24 if st_['grace'] else 0) + (10 if sub == 'swordsman' else 0) + X.get('ign', 0)
         # armor shred on the hit targets
         f_ts = min(1, t_enh / max(1, n_t)) if kind == 'od' else 1.0
@@ -195,7 +203,7 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
         dfac = (1 - 1 / n_t) * def_factor(st, ign, shred) + (1 / n_t) * def_factor(st, ign, shred + sm)
         m = base_m * dfac
         if kind == 'od':
-            m *= 1 + (OD_BOOST + X.get('od', 0) + (162 if st_['_rs'] else 0)) / 100
+            m *= 1 + (OD_BOOST + X.get('od', 0) + (162 if st_['_rs'] else 0) + (135 if st_['_em'] else 0)) / 100
         v = ratio * n_t * m
         champ = 0
         if sub == 'champion':
@@ -204,16 +212,18 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
         return v, atk, champ
     st_['_rs'] = False
     while t < T:
-        if t >= next_ally: gain_awk(1); next_ally += ally_od_every
+        if t >= next_ally: gain_awk(1); next_ally += ally_od_every; st_['last_od'] = 'A'
         if t >= next_dm:
             if random.random() < dm_hit:
                 if roar and st_['morale'] > t: st_['roar'] = t + 6
                 blessing('F')
+            if wcry == 'aether' and (st_['cost_layers'] > 0 or perm_cost): st_['aether'] = t + 6   # OD cost <= 2
+            if wcry == 'blessed' and st_['last_od'] == 'T': cd['od'] -= 3             # last ally to Overdrive
             next_dm += dm_every
         for p in [p for p in pend if p[0] <= t]:
             pend.remove(p); k, r, n_t, kind, wave = p[1:]
             if kind == 'end_od':
-                st_['grace'] = False; st_['_rs'] = False
+                st_['grace'] = False; st_['_rs'] = False; st_['_em'] = False
                 if sub == 'lord': st_['morale'] = st_['fervor'] = -1
                 continue
             if kind == 'od':
@@ -227,7 +237,7 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
                 log.add('skill: Enhanced Basic Attacks', v)
                 if wave == 0: st_['pd40'] = t + 8
             elif kind == 'ts':
-                v, atk, ch = dmg(r, n_t, 'ts'); log.add('skill: Twin Slash hit', v)
+                v, atk, ch = dmg(r, n_t, 'ts_legacy' if wave else 'ts'); log.add('skill: Twin Slash hit', v)
             else:
                 v, atk, ch = dmg(r, n_t, 'basic'); log.add('basic attacks', v)
             if ch: log.add('subclass: Champion procs', ch)
@@ -235,6 +245,9 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
             if t >= cd['od']:
                 cd['od'] = t + max(18 / cdf, od_every); busy = t + 4.633
                 st_['_rs'] = st_['radiant']; st_['radiant'] = False
+                st_['_em'] = dcall == 'efficiency' and (st_['cost_layers'] > 0 or perm_cost); st_['cost_layers'] = 0
+                st_['last_od'] = 'T'
+                if dcall == 'legacy': st_['legacy'] = 3
                 for w, dl in enumerate((1.067, 1.533, 2.133)): pend.append((t + dl, 'od', 9.60, t_od, 'od', w))
                 pend.append((t + 4.633, 'end', 0, 1, 'end_od', 0))
                 gain_awk(1)
@@ -243,10 +256,14 @@ def tohka(T, maxed=True, sub='swordmaster', agility=True, radiant=True, roar=Tru
                 pend.append((t + 0.533 / s, 'enh', 6.40, t_enh, 'enh', ei)); ei += 1; enh -= 1
             elif t >= cd['ts']:
                 cd['ts'] = t + 12 / cdf; busy = t + 1.0 / s
-                pend.append((t + 0.267 / s, 'ts', 6.40, t_ts, 'ts', 0))
+                pend.append((t + 0.267 / s, 'ts', 6.40, t_ts, 'ts', 1 if st_['legacy'] > 0 else 0))
+                if st_['legacy'] > 0: st_['legacy'] -= 1
                 gain_awk(2); enh = min(9, awk); awk = 0; ei = 0
+                if SP >= 800:                               # talent L4: next Overdrive cost -1 (stacks), Overdrive cd -1 s
+                    st_['cost_layers'] = min(10, st_['cost_layers'] + 1); cd['od'] -= 1
             elif t >= cd['bar']:
                 cd['bar'] = t + 14 / cdf; busy = t + 1.0 / s; blessing(random.choice('MF'))
+                if st_['legacy'] > 0: st_['legacy'] -= 1    # Special skill end also uses an Arcane Legacy stack
             else:
                 d, dl, r = [(1.0, 0.467, 0.5), (1.5, 0.467, 0.75)][bi % 2]; bi += 1
                 busy = t + d / s; pend.append((t + dl / s, 'b', r, 1, 'basic', 0))

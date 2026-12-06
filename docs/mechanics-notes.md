@@ -99,7 +99,7 @@ Four groups: battle-start passives at 0 ms; site-entry passives at 40 ms; fixed-
 **Tohka** (hero 4614)
 - Basic attacks 50% / 75% (1,000 / 1,500 ms). Halvanhelev (Overdrive, cd 18 s, cast 4,633 ms not AS-scaled): 3 waves at about 1.07 / 1.53 / 2.13 s, each 960% x (1 + 0.7% x Spiritual Power) at max level (23,040% total at 1,000 SP); in Grace each wave adds true damage 7% current HP (cap 175% ATK).
 - Twin Slash (cd 12 s): 640%, +2 Awakening, then one Enhanced Basic Attack per Awakening consumed (max 9), 640% x (1 + 0.2% SP). In the data only one of the two enhanced variants has a damage action.
-- Spiritual Power: +40 per Awakening, +20 per Blessing (live). Awakening comes from any ally Overdrive, including her own. At 1,000 SP: guaranteed crits (note 8) and control immunity.
+- Spiritual Power: +40 per Awakening, +20 per Blessing (live). Talent L4 in the data (`46141006`): when Twin Slash ends with SP >= 800, Overdrive cooldown -1 s and +1 layer of buff 102 "next Overdrive cost -1" (stacks to 10). The wiki says Twin Slash and barrier are both needed; the data only checks Twin Slash. Awakening comes from any ally Overdrive, including her own. At 1,000 SP: guaranteed crits (note 8) and control immunity.
 - Her Enhanced Basic Attacks give blessings to other allies, not herself; on her own she gets blessings only from her barrier and Dragonmight. Grace = holding Morale and Fervor at once; ends after Halvanhelev.
 
 **Kotori** (hero 1610): note 29 heal immunity; self-heal is ForceHp (unaffected by healing amp/reduction); Regeneration Form removes Spiritual Power regen; diamond Burn shred (`16101217`, -2% PDef/MDef and -1% Healing Received per stack, 50 stacks) is permanent, undispellable, persists after her death, and stacks on every Burn application.
@@ -121,7 +121,11 @@ Four groups: battle-start passives at 0 ms; site-entry passives at 40 ms; fixed-
 - Breach auras (e.g. Agility Aura) are a `BuffHalo` of radius 25 created at battle start: permanently active.
 - Wild Advance: +170% AS (UR) while in Wild. Holy Light Shield Bash: on entering Grace, +60% Crit Damage (SSR) for 10 s (buff allows 3 stacks). Radiant Smite: on entering Grace, next Overdrive +162% Overdrive Damage Boost (UR). Rallying Roar: when Dragonmight lands on a unit with Morale, +112% ATK (UR) for 6 s.
 - Dragonmight is the wyrm's skill (cd 15 s, start 6 s, cost 2): grants Fervor to allies in a small area.
+- Efficiency Mastery (`804066`, UR 135): on an Overdrive cast (event 16) by the wyrm or an ally whose `P_80` (USkillExtraPower, Overdrive cost modifier) is below 0, the caster gets +135 Overdrive Damage Boost (prop 810) until that skill ends.
+- Arcane Legacy (`804245`, max SSR 102): any ally's Overdrive gives **that ally** 3 stacks; damage with source skill type Ultimate (2) or Special (5) gets +102 Bonus Damage while stacks remain; each Ultimate/Special skill end uses a stack. Enhanced Basic Attacks and Zayins count as basic attacks, so for Tohka it only boosts the Twin Slash hit, and her barrier cast wastes a stack.
+- Aether Roar (`803186`, UR 56): at the end of Dragonmight, +56% PDef and +56% ATK (prop 120) for 6 s to allies selected by filter 21 (described as Overdrive cost 2 or less; filter not checked).
+- Blessed Roar (`803245`, max SSR 66): every ally Overdrive moves a marker to that ally; on Dragonmight, the marked ally (last to Overdrive) gets a shield of 66% Max HP and Overdrive cooldown -3 s (action type 11).
 
 ## Gear sets relevant to damage
 
-Penetration (Last Whisper): +20% ATK, 12% defense ignore (inside the 40% cap). Judgment (Eagle Warrior Portrait): +12 Haste, +20% Overdrive damage. Crit Damage: +18% per 2 pieces. Haste: +10 per 2 pieces.
+Set bonuses are `EquipmentsExSkill` rows with `Type 0` (`Attribute` "prop_value" pairs, optional `SuitSkill`). Penetration (Last Whisper): +20% ATK, 12% defense ignore (inside the 40% cap). Arcane (2 pc, set 303, skill `70303`): +15% HP and, 67 ms after spawn, a permanent -1 to prop 80, so the unit's Overdrive always counts as cheaper than its original cost (enables Efficiency Mastery on every Overdrive). Judgment (Eagle Warrior Portrait): +12 Haste, +20% Overdrive damage. Crit Damage: +18% per 2 pieces. Haste: +10 per 2 pieces.

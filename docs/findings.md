@@ -22,6 +22,24 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 - Kurumi: Sharpshooter beats Scout by about 15-25% at normal crit chance (about 17%). At about 100% crit Scout is equal or slightly ahead; below the AS cap with high crit, Scout is about 8-11% ahead. Others (Hunter, Sniper, Light Ranger, Guerrilla, Bloodhunter, Tracker, Ranger, Arrowslinger) are 7-30% behind Scout.
 - Tohka: Arcane Duelist best (about +10-16% over Sword Master solo, +24-28% with Xuan Wu and Ophelia buffs). Lord is effectively +8% ATK only because of the data bug. Swordsman and Champion about +9%, Vanguard nothing.
 
+## Tohka wyrmspell and gear combinations (model r10/r11)
+
+Tohka (Arcane Duelist) damage as % of Kurumi (Sharpshooter), maxed accounts, fights 15-30 / 31-60 / 61-90 s:
+
+| Dragon's Call + Wildcry | Gear (4 armor pieces) | % of Kurumi |
+|---|---|---|
+| Radiant Smite + Rallying Roar | 4 Haste | 79 / 164 / 271 |
+| Efficiency Mastery + Aether Roar | 4 Haste | 57 / 126 / 335 |
+| Efficiency Mastery + Aether Roar | 2 Haste + 2 Crit Damage | 50 / 116 / 343 |
+| Arcane Legacy + Rallying Roar | 4 Haste | 60 / 112 / 194 |
+| **Efficiency Mastery + Aether Roar** | **2 Arcane + 2 Haste** | **120 / 214 / 399** |
+| Efficiency Mastery + Aether Roar | 2 Arcane + 2 Crit Damage | 102 / 164 / 351 |
+
+- Without the Arcane set, Efficiency Mastery and Aether Roar only switch on after about 40 s (Tohka's talent L4 needs 800 Spiritual Power). The Arcane set makes every Overdrive count as cheaper from the start.
+- Arcane Legacy only boosts Tohka's Twin Slash hit: worst Dragon's Call for her.
+- Blessed Roar's extra Overdrives break Grace / Radiant Smite timing in the model: about neutral to negative.
+- Full Crit Damage gear is never the best option; full Haste wins up to about 60 s, 2+2 splits win in longer fights.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
