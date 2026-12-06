@@ -6,7 +6,8 @@
   "heroes: star (13 = Red 1, 19 = Diamond), promotion (grade I-V: 1-100, 101-250, 251-450, 451-700; 'IV 220' = 670), topJob (-1 = not unlocked), awake = Divinity, npAwake = Divinity for heroes with their own Noble Phantasm.",
   "oaths: page level of the six class pages and six faction pages (relations system).",
   "grid: artifact grid pages. subSpells: wyrmspells held in Agility Aura's 4 sub-slots (reduced effect), crit-leaning (user, 2026-12-06).",
-  "30m: from the user (2026-12-06). 55m: extrapolated by Claude from 30m and the user's 51-53M TW screenshots (units at grade IV 220). max: the simulator's max preset (Divinity 6, everything maxed; its howlkins cause stalemates)."
+  "30m: from the user (2026-12-06). 55m: extrapolated by Claude from 30m and the user's 51-53M TW screenshots (units at grade IV 220). max: the simulator's max preset (Divinity 6, everything maxed; its howlkins cause stalemates).",
+  "30m update (user, 2026-12-06): heroes all Diamond (star 19); Divinity 1, 3 with a Noble Phantasm; relics rank 1 with 4 stars; wyrm Red 4 (star 16); wyrmspells UR; Class Destinies max; codex 30%; artifact parts at their artifact's level. Runestones (multiply the four artifact attributes to about 1200) and the Dragon Crown are not modeled yet (crown at max). 55m extrapolated the same way."
  ],
  "tiers": {
   "max": {
@@ -49,11 +50,15 @@
     ]
    },
    "heroes": {
-    "star": 16,
+    "star": 19,
     "promotion": 670,
     "topJob": -1,
     "awake": 3,
-    "npAwake": 3
+    "npAwake": 3,
+    "np": {
+     "rank": 1,
+     "star": 5
+    }
    },
    "account": {
     "artifacts": {
@@ -110,7 +115,12 @@
       "critical_aura",
       "swiftstorm_aura"
      ]
-    }
+    },
+    "artifactParts": "match",
+    "codex": 0.6
+   },
+   "wyrm": {
+    "star": 17
    }
   },
   "30m": {
@@ -123,11 +133,15 @@
     ]
    },
    "heroes": {
-    "star": 13,
+    "star": 19,
     "promotion": 550,
     "topJob": -1,
     "awake": 1,
-    "npAwake": 3
+    "npAwake": 3,
+    "np": {
+     "rank": 1,
+     "star": 4
+    }
    },
    "account": {
     "artifacts": {
@@ -191,7 +205,12 @@
       "critical_aura",
       "swiftstorm_aura"
      ]
-    }
+    },
+    "artifactParts": "match",
+    "codex": 0.3
+   },
+   "wyrm": {
+    "star": 16
    }
   }
  }

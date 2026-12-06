@@ -196,6 +196,16 @@ Set bonuses are `EquipmentsExSkill` rows with `Type 0` (`Attribute` "prop_value"
 - Artemis as holder gives nothing to others in the data: her ally buffs (Overdrive Haste/Bonus Damage `57022304`, Darkmoon `57022300/301`, `570212201/202`) are all category 1; her only category-2 buff (Moon Soul ATK) is on herself.
 - Azure Dragon (hero 4607) as holder: her shields (`46073302`, `46075301/302`, `460711201`, tag 101) are category 1, so applying them doesn't trigger Legacy. With talent L7 (flag buff `460713201`), when one of her shields on another ally is **broken** (event 26, `D5==2`), she gives the bearer Physical Defense Up (buff 209, category 5, PDef +35% 8 s): that triggers Legacy at the 42% rate. Deathrattle stacks (buff 119) are category 1 and don't.
 
+## Damage reflect and lifesteal (checked in engine `Action_Prop_Export_HP.u__VampireAndInjury` and data)
+
+- Reflect Aura (80209): a `BuffHalo` around each ally gives prop 711 Reflect_Percent +20 + 0.5 x (Lv-1) and prop 701 BeHeal_Percent (healing received) +30 + (Lv-1). Drain Aura (80208): prop 713 Leech_Percent +20 + 0.5 x (Lv-1) and prop 613 Doge_Other (flat Dodge) +300 + 10 x (Lv-1). Lv = the wyrmspell's star `SkillLevel`: UR uses the quality-5 star rows, so Lv 5 at most: Reflect 22% / +34% healing received, Drain 22% leech / +340 Dodge. In a sub-slot: x0.25 x (1 + prop 998).
+- After every damage action (Prop_Export to HP, both export action classes), the engine sums the HP the target actually lost from that action (after shields and damage share, via `BuffCallBack`), D, and computes `u = D x (attacker Leech% - target Reflect%) / 100 + (attacker Leech_Other 714 - target Reflect_Other 712)`. Leech% and Reflect% are floored at 0.
+  - u > 0: the attacker heals min(D, u) x (1 + attacker healing received % / 100) + flat healing received.
+  - u < 0: the attacker loses |u| HP, at most D, as a direct HP export flagged as reflect. It skips the damage formula: no defense, damage reduction, PvP factors, crit or dodge on the attacker's side, though the attacker's shields / damage share can still absorb it (it passes `BuffCallBack`).
+- Lifesteal and reflect net against each other: a 22% Drain attacker hitting a 22% Reflect target gets neither.
+- Not included: heals (damage type 4), self-damage (attacker = target), and damage whose source entity is a buff (entity type 4: damage-over-time ticks and other buff-driven damage). Physical, magic, Overdrive, type 3 and true damage (type 6) all count; true damage is reflected in full, because D is the HP actually lost.
+- Reflect is based on damage dealt per target, so area hits are reflected once per target hit. Example (30M, Light Zeus vs Otherworld, 1 seed): without Reflect Zeus dealt 1.43B and took 0 damage; with Reflect on Otherworld he dealt 454M, took 87M (his HP is 20M) and died at 21 s.
+
 ## Simulator input facts (checked while building sim/)
 
 - The website's engine runs as a Web Worker: `{type:"init"}`, then `{type:"run", job, match, seeds, record, meter, maxFrames}` -> one `result` per seed (`win, ms, frames, timeUp, units, totals`). `maxFrames` defaults to 10,000 (400 s); 0 builds the battle without running it. Arena battles last 120 s.

@@ -190,7 +190,18 @@ export function applyAccount(player, account) {
     }
   }
   if (account.artifactParts !== undefined && player.TreasurePartList) {
-    for (const t of player.TreasurePartList) t.Grade = Math.min(t.Grade, account.artifactParts);
+    if (account.artifactParts === 'match') {
+      // each artifact part at its artifact's level (user: parts are levelled with the artifacts)
+      const belong = new Map(tables().rows('TreasurePart').map(r => [r.id, r.Belong]));
+      const lv = new Map((player.TreasureList || []).map(t => [t.Tid, t.Grade]));
+      for (const t of player.TreasurePartList) t.Grade = Math.min(t.Grade, lv.get(belong.get(t.Tid)) ?? 0);
+    } else for (const t of player.TreasurePartList) t.Grade = Math.min(t.Grade, account.artifactParts);
+  }
+  // Luminary Codex (atlas) completion share: keep that share of codex entries (by hero id), drop the rest
+  if (account.codex !== undefined && player.AlbumInfo?.FighterList) {
+    const list = player.AlbumInfo.FighterList.slice().sort((a, b) => a.FighterTid - b.FighterTid);
+    const keep = new Set(list.filter((x, k) => Math.floor((k + 1) * account.codex) > Math.floor(k * account.codex)).map(x => x.FighterTid));
+    player.AlbumInfo = { ...player.AlbumInfo, FighterList: player.AlbumInfo.FighterList.filter(x => keep.has(x.FighterTid)) };
   }
   if (account.spellQuality !== undefined && player.MagicsList) {
     const stars = spellStars();
