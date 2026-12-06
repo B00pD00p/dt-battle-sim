@@ -6,13 +6,16 @@ Tools and notes for working out Dragon Traveler battle mechanics, and a damage m
 
 | Path | Contents |
 |---|---|
+| `docs/handoff.md` | Short status, current baseline and open threads. Read this first in a new chat. |
+| `docs/project-instructions.md` | Text to paste into the Claude project's instructions. |
 | `docs/mechanics-notes.md` | Everything learned about the engine: timing, attack speed, haste, stat and damage formulas, buffs, unit and subclass details, data bugs. Start here. |
 | `docs/findings.md` | Results so far (Kurumi vs Tohka, subclasses, stat priorities) and open questions to test in game. |
 | `docs/data-sources.md` | Where the engine and game data come from and how to get them. |
 | `overrides/live-overrides.json` | Values that changed in the live game since the simulator data was captured, plus suspected data bugs. |
 | `tools/build_local.py` | Builds `local/` (git-ignored) from the downloaded site files: game data, pretty-printed engine, prop and hero lists. |
 | `analysis/` | Python scripts that read the game data (`dt.py` loader, `trace.py` / `kit.py` skill tracers, start-of-battle and stat-pool scans). |
-| `model/damage_model.py` | Expected-value damage model for Kurumi and Tohka. `model/runs/` holds the comparison scripts used for the findings. |
+| `model/damage_model.py` | Expected-value damage model for Kurumi and Tohka. `model/runs/` holds the comparison scripts used for the findings (`r15` / `r16` are the current baseline). |
+| `model/team_energy.py` | Team Overdrive energy model (regen, wyrm start energy, priority-order AI, energy subclasses) that feeds Overdrive timings into the damage model. |
 
 ## Setup
 
