@@ -112,6 +112,8 @@ Tohka team (Overdrive order): Tohka > Artemis (haste gear + Arcane set, free Ove
 - Tohka's gain over r14 (gold, Peerless off): Artemis's free Overdrives (Awakening + Phantom Hunt Defense Down) about +17%, Scheherazade's Wish blessings +7%, boon cost cuts / shields +6%, the energy schedule itself about +20%.
 - Tohka 5th in Overdrive order instead of 1st: 7.6 ODs instead of 8.0, about -10% damage.
 
+- Arcane Legacy (SSR 102, re-checked 2026-12-06) in the same setup, blue wyrm: + Aether 121 / 211 / 306, + Blessed 111 / 209 / 290, vs Efficiency + Aether 173 / 333 / 511. Only her Twin Slash hit qualifies (1.5% of her damage); Halvanhelev (type 3) and Enhanced Basic Attacks (type 4) don't, and both Twin Slash and the barrier (both ASkill type 2) spend stacks.
+
 ## Spiritual Power ramp in the r15 setup (model r16)
 
 1,000 SP (guaranteed crits) at a median of 35 s on gold (10-90%: 32-36 s) and 32 s on blue (31-34 s); average SP 238 / 521 / 847 at 10 / 20 / 30 s on gold, 271 / 598 / 912 on blue. Solo (ally OD every 6 s, no supports) it was about 50 s. Uses the live 40 SP per Awakening / 20 per blessing (the local wiki copy from 2026-11-30 still says 30 / 15; dtwiki now says 40 / 20).
