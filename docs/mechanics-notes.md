@@ -187,3 +187,10 @@ Set bonuses are `EquipmentsExSkill` rows with `Type 0` (`Attribute` "prop_value"
 - Crit used in the crit-chance formula = SumCrit (prop 66) = min(Crit A 601, 1500) + Crit B 605. Crit Resist = SumaCrit (67) = min(602, 1500) + 606. Prop descriptions: 601 "暴击值A", 605 "暴击值B". Crit Damage A (603) is capped at 150.
 - Pool A (601/602): account and gear sources (gear Crit / Crit Resist lines, artifacts such as Eye of Horus). Pool B (605/606): in-battle buffs and debuffs (e.g. buff factor 200501 +750, UA 34022201 +1200), uncapped.
 - Eye of Horus (3501, Mastery 3501x, all allied heroes): Crit A +150 -> +300 and Crit Resist A 0 -> +150 at level 20. Flat points: +300 = +20% crit chance unless pool A reaches 1,500, crit chance is already 100%, or the enemy's resist exceeds your crit.
+
+## Flame of Olympus "Legacy" (artifact 3605, checked in data)
+
+- Holder: highest-ATK ally in formation slots 3-5 (select 76051101, filter 5801 `T.P_37` = FormatePosIndex 3/4/5), any class. Level 20 skill `76058` gives it PSkill `760541001`.
+- Trigger: BuffAdd (event 25) on **another** ally (trigger relation 2), where the buff's source is the holder (`P2==S`) and the buff category is 2 (buff) or 5 (stat buff) (`D4==2||D4==5`; for event 25, D2 = buff tag, D4 = buff category). Self-buffs and hidden (category 1) buffs don't trigger it.
+- Effect (after the level 17 replacement): flat in-battle ATK (prop 121) = min(holder ATK x 0.48, target ATK) if the buff is a blessing (tag 14 Morale / 21 Fervor), otherwise x 0.42; 8 s, doesn't stack. Level 20 also casts Morale on all allies at battle start (which triggers it).
+- Artemis as holder gives nothing to others in the data: her ally buffs (Overdrive Haste/Bonus Damage `57022304`, Darkmoon `57022300/301`, `570212201/202`) are all category 1; her only category-2 buff (Moon Soul ATK) is on herself.
