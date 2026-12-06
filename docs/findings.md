@@ -1,0 +1,133 @@
+# Findings so far
+
+Results from `model/damage_model.py`, a hand-built expected-value model (not the real engine). Ratios use live dtwiki values; timings and formulas come from the simulator data. Treat numbers as comparisons between setups, not real damage.
+
+## Setup used
+
+- Standing assumptions (user, 2026-12-06): Tohka is always built 4 Haste armor + Last Whisper + Eagle Warrior Portrait. Both teams always have a maxed (UR) Agility Aura. Wyrmspells are faction-locked. Tohka's allies: Xuan Wu + Scheherazade, 2-3 ally Overdrives per Tohka Overdrive. Noble Phantasm effects are always applied at their lowest rank. "Executioner" in requests means the Executor priest subclass (enemy energy regen). Kurumi's allies: Lilith, Artemis, Chiron.
+
+- Both units: Last Whisper, Eagle Warrior Portrait, 4 Haste armor pieces, UR Agility Aura, max skills, talent 7, D6, level 1000, star 19.
+- Kurumi: Wild Advance (UR), Sharpshooter or Scout. Tohka: Radiant Smite (UR), Rallying Roar (UR), Arcane Duelist unless noted.
+- Howlkins and artifacts either "maxed" (flat ATK, ATK%, Crit, PvP Physical Damage, Penetration from maxed howlkins plus artifact class treasures) or "minimized" (none; PvP Justice penalty 0.87).
+- Enemy: estimated near-max unit. Physical Defense 140k, 55 damage-reduction points (20 DR + 35 PvP Physical Damage Immunity), Crit Resist 200, Dodge 300, Block 200, Max HP 1.5M, Holy Res 0.
+- 6v6: Zayin pierces 2 targets, Halvanhelev hits 4, Twin Slash and Enhanced Basic Attacks hit 2. Overdrives fire whenever off cooldown (team energy not modeled).
+
+## Kurumi vs Tohka
+
+- Kurumi reaches full output about 4 s in (Wild); Tohka ramps with Spiritual Power (about 300 at 15 s, 620 at 30 s, cap 1,000 at about 50 s).
+- Tohka's total damage overtakes Kurumi's at roughly 18-30 s in 6v6 and 30-50 s single target, then ends up about 2.4-3x ahead past 60 s.
+- Damage sources: Kurumi about 90% Castle Zayins, 4% Zayin bullets, 3-10% clones; Tohka 67-90% Halvanhelev, rest Enhanced Basic Attacks. Normal basic attacks are about 0% for both with 66 Haste.
+- Enemy damage reduction hurts Tohka far more (her bonus factor is about 0.65-0.84 vs Kurumi's about 2.3).
+
+## Subclasses
+
+- Kurumi: Sharpshooter beats Scout by about 15-25% at normal crit chance (about 17%). At about 100% crit Scout is equal or slightly ahead; below the AS cap with high crit, Scout is about 8-11% ahead. Others (Hunter, Sniper, Light Ranger, Guerrilla, Bloodhunter, Tracker, Ranger, Arrowslinger) are 7-30% behind Scout.
+- Tohka: Arcane Duelist best (about +10-16% over Sword Master solo, +24-28% with Xuan Wu and Ophelia buffs). Lord is effectively +8% ATK only because of the data bug. Swordsman and Champion about +9%, Vanguard nothing.
+
+## Model fix 2026-12-06: Tohka's skill priority
+
+The data's ASkill priorities are Overdrive 5 > Spiritual Power Barrier 4 > Twin Slash 3 > Enhanced Basic Attack 2 > basic 1. The model used to run Enhanced Basic Attacks before the barrier and Twin Slash, which delayed her blessings (Grace) and Twin Slash. Fixed (and Twin Slash now adds to remaining Enhanced Basic Attack stacks, up to 9). Tohka numbers from before this fix (Kurumi vs Tohka timings, Tohka subclass and stat-priority results below) understate her and need a rerun.
+
+## Tohka wyrmspell and gear combinations (model r12, after the fix)
+
+Wyrmspells are faction-locked (confirmed by the user): Radiant Smite / Rallying Roar need the gold wyrm; Efficiency Mastery / Aether Roar / Blessed Roar / Arcane Legacy need the blue wyrm (no Dragonmight Fervor; its orbs cut ally Overdrive cooldowns). The Arcane 2 pc takes the weapon/accessory slots (replaces Last Whisper + Eagle Warrior Portrait).
+
+Tohka (Arcane Duelist, ally Overdrive every 6 s) as % of Kurumi (Sharpshooter, no team), maxed accounts, fights 15-30 / 31-60 / 61-90 s:
+
+| Wyrm + wyrmspells | Weapon + accessory | Armor | % of Kurumi |
+|---|---|---|---|
+| Gold: Radiant Smite + Rallying Roar | Last Whisper + Eagle | 4 Haste | 132 / 192 / 360 |
+| Blue: Efficiency Mastery + Aether Roar | Last Whisper + Eagle | 4 Haste | 55 / 123 / 304 |
+| Blue: Efficiency Mastery + Aether Roar | Arcane 2 pc | 4 Haste | 92 / 143 / 256 |
+| Blue: Efficiency Mastery + Blessed Roar | Last Whisper + Eagle | 2 Haste + 2 Crit Damage | 48 / 108 / 318 |
+
+- One enemy cost-up layer per Overdrive (buff 121) cancels the Arcane set's -1 on early Overdrives; Radiant is unaffected unless the enemy also runs Costly Bane.
+- Team energy is not modeled: cost changes only switch effects on and off.
+
+## Kurumi with Lilith, Artemis and Chiron; Tohka with 2-3 ally Overdrives per own (model r13)
+
+Kurumi (Sharpshooter) gain, maxed, % of Kurumi alone (15-30 / 31-60 / 61-90 s):
+
+| Ally | Effect on Kurumi | Gain |
+|---|---|---|
+| Lilith | +50 Bonus Damage while Kurumi is in Wild (talent L7). Live text: only vs targets with Echo of Pain (assumed on 50% of hits); data: no Echo check | 110% (data rule: 120%) |
+| Artemis | Overdrive (every 12 s assumed): ranged allies +25 Haste, +52 Bonus Damage for 9 s; Phantom Hunt 50% Physical Defense Down (-35%, 8 s) per volley | 133-140% |
+| Chiron | Light orb on Kurumi (highest ATK): each enemy-targeted cast fires 170% of her ATK magic damage; +25 +25 AS in Wild | 127-131% |
+| All three | | 194 / 197 / 200 (185-216 across Echo 25-75%, Artemis every 10-15 s) |
+
+- Sharpshooter still beats Scout with this team (Scout 177-187%).
+
+Tohka (no team support modeled) as % of Kurumi + all three, maxed:
+
+| Build | Ally ODs per Tohka OD | % of Kurumi + team |
+|---|---|---|
+| Gold: Radiant + Rallying, Last Whisper + Eagle, 4 Haste | 2 | 73 / 96 / 170 |
+| Gold: Radiant + Rallying, Last Whisper + Eagle, 4 Haste | 3 | 89 / 131 / 194 |
+| Blue: Efficiency + Aether, Last Whisper + Eagle, 4 Haste | 2 | 28 / 67 / 159 |
+| Blue: Efficiency + Aether, Last Whisper + Eagle, 4 Haste | 3 | 35 / 109 / 192 |
+| Blue: Efficiency + Aether, Arcane 2 pc, 4 Haste | 3 | 54 / 93 / 143 |
+| Blue: Efficiency + Blessed, Last Whisper + Eagle, 4 Haste | 3 | 35 / 106 / 191 |
+
+## Tohka with Xuan Wu + Scheherazade, and subclasses on the blue wyrm (model r14)
+
+Kurumi = Sharpshooter + Lilith/Artemis/Chiron. Tohka = 4 Haste, Last Whisper + Eagle. Maxed accounts, 15-30 / 31-60 / 61-90 s:
+
+| Tohka build | 2 ally ODs | 3 ally ODs |
+|---|---|---|
+| Gold Radiant + Rallying, Duelist, Xuan Wu + Scheherazade | 84 / 153 / 269 | 103 / 201 / 300 |
+| Blue Efficiency + Aether, Duelist, Xuan Wu + Scheherazade | 46 / 116 / 239 | 57 / 179 / 281 |
+| Blue Efficiency + Blessed, Duelist, Xuan Wu + Scheherazade | 43 / 116 / 236 | 54 / 171 / 273 |
+
+Subclasses, blue Efficiency + Aether, 2.5 ally ODs: Arcane Duelist 49 / 132 / 249; Swordsman 45 / 122 / 231; Champion 45 / 121 / 229; Lord (data) 42 / 113 / 215; Sword Master 41 / 112 / 212; Vanguard 41 / 111 / 210. Lord as described (39 Bonus Damage per buff) would be 70 / 192 / 366. Blessed Roar gives the same order, slightly lower.
+
+- Assumptions that matter: Tohka shielded at half of Xuan Wu's 8 s ticks (25%: Duelist 44 / 109 / 209; 75%: 53 / 154 / 286); Scheherazade's Blessed Boon picks Tohka 1/3 of the time when she has no cost layer (never: 38 / 113 / 235; always: 75 / 159 / 267).
+
+## Gold vs blue wyrm: team Overdrive count (model/team_energy.py)
+
+Team: Tohka (cost 3, cd 18), Xuan Wu (3, 20), Scheherazade (6, 20), three cost-3 allies; AI fires any affordable Overdrive at once. Overdrives per 90 s (0-30 / 30-60 / 60-90 s):
+
+| Wyrm | Team ODs | Tohka ODs | Ally ODs per Tohka OD |
+|---|---|---|---|
+| Gold | 7.9 / 9.4 / 9.6 = 26.9 | 6.9 | 2.9 |
+| Blue (+0.15/s live) | 10.4 / 10.6 / 11.0 = 32.0 | 7.5 | 3.2 |
+| Blue (+0.10/s data) | 30.8 | 7.3 | 3.2 |
+| Blue + Blessed Roar | 32.2 | 7.6 | 3.2 |
+| Gold, no cost cuts (no Scheherazade boon, no Tohka talent) | 19.0 | 4.3 | 3.4 |
+| Blue, no cost cuts | 24.0 | 5.8 | 3.1 |
+
+- Blue: +19% team Overdrives (+26% without cost cuts), mostly from regen +0.15/s and the 5 starting energy (gold 2). The orbs and Blessed Roar barely matter because the team is energy-limited, not cooldown-limited.
+- Feeding these rates into the damage model (Tohka OD every 13.0 s gold / 12.0 s blue, 2.9 / 3.2 ally ODs, Xuan Wu + Scheherazade, maxed, % of Kurumi + team): gold Radiant 65 / 140 / 223; blue Efficiency + Aether 52 / 140 / 248. Kurumi's own Overdrives are still cooldown-limited in her model.
+
+## Energy-limited comparison with full teams (model r15)
+
+Tohka team (Overdrive order): Tohka > Artemis (haste gear + Arcane set, free Overdrive) > Xuan Wu > Ally A > Ally B > Scheherazade (Night Tale Lamp rank 1 = lowest; High Priest). Kurumi team: Kurumi > Artemis (free) > Lilith > Chiron > Ally A > Ally B, green wyrm. Both teams: High Priest, facing an Executor. Tohka: Arcane Duelist, 4 Haste, Last Whisper + Eagle. Maxed accounts, Tohka as % of energy-limited Kurumi + team, 15-30 / 31-60 / 61-90 s:
+
+| Tohka setup | Team ODs / 90 s | Tohka ODs | NP Peerless (25/blessing) | NP Peerless off |
+|---|---|---|---|---|
+| Gold: Radiant + Rallying | 38.0 | 8.0 | 205 / 376 / 537 | 174 / 327 / 470 |
+| Blue: Efficiency + Aether | 41.7 | 8.3 | 173 / 333 / 511 | 146 / 288 / 445 |
+| Blue: Efficiency + Blessed | 42.6 | 8.7 | 155 / 328 / 484 | 130 / 282 / 420 |
+
+- Kurumi's team: 33 team ODs, Kurumi 5; energy limits cut her to 75-77% of her cooldown-limited damage.
+- Tohka's gain over r14 (gold, Peerless off): Artemis's free Overdrives (Awakening + Phantom Hunt Defense Down) about +17%, Scheherazade's Wish blessings +7%, boon cost cuts / shields +6%, the energy schedule itself about +20%.
+- Tohka 5th in Overdrive order instead of 1st: 7.6 ODs instead of 8.0, about -10% damage.
+
+- Arcane Legacy (SSR 102, re-checked 2026-12-06) in the same setup, blue wyrm: + Aether 121 / 211 / 306, + Blessed 111 / 209 / 290, vs Efficiency + Aether 173 / 333 / 511. Only her Twin Slash hit qualifies (1.5% of her damage); Halvanhelev (type 3) and Enhanced Basic Attacks (type 4) don't, and both Twin Slash and the barrier (both ASkill type 2) spend stacks.
+
+## Spiritual Power ramp in the r15 setup (model r16)
+
+1,000 SP (guaranteed crits) at a median of 35 s on gold (10-90%: 32-36 s) and 32 s on blue (31-34 s); average SP 238 / 521 / 847 at 10 / 20 / 30 s on gold, 271 / 598 / 912 on blue. Solo (ally OD every 6 s, no supports) it was about 50 s. Uses the live 40 SP per Awakening / 20 per blessing (the local wiki copy from 2026-11-30 still says 30 / 15; dtwiki now says 40 / 20).
+
+## Stat priorities (per gear substat line)
+
+- Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
+- Kurumi (Scout): Crit first, then Bonus Damage, Haste ~ ATK, Break.
+- Tohka: Bonus/Physical Damage > Defense Ignore > Overdrive Damage > ATK; Crit and Accuracy early, Haste and Crit Damage late. Attack Speed and Break do nothing.
+- Crit Damage gear for Tohka only pays off past about 50 s, and only as a 2 Haste + 2 Crit Damage split.
+
+## Open questions to test in game
+
+- Does Kurumi's D6 bonus last past 4 s?
+- Does Lord give its described Overdrive bonus?
+- Do all of Tohka's Enhanced Basic Attacks deal damage?
+- Real Overdrive frequency under team energy.

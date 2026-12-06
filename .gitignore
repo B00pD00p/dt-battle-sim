@@ -1,0 +1,8 @@
+# Site files, game data and anything built from them stay local (see docs/data-sources.md)
+local/
+*.har
+*.json.gz
+core.json
+engine*.js
+__pycache__/
+*.pyc
