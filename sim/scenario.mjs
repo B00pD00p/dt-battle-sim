@@ -278,10 +278,10 @@ export function applyAccount(player, account) {
           const k = same.indexOf(d.Tid);
           if (Math.floor((k + 1) * cap.unowned) > Math.floor(k * cap.unowned)) continue;
         }
-        // effect levels as a list: assign them in turn by id (e.g. [6, 9] = half at +6, half at +9)
-        if (Array.isArray(cap.effect)) {
+        // star / level / effect as a list: assign them in turn by id (e.g. level [6, 9] = half at +6, half at +9)
+        for (const k of ['star', 'level', 'effect']) if (Array.isArray(cap[k])) {
           const same = player.DemonList.filter(x => q.get(x.Tid) === q.get(d.Tid)).map(x => x.Tid).sort((a, b) => a - b);
-          cap = { ...cap, effect: cap.effect[same.indexOf(d.Tid) % cap.effect.length] };
+          cap = { ...cap, [k]: cap[k][same.indexOf(d.Tid) % cap[k].length] };
         }
         if (cap !== 'max') {
           if (cap.star !== undefined) d.Star = Math.min(d.Star, cap.star);

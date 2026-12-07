@@ -2,7 +2,7 @@
  "_about": [
   "Account tiers for equal-power tests: a scenario's \"tier\" applies one of these to both teams.",
   "Rarity keys are the data's quality numbers. Artifacts (Treasure): 2 N/common, 3 R, 4 SR, 5 SSR, 6 SSR+, 8 UR (Mjolnir, Elysian Cup), 9 UR+ (Eternal Spear). Howlkins (Demon): 3-4 common/SR, 5 SSR, 6 SSR+, 8-9 UR; star caps 7 (q3/4/8) or 13 (q5/6/9), effect level 11.",
-  "Howlkins: in the arena (copy 10 -> CopyType 6, Type 1) the battle uses each howlkin's effect level (the in-game '+N') and its FightAttr, not its stars or Level (engine initDemons). effect may be a list (assigned in turn); unowned drops that share of a rarity.",
+  "Howlkins (corrected 2026-12-06): in the arena (copy 10 -> CopyType 6, Type 1) a howlkin adds its FightAttr and its effect, effect = (a + b x Level) x DemonStar.EffectUp(star) x EffectLevel (engine demonEffect). The in-game '+N' is the howlkin's Level, not EffectLevel. EffectLevel is a separate 0-11 counter (DemonEffect.MissionNum has 11 steps); the user's Karakasa Spirit (SR, star 7, +6) shows Archer Break 144 and his Artemis has 174 Break = 30 + (50 + 5 x 6) x 1.8 x 1, so EffectLevel = 1 on real accounts as far as checked. Before this fix the tiers set effect = '+N' (6-11), multiplying every howlkin effect 6-11x, and left SSR / SSR+ / UR levels at 10. star / level / effect may be lists (assigned in turn); unowned drops that share of a rarity. The data caps Level at 10 (user: 12 in the live game). The max tier keeps the simulator's max preset (EffectLevel 11).",
   "heroes: star (13 = Red 1, 19 = Diamond), promotion (grade I-V: 1-100, 101-250, 251-450, 451-700; 'IV 220' = 670), topJob (-1 = not unlocked), awake = Divinity, npAwake = Divinity for heroes with their own Noble Phantasm.",
   "oaths: page level of the six class pages and six faction pages (relations system).",
   "grid: artifact grid pages. subSpells: wyrmspells held in Agility Aura's 4 sub-slots (reduced effect), crit-leaning (user, 2026-12-06).",
@@ -88,27 +88,33 @@
      "byQuality": {
       "3": {
        "star": 7,
-       "effect": 9
+       "level": 9,
+       "effect": 1
       },
       "4": {
        "star": 7,
-       "effect": 9
+       "level": 9,
+       "effect": 1
       },
       "5": {
        "star": 9,
-       "effect": 9
+       "level": 9,
+       "effect": 1
       },
       "6": {
        "star": 5,
-       "effect": 9
+       "level": 9,
+       "effect": 1
       },
       "8": {
        "star": 4,
-       "effect": 11
+       "level": 10,
+       "effect": 1
       },
       "9": {
        "star": 4,
-       "effect": 11
+       "level": 10,
+       "effect": 1
       }
      }
     },
@@ -186,32 +192,36 @@
       "3": {
        "star": 7,
        "level": 6,
-       "effect": 6
+       "effect": 1
       },
       "4": {
        "star": 7,
        "level": 6,
-       "effect": 6
+       "effect": 1
       },
       "5": {
        "star": 5,
-       "effect": 6
+       "level": 6,
+       "effect": 1
       },
       "6": {
        "star": 2,
-       "effect": [
+       "level": [
         6,
         9
        ],
+       "effect": 1,
        "unowned": 0.2
       },
       "8": {
        "star": 2,
-       "effect": 9
+       "level": 9,
+       "effect": 1
       },
       "9": {
        "star": 2,
-       "effect": 9
+       "level": 9,
+       "effect": 1
       }
      }
     },
