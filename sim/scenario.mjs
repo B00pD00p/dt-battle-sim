@@ -303,6 +303,15 @@ export function applyAccount(player, account) {
   }
   // Oaths (the "relations" system): page Level for the six class pages (NewRelation Param 1-6) and the six faction
   // pages (Param 101-106); promotions follow the level (highest NewRelationPromote with LevelMin <= level).
+  // Oath Value per page (the sum of the 5 assigned heroes' oath ratings; engine NewRelationPageScoreList): picks the
+  // rating tier (NewRelationClass: +5% ATK / HP per tier, 40% at 7,000-8,499, 50% from 10,000) for that class / faction
+  if (account.oaths && player.NewRelationPageScoreList) {
+    const { classValue, factionValue } = account.oaths;
+    player.NewRelationPageScoreList = player.NewRelationPageScoreList.map(x => {
+      const v = x.IKey >= 21 ? factionValue : classValue;
+      return v === undefined ? x : { ...x, IValue: v };
+    });
+  }
   if (account.oaths && player.NewRelation?.PageList) {
     const rel = new Map(tables().rows('NewRelation').map(r => [r.id, r.Param]));
     const promos = tables().rows('NewRelationPromote');
@@ -311,7 +320,10 @@ export function applyAccount(player, account) {
       const lv = param >= 100 ? account.oaths.factionLevel : account.oaths.classLevel;
       if (lv === undefined) continue;
       pg.Level = lv;
-      const best = promos.filter(r => r.LevelMin <= lv).reduce((a, r) => (r.id > a ? r.id : a), 0);
+      let best = promos.filter(r => r.LevelMin <= lv).reduce((a, r) => (r.id > a ? r.id : a), 0);
+      // promotions (NewRelationPromote) are a late-game sink most accounts barely touch (user, 2026-12-06):
+      // oaths.promote caps the promotion level (0 = none)
+      if (account.oaths.promote !== undefined) best = Math.min(best, account.oaths.promote);
       pg.AttrPromoteList = (pg.AttrPromoteList || []).map(a => ({ ...a, PromoteLv: Math.min(a.PromoteLv, best) })).filter(a => a.PromoteLv > 0);
     }
   }
