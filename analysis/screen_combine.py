@@ -1,8 +1,10 @@
 """Combine drop-in screens from several hosts: per unit, delta vs each host's base and the mean delta.
-Usage: python3 -I analysis/screen_combine.py --heroes heroes.json host1.jsonl[,more.jsonl] host2.jsonl ..."""
-import json, sys, os, collections, math
+Usage: python3 -I analysis/screen_combine.py --heroes heroes.json host1.jsonl[,more.jsonl] host2.jsonl ... [--mirror]
+Rows against each host's own original (the mirror) are left out unless --mirror."""
+import json, sys, os, collections, math, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths as DTP
+from mirror import drop_mirror
 
 def load_heroes(f):
     # [{id, slug, q, cls}] (catalog dump) or local/heroes.json {"id": "slug"}
@@ -10,12 +12,15 @@ def load_heroes(f):
     return {int(k): {'id': int(k), 'slug': v} for k, v in d.items()} if isinstance(d, dict) else {h['id']: h for h in d}
 argv = sys.argv[1:]
 hfile = None
+keep_mirror = '--mirror' in argv
+argv = [a for a in argv if a != '--mirror']
 if '--heroes' in argv: i = argv.index('--heroes'); hfile = argv[i + 1]; del argv[i:i + 2]
 H = load_heroes(hfile)
 SLUG = {h['slug']: h for h in H.values()}
 hosts = []
 for spec in argv:
     rows = [json.loads(l) for f in spec.split(',') for l in open(f)]
+    rows, _ = drop_mirror(rows, keep_mirror)  # the base copy vs its own original is 0 by construction
     by = collections.defaultdict(list)
     for r in rows: by[r['meta']['team']].append(r['meta']['sign'] * r['margin'])
     base = [v for t, v in by.items() if t.endswith('--base')][0]
@@ -26,7 +31,10 @@ for spec in argv:
     d = {}
     for t, v in by.items():
         if t.endswith('--base'): continue
-        slot, cand = t.split('--', 1)[1].split('-', 1)
+        ch = t.split('--', 1)[1]
+        # slugs may contain '-' (azure-dragon): prefer a split where both halves are hero slugs
+        cuts = [m.start() for m in re.finditer('-', ch) if ch[:m.start()] in SLUG and ch[m.start() + 1:] in SLUG]
+        slot, cand = (ch[:cuts[0]], ch[cuts[0] + 1:]) if cuts else ch.split('-', 1)
         m = sum(v) / len(v); se = math.sqrt(sum((x - m) ** 2 for x in v) / (len(v) - 1) / len(v))
         d[cand] = (m - bm, se, slot)
     for u in members: d.setdefault(u, (0.0, 0.0, 'base'))

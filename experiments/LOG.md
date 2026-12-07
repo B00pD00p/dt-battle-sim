@@ -72,3 +72,10 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | Bow (Crit B +400) vs Greatsword on Kurumi, Green team | Crit past the 1,500 cap offsets enemy crit resist | -0.50 vs -0.60, Kurumi 306M vs 295M (24 battles each) | Small edge for the bow, within noise; her crit chance is likely already high (`results/v9-kurumi-bow-30m.jsonl`) |
 | All 12 generic SSR relics on Kurumi (she has no own NP), Green team, 24 battles each, then the top 3 on fresh seeds 2-5 (48 each) | Some relic beats the Greatsword default | Screen: Kurumi 274-333M, margins -0.46 to -0.60, all within noise. Fresh seeds: Greathammer -0.49 (300M), Bow -0.50 (285M), Greatsword -0.60 (277M); over 72 battles 311M / 292M / 283M | Greathammer or Bow, about +0.1 margin and +3-10% damage over Greatsword; consistent but only about 1 standard error (`experiments/v9/kurumi-relics/`) |
+
+## 2026-12-06 Bug check
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Review of sim/, analysis/, model/, teams/, docs | Earlier rounds may rest on tooling bugs | Mirror bias (below); duplicate team ids silently shared results; screen reports split hyphenated slugs wrongly (azure-dragon, kurumi-tokisaki showed 0 damage) and showed the wyrm's numbers on the base row. No problems in scenario building, account patches, the engine host (speed patches still give identical results), team files (350 checked: positions, orders, heroes, subclasses, wyrmspell slot types and faction locks), the scenario file, or the model (r15 / r16 reproduce the findings) | Check how the comparison set is built, not only the battles |
+| Mirror bias | Hand-made variant dirs (v7 screens via renamed hosts, v9) played their own original, where the base copy scores exactly 0 | Without it: Claude's Ningrose slot D'Artagnan +0.05, Drake +0.03 (were +0.13 / +0.15); Dark Gaia Crassus slot Drake +0.18 (was +0.27) | `compare` and the screen reports leave the mirror out (`--mirror` keeps it); v7 / v9 key numbers restated in findings |

@@ -5,9 +5,10 @@
 //     Every team attacks every other team (left = attacker). Arena rule: the attacker must wipe the defender; at
 //     time-out the defender wins. Reports attack win rate, how often a fight timed out, and the HP margin.
 //
-//   node sim/league.mjs compare <team files or dirs...> [--field teams/] [--tier 30m] [--seeds 3] [--race]
-//     Each team (e.g. variants of one team) attacks and defends against every field team; --race drops clear losers
-//     after each seed round instead of running every variant to the full seed count.
+//   node sim/league.mjs compare <team files or dirs...> [--field teams/] [--tier 30m] [--seeds 3] [--race] [--mirror]
+//     Each team (e.g. variants of one team) attacks and defends against every field team except the original it was
+//     made from (--mirror keeps that matchup); --race drops clear losers after each seed round instead of running
+//     every variant to the full seed count. With --report, rows against the original are dropped unless --mirror.
 //
 //   node sim/league.mjs impact teams/light-zeus.json [--field teams/] [--tier max] [--seeds 4] [--defense] [--no-power]
 //     One-at-a-time changes to one team (artifacts off, wyrmspells removed or swapped, NP rank 6 / none, every other
@@ -161,6 +162,7 @@ if (isCli) {
   const fieldArg = opt('--field', 'teams');
   let out = opt('--out', null);
   const defense = flag('--defense'), power = !flag('--no-power'), reportOnly = flag('--report'), race = flag('--race');
+  const keepMirror = flag('--mirror');
   const [cmd, target] = args;
   if (cmd === 'league') {
     const teams = loadTeams(target || 'teams');
@@ -197,9 +199,25 @@ if (isCli) {
     // that isn't the same team id; same seeds for all, so the rows are directly comparable.
     const teams = args.slice(1).flatMap(a => loadTeams(a));
     const field = loadTeams(fieldArg);
+    // Ids name the battles in the results file (resume skips by name), so two teams with one id would silently share
+    // results. A team file's own "id" overrides its file name, so copies of a team file keep the original's id.
+    const seen = new Map();
+    for (const t of teams) {
+      if (seen.has(t.id)) throw new Error(`two teams share the id "${t.id}": ${seen.get(t.id)} and ${t.file} (a copied team file keeps its "id" field; remove it)`);
+      seen.set(t.id, t.file);
+    }
+    // Mirror: a variant playing the original team it was made from. The base copy then plays itself, which is the
+    // same battle with attacker and defender identical, so its margin there is exactly 0 by construction; averaging
+    // that row in favours any variant that beats the original head-to-head. Skip it unless --mirror. The original is
+    // found by "base" (written by `variants`), or as the field team whose side is identical to the group's base copy.
+    const canon = x => JSON.stringify(x, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v);
+    const groupOf = t => t.base ?? t.id.split('--')[0];
+    const host = new Map();
+    for (const t of teams) for (const o of field) if (canon(o.side) === canon(t.side)) host.set(groupOf(t), o.id);
     const cases = [];
     for (const t of teams) for (const o of field) {
-      if (o.id === (t.base ?? t.id) || o.id === t.id) continue;
+      if (o.id === t.id) continue;
+      if (!keepMirror && (o.id === groupOf(t) || host.get(groupOf(t)) === o.id)) continue;
       cases.push({ name: `${t.id} ATT ${o.id}`, meta: { team: t.id, opp: o.id, sign: 1 }, scenario: { tier, left: t.side, right: o.side } });
       cases.push({ name: `${t.id} DEF ${o.id}`, meta: { team: t.id, opp: o.id, sign: -1 }, scenario: { tier, left: o.side, right: t.side } });
     }
@@ -224,6 +242,8 @@ if (isCli) {
       }
       rows = readDone(out).filter(r => teams.some(t => t.id === r.meta.team));
     } else rows = await execute([[cases, seeds]], { seconds, workers, budget, out });
+    const caseNames = new Set(cases.map(c => c.name));
+    rows = rows.filter(r => caseNames.has(r.name) && r.seed < seeds);  // e.g. drops mirror rows from older runs
     const by = new Map();
     for (const r of rows) { const k = r.meta.team; if (!by.has(k)) by.set(k, []); by.get(k).push(r); }
     const table = [...by].map(([team, rs]) => {
