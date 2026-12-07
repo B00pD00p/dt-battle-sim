@@ -12,7 +12,8 @@
   "Dragon Crown = in-game 'magical star chart' (user): about 25% ATK and 25% HP from the core and from the faction tier at 30M, i.e. maxed; kept at max in every tier.",
   "Master auras (user, 2026-12-06): Master Damage Boost / Reduction Aura (quality 9) can only be inlaid (sub-slot of the same type), never equipped. Every tier: Master Damage Boost in an Agility Aura sub-slot (replacing Critical Aura; the other three Breach inlays may be rotated per team), and the defense aura (Reflect or Drain) holds Master Damage Reduction plus the other of Reflect / Drain (30M has 2 Refuge sub-slots open; Claude's choice for the second). starChart = step of the Master inheritance tracks (wyrmspell relations 201 / 202): an inlaid Master aura gives +27.5 Bonus Damage / Damage Reduction at step 1 (30M and 55M, user) up to +72.5 at step 37 (max). These tracks also give ATK% / HP% (about +15% HP from step 1 to 37 at 30M); before 2026-12-06 every tier ran them at step 37.",
   "55m howlkins (corrected 2026-12-06, user accepted): SR +9 star 7, SSR 9 stars +9, SSR+ 5 stars +9, UR 4 stars +10, EffectLevel 1.",
-  "oaths.promote (user, 2026-12-06): oath promotions are an extreme late-game sink for spare units; most players have little or no progress, so 30m and 55m set them to 0. Before this the tiers gave class pages promotion 30 and faction pages 40 (about +25-45K flat ATK and +31-57% ATK per page)."
+  "oaths.promote (user, 2026-12-06): oath promotions are an extreme late-game sink for spare units; most players have little or no progress, so 30m and 55m set them to 0. Before this the tiers gave class pages promotion 30 and faction pages 40 (about +25-45K flat ATK and +31-57% ATK per page).",
+  "oaths.classValue / factionValue = Oath Value per page (user's screens, 2026-12-06: Archer class page Oath Value 7,515 = sum of its 5 heroes' oath ratings, grade A+, +40% ATK / HP; the 'Rating 16.8K' on the oath tree is power, not Oath Value). 30m class pages 7,515 (+40%), 55m 8,500 (+45%, guess). Faction pages keep the preset's 10,000 (+50%) until checked."
  ],
  "tiers": {
   "max": {
@@ -123,7 +124,8 @@
     "oaths": {
      "classLevel": 45,
      "factionLevel": 80,
-     "promote": 0
+     "promote": 0,
+     "classValue": 8500
     },
     "spellQuality": {
      "default": 8
@@ -231,7 +233,8 @@
     "oaths": {
      "classLevel": 28,
      "factionLevel": 60,
-     "promote": 0
+     "promote": 0,
+     "classValue": 7515
     },
     "spellQuality": {
      "default": 8

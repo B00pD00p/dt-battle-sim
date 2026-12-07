@@ -295,6 +295,15 @@ export function applyAccount(player, account) {
   }
   // Oaths (the "relations" system): page Level for the six class pages (NewRelation Param 1-6) and the six faction
   // pages (Param 101-106); promotions follow the level (highest NewRelationPromote with LevelMin <= level).
+  // Oath Value per page (the sum of the 5 assigned heroes' oath ratings; engine NewRelationPageScoreList): picks the
+  // rating tier (NewRelationClass: +5% ATK / HP per tier, 40% at 7,000-8,499, 50% from 10,000) for that class / faction
+  if (account.oaths && player.NewRelationPageScoreList) {
+    const { classValue, factionValue } = account.oaths;
+    player.NewRelationPageScoreList = player.NewRelationPageScoreList.map(x => {
+      const v = x.IKey >= 21 ? factionValue : classValue;
+      return v === undefined ? x : { ...x, IValue: v };
+    });
+  }
   if (account.oaths && player.NewRelation?.PageList) {
     const rel = new Map(tables().rows('NewRelation').map(r => [r.id, r.Param]));
     const promos = tables().rows('NewRelationPromote');
