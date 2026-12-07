@@ -21,7 +21,8 @@ for r in rows:
     else:
         T = r['windows'][-1] * 1000
         alive = [min(u['fellAt'], T) if u['fellAt'] is not None else T for u in L]
-        by[r['name']][r['seed']] = (sum(alive) / 1000, max(alive) / 1000)
+        # enemy units that fell: a drill side's damage is cancelled, so this should stay 0; if not, survival is inflated
+        by[r['name']][r['seed']] = (sum(alive) / 1000, max(alive) / 1000, sum(1 for u in r['units'] if u['side'] == 'R' and u['slot'] != 9 and u['fellAt'] is not None))
 
 def stats(xs):
     n = len(xs); m = sum(xs) / n
@@ -40,7 +41,7 @@ for name, d in by.items():
     line = {'name': name, 'n': len(seeds), 'mean': m, 'delta': dm, 'se': ds, 'pct': 100 * dm / bm, 'pctse': 100 * ds / bm}
     if mode == 'defense':
         wm, ws = stats([d[s][1] - base[s][1] for s in seeds])
-        line.update(wipe=stats([d[s][1] for s in seeds])[0], wdelta=wm, wse=ws)
+        line.update(wipe=stats([d[s][1] for s in seeds])[0], wdelta=wm, wse=ws, edead=stats([d[s][2] for s in seeds])[0])
     else:
         line.update(dead=stats([d[s][1] for s in seeds])[0], ddelta=stats([d[s][1] - base[s][1] for s in seeds])[0])
     out.append(line)
@@ -50,4 +51,4 @@ for x in out:
     if mode == 'offense':
         print(f"{flag} {x['name']:<28} dmg {x['mean']/1e6:8.1f}M  {x['pct']:+6.1f}% ±{x['pctse']:.1f}  own deaths {x['dead']:.1f} ({x['ddelta']:+.1f})  (n={x['n']})")
     else:
-        print(f"{flag} {x['name']:<28} unit-s {x['mean']:6.1f} {x['delta']:+5.1f} ±{x['se']:.1f}   last-alive {x['wipe']:5.1f}s {x['wdelta']:+5.1f} ±{x['wse']:.1f}  (n={x['n']})")
+        print(f"{flag} {x['name']:<28} unit-s {x['mean']:6.1f} {x['delta']:+5.1f} ±{x['se']:.1f}   last-alive {x['wipe']:5.1f}s {x['wdelta']:+5.1f} ±{x['wse']:.1f}  enemy deaths {x['edead']:.1f}  (n={x['n']})")

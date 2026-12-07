@@ -1,15 +1,53 @@
 {
- "_about": "Practice dummy for sim/drill.mjs offense drills. Six units whose damage scales with ATK only (checked 2026-12-06: Hera, Aibell, Galahad, Saad, Venus, Spimo, Hypnos and Xuan Wu deal HP-scaled damage, which explodes with the dummy's HP), Overdrives off, no wyrmspells. The drill gives the dummy side huge HP (attribute pools 302 / 310) and cancels its outgoing damage (Bonus Damage 801 and Holy 803 at -100000). Poseidon and Artemis still leak a little (about 15-20M per 30 s); the dummy's CC, shields and heals stay, as part of a fixed environment. Target-HP effects hit their caps against it (e.g. Drake's 40% current HP, capped at 800% ATK).",
+ "_about": "Practice dummy for sim/drill.mjs offense drills. Six units whose damage scales with ATK only (checked 2026-12-06: Hera, Aibell, Galahad, Saad, Venus, Spimo, Hypnos and Xuan Wu deal HP-scaled damage, which explodes with the dummy's HP), Overdrives off, no wyrmspells. The drill gives the dummy side huge HP (attribute pools 302 / 310) and cancels its outgoing damage (Bonus Damage 801 and Holy 803 at -100000). Poseidon and Artemis still leak a little (about 15-20M per 30 s); the dummy's CC, shields and heals stay, as part of a fixed environment. Target-HP effects hit their caps against it (e.g. Drake's 40% current HP, capped at 800% ATK). 2026-12-07: wyrm changed from Blazing Dragon to Heavenglow Dragon. With the Blazing Dragon some effect scaled with the dummy's inflated HP (base value 5.8e11) got through the damage cancellation and killed a unit outright every few seconds (Arachne, Pompey, Crassus, Galahad, Saad, Urd fell in offense drills; Otherworld's damage was halved by losing Urd). With Heavenglow no unit of the five global teams falls in 30 s. Offense drills before this change (rounds v13-v19 first run) undercount teams whose units fell, and over-reward anything that kept them alive (Anubis Scales in Otherworld).",
  "side": {
-  "wyrm": { "id": "blazing_dragon", "spells": [] },
+  "wyrm": {
+   "id": "heavenglow_dragon",
+   "spells": []
+  },
   "heroes": [
-   { "hero": "poseidon", "pos": 0, "order": 0, "odOff": true },
-   { "hero": "erato", "pos": 1, "order": 1, "odOff": true },
-   { "hero": "artemis", "pos": 2, "order": 2, "odOff": true },
-   { "hero": "morgana", "pos": 4, "order": 3, "odOff": true },
-   { "hero": "ophelia", "pos": 6, "order": 4, "odOff": true },
-   { "hero": "scheherazade", "pos": 8, "order": 5, "odOff": true }
+   {
+    "hero": "poseidon",
+    "pos": 0,
+    "order": 0,
+    "odOff": true
+   },
+   {
+    "hero": "erato",
+    "pos": 1,
+    "order": 1,
+    "odOff": true
+   },
+   {
+    "hero": "artemis",
+    "pos": 2,
+    "order": 2,
+    "odOff": true
+   },
+   {
+    "hero": "morgana",
+    "pos": 4,
+    "order": 3,
+    "odOff": true
+   },
+   {
+    "hero": "ophelia",
+    "pos": 6,
+    "order": 4,
+    "odOff": true
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 8,
+    "order": 5,
+    "odOff": true
+   }
   ]
  },
- "attrs": { "302": 100000, "310": 1000000, "801": -100000, "803": -100000 }
+ "attrs": {
+  "302": 100000,
+  "310": 1000000,
+  "801": -100000,
+  "803": -100000
+ }
 }
