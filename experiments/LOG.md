@@ -65,6 +65,7 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | D'Artagnan in every middle/back-row slot of the 7 teams (29 variants, raced, 14-42 battles each) | A TW meta unit with a Crit Resist shred, Deathrattle-scaled Ultimate and team Crit Damage on Awakening should upgrade some damage slot | Only Claude's Reflect (Ningrose slot) screened clearly up (+0.90 vs +0.72); Dark Gaia Crassus +0.08, Otherworld Lupin +0.04, Blue Azure +0.05; Green, Light, Red worse in every slot | She is a protected back-row damage dealer (700M+ when the front holds, dies at 12-37 s); weak fronts waste her (`experiments/v9/`, `results/v9-dart-*-30m.jsonl`) |
 | Confirm, Claude's Ningrose slot, fresh seeds 3-5, with Drake | The screen leader regresses | Fresh seeds: D'Artagnan +0.80, Drake +0.87, base +0.74; all 84: +0.85 / +0.87 / +0.72 | Real but small (+0.13), the same as Drake; her edge is vs Otherworld, Drake's in the mirror (`results/v9-confirm-claude-30m.jsonl`) |
 | Bug found | Team files with a top-level `"id"` (teams/otherworld-improved.json) override the file name in `loadTeams`, so all its variants got the same id and skipped each other's battles | Fixed in the variant generator (drops `id`); rerun | Variant files must not carry the base team's `id` |
+
 ## 2026-12-06 Kurumi on Star Crystal Bow (30M)
 
 | Round | Hypothesis | Result | Learned |
