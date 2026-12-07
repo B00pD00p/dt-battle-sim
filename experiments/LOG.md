@@ -71,3 +71,4 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | Bow (Crit B +400) vs Greatsword on Kurumi, Green team | Crit past the 1,500 cap offsets enemy crit resist | -0.50 vs -0.60, Kurumi 306M vs 295M (24 battles each) | Small edge for the bow, within noise; her crit chance is likely already high (`results/v9-kurumi-bow-30m.jsonl`) |
+| All 12 generic SSR relics on Kurumi (she has no own NP), Green team, 24 battles each, then the top 3 on fresh seeds 2-5 (48 each) | Some relic beats the Greatsword default | Screen: Kurumi 274-333M, margins -0.46 to -0.60, all within noise. Fresh seeds: Greathammer -0.49 (300M), Bow -0.50 (285M), Greatsword -0.60 (277M); over 72 battles 311M / 292M / 283M | Greathammer or Bow, about +0.1 margin and +3-10% damage over Greatsword; consistent but only about 1 standard error (`experiments/v9/kurumi-relics/`) |
