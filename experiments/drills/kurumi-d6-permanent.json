@@ -1,0 +1,6 @@
+{
+  "_about": "Test only (2026-12-07): Kurumi's D6 'Eclipse Shadow Clones' marker made permanent, as every comparable awakening marker is. Not a confirmed live value; see suspected_data_bugs_not_overridden in overrides/live-overrides.json.",
+  "overrides": [
+    { "what": "Kurumi D6 marker buff permanent (test)", "table": "Buff", "id": 95611201, "field": "life_circle", "old": [4000], "new": [0] }
+  ]
+}

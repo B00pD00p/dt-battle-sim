@@ -95,7 +95,7 @@ Four groups: battle-start passives at 0 ms; site-entry passives at 40 ms; fixed-
 - Time-Eating Castle: 10 s; basic attacks become Zayins (1,333 ms base cast, AS-scaled), 100% damage reduction, no bullets; triggers Aleph and Dalet after 4 s (and immediately if in Wild).
 - Talent: Bonus Damage += 0.5 x raw prop 151 (`BuffTrigger 561113401`). Wild: +27.2% defense ignore.
 - Clones: one per basic-attack-type hit per enemy hit while in Wild (pskill 56114001 on Attack_After); a random one of 16 short buffs fires one interceptable bullet 0.5 s later: true damage 5% target Max HP, capped at 75% ATK (live values). Clones don't spawn clones.
-- D6 Eclipse Shadow Clones: x1.3 via marker buff 95611201, which only lasts 4 s in the data (suspected bug).
+- D6 Eclipse Shadow Clones (BattleSkill 95611, PSkill 95611001 on CreateRole, her only D6 effect): x1.3 clone damage and cap via marker buff 95611201, which only lasts 4 s in the data (suspected bug). Drill (2026-12-07): as in the data D6 changes nothing (no clone spawns in the first 4 s); with the marker permanent, +8.7% Kurumi damage over 60 s (findings, "Kurumi Divinity 6").
 
 **Tohka** (hero 4614)
 - Basic attacks 50% / 75% (1,000 / 1,500 ms). Halvanhelev (Overdrive, cd 18 s, cast 4,633 ms not AS-scaled): 3 waves at about 1.07 / 1.53 / 2.13 s, each 960% x (1 + 0.7% x Spiritual Power) at max level (23,040% total at 1,000 SP); in Grace each wave adds true damage 7% current HP (cap 175% ATK).

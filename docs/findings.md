@@ -292,6 +292,14 @@ Blue v2 = Flamelord's Sword on Xuan Wu, Artemis on Ranger. 48 battles per versio
 - Battles vs the global field: Green Kurumi -0.13 -> +0.07 (36 battles; Red -0.32 -> 0.00, Otherworld -0.73 -> -0.39, Dark +0.67 -> +0.60). Blue v2 +0.07 -> 0.00 (32 battles): Blue gains, but the Green Kurumi it faces gains more (Blue vs Green +0.59 -> +0.32); vs Red +0.22 / +0.23, vs Otherworld -1.00 either way.
 - User (2026-12-07): the differences are probably limited to units still being released in TW alongside the data snapshot (the Date A Live collab: Tohka, Kurumi); TW-only units not being released simultaneously are stable. Live overrides stay on by default.
 
+## Kurumi Divinity 6 (2026-12-07, 30M, drill, live overrides on)
+
+Her D6 (`BattleSkill` 95611, PSkill 95611001 on CreateRole) is one effect: marker buff 95611201 on herself, which multiplies Time Shadow Clone damage by 1.3 (`1+R.Buff_N_95611201*0.3` in action 561142401, damage and cap). In the data the marker lasts 4 s. Green Kurumi vs the practice dummy, 40 seeds, 60 s, Kurumi's D2 / D4 picks at their first option (`experiments/drills/kurumi-d6*.json`, `results/drill-kurumi-d6*.jsonl`):
+- D6 as in the data: identical to D5, hit for hit. Her clones need Wild and none spawn in the first 4 s, so the marker is gone before it can apply.
+- D6 with the marker permanent (test override `experiments/drills/kurumi-d6-permanent.json`): Kurumi +81.8M ±9.7 over 60 s (+8.7%), team +7.1%; +8.9% / +7.2% / +8.1% / +8.7% for her by 15 / 30 / 45 / 60 s. That puts clones at about 29% of her damage (0.3 x clone damage = 82M of 940M); against the dummy every clone hit is at its 75%-ATK cap.
+- For scale, D1 (the 30M tier default; she has no Noble Phantasm) to D5: Kurumi +87M (+10%), team +7.4%.
+- So in the simulator D6 is worth nothing for her; if the live marker is permanent (as every comparable Divinity marker in the data is), it is worth about +9% of her damage. Untested in game.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

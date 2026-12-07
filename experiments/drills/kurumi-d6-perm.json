@@ -1,0 +1,2 @@
+{ "tier": "30m", "mode": "offense", "seconds": 60, "windows": [15, 30, 45, 60], "team": "teams/green-kurumi.json",
+  "variants": [ { "name": "d6-permanent", "set": { "kurumi-tokisaki.awake": 6 } } ] }
