@@ -1,0 +1,47 @@
+{
+ "name": "Dark (global)",
+ "notes": "Dark Gaia with the TW-only units replaced: Pompey for Gaia (user: the usual alternative), Venus for Hypnos (best non-Hypnos priest in the round v7 screen).",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "punishing_roar",
+    "ultimate_punishment"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "pompey",
+    "pos": 1,
+    "order": 4
+   },
+   {
+    "hero": "crassus",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 1
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "ningrose",
+    "pos": 7,
+    "order": 3
+   },
+   {
+    "hero": "venus",
+    "pos": 8,
+    "order": 5
+   }
+  ]
+ }
+}

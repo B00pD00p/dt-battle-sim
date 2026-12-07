@@ -93,3 +93,10 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Every non-NP unit on one relic, 12 relics x 7 teams, 1 seed | Greathammer best (heal 11% of bearer HP per enemy Overdrive), stat +400 relics worst | All within 0.12 of the site defaults (±0.07); Greathammer +0.00 top, Quiver -0.12 bottom | A single relic never beats the site's role-matched mix (`experiments/v10/relics-report.txt`) |
 | Tank only / damage dealer only, 5 relics each | Greathammer or Greatshield on tanks, Bow on carries | All within -0.06 to +0.03 | Rank-1 generic relics are a minor lever (<0.05); Greathammer helps Light and hurts Red in every test (`experiments/v10/roles-report.txt`) |
 
+## 2026-12-06 Round v11: Blue Tohka v2 vs a global-only field (30M)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| User's v2 build vs previous build, field `teams-global/` (no Gaia / Hypnos / Zeus / Tohka) | New relics / gear / artifacts improve it | v2 +0.21, old +0.08 (64 battles each) | v2 is better, mostly vs Dark (`experiments/v11/confirm-report.txt`) |
+| 52 one-change variants raced (4 seeds), top 11 + a stacked build on fresh seeds 4-7 | Subclass / Overdrive / wyrmspell tweaks add more | Best fresh: Artemis Ranger +0.38, Scheherazade Overdrive first +0.34, Arcane Frenzy +0.34 vs base +0.26; stacked +0.19 | All within one SE; gains only vs Red. Otherworld (global) wipes it every time by outhealing (4.5B healing vs 0.4B damage) |
+

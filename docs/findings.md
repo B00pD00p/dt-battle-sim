@@ -252,6 +252,15 @@ Prediction before testing: Greathammer best (about 20+ enemy Overdrives per figh
 - Conclusion: at rank 1 a generic relic moves a team's result by less than about 0.05 on average, below what 84 battles can separate. The order matches the prediction loosely (Greathammer top, Quiver bottom). Greathammer is the most team-dependent: Light Zeus gained in all three tests (+0.18 / +0.19 / +0.44), Red lost in all three (-0.18 / -0.25 / -0.32); not explained. Same seed + same setup reproduces a battle exactly, so cells where nothing changed show +0.00.
 - Reports: `experiments/v10/relics-report.txt`, `experiments/v10/roles-report.txt`.
 
+## Blue Tohka v2, user's build (2026-12-06, 30M, global field)
+
+Build (`experiments/v11/blue-v2.json`): Tohka Star Crystal Greatsword; Xuan Wu HP armor + Invincible Meow-Meow Fist + Spirit Turtle Talisman + Dwarven Warhammer; Artemis Star Crystal Greathammer; Azure Dragon HP + Arcane; Ophelia Arcane instead of Energy; Holy Grail (priests in the back row), Vajra (for Necromancer's Codex), Sage's Stone. Global field (`teams-global/`): Green Kurumi, Red, Dark with Pompey + Venus for Gaia + Hypnos, improved Otherworld with Salome for Gaia. Tier setup as of e4f1d68 (Master auras inlaid).
+
+- v2 +0.21 vs the previous build +0.08 (64 battles each): better mainly vs Dark (+0.86 vs +0.58).
+- Matchups: beats Dark (global) and Green almost always (+0.86 to +0.97), Red is a coin flip (about 0), loses every fight to Otherworld (global) (-1.00, wiped in about 45 s). Otherworld outheals it: Spimo 2.0B + Venus 1.5B healing per fight vs about 0.4B total damage from Blue (Tohka 192M, dead at about 31 s, before her Spiritual Power ramp pays off).
+- Tuning (race on 4 seeds, then fresh seeds 4-7; base +0.26 fresh / +0.21 over 64): Artemis Ranger +0.38 fresh (+0.33 over 64), Scheherazade Overdrive first +0.34 (+0.30), Arcane Frenzy for Efficiency Mastery +0.34 (+0.29), Azure Dragon Champion +0.30, Azure Dragon Overdrive off +0.29; Tohka Champion fell from +0.30 to +0.24 (winner's curse), stacking four changes +0.19, Drain for Reflect +0.09. All gains are within about one standard error (±0.11-0.16) and come from the Red matchup; none is confirmed. Removing Holy Grail (+0.11) or Vajra (+0.03) didn't help in the race either (16-24 battles).
+- Xuan Wu's Meow-Meow Fist: his basic attacks and Mystic Beacon (the shield/Haste parasol) scale with Attack Speed; his Overdrive and Mortal Veil don't. His shields scale with his Max HP, so the -20% ATK only costs damage and the Turtle Talisman's +40% HP grows the shields. Race: Last Whisper + Eagle +0.00 (16), Meow-Meow + Eagle +0.08 (16), Last Whisper + Turtle -0.05 (8) vs the base: no measurable difference.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
