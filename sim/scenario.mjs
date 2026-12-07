@@ -303,7 +303,10 @@ export function applyAccount(player, account) {
       const lv = param >= 100 ? account.oaths.factionLevel : account.oaths.classLevel;
       if (lv === undefined) continue;
       pg.Level = lv;
-      const best = promos.filter(r => r.LevelMin <= lv).reduce((a, r) => (r.id > a ? r.id : a), 0);
+      let best = promos.filter(r => r.LevelMin <= lv).reduce((a, r) => (r.id > a ? r.id : a), 0);
+      // promotions (NewRelationPromote) are a late-game sink most accounts barely touch (user, 2026-12-06):
+      // oaths.promote caps the promotion level (0 = none)
+      if (account.oaths.promote !== undefined) best = Math.min(best, account.oaths.promote);
       pg.AttrPromoteList = (pg.AttrPromoteList || []).map(a => ({ ...a, PromoteLv: Math.min(a.PromoteLv, best) })).filter(a => a.PromoteLv > 0);
     }
   }
