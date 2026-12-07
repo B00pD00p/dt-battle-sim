@@ -86,7 +86,7 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | Master Damage Boost / Reduction Aura as standing assumption (user) | They're quality 9 and inlay-only | The tiers' quality 8 gave them no skill (bug, fixed); in battle an inlaid Master aura gives +32.5 at star chart step 1 (incl. +0.2 inlay bonus from howlkin 819010), +77.5 at step 37; the star chart tracks also give about +13-15% HP / ATK from step 1 to 37 | Tiers now inlay both, star chart step 1 at 30M / 55M; read unit stats directly (a 30 s mirror was too noisy to show it) |
 
-## 2026-12-06 Round v10: generic relics (30M, field `teams/`)
+## 2026-12-06 Round v10: generic relics (30M, field `teams/`; tier setup before e4f1d68, ran in parallel with the Master-aura change)
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|

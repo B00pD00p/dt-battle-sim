@@ -241,6 +241,8 @@ D'Artagnan (default hideoutgacha build, Divinity 1, no own NP) replaced each mid
 
 ## Generic relics (2026-12-06, 30M, rank 1 / 4 stars, field `teams/`)
 
+Run on the 30M tier as it was before commit e4f1d68 (no Master auras inlaid, quality-9 spell fix not yet in). Relic-vs-relic comparisons should carry over; re-check if a relic ever looks decisive.
+
 Rank 1 texts (dtwiki): Greatsword +8.8% ATK / PDef / MDef; Spear 65% chance per cast to dispel a debuff from self; Bow +400 Crit (pool B, past the 1,500 cap); Greathammer heals the lowest-HP ally or wyrm for 11% of the bearer's Max HP each time an enemy Overdrives; Musket +20% Crit Damage plus a stat-debuff proc; Codex +28 Bonus Damage on own area skills; Greatshield +40% Damage Reduction at battle start, decaying as the bearer's active skills deal damage; Warhammer / Axe / Quiver / Shortsword / Elf King +400 Block / Crit Resist / Dodge / Accuracy / Break.
 
 Prediction before testing: Greathammer best (about 20+ enemy Overdrives per fight, each healing 11% of the bearer's HP; best on high-HP bearers), Greatshield next for tanks, Bow for crit carries, the +400 defensive stats weakest.
