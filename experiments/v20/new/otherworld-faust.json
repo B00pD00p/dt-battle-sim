@@ -1,0 +1,47 @@
+{
+ "name": "otherworld-faust",
+ "notes": "Round v20 candidate: hideoutgacha Otherworld Return PvP team 1 (no Venus). Site default builds; wyrm and spells: our standard set for the faction.",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "heidren",
+    "pos": 1,
+    "order": 3
+   },
+   {
+    "hero": "azure-dragon",
+    "pos": 3,
+    "order": 4
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "loki",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "spimo",
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "faust",
+    "pos": 8,
+    "order": 5
+   }
+  ]
+ }
+}

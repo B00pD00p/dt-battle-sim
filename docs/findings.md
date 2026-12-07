@@ -383,6 +383,13 @@ Caveat: the PC's `teams-global/` predated round v17 (default artifacts with comm
 - **Realism rule (user, 2026-12-07):** a swap to a rare unit is reported next to the accessible version. Venus is owned by about a tenth of 30M players, so Green stays on Chiron by default and Venus is the premium variant. Ownership shares go in `sim/unit-costs.json` (`ownership`); `sim/budget.mjs` prints each team's reach (share of players who own all its units).
 - Overnight runner: `overnight.cmd` ran each command with `call`, which ignored the `> results\*.txt` redirects (reports went to the console; the .jsonl results are complete). Now `cmd /c`. TW Otherworld (block B) failed on a duplicate team id and was rerun here.
 
+## Round v20 planned (2026-12-07)
+
+- Realism (user): Artemis, Gaia and Hypnos count as owned by nearly everyone at 30M; Venus is rare (about 10%), and Otherworld's Venus is a whale trend, so round v20 looks for the accessible Otherworld (eight priests and Loki combos for Venus) before the field changes.
+- New candidate global teams for the three-team search (`experiments/v20/new/`, from hideoutgacha's PvP team compositions and one community team, powercrept units left out): Illusion Vermilion (Caesar, Lilith, Arachne, Morgana, Artemis, Vermilion Bird), Illusion Ningrose, Illusion Crassus, Otherworld Faust (no Venus), Otherworld Hades, Elemental Echo (Vermilion Bird, Morgana, Zagreus, Thor, Poseidon, Salome), Sanctum Mimir, Arcane Mimir, Wild Loki. hideoutgacha's lists are global-era; no TW meta source was found online, so the TW refresh starts from Loki- and Drake-Otherworld (now in `teams/`) until the user adds TW teams.
+- Catherine (Yekaterina, global 2027-01-14) gets tried in every non-tank slot of all five global teams, any class (user: assassins / archers / mages blur).
+- Three-team search: `analysis/three_team.py` ranks sets of three teams with no shared unit by summed margin against one field, with cost and reach. On round v19's data the best set is Red + Green (Catherine for Arachne) + Otherworld (Loki), +1.08 summed; the best all-accessible set waits on round v20's Otherworld without Venus.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

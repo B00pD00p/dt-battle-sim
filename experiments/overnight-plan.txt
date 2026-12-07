@@ -2,78 +2,27 @@
 # Every command resumes from its results file, so a stopped run picks up where it left off; finished commands
 # cost nothing when run again. Replace this plan after reading the results; each block says what it should teach.
 #
-# ===== Round v19 (planned 2026-12-07). Earlier plans (30M / 55M leagues, defensive substats, round v18 screen) are done;
-# results in docs/findings.md. Global field = teams-global\ (synced 2026-12-07: Red, Dark, Otherworld, Green with Caesar /
-# Arachne, Blue Tohka; round v17 artifacts). TW field = teams\ (server "tw": TW-only Noble Phantasms such as Loki's are on).
-# Variants are in experiments\v19\<host>\ (rebuild with: python experiments\v19\make.py). 30M.
+# ===== Round v20 (planned 2026-12-07). Round v19 is done (docs/findings.md). Global field = teams-global\ (5 teams),
+# TW field = teams\ (now 9 teams: + Otherworld Loki and Otherworld Drake). Variants: experiments\v20\<host>\, new
+# candidate teams: experiments\v20\new\ (rebuild everything with: python experiments\v20\make.py). 30M, 6 seeds
+# (48 battles per variant, 60 per new team). Realism rule: rare units (Venus, 10% of 30M players) are premium variants.
 #
-# 0. Team budgets (no battles): cost in SSR+ copies (EX 4, SSR+ 1, SSR 0.25, own NP +1; sim\unit-costs.json) and shared units.
-node sim\budget.mjs teams-global > results\v19-budget-global.txt
-node sim\budget.mjs teams > results\v19-budget-tw.txt
+# B. Otherworld (global) without Venus: Hel / Faust / Chiron / Ophelia / Scheherazade / Vivian / Atanith / Morgana for
+#    Venus, Loki for Lupin with Hel or Faust; plus Catherine in any non-tank slot. Learn: the accessible Otherworld.
+node sim\league.mjs compare experiments\v20\ow --field teams-global --tier 30m --seeds 6 --out results\v20-ow.jsonl > results\v20-ow.txt
 #
-# ===== Round v19 DRILLS (small-change tests; fast). Specs and rules: experiments\v19-drills\README.md.
-#    Offense drills 20 seeds, defense drills 8 seeds per attacker. Learn: Loki with/without his NP, best subclass per
-#    hero, best wyrmspells per team, offensive substat priorities for each damage dealer. Judged by kind (README).
-node sim\drill.mjs experiments\v19-drills\specs\loki-green-def-dark-global.json --seeds 8 --out results\v19d-loki-green-def-dark-global.jsonl > results\v19d-loki-green-def-dark-global.txt
-node sim\drill.mjs experiments\v19-drills\specs\loki-green-def-red-poseidon.json --seeds 8 --out results\v19d-loki-green-def-red-poseidon.jsonl > results\v19d-loki-green-def-red-poseidon.txt
-node sim\drill.mjs experiments\v19-drills\specs\loki-green-off.json --seeds 20 --out results\v19d-loki-green-off.jsonl > results\v19d-loki-green-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\loki-ow-def-green-kurumi.json --seeds 8 --out results\v19d-loki-ow-def-green-kurumi.jsonl > results\v19d-loki-ow-def-green-kurumi.txt
-node sim\drill.mjs experiments\v19-drills\specs\loki-ow-def-red-poseidon.json --seeds 8 --out results\v19d-loki-ow-def-red-poseidon.jsonl > results\v19d-loki-ow-def-red-poseidon.txt
-node sim\drill.mjs experiments\v19-drills\specs\loki-ow-off.json --seeds 20 --out results\v19d-loki-ow-off.jsonl > results\v19d-loki-ow-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-blue-tohka-def-green-kurumi.json --seeds 8 --out results\v19d-spells-blue-tohka-def-green-kurumi.jsonl > results\v19d-spells-blue-tohka-def-green-kurumi.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-blue-tohka-def-red-poseidon.json --seeds 8 --out results\v19d-spells-blue-tohka-def-red-poseidon.jsonl > results\v19d-spells-blue-tohka-def-red-poseidon.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-blue-tohka-off.json --seeds 20 --out results\v19d-spells-blue-tohka-off.jsonl > results\v19d-spells-blue-tohka-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-dark-global-def-green-kurumi.json --seeds 8 --out results\v19d-spells-dark-global-def-green-kurumi.jsonl > results\v19d-spells-dark-global-def-green-kurumi.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-dark-global-def-red-poseidon.json --seeds 8 --out results\v19d-spells-dark-global-def-red-poseidon.jsonl > results\v19d-spells-dark-global-def-red-poseidon.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-dark-global-off.json --seeds 20 --out results\v19d-spells-dark-global-off.jsonl > results\v19d-spells-dark-global-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-green-kurumi-def-dark-global.json --seeds 8 --out results\v19d-spells-green-kurumi-def-dark-global.jsonl > results\v19d-spells-green-kurumi-def-dark-global.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-green-kurumi-def-red-poseidon.json --seeds 8 --out results\v19d-spells-green-kurumi-def-red-poseidon.jsonl > results\v19d-spells-green-kurumi-def-red-poseidon.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-green-kurumi-off.json --seeds 20 --out results\v19d-spells-green-kurumi-off.jsonl > results\v19d-spells-green-kurumi-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-ow-global-def-green-kurumi.json --seeds 8 --out results\v19d-spells-ow-global-def-green-kurumi.jsonl > results\v19d-spells-ow-global-def-green-kurumi.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-ow-global-def-red-poseidon.json --seeds 8 --out results\v19d-spells-ow-global-def-red-poseidon.jsonl > results\v19d-spells-ow-global-def-red-poseidon.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-ow-global-off.json --seeds 20 --out results\v19d-spells-ow-global-off.jsonl > results\v19d-spells-ow-global-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-red-poseidon-def-dark-global.json --seeds 8 --out results\v19d-spells-red-poseidon-def-dark-global.jsonl > results\v19d-spells-red-poseidon-def-dark-global.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-red-poseidon-def-green-kurumi.json --seeds 8 --out results\v19d-spells-red-poseidon-def-green-kurumi.jsonl > results\v19d-spells-red-poseidon-def-green-kurumi.txt
-node sim\drill.mjs experiments\v19-drills\specs\spells-red-poseidon-off.json --seeds 20 --out results\v19d-spells-red-poseidon-off.jsonl > results\v19d-spells-red-poseidon-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-blue-tohka-def-green-kurumi.json --seeds 8 --out results\v19d-subclass-blue-tohka-def-green-kurumi.jsonl > results\v19d-subclass-blue-tohka-def-green-kurumi.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-blue-tohka-def-red-poseidon.json --seeds 8 --out results\v19d-subclass-blue-tohka-def-red-poseidon.jsonl > results\v19d-subclass-blue-tohka-def-red-poseidon.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-blue-tohka-off.json --seeds 20 --out results\v19d-subclass-blue-tohka-off.jsonl > results\v19d-subclass-blue-tohka-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-dark-global-def-green-kurumi.json --seeds 8 --out results\v19d-subclass-dark-global-def-green-kurumi.jsonl > results\v19d-subclass-dark-global-def-green-kurumi.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-dark-global-def-red-poseidon.json --seeds 8 --out results\v19d-subclass-dark-global-def-red-poseidon.jsonl > results\v19d-subclass-dark-global-def-red-poseidon.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-dark-global-off.json --seeds 20 --out results\v19d-subclass-dark-global-off.jsonl > results\v19d-subclass-dark-global-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-green-kurumi-def-dark-global.json --seeds 8 --out results\v19d-subclass-green-kurumi-def-dark-global.jsonl > results\v19d-subclass-green-kurumi-def-dark-global.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-green-kurumi-def-red-poseidon.json --seeds 8 --out results\v19d-subclass-green-kurumi-def-red-poseidon.jsonl > results\v19d-subclass-green-kurumi-def-red-poseidon.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-green-kurumi-off.json --seeds 20 --out results\v19d-subclass-green-kurumi-off.jsonl > results\v19d-subclass-green-kurumi-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-ow-global-def-green-kurumi.json --seeds 8 --out results\v19d-subclass-ow-global-def-green-kurumi.jsonl > results\v19d-subclass-ow-global-def-green-kurumi.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-ow-global-def-red-poseidon.json --seeds 8 --out results\v19d-subclass-ow-global-def-red-poseidon.jsonl > results\v19d-subclass-ow-global-def-red-poseidon.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-ow-global-off.json --seeds 20 --out results\v19d-subclass-ow-global-off.jsonl > results\v19d-subclass-ow-global-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-red-poseidon-def-dark-global.json --seeds 8 --out results\v19d-subclass-red-poseidon-def-dark-global.jsonl > results\v19d-subclass-red-poseidon-def-dark-global.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-red-poseidon-def-green-kurumi.json --seeds 8 --out results\v19d-subclass-red-poseidon-def-green-kurumi.jsonl > results\v19d-subclass-red-poseidon-def-green-kurumi.txt
-node sim\drill.mjs experiments\v19-drills\specs\subclass-red-poseidon-off.json --seeds 20 --out results\v19d-subclass-red-poseidon-off.jsonl > results\v19d-subclass-red-poseidon-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\lines-blue-tohka-off.json --seeds 20 --out results\v19d-lines-blue-tohka-off.jsonl > results\v19d-lines-blue-tohka-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\lines-dark-global-off.json --seeds 20 --out results\v19d-lines-dark-global-off.jsonl > results\v19d-lines-dark-global-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\lines-green-kurumi-off.json --seeds 20 --out results\v19d-lines-green-kurumi-off.jsonl > results\v19d-lines-green-kurumi-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\lines-ow-global-off.json --seeds 20 --out results\v19d-lines-ow-global-off.jsonl > results\v19d-lines-ow-global-off.txt
-node sim\drill.mjs experiments\v19-drills\specs\lines-red-poseidon-off.json --seeds 20 --out results\v19d-lines-red-poseidon-off.jsonl > results\v19d-lines-red-poseidon-off.txt
+# D. New global candidate teams for the three-team search (hideoutgacha PvP comps + a community team, no powercrept
+#    units): three Illusion teams, two Otherworld teams without Venus, Elemental Echo, Sanctum Mimir, Arcane Mimir, Wild Loki.
+node sim\league.mjs compare experiments\v20\new --field teams-global --tier 30m --seeds 6 --out results\v20-new.jsonl > results\v20-new.txt
 #
-# A. Loki in global Otherworld WITHOUT his TW-only NP (v18 had +0.96 with it). 6 seeds vs the 5-team global field.
-#    Learn: whether Loki-Otherworld is the global team to beat or the NP did the work.
-node sim\league.mjs compare experiments\v19\ow-global --field teams-global --tier 30m --seeds 6 --out results\v19-ow-global.jsonl > results\v19-ow-global.txt
+# A. Catherine in any non-tank slot of Dark, Green and Red (any class: user, assassins / archers / mages blur).
+node sim\league.mjs compare experiments\v20\dark --field teams-global --tier 30m --seeds 6 --out results\v20-dark.jsonl > results\v20-dark.txt
+node sim\league.mjs compare experiments\v20\green --field teams-global --tier 30m --seeds 6 --out results\v20-green.jsonl > results\v20-green.txt
+node sim\league.mjs compare experiments\v20\red --field teams-global --tier 30m --seeds 6 --out results\v20-red.jsonl > results\v20-red.txt
 #
-# B. TW Otherworld: Loki with his NP, and Drake (v18 +0.94, 24/24), for Lupin. 4 seeds vs the TW field.
-#    Learn: the TW-side strength of both; candidates for the TW meta refresh.
-node sim\league.mjs compare experiments\v19\tw-ow --field teams --tier 30m --seeds 4 --out results\v19-tw-ow.jsonl > results\v19-tw-ow.txt
+# C. Blue: Light dragon (Rallying Roar + Radiant Smite); 7 tanks for Xuan Wu; 6 priests for Scheherazade and for Ophelia;
+#    Catherine in four slots. Learn: whether Blue's shell or only its wyrm / slots hold it back.
+node sim\league.mjs compare experiments\v20\blue --field teams-global --tier 30m --seeds 6 --out results\v20-blue.jsonl > results\v20-blue.txt
 #
-# C. Current global Green: Loki for Arachne / Chiron; confirm v18's Chiron-slot priests (Spimo, Hel, Venus, Ophelia, Atanith)
-#    and Hitomi-slot units now in Arachne's slot (White Tiger, Thor, Tyrfing, Catherine); Artemis replaced by SSR+ archers.
-#    Learn: Green's best global five-plus-one, and how much it needs Artemis (she's in 3 global teams).
-node sim\league.mjs compare experiments\v19\green --field teams-global --tier 30m --seeds 6 --out results\v19-green.jsonl > results\v19-green.txt
-#
-# D. Dark (global): Loki / Ares / Apollo / Rin for Crassus, Ophelia for Venus, the two best combos; Artemis replaced.
-node sim\league.mjs compare experiments\v19\dark --field teams-global --tier 30m --seeds 6 --out results\v19-dark.jsonl > results\v19-dark.txt
-#
-# E. Blue without Artemis (SSR+ archers). Learn: which of Green / Dark / Blue should give Artemis up in a three-team set.
-node sim\league.mjs compare experiments\v19\blue --field teams-global --tier 30m --seeds 6 --out results\v19-blue.jsonl > results\v19-blue.txt
-#
-# F. Global league with the synced field (5 teams), 6 seeds: the new baseline.
-node sim\league.mjs league teams-global --tier 30m --seeds 6 --out results\v19-league-global-30m.jsonl > results\v19-league-global-30m.txt
+# F. TW league with the two new Otherworld teams (9 teams, 4 seeds). Learn: the new TW pecking order before the meta refresh.
+node sim\league.mjs league teams --tier 30m --seeds 4 --out results\v20-league-tw-30m.jsonl > results\v20-league-tw-30m.txt

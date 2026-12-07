@@ -1,0 +1,47 @@
+{
+ "name": "arcane-mimir",
+ "notes": "Round v20 candidate: hideoutgacha Arcane Wisdom PvP team 2. Site default builds; wyrm and spells: our standard set for the faction.",
+ "side": {
+  "wyrm": {
+   "id": "nymph_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "aether_roar",
+    "efficiency_mastery"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "xuanwu",
+    "pos": 1,
+    "order": 1
+   },
+   {
+    "hero": "vivian",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "azure-dragon",
+    "pos": 4,
+    "order": 5
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "mimir",
+    "pos": 7,
+    "order": 3
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ }
+}
