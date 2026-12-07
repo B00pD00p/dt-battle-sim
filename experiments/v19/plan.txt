@@ -1,0 +1,9 @@
+#
+# ===== Round v19 (planned 2026-12-07): why the v18 finds work, whether they stack, how the meta reacts. See experiments\v19\README.md.
+# New configurations only (no extra seeds on v18 variants). 30M, 4 seeds; league also at 55M.
+node experiments\v19\make.mjs
+node sim\league.mjs compare experiments\v19\screen\g19-green --field teams-global --tier 30m --seeds 4 --out results\v19-green.jsonl > results\v19-green.txt
+node sim\league.mjs compare experiments\v19\screen\g19-ow --field teams-global --tier 30m --seeds 4 --out results\v19-ow.jsonl > results\v19-ow.txt
+node sim\league.mjs compare experiments\v19\screen\g19-dark --field teams-global --tier 30m --seeds 4 --out results\v19-dark.jsonl > results\v19-dark.txt
+node sim\league.mjs league experiments\v19\league --tier 30m --seeds 4 --out results\v19-league-30m.jsonl > results\v19-league-30m.txt
+node sim\league.mjs league experiments\v19\league --tier 55m --seeds 4 --out results\v19-league-55m.jsonl > results\v19-league-55m.txt

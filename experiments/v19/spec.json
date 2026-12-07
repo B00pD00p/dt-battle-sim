@@ -1,0 +1,56 @@
+{
+ "_about": "Round v19: follow-ups to v18 that test explanations and combinations, not repeat seeds. Each variant lists its changes: [\"swap\", out, in] keeps the slot's pos and Overdrive order; [\"odoff\", unit]; [\"remove\", unit] fields 5 units. Units are picked so the three global teams don't share anyone (Hel, Loki, Thor, White Tiger, Ares, Apollo, Dvalin are on no other global team; Chiron moves from Green to Dark). Field: teams-global.",
+ "hosts": {
+  "g19-green": {
+   "from": "teams-global/green-kurumi.json",
+   "variants": {
+    "hel":              [["swap", "chiron", "hel"]],
+    "atanith":          [["swap", "chiron", "atanith"]],
+    "no-hitomi":        [["remove", "hitomi"]],
+    "hitomi-odoff":     [["odoff", "hitomi"]],
+    "hel-thor":         [["swap", "chiron", "hel"], ["swap", "hitomi", "thor"]],
+    "hel-white-tiger":  [["swap", "chiron", "hel"], ["swap", "hitomi", "white-tiger"]],
+    "hel-no-hitomi":    [["swap", "chiron", "hel"], ["remove", "hitomi"]],
+    "hel-hitomi-odoff": [["swap", "chiron", "hel"], ["odoff", "hitomi"]],
+    "white-tiger-odoff":[["swap", "hitomi", "white-tiger"], ["odoff", "white-tiger"]],
+    "thor-odoff":       [["swap", "hitomi", "thor"], ["odoff", "thor"]]
+   }
+  },
+  "g19-ow": {
+   "from": "teams-global/ow-global.json",
+   "variants": {
+    "loki-for-lupin":    [["swap", "lupin", "loki"]],
+    "loki-for-asmodeus": [["swap", "asmodeus", "loki"]],
+    "loki-for-urd":      [["swap", "urd", "loki"]],
+    "no-lupin":          [["remove", "lupin"]],
+    "lupin-odoff":       [["odoff", "lupin"]]
+   }
+  },
+  "g19-dark": {
+   "from": "teams-global/dark-global.json",
+   "variants": {
+    "apollo-solo":        [["swap", "crassus", "apollo"]],
+    "apollo-chiron":      [["swap", "crassus", "apollo"], ["swap", "venus", "chiron"]],
+    "ares-chiron":        [["swap", "crassus", "ares"], ["swap", "venus", "chiron"]],
+    "apollo-chiron-dvalin": [["swap", "crassus", "apollo"], ["swap", "venus", "chiron"], ["swap", "pompey", "dvalin"]],
+    "ares-chiron-dvalin":   [["swap", "crassus", "ares"], ["swap", "venus", "chiron"], ["swap", "pompey", "dvalin"]],
+    "apollo-for-arachne": [["swap", "arachne", "apollo"]],
+    "no-crassus":         [["remove", "crassus"]]
+   }
+  }
+ },
+ "league": {
+  "_about": "Old and new versions together, so the table shows both how much each change moves a team and how the field reacts (who now beats whom).",
+  "teams": {
+   "dark-global": "teams-global/dark-global.json",
+   "green-kurumi": "teams-global/green-kurumi.json",
+   "ow-global": "teams-global/ow-global.json",
+   "red-poseidon": "teams-global/red-poseidon.json",
+   "blue-tohka": "teams/blue-tohka.json",
+   "green-v2-thor": ["g19-green", "hel-thor"],
+   "green-v2-white-tiger": ["g19-green", "hel-white-tiger"],
+   "ow-v2-loki": ["g19-ow", "loki-for-lupin"],
+   "dark-v2": ["g19-dark", "apollo-chiron-dvalin"]
+  }
+ }
+}

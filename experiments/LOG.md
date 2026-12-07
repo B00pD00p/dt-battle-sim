@@ -158,3 +158,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | Audit of what has been tested | Units get overlooked when they are only ever swapped for load-bearing units | 19 quality 5 units never tested; 31 quality 6-7 units only in the v7 screen, where mages, archers and priests replaced core units (Aibell, Hera, Arachne, Ningrose, Morgana, Hypnos) and every class had at most one soft slot, all before the howlkin fix | Pick swap slots from measured per-hero contribution (v13-v16 `pu` rows), give each unit 2-4 slots in different hosts, add controls. Queued as blocks A-D in the overnight plan (about 2,350 battles; SSRs dropped except Atanith and Chiron, user) |
+
+## 2026-12-07 Round v18 results (30M; details in `docs/findings.md`)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v18 fair-slot screen (2,340 battles, about 15 min on the PC) | Some units were overlooked because v7 only swapped them for core units | Loki for Lupin in Otherworld (global) +0.59 (12/12); Drake for Lupin (TW) +0.35; any healer for Chiron in Green +0.21-0.36; White Tiger / Thor for Hitomi +0.25-0.36 while dealing almost nothing; Red and Blue have no soft slot; Dark (global) loses everything, so it can't rank swaps | The finds came from slots, not units: Lupin's and Chiron's slots are weak. Several units sharing a slot's gain is stronger evidence than any single variant. A host that loses every fight is a bad host |
