@@ -282,8 +282,15 @@ Blue v2 = Flamelord's Sword on Xuan Wu, Artemis on Ranger. 48 battles per versio
 
 ## Sanctuary fix and Red rematch (2026-12-06, 30M, live overrides now applied by default)
 
-- The elemental debuffs are the generic 10 s buffs 4 / 5 / 6 (Ignite / Chill / Shock), not Poseidon-only effects as written above in round v12's notes: Sanctuary blocks them in the data, matching the user's in-game observation. The gap is Healing Down / Heal Block (see mechanics notes); `overrides/candidate-overrides.json` adds them to Sanctuary (dtwiki: Sanctuary blocks all Stat Debuffs).
+- The elemental debuffs are the generic 10 s buffs 4 / 5 / 6 (Ignite / Chill / Shock), not Poseidon-only effects as written above in round v12's notes: Sanctuary blocks them in the data, matching the user's in-game observation. Healing Down / Heal Block get through Sanctuary; the user has seen this in game (2026-12-07), so the data is right and the wiki's wording is loose. A candidate fix adding them was tested and reverted.
 - Blue v2 vs Red only, 24 battles each: data Sanctuary base +0.18 (18/24), Artemis Overdrive first +0.14; with the candidate fix base +0.22 (16/24), Artemis first +0.18. The fix is worth about +0.04 here (within noise): Red's healing cuts were a small part of the matchup. Fights now last about 30 s (Tohka's live Spiritual Power numbers apply from this run on).
+
+## Live vs site numbers for Tohka and Kurumi (2026-12-07, 30M)
+
+`overrides/live-overrides.json` (dtwiki live values) vs the site's data (`DT_OVERRIDES=''`):
+- Drill (practice dummy, 30 seeds, 30 s): Tohka 590M -> 795M (+35%), Blue team 1,014M -> 1,244M (+23%); Kurumi 192M -> 347M (+81%), Green team 310M -> 478M (+54%).
+- Battles vs the global field: Green Kurumi -0.13 -> +0.07 (36 battles; Red -0.32 -> 0.00, Otherworld -0.73 -> -0.39, Dark +0.67 -> +0.60). Blue v2 +0.07 -> 0.00 (32 battles): Blue gains, but the Green Kurumi it faces gains more (Blue vs Green +0.59 -> +0.32); vs Red +0.22 / +0.23, vs Otherworld -1.00 either way.
+- User (2026-12-07): the differences are probably limited to units still being released in TW alongside the data snapshot (the Date A Live collab: Tohka, Kurumi); TW-only units not being released simultaneously are stable. Live overrides stay on by default.
 
 ## Stat priorities (per gear substat line)
 

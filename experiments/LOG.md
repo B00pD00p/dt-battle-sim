@@ -138,3 +138,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | Blue v2 base / Artemis first vs Red, data vs candidate Sanctuary (24 battles each) | Letting Sanctuary block Healing Down / Heal Block turns the matchup | +0.18 -> +0.22 (base), +0.14 -> +0.18 (Artemis first) | Worth about +0.04; Blue now beats Red about 2 in 3 with Tohka's live numbers. The sim had never applied live-overrides.json before |
 
+## 2026-12-07 Live vs site numbers (Tohka, Kurumi), Sanctuary revert
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Drills and battles with and without live-overrides.json | The live Tohka / Kurumi numbers change results | Tohka +35% / Kurumi +81% damage per 30 s; Green -0.13 -> +0.07 vs the global field; Blue +0.07 -> 0.00 (its Green opponent gains more) | Live overrides matter for any team with or against them; keep them on. Sanctuary candidate reverted (user saw healing debuffs land in Sanctuary) |
+
