@@ -339,6 +339,12 @@ Method: drills first (`sim/artifact_drills.mjs`: each artifact dropped, each one
 - Lesson: practice-dummy damage overrates random or start-of-battle buffs. Aladdin's Lamp (two random buffs on a back-row unit at level 17) gave Red +33% dummy damage but -0.14 in battles (-0.4 vs Otherworld). Exact zeros in drills (an artifact that never acts) are the reliable drill result; gains under about 20% need battles.
 - Loadouts now in `teams-global/red-poseidon.json`, `dark-global.json`, `ow-global.json` (written out), `experiments/v17/green-global-best.json`, `experiments/v17/blue-v17.json`.
 
+## Overnight plan, first chunk (user's PC, 2026-12-07; TW field `teams/`, live numbers)
+
+- Plan 1, league 30M, 6 seeds (252 battles, complete; `results/plan1-league-30m-cal.jsonl`): Claude's Reflect +0.87 (94% attack / 97% hold), Otherworld (improved) +0.63, Dark Gaia +0.22, Blue Tohka -0.32, Red Poseidon -0.39, Green Kurumi -0.42, Light Zeus -0.59. Same order as the 2-seed run, every team within 0.15 of it.
+- Plan 2, league 55M, 4 seeds (168 battles, complete): Claude's Reflect +0.81, Otherworld +0.70, Dark Gaia +0.21, Green Kurumi -0.28, Red -0.40, Blue Tohka -0.42, Light Zeus -0.62. From 30M to 55M Green gains (+0.14) and Blue loses (-0.10); the rest hold.
+- Plan 3, defensive substats (+6 lines per hero), 287 of 1,008 battles (Blue, Claude's Reflect, Dark Gaia done, Green partly), 11-14 battles per variant (SE about 0.15): HP +6 helped 3 of 4 teams (Blue +0.17, Dark +0.04, Green +0.19, Claude's Reflect +0.01); Crit Resist helped Blue (+0.29); Block hurt or did nothing everywhere; PDef was mixed (Blue +0.21, Dark -0.11, Claude's Reflect -0.31, which is at 100% and can only lose). Not conclusive yet; nothing so far backs the EHP estimate's small PDef lead over HP. The rest resumes when the plan is run again.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
