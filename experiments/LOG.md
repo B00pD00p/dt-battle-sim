@@ -95,10 +95,10 @@ One line per round: why it was run, what happened, what it taught. A round that 
 
 
 
-## 2026-12-06 Round v10: defensive gear substats (30M, field `teams/`)
+## 2026-12-06 Round v11: defensive gear substats (30M, field `teams/`; EHP on the current tier setup, A/B battles on the setup before e4f1d68, mirror left out)
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
-| Per-line EHP from recorded hits (84 battles) | Crit Resist / Block compete with HP and PDef | PDef +3.0% (damage dealers) / +2.8% (capped units) per line, HP +2.3 / +2.2, Crit Resist +1.3 / 0, MDef +1.0 / +1.0, Block +0.15 / 0 | Pool A is at 1,500 on tanks and supports at 30M, so Crit Resist and Block lines do nothing there; Block also needs to exceed the attacker's Break (`analysis/substat_*`, `results/substat-*-30m.json`) |
-| A/B battles, +6 lines on every hero of each of the 7 teams (196 battles per stat, 2 seeds) | The EHP ranking shows up in battles | PDef and HP clearly positive (margin +0.05 / +0.06, deaths -0.26 / -0.19); Crit Resist, MDef ~0; Block small | Battles confirm the top pair but can't separate PDef from HP (`experiments/v10-substats/`, `results/v10-substats-30m.jsonl`) |
-| Bug (again) | Team files with an `"id"` key override variant ids | Fixed in `make_variants.mjs` by setting each variant's `id`; Otherworld rerun | Same bug as round v9; worth fixing in `loadTeams` itself |
+| Per-line EHP from recorded hits (84 battles) | Crit Resist / Block compete with HP and PDef | PDef +3.1% (damage dealers) / +2.9% (capped units) per line, HP +2.2 / +2.1, Crit Resist +1.3 / 0, MDef +1.0 / +1.0, Block +0.14 / 0 | Pool A is at 1,500 on tanks and supports at 30M, so Crit Resist and Block lines do nothing there; Block also needs to exceed the attacker's Break (`analysis/substat_*`, `results/substat-*-30m.json`) |
+| A/B battles, +6 lines on every hero of each of the 7 teams (168 battles per stat without the mirror, 2 seeds) | The EHP ranking shows up in battles | PDef and HP clearly positive (margin +0.05 / +0.06, deaths -0.23 / -0.16); Crit Resist, MDef ~0; Block small | Battles confirm the top pair but can't separate PDef from HP (`experiments/v11-substats/`, `results/v11-substats-30m-premaster.jsonl`) |
+| Bug (again) | Team files with an `"id"` key override variant ids | Fixed in `make_variants.mjs` by setting each variant's `id`; Otherworld rerun | `compare` now stops on duplicate ids (bug-check commit), so this can't recur silently |

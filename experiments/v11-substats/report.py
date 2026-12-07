@@ -1,9 +1,12 @@
-"""Round v10 report: each team's +N substat variants vs its base, same opponents and seeds (paired).
-Usage (repo root): python3 experiments/v10-substats/report.py [results/v10-substats-30m.jsonl]
+"""Round v11 report: each team's +N substat variants vs its base, same opponents and seeds (paired).
+Usage (repo root): python3 experiments/v11-substats/report.py [results/v11-substats-30m.jsonl]
 Own margin = own HP left minus enemy HP left (attack and defense averaged). Own deaths = own heroes dead at the end.
-Alive-seconds = sum over own heroes of the time each stayed alive (fight length if it survived), per battle."""
+Alive-seconds = sum over own heroes of the time each stayed alive (fight length if it survived), per battle.
+The mirror (a variant playing its own original team) is left out, as in `league.mjs compare` (add --mirror to keep it)."""
 import json, sys, collections, math
-rows = [r for r in (json.loads(l) for l in open(sys.argv[1] if len(sys.argv) > 1 else 'results/v10-substats-30m.jsonl')) if '.' in r['meta'].get('team', '')]
+mirror = '--mirror' in sys.argv
+sys.argv = [a for a in sys.argv if a != '--mirror']
+rows = [r for r in (json.loads(l) for l in open(sys.argv[1] if len(sys.argv) > 1 else 'results/v11-substats-30m.jsonl')) if '.' in r['meta'].get('team', '') and (mirror or r['meta']['opp'] != r['meta']['team'].split('.')[0])]
 def own(r):
     side = 'left' if r['meta']['sign'] == 1 else 'right'
     hs = [p for p in r['pu'] if p[0] == side and p[1] < 8000]  # 8xxx = wyrm

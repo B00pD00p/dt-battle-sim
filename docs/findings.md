@@ -259,27 +259,27 @@ Prediction before testing: Greathammer best (about 20+ enemy Overdrives per figh
 - Tohka: Bonus/Physical Damage > Defense Ignore > Overdrive Damage > ATK; Crit and Accuracy early, Haste and Crit Damage late. Attack Speed and Break do nothing.
 - Crit Damage gear for Tohka only pays off past about 50 s, and only as a 2 Haste + 2 Crit Damage split.
 
-## Defensive gear substats (round v10, 2026-12-06, 30M, real engine)
+## Defensive gear substats (round v11, 2026-12-06, 30M, real engine)
 
-Question: which max-roll gear line adds the most survivability: HP% +6, PDef% +9, MDef% +9, Crit Resist +60 or Block +60? Two methods: (1) every enemy hit in the 30M league (7 teams, both directions, 2 seeds, 84 battles) recomputed with one extra line on the target, using the attacker's and target's start-of-battle stats (`analysis/substat_factors.mjs`, `substat_ehp.mjs`, `substat_report.py`); (2) A/B battles, every hero of a team given +6 lines of one stat (one per gear piece), paired against the base on the same opponents and seeds (`experiments/v10-substats/`, 196 battles per stat).
+Question: which max-roll gear line adds the most survivability: HP% +6, PDef% +9, MDef% +9, Crit Resist +60 or Block +60? Two methods: (1) every enemy hit in the 30M league (7 teams, both directions, 2 seeds, 84 battles) recomputed with one extra line on the target, using the attacker's and target's start-of-battle stats (`analysis/substat_factors.mjs`, `substat_ehp.mjs`, `substat_report.py`; current tier setup with the Master auras); (2) A/B battles, every hero of a team given +6 lines of one stat (one per gear piece), paired against the base on the same opponents and seeds (`experiments/v11-substats/`, 168 battles per stat without the mirror; ran on the tier setup before e4f1d68, i.e. without the Master auras).
 
 What one line does to the unit (engine, all 42 units):
-- HP% +6 lands in pool 302 next to gear sets, gems, talents and Sisyphus Monolith (units already have +30% to +120% there), and other HP layers sit on top: **+1.9% to +2.75% Max HP** (tanks least).
+- HP% +6 lands in pool 302 next to gear sets, gems, talents and Sisyphus Monolith (units already have +30% to +120% there), and other HP layers sit on top: **+1.8% to +2.65% Max HP** (tanks least).
 - PDef% / MDef% +9 land in pools 402 / 502, where units have only +10% (Urd 32.5%): **+4.0% to +5.6% Armor or Magic Resist**. Armor is far above the defense floor (K about 16k vs 0.5-1.9M), so damage falls almost in proportion, a bit more because the flat 113k Penetration comes off after the ignore step: about -5% of the physical (or magic) damage the unit takes.
 - Crit Resist +60 is pool A, capped at 1,500. Tanks, healers and supports are already at 1,500 at 30M: **zero**. Damage dealers sit at 690-720 against attackers at the 1,500 Crit cap: -4 points of crit chance per line (54% -> 50%).
 - Block +60 is pool A too. Units at 1,500 get nothing; damage dealers have 30 Block, and Block only works above the attacker's Break (894 or 1,500 on most damage dealers, 30 on tanks/supports), so a line only blocks hits from tanks and supports.
 
-Incoming damage at 30M: about 55% physical (incl. physical Overdrive), 17% magic, 28% true (true ignores Armor, Crit Resist and Block; only HP helps). 40-80% of a damage dealer's damage taken comes from crits.
+Incoming damage at 30M: about 57% physical (incl. physical Overdrive), 19% magic, 24% true (true ignores Armor, Crit Resist and Block; only HP helps). 40-80% of a damage dealer's damage taken comes from crits.
 
 Effective HP per max line (method 1, averaged weighted by damage taken / HP):
 
 | Unit group | HP% | PDef% | MDef% | Crit Resist | Block |
 |---|---|---|---|---|---|
-| Damage dealers (Crit Resist 690-990, 23 units) | +2.3% | **+3.0%** | +1.0% | +1.3% | +0.15% |
-| Tanks / healers / supports (Crit Resist and Block at 1,500, 19 units) | +2.2% | **+2.8%** | +1.0% | 0 | 0 |
+| Damage dealers (Crit Resist 690-990, 23 units) | +2.2% | **+3.1%** | +1.0% | +1.3% | +0.14% |
+| Tanks / healers / supports (Crit Resist and Block at 1,500, 19 units) | +2.1% | **+2.9%** | +1.0% | 0 | 0 |
 
-- PDef is first for 35 of the 42 units (up to +4.0% on Artemis in Claude's Reflect, +3.7% Poseidon / Saad / Galahad). HP is first where most incoming damage is true damage: Gaia in Otherworld and Claude's Reflect (55-59% true), Xuan Wu and Scheherazade in Blue Tohka, Spimo in Otherworld, Kurumi, Urd in Otherworld. MDef is never first (best: Artemis in Blue Tohka +2.0%, Chiron / Prometheus +1.6%). Crit Resist beats MDef for most damage dealers but never PDef or HP.
-- A/B battles (+6 lines on all six heroes, own margin / own deaths per battle vs base, ± standard error): PDef +0.047 ± 0.030 / -0.26 ± 0.10; HP +0.060 ± 0.029 / -0.19 ± 0.11; Block +0.021 ± 0.015 / -0.11 ± 0.05; Crit Resist +0.001 ± 0.039 / -0.06 ± 0.13; MDef -0.011 ± 0.026 / -0.01 ± 0.09. PDef and HP clearly help and can't be told apart by battles at this sample size; the others are within noise of zero. On teams whose units are all capped (Blue Tohka, Light Zeus), +6 Block left the battles unchanged, as the mechanics say.
+- PDef is first for 35 of the 42 units (up to +3.9% on Artemis in Claude's Reflect, Hitomi +3.9%, Prometheus +3.7%). HP is first where a large share of incoming damage is true damage: Gaia and Spimo in Claude's Reflect, Xuan Wu and Scheherazade in Blue Tohka, Urd in Claude's Reflect and Otherworld, Asmodeus (HP and PDef within 0.1 for the last three). MDef is never first (best: the Red team, +1.6 to +1.8%). Crit Resist beats MDef for most damage dealers (best: Artemis in Dark Gaia +2.1%) but never PDef or HP.
+- A/B battles (+6 lines on all six heroes, own margin / own deaths per battle vs base, ± standard error): PDef +0.049 ± 0.023 / -0.23 ± 0.08; HP +0.058 ± 0.027 / -0.16 ± 0.10; Block +0.013 ± 0.014 / -0.10 ± 0.05; Crit Resist +0.006 ± 0.037 / -0.04 ± 0.12; MDef -0.031 ± 0.023 / +0.08 ± 0.07. PDef and HP clearly help and can't be told apart by battles at this sample size; the others are within noise of zero. On teams whose units are all capped (Blue Tohka, Light Zeus), +6 Block left the battles unchanged, as the mechanics say. The pre-Master-aura setup run (`results/v11-substats-30m-premaster.jsonl`, not in git) had the same per-line EHP ranking (PDef +3.0 / +2.8, HP +2.3 / +2.2), so the battle result should carry over.
 - Not counted: HP also scales heals and shields that are a % of Max HP, and loses value against %-of-current-HP damage (capped by ATK). In-battle Crit B buffs and Crit Resist B debuffs move crit chances but not the per-line step. Results at other tiers will shift with how close units sit to the 1,500 caps.
 
 ## Open questions to test in game
