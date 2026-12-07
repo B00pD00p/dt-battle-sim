@@ -2,25 +2,18 @@
 # Every command resumes from its results file, so a stopped run picks up where it left off; finished commands
 # cost nothing when run again. Replace this plan after reading the results; each block says what it should teach.
 #
-# 1. Ranking with tighter numbers. 7 current teams (teams\), 30M, 6 battles per attacker/defender pair.
-#    Learn: the real pecking order and matchup matrix, and whether Claude's team is top or a lucky sample.
-node sim\league.mjs league teams --tier 30m --seeds 6 --out results\plan1-league-30m.jsonl > results\plan1-league-30m.txt
+# 2026-12-06 howlkin fix (commit 550ad05): the 30m / 55m tiers used to multiply every howlkin effect 6-11x. All
+# results files below have new names ("-hk"), so nothing resumes from the old, inflated runs.
 #
-# 2. Does the order hold at higher power? Same teams at 55M, 4 battles per pair.
-#    Learn: which teams scale; if the order matches 30M, 55M can be checked less often.
-node sim\league.mjs league teams --tier 55m --seeds 4 --out results\plan2-league-55m.jsonl > results\plan2-league-55m.txt
+# 1. Ranking with the corrected tier. 7 current teams (teams\), 30M, 6 battles per attacker/defender pair.
+#    Learn: the real pecking order and matchup matrix now that units aren't sitting at the 1,500 caps.
+node sim\league.mjs league teams --tier 30m --seeds 6 --out results\plan1-league-30m-hk.jsonl > results\plan1-league-30m-hk.txt
 #
-# 3. Equal effort for every team: the same standard screen (unit swaps from each team's pool, Overdrive off / first,
-#    subclasses, wyrmspells), raced at 30M against the current field. Teams that were never tuned (Dark, Green,
-#    Blue Tohka, Claude's) get the same treatment Otherworld and Red already had, which removes the "most-tested team
-#    looks best" bias. Learn: each team's best single change and how much headroom it had.
-node sim\league.mjs variants teams\dark-gaia.json --tier 30m --only pool,od,subclass,spell --dir experiments\plan3\dark-gaia
-node sim\league.mjs compare experiments\plan3\dark-gaia --field teams --tier 30m --seeds 3 --race --out results\plan3-dark-30m.jsonl > results\plan3-dark-30m.txt
-node sim\league.mjs variants teams\green-kurumi.json --tier 30m --only pool,od,subclass,spell --dir experiments\plan3\green-kurumi
-node sim\league.mjs compare experiments\plan3\green-kurumi --field teams --tier 30m --seeds 3 --race --out results\plan3-green-30m.jsonl > results\plan3-green-30m.txt
-node sim\league.mjs variants teams\blue-tohka.json --tier 30m --only pool,od,subclass,spell --dir experiments\plan3\blue-tohka
-node sim\league.mjs compare experiments\plan3\blue-tohka --field teams --tier 30m --seeds 3 --race --out results\plan3-tohka-30m.jsonl > results\plan3-tohka-30m.txt
-node sim\league.mjs variants teams\claude-dark-reflect.json --tier 30m --only pool,od,subclass,spell --dir experiments\plan3\claude
-node sim\league.mjs compare experiments\plan3\claude --field teams --tier 30m --seeds 3 --race --out results\plan3-claude-30m.jsonl > results\plan3-claude-30m.txt
-node sim\league.mjs variants teams\light-zeus.json --tier 30m --only pool,od,subclass,spell --dir experiments\plan3\light-zeus
-node sim\league.mjs compare experiments\plan3\light-zeus --field teams --tier 30m --seeds 3 --race --out results\plan3-light-30m.jsonl > results\plan3-light-30m.txt
+# 2. Same at 55M, 4 battles per pair. Learn: which teams scale with corrected howlkins.
+node sim\league.mjs league teams --tier 55m --seeds 4 --out results\plan2-league-55m-hk.jsonl > results\plan2-league-55m-hk.txt
+#
+# 3. Defensive gear substats in battle: +6 lines of HP / PDef / MDef / Crit Resist / Block on every hero of each team,
+#    2 seeds against the field. Learn: whether PDef vs HP vs Crit Resist separate in actual fights (EHP estimate:
+#    PDef 2.2, HP 1.9, Crit Resist 1.3-1.5, MDef 1.1, Block 0.5-0.9 % per line).
+node experiments\v11-substats\make_variants.mjs 6
+node sim\league.mjs compare experiments\v11-substats\teams --field teams --tier 30m --seeds 2 --out results\v11-substats-30m-hk.jsonl > results\v11-substats-30m-hk.txt
