@@ -325,6 +325,7 @@ Each healer in Venus's slot of improved Otherworld and Hypnos's slot of Dark Gai
 
 - Honoka heals the most in both teams; Venus and Quetzal are close behind in Otherworld. Hypnos and Erato heal little directly (their value is shields, stat sharing and Hypnos's faction effects).
 - Raw healing doesn't decide the fight: each team does best with its own healer (Venus in Otherworld, Hypnos in Dark Gaia), and every swap is worse (-0.17 to -0.42). Venus's team heals more in total (430M) than Honoka's (384M) although Honoka herself heals more, so Venus also raises the others' healing or keeps them alive longer.
+- Third host, Red (elemental, Morgana's slot; base -0.48), 24 battles each: Venus 102M healing / fight, team +0.31 (dies at about 30 s, the longest); Hypnos 59M, +0.22; Quetzal 51M, -0.02; Honoka 47M, -0.03 (dead at about 16 s in every battle, so her bigger kit never pays out); Morgana 36M; Erato 23M, +0.03. Here Venus both heals the most and gives the best result (about 2 standard errors), and Hypnos is second. Red's front doesn't protect the back row, so survival decides healing: Morgana was load-bearing in the v7 screen (old tier), so the corrected tier and Master auras may have changed that.
 - Files: `experiments/v17-healers/`, `results/v17-healers-*-30m.jsonl`.
 
 ## Stat priorities (per gear substat line)
