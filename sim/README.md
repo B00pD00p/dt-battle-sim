@@ -63,7 +63,7 @@ Speed: about 6-7 s of CPU per 120 s battle after the engine patches in `engine_h
 ## Notes
 
 - The engine is the website's own code, so results match the website for the same inputs. `sim/engine_host.mjs` patches one line to let `account` settings edit each side's account data before the battle is built.
-- About 8 s of CPU per 120 s battle; battles run in parallel across cores.
+- About 8 s of CPU per 120 s battle; battles run in parallel across cores. Cost scales with the simulated time, and most fights end well before 120 s (30M: about 30 s), so plan on 2-3 s of CPU per battle; the user's PC ran 2,340 battles (round v18, background mode) in about 15 minutes.
 - Max vs max teams often end at time-up with few deaths, so single seeds are noisy: use 8+ seeds and read the margin together with the damage ratio.
 
 ## Drills (`sim/drill.mjs`): small changes without full battles
