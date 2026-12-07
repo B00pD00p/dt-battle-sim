@@ -152,3 +152,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Arachne for Hitomi / Chiron, with Athena (NP and not) and Caesar | Hitomi adds little | For Hitomi: +0.19 / +0.04 / +0.25 over base; for Chiron worse each time | Hitomi deals nothing in drills; Green global best +0.28 with Caesar |
 | Artifact drills, Green and Blue | Loadouts were never tuned | Sage's Stone, Elysian Cup, Cupid's Arrow carry; several SSR+ / SSR artifacts inert at 30M levels | Drills rank artifacts cheaply; battle check within noise |
 
+
+## 2026-12-07 Healer comparison
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Venus / Hypnos / Erato / Honoka / Quetzal in Venus's slot (Otherworld) and Hypnos's slot (Dark Gaia), 24 battles each | A bigger healer is a better pick | Honoka heals most (196M / 106M per fight), Venus and Quetzal next in Otherworld, Hypnos and Erato little (shield kits); but each host is best with its own healer and every swap loses 0.17-0.42 | Raw healing is a poor proxy for a healer's value (`results/v17-healers-*-30m.jsonl`) |

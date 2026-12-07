@@ -311,6 +311,22 @@ Rules from the user this round: no common (quality 2) artifacts; Sea God's Tride
 - Blue artifacts (Wings and Trident out; drills 16 seeds offense / 10 defense vs Red): Sage's Stone is load-bearing (dropping it: -28% damage, -5 s survival), Elysian Cup (dropping it: -12 s survival); no addition clearly helps (offense noise ±13% from Tohka). Kept: Heimdall's Horn, Sage's Stone, Sword of Damocles, Holy Grail (Scheherazade's cost-6 Overdrive), Elysian Cup, Flame of Olympus, Vajra, Eye of Horus.
 - Artifact affinities (dtwiki): Sea God's Trident: debuff stacking (red elemental teams); Sun God's Cloak: Scorching Sun (Vermilion Bird); Holy Grail: back-row Overdrive cost 4+; Flame of Olympus, Spear of Longinus, Golden Apple, Eye of Horus (base Crit), Trader's Scepter: middle row; Golden Fleece, Heimdall's Horn: front row / shields; Vajra, Aladdin's Lamp, Cupid's Arrow: back row; Dreamcatcher: Wild / wyrm; Elysian Cup, Orpheus Lyre: lowest-HP allies; Sage's Stone: team Overdrive energy. They can still be used out of faction.
 
+## Healers: Venus vs Hypnos, Erato, Honoka, Quetzal (2026-12-07, 30M, real engine)
+
+Each healer in Venus's slot of improved Otherworld and Hypnos's slot of Dark Gaia (same position and Overdrive order, own NP by default), 24 battles each vs the `teams/` field (mirror left out). "Heal" = the battle meter's healing by that unit (shields don't appear to count: Hypnos and Erato are mostly shield kits). Margin noise about ±0.15.
+
+| Unit | Otherworld: heal / fight, per s alive, team heal, Δ margin | Dark Gaia: same |
+|---|---|---|
+| Venus (global) | 142M, 4.3M/s, 430M, base (+0.59) | 57M, 2.6M/s, 76M, -0.35 |
+| Honoka | 196M, 5.7M/s, 384M, -0.29 | 106M, 2.8M/s, 124M, -0.21 |
+| Quetzal (global 2027-02-25) | 154M, 4.4M/s, 387M, -0.17 | 52M, 2.2M/s, 68M, -0.42 |
+| Hypnos | 37M, 1.0M/s, 269M, -0.26 | 83M, 2.7M/s, 100M, base (+0.25) |
+| Erato | 35M, 1.0M/s, 263M, -0.23 | 26M, 0.8M/s, 43M, -0.38 |
+
+- Honoka heals the most in both teams; Venus and Quetzal are close behind in Otherworld. Hypnos and Erato heal little directly (their value is shields, stat sharing and Hypnos's faction effects).
+- Raw healing doesn't decide the fight: each team does best with its own healer (Venus in Otherworld, Hypnos in Dark Gaia), and every swap is worse (-0.17 to -0.42). Venus's team heals more in total (430M) than Honoka's (384M) although Honoka herself heals more, so Venus also raises the others' healing or keeps them alive longer.
+- Files: `experiments/v17-healers/`, `results/v17-healers-*-30m.jsonl`.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
