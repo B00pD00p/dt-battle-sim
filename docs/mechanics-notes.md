@@ -94,8 +94,9 @@ Four groups: battle-start passives at 0 ms; site-entry passives at 40 ms; fixed-
 
 **Kurumi** (hero 5611)
 - Basic attacks 66.7% / 75% (1,333 / 1,500 ms). Zafkiel's Bullets cost 30% current HP each: Zayin (skill_type 1, counts as a basic attack, pierces, cd 4 s), Aleph (+ATK, +AS, stacks 3, 6 s, cd 9 s), Dalet (heal 30%, +300 Rage, cd 12 s).
-- Time-Eating Castle: 10 s; basic attacks become Zayins (1,333 ms base cast, AS-scaled), 100% damage reduction, no bullets; triggers Aleph and Dalet after 4 s (and immediately if in Wild).
-- Talent: Bonus Damage += 0.5 x raw prop 151 (`BuffTrigger 561113401`). Wild: +27.2% defense ignore.
+- Time-Eating Castle: 10 s; basic attacks become Zayins (1,333 ms base cast, AS-scaled), "100% damage reduction", no bullets; triggers Aleph and Dalet after 4 s (and immediately if in Wild). The reduction is BuffFactor `56112401` = prop 901 +100 points (checked 2026-12-07), so it enters the bonus factor like any Damage Reduction: against an attacker at x = +46 it cuts physical / magic hits by about 56%, not 100%, and true damage ignores it. Her talent buffs `561112301` / `561112302` add 901 +20 / +10.
+- Wild (BuffTrigger `56111401` / `56111402`, tag 103): +17-27.2% defense ignore (430) and Leech 713 +10-19%. Leech nets against the target's Reflect (22% from a main-slot Reflect Aura), so against a Reflect team she gains no lifesteal and is reflected instead.
+- Talent: Bonus Damage += 0.5 x raw prop 151 (`BuffTrigger 561113401`).
 - Clones: one per basic-attack-type hit per enemy hit while in Wild (pskill 56114001 on Attack_After); a random one of 16 short buffs fires one interceptable bullet 0.5 s later: true damage 5% target Max HP, capped at 75% ATK (live values). Clones don't spawn clones.
 - D6 Eclipse Shadow Clones (BattleSkill 95611, PSkill 95611001 on CreateRole, her only D6 effect): x1.3 clone damage and cap via marker buff 95611201, which only lasts 4 s in the data (suspected bug). Drill (2026-12-07): as in the data D6 changes nothing (no clone spawns in the first 4 s); with the marker permanent, +8.7% Kurumi damage over 60 s (findings, "Kurumi Divinity 6").
 
