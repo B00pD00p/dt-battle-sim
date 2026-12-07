@@ -1,0 +1,12 @@
+{
+  "_about": "Unconfirmed fixes: places where the live game's text (dtwiki) says more than the site's data does, but nobody has checked in game yet. Opt in with DT_OVERRIDES=overrides/live-overrides.json,overrides/candidate-overrides.json. Same format as live-overrides.json.",
+  "overrides": [
+    {
+      "what": "Ophelia's Sanctuary also blocks Healing Down (-50%, buff 226) and Heal Block (-100%, buff 230)",
+      "table": "BuffFactor", "id": 26032401, "field": "factor_param",
+      "old": "202,206,208,210,212,214,216,218,4,25,8,29,30,15",
+      "new": "202,206,208,210,212,214,216,218,4,25,8,29,30,15,226,230",
+      "source": "dtwiki status Sanctuary: cannot be inflicted with Stat Debuffs or Elemental Debuffs; dtwiki types Healing Down and Heal Block as Stat Debuffs. The data's list covers the generic stat debuffs 202-218 and the elemental debuffs (Ignite 4, Chill 25, Shock 8) and reactions (29, 30), not 226 / 230 (data category 3, not 6)."
+    }
+  ]
+}

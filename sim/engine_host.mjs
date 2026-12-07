@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import vm from 'node:vm';
+import zlib from 'node:zlib';
 
 const LOCAL = process.env.DT_LOCAL || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'local');
 
@@ -38,6 +39,49 @@ function applySpeedups(src) {
   return src;
 }
 
+// Game-data overrides applied to core.json before the engine loads it. Default: overrides/live-overrides.json
+// (live-game values from dtwiki that differ from the site's data). DT_OVERRIDES = comma-separated override files
+// (paths relative to the repo, '' for none) replaces the default list; e.g. add overrides/candidate-overrides.json
+// for unconfirmed fixes. Each override: { table, id, field, old, new }; `old` must match (else the data changed and
+// the override is refused); a list value is written to the field's __BIN__ int-list form.
+const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+export function overrideFiles() {
+  const env = process.env.DT_OVERRIDES;
+  return (env === undefined ? 'overrides/live-overrides.json' : env).split(',').map(s => s.trim()).filter(Boolean).map(f => path.resolve(REPO, f));
+}
+function encodeInts(list) {
+  const b = Buffer.alloc(4 + 4 * list.length);
+  b.writeInt32LE(list.length, 0);
+  list.forEach((v, i) => b.writeInt32LE(v, 4 + 4 * i));
+  return b.toString('base64');
+}
+function decodeInts(s) {
+  const b = Buffer.from(s || '', 'base64');
+  if (b.length < 4) return [];
+  return Array.from({ length: b.readInt32LE(0) }, (_, i) => b.readInt32LE(4 + 4 * i));
+}
+let _core;
+function patchedCore(file) {
+  if (_core) return _core;
+  const files = overrideFiles();
+  if (!files.length) return (_core = fs.readFileSync(file));
+  const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString('utf8'));
+  for (const f of files) for (const o of JSON.parse(fs.readFileSync(f, 'utf8')).overrides) {
+    const t = data.tables[o.table];
+    if (!t) throw new Error(`override ${o.what}: no table ${o.table} (it may be sharded; not supported)`);
+    const idc = t.cols.indexOf('id');
+    const row = t.rows.find(r => Number(r[idc]) === o.id);
+    if (!row) throw new Error(`override ${o.what}: no ${o.table} row ${o.id}`);
+    const bin = !t.cols.includes(o.field) && t.cols.includes('__BIN__' + o.field);
+    const c = t.cols.indexOf(bin ? '__BIN__' + o.field : o.field);
+    if (c < 0) throw new Error(`override ${o.what}: no field ${o.field} in ${o.table}`);
+    const cur = bin ? decodeInts(row[c]) : row[c];
+    if (JSON.stringify(cur) !== JSON.stringify(o.old)) throw new Error(`override ${o.what}: ${o.table} ${o.id} ${o.field} is ${JSON.stringify(cur)}, expected ${JSON.stringify(o.old)}`);
+    row[c] = bin ? encodeInts(o.new) : o.new;
+  }
+  return (_core = zlib.gzipSync(Buffer.from(JSON.stringify(data))));
+}
+
 export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'site'), log = false } = {}) {
   const listeners = [];
   const self = globalThis.self = globalThis;
@@ -55,6 +99,7 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
     if (!m) return realFetch(url, ...rest);
     const file = path.join(siteDir, m[1]);
     if (!fs.existsSync(file)) return new Response(null, { status: 404 });
+    if (m[1] === 'core.json.gz') return new Response(patchedCore(file));
     return new Response(fs.readFileSync(file));
   };
   let src = fs.readFileSync(findFile(siteDir, /^97801\..*\.js$/), 'utf8');

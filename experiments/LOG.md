@@ -132,3 +132,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | 8 versions x 48 battles; drill on 4 of them | Earlier small leads (Champion, Ranger, Scheherazade first) hold on the fixed setup | All within ±0.13 of base (+0.04); Otherworld wins 12/12 vs every version. Drill: Sharpshooter -10% damage, Scheherazade first -16% damage / +154M healing, Arcane Frenzy 0%, Champion +1% | Battles can't separate these; drills show what each trades. Tohka's first-Overdrive step is energy-gated (Sage's Stone) (`experiments/v13/report.txt`) |
 
+## 2026-12-06 Round v14: Sanctuary fix, Red rematch (30M; live overrides on by default from here)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Blue v2 base / Artemis first vs Red, data vs candidate Sanctuary (24 battles each) | Letting Sanctuary block Healing Down / Heal Block turns the matchup | +0.18 -> +0.22 (base), +0.14 -> +0.18 (Artemis first) | Worth about +0.04; Blue now beats Red about 2 in 3 with Tohka's live numbers. The sim had never applied live-overrides.json before |
+

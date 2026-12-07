@@ -280,6 +280,11 @@ Blue v2 = Flamelord's Sword on Xuan Wu, Artemis on Ranger. 48 battles per versio
 - Drill (practice dummy, 40 seeds, 30 s) on the same changes: Artemis Sharpshooter -10.1% team damage ±6.5 (Tohka's first Overdrive 1 s later, Tohka -113M, Artemis +21M); Scheherazade Overdrive first -16.4% damage ±6.3 (she casts 3 Overdrives and heals +154M, but Tohka's first Overdrive moves from 2.8 s to 8.5 s and she loses one); Arcane Frenzy 0.0% (damage moves from Tohka to Artemis, -34M / +34M); Azure Champion +1.3% ±7.8 (Azure +3M). So Scheherazade first trades damage for healing, which helped in battles; Ranger stays (damage), and Champion is noise in both tests.
 - Tohka's first-Overdrive steps (2.84 / 3.84 / 4.84 s) are energy-gated: without Sage's Stone (team Overdrive Point recovery +10% at level 17, initial +0.5) her first Overdrive moves past 4.8 s; removing any other artifact, or Xuan Wu, changes nothing. Changes that move it by a whole second (Tohka's relic, Artemis's subclass, a Greatsword on Azure) probably change which unit the enemy's Overdrive-cost-up layers land on (picked by stats), shifting the energy Tohka needs. Not yet confirmed.
 
+## Sanctuary fix and Red rematch (2026-12-06, 30M, live overrides now applied by default)
+
+- The elemental debuffs are the generic 10 s buffs 4 / 5 / 6 (Ignite / Chill / Shock), not Poseidon-only effects as written above in round v12's notes: Sanctuary blocks them in the data, matching the user's in-game observation. The gap is Healing Down / Heal Block (see mechanics notes); `overrides/candidate-overrides.json` adds them to Sanctuary (dtwiki: Sanctuary blocks all Stat Debuffs).
+- Blue v2 vs Red only, 24 battles each: data Sanctuary base +0.18 (18/24), Artemis Overdrive first +0.14; with the candidate fix base +0.22 (16/24), Artemis first +0.18. The fix is worth about +0.04 here (within noise): Red's healing cuts were a small part of the matchup. Fights now last about 30 s (Tohka's live Spiritual Power numbers apply from this run on).
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
