@@ -85,3 +85,11 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | Master Damage Boost / Reduction Aura as standing assumption (user) | They're quality 9 and inlay-only | The tiers' quality 8 gave them no skill (bug, fixed); in battle an inlaid Master aura gives +32.5 at star chart step 1 (incl. +0.2 inlay bonus from howlkin 819010), +77.5 at step 37; the star chart tracks also give about +13-15% HP / ATK from step 1 to 37 | Tiers now inlay both, star chart step 1 at 30M / 55M; read unit stats directly (a 30 s mirror was too noisy to show it) |
+
+## 2026-12-06 Round v10: generic relics (30M, field `teams/`)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Every non-NP unit on one relic, 12 relics x 7 teams, 1 seed | Greathammer best (heal 11% of bearer HP per enemy Overdrive), stat +400 relics worst | All within 0.12 of the site defaults (±0.07); Greathammer +0.00 top, Quiver -0.12 bottom | A single relic never beats the site's role-matched mix (`experiments/v10/relics-report.txt`) |
+| Tank only / damage dealer only, 5 relics each | Greathammer or Greatshield on tanks, Bow on carries | All within -0.06 to +0.03 | Rank-1 generic relics are a minor lever (<0.05); Greathammer helps Light and hurts Red in every test (`experiments/v10/roles-report.txt`) |
+

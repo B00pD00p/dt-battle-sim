@@ -1,0 +1,15 @@
+team defaults: blue-tohka -0.17 claude-dar +0.80 dark-gaia +0.27 green-kuru -0.64 light-zeus -0.76 otherworld +0.48 red-poseid +0.01
+== tank relic only (default: tanks Elven Greatshield except Xuan Wu Dwarven Codex; carries see file)
+relic                        n  meanΔ   ±se  blue-toh claude-d dark-gai green-ku light-ze otherwor red-pose
+star_crystal_greathammer    84  +0.02  0.09     -0.16    +0.07    -0.16    +0.26    +0.44    +0.04    -0.32
+dwarven_warhammer           84  +0.02  0.07     +0.01    +0.04    +0.12    +0.06    -0.07    -0.12    +0.08
+star_crystal_greatsword     84  +0.02  0.07     +0.01    +0.06    +0.02    +0.04    -0.02    -0.05    +0.05
+dwarven_axe                 84  +0.01  0.07     -0.15    +0.08    +0.07    +0.02    +0.05    -0.07    +0.08
+elven_greatshield           84  -0.01  0.07     +0.01    +0.00    +0.00    +0.00    -0.04    +0.00    +0.00
+== carry relic only (default: tanks Elven Greatshield except Xuan Wu Dwarven Codex; carries see file)
+relic                        n  meanΔ   ±se  blue-toh claude-d dark-gai green-ku light-ze otherwor red-pose
+star_crystal_bow            84  +0.03  0.07     +0.08    +0.07    +0.10    +0.01    +0.23    -0.03    -0.24
+star_crystal_greatsword     84  +0.03  0.07     +0.00    +0.06    +0.00    +0.00    +0.00    +0.12    +0.00
+star_crystal_greathammer    84  -0.01  0.08     +0.04    -0.02    -0.19    +0.06    +0.19    +0.11    -0.25
+dwarven_musket              84  -0.02  0.07     -0.13    +0.00    +0.16    -0.06    +0.11    +0.00    -0.20
+dwarven_codex               84  -0.06  0.07     +0.05    +0.04    -0.05    +0.01    -0.12    +0.03    -0.35

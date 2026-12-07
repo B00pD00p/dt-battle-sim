@@ -239,6 +239,17 @@ D'Artagnan (default hideoutgacha build, Divinity 1, no own NP) replaced each mid
 - Server: dtwiki marks her not global with no release date, and no global date was found. Claude's Reflect is a TW-level team anyway (Gaia, Hypnos). A dedicated D'Artagnan team (the TW meta team) hasn't been built: needs its composition from the user.
 - Files: `experiments/v9/` (variant generator, run scripts), results `results/v9-dart-*-30m.jsonl`, `results/v9-confirm-claude-30m.jsonl` (not in git; copy on the PC). `python3 -I analysis/screen_report.py <file>` reproduces the table (it leaves the mirror out).
 
+## Generic relics (2026-12-06, 30M, rank 1 / 4 stars, field `teams/`)
+
+Rank 1 texts (dtwiki): Greatsword +8.8% ATK / PDef / MDef; Spear 65% chance per cast to dispel a debuff from self; Bow +400 Crit (pool B, past the 1,500 cap); Greathammer heals the lowest-HP ally or wyrm for 11% of the bearer's Max HP each time an enemy Overdrives; Musket +20% Crit Damage plus a stat-debuff proc; Codex +28 Bonus Damage on own area skills; Greatshield +40% Damage Reduction at battle start, decaying as the bearer's active skills deal damage; Warhammer / Axe / Quiver / Shortsword / Elf King +400 Block / Crit Resist / Dodge / Accuracy / Break.
+
+Prediction before testing: Greathammer best (about 20+ enemy Overdrives per fight, each healing 11% of the bearer's HP; best on high-HP bearers), Greatshield next for tanks, Bow for crit carries, the +400 defensive stats weakest.
+
+- Blanket test (every non-NP unit in a team on one relic, 7 teams, 84 battles per relic): every relic within 0.12 of the site's mixed defaults, ±0.07. Order: Greathammer +0.00, Shortsword -0.03, Spear -0.04, ... Quiver -0.12. No single relic beats the site's role-matched mix (Greatshield on tanks, Greathammer on priests, Greatsword / Musket on damage dealers); with the defaults the team dealt the most damage and fights lasted longest.
+- Tank only (Greatshield replaced, 84 battles each): Greathammer, Warhammer, Greatsword +0.02, Axe +0.01 (±0.07-0.09). Damage dealer only: Bow +0.03, Greatsword +0.03, Greathammer -0.01, Musket -0.02, Codex -0.06.
+- Conclusion: at rank 1 a generic relic moves a team's result by less than about 0.05 on average, below what 84 battles can separate. The order matches the prediction loosely (Greathammer top, Quiver bottom). Greathammer is the most team-dependent: Light Zeus gained in all three tests (+0.18 / +0.19 / +0.44), Red lost in all three (-0.18 / -0.25 / -0.32); not explained. Same seed + same setup reproduces a battle exactly, so cells where nothing changed show +0.00.
+- Reports: `experiments/v10/relics-report.txt`, `experiments/v10/roles-report.txt`.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

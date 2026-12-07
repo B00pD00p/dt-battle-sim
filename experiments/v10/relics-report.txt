@@ -1,0 +1,15 @@
+team defaults: blue-tohka -0.17 claude-dar +0.80 dark-gaia +0.27 green-kuru -0.64 light-zeus -0.76 otherworld +0.48 red-poseid +0.01
+relic                        n  meanΔ   ±se  blue-toh claude-d dark-gai green-ku light-ze otherwor red-pose
+star_crystal_greathammer    84  +0.00  0.08     -0.20    -0.02    -0.04    +0.10    +0.18    +0.18    -0.18
+default                     84  -0.00  0.07     +0.00    +0.00    +0.00    +0.00    +0.00    +0.00    +0.00
+elven_shortsword            84  -0.03  0.07     +0.06    +0.07    -0.12    -0.04    -0.02    +0.09    -0.26
+star_crystal_spear          84  -0.04  0.07     -0.07    +0.06    -0.06    -0.12    -0.03    +0.29    -0.38
+dwarven_warhammer           84  -0.05  0.07     -0.21    +0.05    +0.09    +0.16    -0.11    +0.04    -0.35
+star_crystal_greatsword     84  -0.05  0.07     -0.14    +0.13    -0.10    +0.19    -0.02    -0.02    -0.38
+sword_of_the_elf_king       84  -0.05  0.07     -0.10    +0.08    -0.02    +0.07    -0.05    +0.14    -0.47
+elven_greatshield           84  -0.05  0.07     -0.13    +0.04    -0.06    -0.07    -0.00    +0.13    -0.27
+star_crystal_bow            84  -0.06  0.07     -0.45    +0.11    -0.17    +0.10    +0.03    +0.29    -0.35
+dwarven_axe                 84  -0.06  0.07     -0.07    -0.01    +0.06    -0.10    +0.09    +0.08    -0.51
+dwarven_codex               84  -0.07  0.07     +0.07    +0.04    -0.04    +0.11    -0.12    -0.00    -0.52
+dwarven_musket              84  -0.07  0.08     -0.01    -0.05    -0.15    +0.09    -0.02    +0.09    -0.43
+elven_quiver                84  -0.12  0.07     -0.21    -0.01    -0.16    -0.12    +0.05    +0.01    -0.38
