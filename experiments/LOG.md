@@ -93,3 +93,12 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Every non-NP unit on one relic, 12 relics x 7 teams, 1 seed | Greathammer best (heal 11% of bearer HP per enemy Overdrive), stat +400 relics worst | All within 0.12 of the site defaults (±0.07); Greathammer +0.00 top, Quiver -0.12 bottom | A single relic never beats the site's role-matched mix (`experiments/v10/relics-report.txt`) |
 | Tank only / damage dealer only, 5 relics each | Greathammer or Greatshield on tanks, Bow on carries | All within -0.06 to +0.03 | Rank-1 generic relics are a minor lever (<0.05); Greathammer helps Light and hurts Red in every test (`experiments/v10/roles-report.txt`) |
 
+
+
+## 2026-12-06 Round v10: defensive gear substats (30M, field `teams/`)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Per-line EHP from recorded hits (84 battles) | Crit Resist / Block compete with HP and PDef | PDef +3.0% (damage dealers) / +2.8% (capped units) per line, HP +2.3 / +2.2, Crit Resist +1.3 / 0, MDef +1.0 / +1.0, Block +0.15 / 0 | Pool A is at 1,500 on tanks and supports at 30M, so Crit Resist and Block lines do nothing there; Block also needs to exceed the attacker's Break (`analysis/substat_*`, `results/substat-*-30m.json`) |
+| A/B battles, +6 lines on every hero of each of the 7 teams (196 battles per stat, 2 seeds) | The EHP ranking shows up in battles | PDef and HP clearly positive (margin +0.05 / +0.06, deaths -0.26 / -0.19); Crit Resist, MDef ~0; Block small | Battles confirm the top pair but can't separate PDef from HP (`experiments/v10-substats/`, `results/v10-substats-30m.jsonl`) |
+| Bug (again) | Team files with an `"id"` key override variant ids | Fixed in `make_variants.mjs` by setting each variant's `id`; Otherworld rerun | Same bug as round v9; worth fixing in `loadTeams` itself |
