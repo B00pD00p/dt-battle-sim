@@ -272,6 +272,14 @@ Build (`experiments/v11/blue-v2.json`): Tohka Star Crystal Greatsword; Xuan Wu H
 - Ophelia Overdrive first vs Red (hypothesis: her Overdrive earlier protects against Red's cost-up layers; her NP gives her immunity to Next Overdrive Cost Up and clears it from allies in grace who get Sanctuary): -0.07 vs base -0.03 over 24 battles each. No effect.
 - Ophelia's Sanctuary (buff `26032301`, BuffFactor type 15) is applied by the engine: immunity to buff tags 4, 8, 15, 25, 29, 30 and the stat debuffs 202-218. Against Red it blocks Poseidon's -15% Healing Received (generic buff 5, tag 25) but not the +1 Overdrive cost layers (buff 121, tag 102) or the hidden custom debuffs of Galahad, Morgana, Aibell and Hera (tag 1). Red's matchup against Blue is about even in every sample.
 
+## Round v13: Blue v2 on the corrected setup (2026-12-06, 30M with the howlkin, oath and Master-aura fixes; global field)
+
+Blue v2 = Flamelord's Sword on Xuan Wu, Artemis on Ranger. 48 battles per version (6 per side per opponent; ±0.11-0.12, a difference needs about ±0.16):
+- Base +0.04 (27/48 wins): Dark (global) +0.43, Green +0.56, Red +0.17, Otherworld (global) -0.99 (0/12; every version lost all 12).
+- Scheherazade Overdrive first +0.17, Artemis Sharpshooter +0.15, Arcane Frenzy +0.14, Azure Overdrive off +0.10, Tohka Champion +0.10, Azure Champion +0.08, Xuan Wu Meow-Meow -0.03. All within noise of the base.
+- Drill (practice dummy, 40 seeds, 30 s) on the same changes: Artemis Sharpshooter -10.1% team damage ±6.5 (Tohka's first Overdrive 1 s later, Tohka -113M, Artemis +21M); Scheherazade Overdrive first -16.4% damage ±6.3 (she casts 3 Overdrives and heals +154M, but Tohka's first Overdrive moves from 2.8 s to 8.5 s and she loses one); Arcane Frenzy 0.0% (damage moves from Tohka to Artemis, -34M / +34M); Azure Champion +1.3% ±7.8 (Azure +3M). So Scheherazade first trades damage for healing, which helped in battles; Ranger stays (damage), and Champion is noise in both tests.
+- Tohka's first-Overdrive steps (2.84 / 3.84 / 4.84 s) are energy-gated: without Sage's Stone (team Overdrive Point recovery +10% at level 17, initial +0.5) her first Overdrive moves past 4.8 s; removing any other artifact, or Xuan Wu, changes nothing. Changes that move it by a whole second (Tohka's relic, Artemis's subclass, a Greatsword on Azure) probably change which unit the enemy's Overdrive-cost-up layers land on (picked by stats), shifting the energy Tohka needs. Not yet confirmed.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

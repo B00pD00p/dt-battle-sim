@@ -126,3 +126,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | Blue v2 vs Red, 6 battles, immunity hook | Sanctuary stops Red's elemental-reaction debuffs | 45 blocks per battle: Poseidon's 10 s debuffs 35, stat debuffs 10, elemental 0.2 | Sanctuary mostly blocks Poseidon's healing / Crit Resist debuffs; Red's Ignite / Chill / Shock are hidden custom buffs outside its list |
 
+## 2026-12-06 Round v13: Blue v2 on the corrected setup (30M, `teams-global/`)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| 8 versions x 48 battles; drill on 4 of them | Earlier small leads (Champion, Ranger, Scheherazade first) hold on the fixed setup | All within ±0.13 of base (+0.04); Otherworld wins 12/12 vs every version. Drill: Sharpshooter -10% damage, Scheherazade first -16% damage / +154M healing, Arcane Frenzy 0%, Champion +1% | Battles can't separate these; drills show what each trades. Tohka's first-Overdrive step is energy-gated (Sage's Stone) (`experiments/v13/report.txt`) |
+
