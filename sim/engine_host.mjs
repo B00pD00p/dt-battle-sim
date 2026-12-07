@@ -71,8 +71,11 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
     ['let r=t||{},s=Object.keys(r).filter(t=>!gw.has(t))', 'let r=t||{},s=Object.keys(r).filter(t=>!gw.has(t)&&t!=="__dtExtraAttrs")'],
     ['this.initDemons(r.DemonList??null,r.DemonRelationLvList),', 'this.initDemons(r.DemonList??null,r.DemonRelationLvList),this.__dtExtra=r.__dtExtraAttrs||null,'],
     ['demonAttrs(t,e,i){for(let[t,e]of this.demon_base)i.add(t,e);', 'demonAttrs(t,e,i){if(this.__dtExtra)for(let[k,v]of Object.entries(this.__dtExtra))i.add(+k,v);for(let[t,e]of this.demon_base)i.add(t,e);'],
+    // Hook: globalThis.__dtImmune(world, target, buffRow, addRequest) is called whenever a buff is blocked by a buff-tag
+    // immunity (Sanctuary, control immunity, cost-up immunity...). Unset = no cost. Used by sim/immune_count.mjs.
+    ['l.BuffTagImmuneCountKit.Immune(_.buff_tag)||', '(l.BuffTagImmuneCountKit.Immune(_.buff_tag)&&(globalThis.__dtImmune&&globalThis.__dtImmune(this,e,_,t),!0))||'],
   ]) {
-    if (src.split(a).length !== 2) throw new Error('engine changed: extra-attribute hook not found; update sim/engine_host.mjs');
+    if (src.split(a).length !== 2) throw new Error('engine changed: extra-attribute / immunity hook not found; update sim/engine_host.mjs');
     src = src.replace(a, b);
   }
   if (!process.env.DT_NO_SPEEDUPS) src = applySpeedups(src);

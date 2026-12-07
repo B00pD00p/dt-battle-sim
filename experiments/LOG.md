@@ -119,3 +119,10 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | 52 one-change variants raced (4 seeds), top 11 + a stacked build on fresh seeds 4-7 | Subclass / Overdrive / wyrmspell tweaks add more | Best fresh: Artemis Ranger +0.38, Scheherazade Overdrive first +0.34, Arcane Frenzy +0.34 vs base +0.26; stacked +0.19 | All within one SE; gains only vs Red. Otherworld (global) wipes it every time by outhealing (4.5B healing vs 0.4B damage) |
 | Otherworld without Venus (Hel / Faust); Xuan Wu Flamelord's Sword / Requiem; Azure Champion again (24 battles each) | Venus is why Otherworld wins; Requiem's anti-heal helps | Hel version still 8/8 wipes; Faust version Blue wins 1-3/8. Weapons within noise. Champion ahead for the third time | Spimo carries Otherworld's healing; Champion vs Vanguard suggestive only. Sanctuary checked: blocks Poseidon's healing debuff, not cost layers |
 | Ophelia Overdrive first vs Red only (24 battles each) | Earlier Sanctuary / cost-up protection turns the Red matchup | -0.07 vs -0.03 | No effect. Champion on Azure judged noise (her damage <2% of the team's; extra hits shift the random sequence) |
+
+## 2026-12-06 Sanctuary block count (30M, after the howlkin / oath fixes)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Blue v2 vs Red, 6 battles, immunity hook | Sanctuary stops Red's elemental-reaction debuffs | 45 blocks per battle: Poseidon's 10 s debuffs 35, stat debuffs 10, elemental 0.2 | Sanctuary mostly blocks Poseidon's healing / Crit Resist debuffs; Red's Ignite / Chill / Shock are hidden custom buffs outside its list |
+
