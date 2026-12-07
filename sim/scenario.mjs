@@ -158,6 +158,13 @@ function spellStars() {
   return best;
 }
 
+// MythMagic.Quality: little-endian int32 count, then int32 values (the table blob format)
+function qualities(row) {
+  const b = Buffer.from(row.__BIN__Quality, 'base64');
+  const n = b.readInt32LE(0);
+  return Array.from({ length: n }, (_, i) => b.readInt32LE(4 + 4 * i));
+}
+
 let _hq;
 function howlkinQuality() {
   if (!_hq) _hq = new Map(tables().rows('Demon').map(r => [r.id, r.Quality]));
@@ -218,9 +225,16 @@ export function applyAccount(player, account) {
       named[lookup('spell', k).id] = v;
     }
     const spec = typeof account.spellQuality === 'object' ? { ...named, default: account.spellQuality.default } : account.spellQuality;
+    const own = new Map(tables().rows('MythMagic').map(r => [r.id, qualities(r)]));
     for (const m of player.MagicsList) {
-      const q = levelFor(spec, m.Tid);
+      let q = levelFor(spec, m.Tid);
       if (q === undefined) continue;
+      // A spell only has skills at its own qualities (most 1-5 and 8 = UR; Master Damage Boost / Reduction Aura only
+      // 9). The engine reads Skill[Quality-1] / ChildSkill[Quality-1], which is 0 (no skill) at a quality the spell
+      // doesn't have, so "UR (8)" silently disabled the quality-9 Master auras. Use the spell's best quality <= q,
+      // or its lowest one when it has nothing at or below q.
+      const qs = own.get(m.Tid) || [];
+      if (qs.length && !qs.includes(q)) q = qs.filter(x => x <= q).length ? Math.max(...qs.filter(x => x <= q)) : Math.min(...qs);
       // star rows exist per quality tier; use the best tier at or below q (as the engine's own max preset does)
       const tier = Math.max(...[...stars.keys()].filter(k => k <= q));
       const st = stars.get(tier);
@@ -289,6 +303,15 @@ export function applyAccount(player, account) {
       const ids = subs.map(x => lookup('spell', x).id);
       m.SlotMagicList = ids.map((id, i) => ({ IKey: i + 1, IValue: id }));
     }
+  }
+  // Magical Star Chart (user's name; the wyrmspell relation tracks MythMagicRelation 201 / 202, one per Master aura).
+  // Each track's step n is task <relation>*1000 + n (1-37): ATK% / HP% (pools 110 / 310) and the inlaid Master aura's
+  // inheritance bonus (SocketEffectUp 0.10 + 0.05 per step: +27.5 at step 1, +72.5 at step 37 for a quality-9 Master
+  // aura). The engine's max preset sets step 37 and the top multiplier task (<relation>*1000 + 127).
+  if (account.starChart !== undefined && player.RelationBattleList) {
+    const step = Math.max(1, Math.min(37, Number(account.starChart)));
+    player.RelationBattleList = player.RelationBattleList.map(r => r.RelaId === 201 || r.RelaId === 202
+      ? { ...r, TaskIdList: [r.RelaId * 1000 + 100 + Math.min(step, 27), r.RelaId * 1000 + step] } : r);
   }
   if (account.patch) Object.assign(player, account.patch);
   return player;
