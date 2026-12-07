@@ -166,3 +166,10 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Add/drop drills, all five teams | Default loadouts carry dead pieces | Flame of Olympus inert in Red; commons in Red and Dark; Blue had 16 empty cells | Exact zeros are the drill's clearest signal |
 | Swap drills (Red, Dark, Otherworld) | Free or dead space can hold Sage's Stone etc. | Many +10-33% dummy gains, all within 2 SE except Red's Aladdin's Lamp | Random start buffs look great on the dummy |
 | Battles, 96 per candidate | Drill winners hold up | Blue + Midas + Codex +0.10; Red Flame -> Sage's Stone +0.06; Green / Dark + Orpheus +0.05 / +0.04; Red + Aladdin's Lamp -0.14 | Loadouts are near flat; only Blue's empty space was a real gain |
+
+
+## 2026-12-07 Round v19 planned (overnight)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Field sync, Loki NP TW-only, budgets | v18's Loki result rode on a TW-only NP; cheap teams matter for three-team play | Pending (`experiments/overnight-plan.txt`) | Green is the cheapest global team (10.25) and the strongest so far |

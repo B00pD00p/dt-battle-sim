@@ -358,6 +358,12 @@ Caveat: the PC's `teams-global/` predated round v17 (default artifacts with comm
 - Blue: Azure Dragon is not a soft slot: all 17 swaps were worse (Ares -0.18 best). Titania for Ophelia -0.38.
 - TW Erato: +0.00 for Ophelia (Blue), +0.03 for Morgana (Red), +0.08 for Scheherazade (Light). Hercules, Pinocchio, Cleopatra: nothing.
 
+## Team budgets and the global field sync (2026-12-07)
+
+- Global field synced (round v19 prep): `teams-global/` = Red, Dark, Otherworld (v17 artifacts), Green (Caesar, Lilith, Arachne, Kurumi on Bow, Artemis Ranger, Chiron; + Orpheus Lyre) and Blue Tohka (+ Midas's Hand, Necromancer's Codex). The TW field (`teams/`) is marked `server: "tw"`.
+- Loki's NP (Horned Helm of Trickery) is TW-only (user): now in `sim/np-availability.json`. Round v18's global Loki trials (Otherworld +0.96) used it, so they are TW numbers; round v19 block A reruns him without it.
+- Budgets (`node sim/budget.mjs`, SSR+ copies: EX 4, SSR+ 1, SSR 0.25, own NP +1; a first guess, user: EX costs several times an SSR+): global Dark 16, Otherworld 16, Red 13, Blue 12, Green 10.25 (cheapest, and the best global team so far, +0.28). TW: Claude's Reflect 20 (4 EX), Otherworld improved 18, Dark Gaia 17, Light Zeus 16, Red 13, Green Kurumi 12.25, Blue 12. Artemis is in three of five global teams (Dark, Green, Blue) and four of seven TW teams; Venus and Arachne in two global teams each.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

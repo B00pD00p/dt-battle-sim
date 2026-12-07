@@ -84,3 +84,8 @@ Artifact drills: `node sim/artifact_drills.mjs <team.json> --out <dir> [--oppone
 Counts buffs blocked by buff-tag immunities (engine hook `globalThis.__dtImmune`), per target and buff, over full battles between two teams: `node sim/immune_count.mjs <teamA.json> <teamB.json> [--tier 30m] [--seeds 8] [--tags ...]` (default tags: Ophelia's Sanctuary list).
 
 `sim/buff_probe.mjs <teamA> <teamB>`: every debuff team B puts on team A, split into landed outside Sanctuary / landed on a unit holding Sanctuary / blocked (engine hooks `__dtBuffAdd`, `__dtImmune`).
+
+## Server and team budgets
+
+- `side.server`: `"global"` (default) leaves out Noble Phantasms listed in `sim/np-availability.json` (Divinity as without an NP, generic relic); `"tw"` keeps them. The TW field (`teams/`) sets `"tw"`; `DT_SERVER=tw` sets it for a whole run.
+- `node sim/budget.mjs <team.json | dir>...`: rough acquisition cost per team in SSR+ copies (`sim/unit-costs.json`: SSR 0.25, SSR+ 1, EX 4, own NP +1, per-unit overrides), EX count, own NPs used, and units shared with the other listed teams. For three-team play: cheaper teams with fewer shared units can sit next to the strongest one.

@@ -15,7 +15,7 @@ Things deliberately postponed. Move an item up when it starts to matter.
 - **Power-relative strength**: the game's power score isn't in the battle data. Use tiers as power levels and play teams across tiers to find upsets.
 - **Screenshot formations**: unit names for the TW teams the person posted (couldn't match icons).
 - **Vivian's possession**: check it lands on the unit behind her.
-- **Three-team balancing**: players run three teams side by side, so units can only be used once across them. Search for the best set of three teams instead of the best single team.
+- **Three-team balancing**: players run three teams side by side, so units can only be used once across them. Search for the best set of three teams instead of the best single team. Budget tool ready (`sim/budget.mjs`, user 2026-12-07): rank teams by strength per budget and by shared meta units (Artemis, Gaia, Hypnos, Venus), and search for low-budget teams without them; round v19 tests how much Green, Dark and Blue each lose without Artemis.
 - **Radical steps against local optima**: generate teams from scratch (e.g. random valid teams from strong units, then hill-climb each), not only one-change tweaks of existing teams.
 - **Drake on global?** He tested as the strongest new unit (round v7). dtwiki marks him not global (it was right about Gaia, Hypnos, Zeus, but its flag is wrong for some units, e.g. Crassus; see findings "dtwiki's global flag"), with no release date. Search for a global release, else ask the user before building teams around him.
 - **Global-only re-run**: Gaia, Hypnos and Zeus are TW-only. Rebuild the best global team (Claude's Reflect without Gaia / Hypnos) and re-rank the field without them.
