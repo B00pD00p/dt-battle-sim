@@ -23,9 +23,11 @@ export function teamBudget(team) {
     const named = h.np && typeof h.np === 'object' && h.np.id !== undefined ? lookup('relic', h.np.id) : null;
     const usesOwnNp = !!own && !npOff && h.np !== false && h.np !== null && (!named || named.id === own.id);
     const base = costs.override[slug] ?? costs.rarity[meta.quality] ?? 1;
-    return { slug, rarity: RARITY[meta.quality] ?? `q${meta.quality}`, cost: base + (usesOwnNp ? costs.ownNp : 0), np: usesOwnNp };
+    return { slug, rarity: RARITY[meta.quality] ?? `q${meta.quality}`, cost: base + (usesOwnNp ? costs.ownNp : 0), np: usesOwnNp, owned: costs.ownership?.[slug] };
   });
-  return { cost: units.reduce((a, u) => a + u.cost, 0), ex: units.filter(u => u.rarity === 'EX').length, nps: units.filter(u => u.np).length, units };
+  // share of players who could field the whole team, if ownership is independent (only units with a known share count)
+  const reach = units.reduce((a, u) => a * (u.owned ?? 1), 1);
+  return { cost: units.reduce((a, u) => a + u.cost, 0), ex: units.filter(u => u.rarity === 'EX').length, nps: units.filter(u => u.np).length, reach, units };
 }
 
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('budget.mjs')) {
@@ -38,6 +40,6 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
   for (const r of rows) r.contested = r.units.filter(u => use[u.slug] > 1).map(u => `${u.slug}x${use[u.slug]}`);
   if (process.argv.includes('--json')) { console.log(JSON.stringify(rows, null, 1)); process.exit(0); }
   rows.sort((a, b) => b.cost - a.cost);
-  for (const r of rows) console.log(`${r.id.padEnd(26)} cost ${String(r.cost).padStart(5)}  EX ${r.ex}  own NPs ${r.nps}  ` +
-    r.units.map(u => `${u.slug}(${u.rarity}${u.np ? " +NP" : ""})`).join(' ') + (r.contested.length ? `   shared: ${r.contested.join(' ')}` : ''));
+  for (const r of rows) console.log(`${r.id.padEnd(26)} cost ${String(r.cost).padStart(5)}  reach ${Math.round(r.reach * 100)}%  EX ${r.ex}  own NPs ${r.nps}  ` +
+    r.units.map(u => `${u.slug}(${u.rarity}${u.np ? " +NP" : ""}${u.owned !== undefined ? `, ${Math.round(u.owned * 100)}% own` : ''})`).join(' ') + (r.contested.length ? `   shared: ${r.contested.join(' ')}` : ''));
 }
