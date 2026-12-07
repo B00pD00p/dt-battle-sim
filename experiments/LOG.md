@@ -99,4 +99,4 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | User's v2 build vs previous build, field `teams-global/` (no Gaia / Hypnos / Zeus / Tohka) | New relics / gear / artifacts improve it | v2 +0.21, old +0.08 (64 battles each) | v2 is better, mostly vs Dark (`experiments/v11/confirm-report.txt`) |
 | 52 one-change variants raced (4 seeds), top 11 + a stacked build on fresh seeds 4-7 | Subclass / Overdrive / wyrmspell tweaks add more | Best fresh: Artemis Ranger +0.38, Scheherazade Overdrive first +0.34, Arcane Frenzy +0.34 vs base +0.26; stacked +0.19 | All within one SE; gains only vs Red. Otherworld (global) wipes it every time by outhealing (4.5B healing vs 0.4B damage) |
-
+| Otherworld without Venus (Hel / Faust); Xuan Wu Flamelord's Sword / Requiem; Azure Champion again (24 battles each) | Venus is why Otherworld wins; Requiem's anti-heal helps | Hel version still 8/8 wipes; Faust version Blue wins 1-3/8. Weapons within noise. Champion ahead for the third time | Spimo carries Otherworld's healing; Champion vs Vanguard suggestive only. Sanctuary checked: blocks Poseidon's healing debuff, not cost layers |
