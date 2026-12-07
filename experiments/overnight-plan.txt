@@ -3,17 +3,17 @@
 # cost nothing when run again. Replace this plan after reading the results; each block says what it should teach.
 #
 # 2026-12-06 howlkin fix (commit 550ad05): the 30m / 55m tiers used to multiply every howlkin effect 6-11x. All
-# results files below have new names ("-hk"), so nothing resumes from the old, inflated runs.
+# results files below have new names ("-cal"), so nothing resumes from older runs. 2026-12-06 later: oath promotions 0 and Oath Values from the user's screens (commits 2562bd9, e6433c2, e1f3928); "-hk" files from before that are superseded.
 #
 # 1. Ranking with the corrected tier. 7 current teams (teams\), 30M, 6 battles per attacker/defender pair.
 #    Learn: the real pecking order and matchup matrix now that units aren't sitting at the 1,500 caps.
-node sim\league.mjs league teams --tier 30m --seeds 6 --out results\plan1-league-30m-hk.jsonl > results\plan1-league-30m-hk.txt
+node sim\league.mjs league teams --tier 30m --seeds 6 --out results\plan1-league-30m-cal.jsonl > results\plan1-league-30m-cal.txt
 #
 # 2. Same at 55M, 4 battles per pair. Learn: which teams scale with corrected howlkins.
-node sim\league.mjs league teams --tier 55m --seeds 4 --out results\plan2-league-55m-hk.jsonl > results\plan2-league-55m-hk.txt
+node sim\league.mjs league teams --tier 55m --seeds 4 --out results\plan2-league-55m-cal.jsonl > results\plan2-league-55m-cal.txt
 #
 # 3. Defensive gear substats in battle: +6 lines of HP / PDef / MDef / Crit Resist / Block on every hero of each team,
 #    2 seeds against the field. Learn: whether PDef vs HP vs Crit Resist separate in actual fights (EHP estimate:
 #    PDef 2.2, HP 1.9, Crit Resist 1.3-1.5, MDef 1.1, Block 0.5-0.9 % per line).
 node experiments\v11-substats\make_variants.mjs 6
-node sim\league.mjs compare experiments\v11-substats\teams --field teams --tier 30m --seeds 2 --out results\v11-substats-30m-hk.jsonl > results\v11-substats-30m-hk.txt
+node sim\league.mjs compare experiments\v11-substats\teams --field teams --tier 30m --seeds 2 --out results\v11-substats-30m-cal.jsonl > results\v11-substats-30m-cal.txt
