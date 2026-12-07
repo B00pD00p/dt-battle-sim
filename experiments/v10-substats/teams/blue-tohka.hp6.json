@@ -1,0 +1,85 @@
+{
+ "name": "Blue Tohka +6 hp",
+ "notes": "User proposal (2026-12-06), not meta (Tohka not on global yet): Xuan Wu and Tohka front, Azure Dragon alone in the middle, Artemis, Scheherazade and Ophelia in the back. Blue wyrm with Efficiency Mastery + Aether Roar; also try the light wyrm. Tohka on 4 Haste + Last Whisper + Eagle Warrior Portrait.",
+ "side": {
+  "wyrm": {
+   "id": "nymph_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "aether_roar",
+    "efficiency_mastery"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "tohka-yatogami",
+    "pos": 0,
+    "order": 0,
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "lines": {
+     "hp": 6
+    }
+   },
+   {
+    "hero": "xuanwu",
+    "pos": 1,
+    "order": 3,
+    "lines": {
+     "hp": 6
+    }
+   },
+   {
+    "hero": "azure-dragon",
+    "pos": 4,
+    "order": 4,
+    "lines": {
+     "hp": 6
+    }
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 1,
+    "lines": {
+     "hp": 6
+    }
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 7,
+    "order": 5,
+    "lines": {
+     "hp": 6
+    }
+   },
+   {
+    "hero": "ophelia",
+    "pos": 8,
+    "order": 2,
+    "lines": {
+     "hp": 6
+    }
+   }
+  ]
+ },
+ "pool": {
+  "azure-dragon": [
+   "hercules",
+   "athena"
+  ],
+  "ophelia": [
+   "venus",
+   "hypnos"
+  ],
+  "xuanwu": [
+   "gaia",
+   "caesar"
+  ]
+ },
+ "id": "blue-tohka.hp6"
+}
