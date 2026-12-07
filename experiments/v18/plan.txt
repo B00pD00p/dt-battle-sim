@@ -1,0 +1,30 @@
+#
+# ===== Round v18 (planned 2026-12-07): fair trials for untested units. See experiments\v18\README.md for the list and the slot choices.
+# Hosts are rebuilt from the current team files first, so the base always equals its field team (mirror excluded).
+# 30M, 2 seeds, no racing: 12 battles per variant in the global field, 24 in the TW field. Report: python -I analysis\screen_report.py results\v18-<host>.jsonl
+node experiments\v18\make_hosts.mjs
+#
+# v18 A. Global units only seen in the v7 screen (which swapped them for load-bearing units), 2-4 soft slots each in the global field.
+#    Learn: which of them beat their host base, and in which slot.
+node sim\league.mjs compare experiments\v18\screen\g-dark --field teams-global --tier 30m --seeds 2 --out results\v18-g-dark.jsonl > results\v18-g-dark.txt
+node sim\league.mjs compare experiments\v18\screen\g-green --field teams-global --tier 30m --seeds 2 --out results\v18-g-green.jsonl > results\v18-g-green.txt
+node sim\league.mjs compare experiments\v18\screen\g-ow --field teams-global --tier 30m --seeds 2 --out results\v18-g-ow.jsonl > results\v18-g-ow.txt
+node sim\league.mjs compare experiments\v18\screen\g-red --field teams-global --tier 30m --seeds 2 --out results\v18-g-red.jsonl > results\v18-g-red.txt
+node sim\league.mjs compare experiments\v18\screen\g-blue --field teams-global --tier 30m --seeds 2 --out results\v18-g-blue.jsonl > results\v18-g-blue.txt
+#
+# v18 B. TW-only units (dtwiki not global, no date) in the TW field, plus Drake and D'Artagnan re-trials.
+node sim\league.mjs compare experiments\v18\screen\t-dark --field teams --tier 30m --seeds 2 --out results\v18-t-dark.jsonl > results\v18-t-dark.txt
+node sim\league.mjs compare experiments\v18\screen\t-ow --field teams --tier 30m --seeds 2 --out results\v18-t-ow.jsonl > results\v18-t-ow.txt
+node sim\league.mjs compare experiments\v18\screen\t-blue --field teams --tier 30m --seeds 2 --out results\v18-t-blue.jsonl > results\v18-t-blue.txt
+node sim\league.mjs compare experiments\v18\screen\t-red --field teams --tier 30m --seeds 2 --out results\v18-t-red.jsonl > results\v18-t-red.txt
+node sim\league.mjs compare experiments\v18\screen\t-light --field teams --tier 30m --seeds 2 --out results\v18-t-light.jsonl > results\v18-t-light.txt
+#
+# v18 C. Quality 5 (SSR) units, never tested: Dark (global) and Green Kurumi soft slots.
+node sim\league.mjs compare experiments\v18\screen\g-dark-q5 --field teams-global --tier 30m --seeds 2 --out results\v18-g-dark-q5.jsonl > results\v18-g-dark-q5.txt
+node sim\league.mjs compare experiments\v18\screen\g-green-q5 --field teams-global --tier 30m --seeds 2 --out results\v18-g-green-q5.jsonl > results\v18-g-green-q5.txt
+#
+# v18 D. Re-trials: units tested only before the howlkin fix or only in one slot; tanks and priests in soft slots of other hosts.
+node sim\league.mjs compare experiments\v18\screen\g-dark-re --field teams-global --tier 30m --seeds 2 --out results\v18-g-dark-re.jsonl > results\v18-g-dark-re.txt
+node sim\league.mjs compare experiments\v18\screen\g-ow-re --field teams-global --tier 30m --seeds 2 --out results\v18-g-ow-re.jsonl > results\v18-g-ow-re.txt
+node sim\league.mjs compare experiments\v18\screen\g-red-re --field teams-global --tier 30m --seeds 2 --out results\v18-g-red-re.jsonl > results\v18-g-red-re.txt
+node sim\league.mjs compare experiments\v18\screen\g-green-re --field teams-global --tier 30m --seeds 2 --out results\v18-g-green-re.jsonl > results\v18-g-green-re.txt

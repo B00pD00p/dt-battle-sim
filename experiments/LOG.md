@@ -152,3 +152,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Arachne for Hitomi / Chiron, with Athena (NP and not) and Caesar | Hitomi adds little | For Hitomi: +0.19 / +0.04 / +0.25 over base; for Chiron worse each time | Hitomi deals nothing in drills; Green global best +0.28 with Caesar |
 | Artifact drills, Green and Blue | Loadouts were never tuned | Sage's Stone, Elysian Cup, Cupid's Arrow carry; several SSR+ / SSR artifacts inert at 30M levels | Drills rank artifacts cheaply; battle check within noise |
 
+
+## 2026-12-07 Round v18 (planned): fair trials for untested units (30M; `experiments/v18/README.md`)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Audit of what has been tested | Units get overlooked when they are only ever swapped for load-bearing units | 19 quality 5 units never tested; 31 quality 6-7 units only in the v7 screen, where mages, archers and priests replaced core units (Aibell, Hera, Arachne, Ningrose, Morgana, Hypnos) and every class had at most one soft slot, all before the howlkin fix | Pick swap slots from measured per-hero contribution (v13-v16 `pu` rows), give each unit 2-4 slots in different hosts, add controls. Queued as blocks A-D in the overnight plan (about 2,800 battles) |
