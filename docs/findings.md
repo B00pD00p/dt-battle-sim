@@ -345,6 +345,19 @@ Method: drills first (`sim/artifact_drills.mjs`: each artifact dropped, each one
 - Plan 2, league 55M, 4 seeds (168 battles, complete): Claude's Reflect +0.81, Otherworld +0.70, Dark Gaia +0.21, Green Kurumi -0.28, Red -0.40, Blue Tohka -0.42, Light Zeus -0.62. From 30M to 55M Green gains (+0.14) and Blue loses (-0.10); the rest hold.
 - Plan 3, defensive substats (+6 lines per hero), 287 of 1,008 battles (Blue, Claude's Reflect, Dark Gaia done, Green partly), 11-14 battles per variant (SE about 0.15): HP +6 helped 3 of 4 teams (Blue +0.17, Dark +0.04, Green +0.19, Claude's Reflect +0.01); Crit Resist helped Blue (+0.29); Block hurt or did nothing everywhere; PDef was mixed (Blue +0.21, Dark -0.11, Claude's Reflect -0.31, which is at 100% and can only lose). Not conclusive yet; nothing so far backs the EHP estimate's small PDef lead over HP. The rest resumes when the plan is run again.
 
+## Overnight plan, rest (user's PC, 2026-12-07): defensive substats complete, round v18 screen (planned in branch `v18-untested-units`)
+
+Caveat: the PC's `teams-global/` predated round v17 (default artifacts with commons; Green = the old `green-kurumi.json` with Prometheus and Hitomi; no Blue in the global field), so the v18 global hosts are those versions. 12 battles per global variant (SE 0.1-0.2), 24 per TW variant; with 15-30 candidates per slot the top one is expected near +2 SE by chance, so every hit below needs a confirmation run.
+- Defensive substats, 1,148 battles (24 per team and line, TW field): mean over 7 teams HP +0.059 ±0.037, PDef +0.062 ±0.032, Block +0.032 ±0.033, MDef -0.005 ±0.021, Crit Resist -0.014 ±0.038. HP and PDef tie, as the EHP estimate said (2.2 vs 1.9 per line); Crit Resist shows nothing (estimate: 1.3-1.5). Six extra lines on every hero move a team only about 0.06.
+- **Loki (global since 2026-04-30) in Otherworld's Lupin slot: +0.96, 12/12 wins, +0.59 over base** (72M damage, 38M healing, 24 s alive). Biggest single result so far; v7 had him at -0.38 (wrong slots, before the howlkin fix). Needs confirmation and a kit audit before it's trusted.
+- Drake in TW Otherworld's Lupin slot: +0.94, 24/24 (+0.35); D'Artagnan +0.08. Drake in Dark Gaia +0.07, in Blue -0.14.
+- Green (old) Chiron slot: Spimo +0.36, Hel +0.36, Venus +0.24, Ophelia +0.22, Atanith +0.21, Vivian +0.10, Scheherazade 0, Morgana -0.14, Titania -0.19. Hitomi slot: White Tiger +0.36, Thor +0.25, Tyrfing +0.19, Catherine (Yekaterina) +0.18, Arachne (control) +0.09. Prometheus slot: Dvalin +0.16, Anubis -0.16.
+- Dark (global, base -0.69) Crassus slot: Ares +0.32, Apollo +0.31, Rin +0.25, Catherine +0.21, Himiko +0.20; Venus slot: Ophelia +0.17, Morgana +0.13, Spimo +0.12, Atanith -0.06, Titania -0.10; Pompey slot: Salome +0.13, the rest within +-0.06. Still no Dark variant above -0.37.
+- Otherworld (global): apart from Loki, nothing beats Lupin or Salome (Anubis +0.03, Kotori +0.04, Prometheus +0.03).
+- Red: Galahad stays (Salome +0.05; Dvalin -0.12; every other tank -0.2 to -0.47).
+- Blue: Azure Dragon is not a soft slot: all 17 swaps were worse (Ares -0.18 best). Titania for Ophelia -0.38.
+- TW Erato: +0.00 for Ophelia (Blue), +0.03 for Morgana (Red), +0.08 for Scheherazade (Light). Hercules, Pinocchio, Cleopatra: nothing.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
