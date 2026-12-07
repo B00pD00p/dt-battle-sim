@@ -1,0 +1,48 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "teams-global/red-poseidon.json",
+ "opponent": "teams-global/green-kurumi.json",
+ "variants": [
+  {
+   "name": "roar-charging_roar",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "charging_roar",
+     "scorching_devastation"
+    ]
+   }
+  },
+  {
+   "name": "ult-winters_wrath",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "surging_roar",
+     "winters_wrath"
+    ]
+   }
+  },
+  {
+   "name": "both-charging_roar+winters_wrath",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "charging_roar",
+     "winters_wrath"
+    ]
+   }
+  }
+ ]
+}

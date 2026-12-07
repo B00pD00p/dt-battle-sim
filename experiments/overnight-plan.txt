@@ -11,6 +11,51 @@
 node sim\budget.mjs teams-global > results\v19-budget-global.txt
 node sim\budget.mjs teams > results\v19-budget-tw.txt
 #
+# ===== Round v19 DRILLS (small-change tests; fast). Specs and rules: experiments\v19-drills\README.md.
+#    Offense drills 20 seeds, defense drills 8 seeds per attacker. Learn: Loki with/without his NP, best subclass per
+#    hero, best wyrmspells per team, offensive substat priorities for each damage dealer. Judged by kind (README).
+node sim\drill.mjs experiments\v19-drills\specs\loki-green-def-dark-global.json --seeds 8 --out results\v19d-loki-green-def-dark-global.jsonl > results\v19d-loki-green-def-dark-global.txt
+node sim\drill.mjs experiments\v19-drills\specs\loki-green-def-red-poseidon.json --seeds 8 --out results\v19d-loki-green-def-red-poseidon.jsonl > results\v19d-loki-green-def-red-poseidon.txt
+node sim\drill.mjs experiments\v19-drills\specs\loki-green-off.json --seeds 20 --out results\v19d-loki-green-off.jsonl > results\v19d-loki-green-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\loki-ow-def-green-kurumi.json --seeds 8 --out results\v19d-loki-ow-def-green-kurumi.jsonl > results\v19d-loki-ow-def-green-kurumi.txt
+node sim\drill.mjs experiments\v19-drills\specs\loki-ow-def-red-poseidon.json --seeds 8 --out results\v19d-loki-ow-def-red-poseidon.jsonl > results\v19d-loki-ow-def-red-poseidon.txt
+node sim\drill.mjs experiments\v19-drills\specs\loki-ow-off.json --seeds 20 --out results\v19d-loki-ow-off.jsonl > results\v19d-loki-ow-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-blue-tohka-def-green-kurumi.json --seeds 8 --out results\v19d-spells-blue-tohka-def-green-kurumi.jsonl > results\v19d-spells-blue-tohka-def-green-kurumi.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-blue-tohka-def-red-poseidon.json --seeds 8 --out results\v19d-spells-blue-tohka-def-red-poseidon.jsonl > results\v19d-spells-blue-tohka-def-red-poseidon.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-blue-tohka-off.json --seeds 20 --out results\v19d-spells-blue-tohka-off.jsonl > results\v19d-spells-blue-tohka-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-dark-global-def-green-kurumi.json --seeds 8 --out results\v19d-spells-dark-global-def-green-kurumi.jsonl > results\v19d-spells-dark-global-def-green-kurumi.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-dark-global-def-red-poseidon.json --seeds 8 --out results\v19d-spells-dark-global-def-red-poseidon.jsonl > results\v19d-spells-dark-global-def-red-poseidon.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-dark-global-off.json --seeds 20 --out results\v19d-spells-dark-global-off.jsonl > results\v19d-spells-dark-global-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-green-kurumi-def-dark-global.json --seeds 8 --out results\v19d-spells-green-kurumi-def-dark-global.jsonl > results\v19d-spells-green-kurumi-def-dark-global.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-green-kurumi-def-red-poseidon.json --seeds 8 --out results\v19d-spells-green-kurumi-def-red-poseidon.jsonl > results\v19d-spells-green-kurumi-def-red-poseidon.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-green-kurumi-off.json --seeds 20 --out results\v19d-spells-green-kurumi-off.jsonl > results\v19d-spells-green-kurumi-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-ow-global-def-green-kurumi.json --seeds 8 --out results\v19d-spells-ow-global-def-green-kurumi.jsonl > results\v19d-spells-ow-global-def-green-kurumi.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-ow-global-def-red-poseidon.json --seeds 8 --out results\v19d-spells-ow-global-def-red-poseidon.jsonl > results\v19d-spells-ow-global-def-red-poseidon.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-ow-global-off.json --seeds 20 --out results\v19d-spells-ow-global-off.jsonl > results\v19d-spells-ow-global-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-red-poseidon-def-dark-global.json --seeds 8 --out results\v19d-spells-red-poseidon-def-dark-global.jsonl > results\v19d-spells-red-poseidon-def-dark-global.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-red-poseidon-def-green-kurumi.json --seeds 8 --out results\v19d-spells-red-poseidon-def-green-kurumi.jsonl > results\v19d-spells-red-poseidon-def-green-kurumi.txt
+node sim\drill.mjs experiments\v19-drills\specs\spells-red-poseidon-off.json --seeds 20 --out results\v19d-spells-red-poseidon-off.jsonl > results\v19d-spells-red-poseidon-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-blue-tohka-def-green-kurumi.json --seeds 8 --out results\v19d-subclass-blue-tohka-def-green-kurumi.jsonl > results\v19d-subclass-blue-tohka-def-green-kurumi.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-blue-tohka-def-red-poseidon.json --seeds 8 --out results\v19d-subclass-blue-tohka-def-red-poseidon.jsonl > results\v19d-subclass-blue-tohka-def-red-poseidon.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-blue-tohka-off.json --seeds 20 --out results\v19d-subclass-blue-tohka-off.jsonl > results\v19d-subclass-blue-tohka-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-dark-global-def-green-kurumi.json --seeds 8 --out results\v19d-subclass-dark-global-def-green-kurumi.jsonl > results\v19d-subclass-dark-global-def-green-kurumi.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-dark-global-def-red-poseidon.json --seeds 8 --out results\v19d-subclass-dark-global-def-red-poseidon.jsonl > results\v19d-subclass-dark-global-def-red-poseidon.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-dark-global-off.json --seeds 20 --out results\v19d-subclass-dark-global-off.jsonl > results\v19d-subclass-dark-global-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-green-kurumi-def-dark-global.json --seeds 8 --out results\v19d-subclass-green-kurumi-def-dark-global.jsonl > results\v19d-subclass-green-kurumi-def-dark-global.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-green-kurumi-def-red-poseidon.json --seeds 8 --out results\v19d-subclass-green-kurumi-def-red-poseidon.jsonl > results\v19d-subclass-green-kurumi-def-red-poseidon.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-green-kurumi-off.json --seeds 20 --out results\v19d-subclass-green-kurumi-off.jsonl > results\v19d-subclass-green-kurumi-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-ow-global-def-green-kurumi.json --seeds 8 --out results\v19d-subclass-ow-global-def-green-kurumi.jsonl > results\v19d-subclass-ow-global-def-green-kurumi.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-ow-global-def-red-poseidon.json --seeds 8 --out results\v19d-subclass-ow-global-def-red-poseidon.jsonl > results\v19d-subclass-ow-global-def-red-poseidon.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-ow-global-off.json --seeds 20 --out results\v19d-subclass-ow-global-off.jsonl > results\v19d-subclass-ow-global-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-red-poseidon-def-dark-global.json --seeds 8 --out results\v19d-subclass-red-poseidon-def-dark-global.jsonl > results\v19d-subclass-red-poseidon-def-dark-global.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-red-poseidon-def-green-kurumi.json --seeds 8 --out results\v19d-subclass-red-poseidon-def-green-kurumi.jsonl > results\v19d-subclass-red-poseidon-def-green-kurumi.txt
+node sim\drill.mjs experiments\v19-drills\specs\subclass-red-poseidon-off.json --seeds 20 --out results\v19d-subclass-red-poseidon-off.jsonl > results\v19d-subclass-red-poseidon-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\lines-blue-tohka-off.json --seeds 20 --out results\v19d-lines-blue-tohka-off.jsonl > results\v19d-lines-blue-tohka-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\lines-dark-global-off.json --seeds 20 --out results\v19d-lines-dark-global-off.jsonl > results\v19d-lines-dark-global-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\lines-green-kurumi-off.json --seeds 20 --out results\v19d-lines-green-kurumi-off.jsonl > results\v19d-lines-green-kurumi-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\lines-ow-global-off.json --seeds 20 --out results\v19d-lines-ow-global-off.jsonl > results\v19d-lines-ow-global-off.txt
+node sim\drill.mjs experiments\v19-drills\specs\lines-red-poseidon-off.json --seeds 20 --out results\v19d-lines-red-poseidon-off.jsonl > results\v19d-lines-red-poseidon-off.txt
+#
 # A. Loki in global Otherworld WITHOUT his TW-only NP (v18 had +0.96 with it). 6 seeds vs the 5-team global field.
 #    Learn: whether Loki-Otherworld is the global team to beat or the NP did the work.
 node sim\league.mjs compare experiments\v19\ow-global --field teams-global --tier 30m --seeds 6 --out results\v19-ow-global.jsonl > results\v19-ow-global.txt

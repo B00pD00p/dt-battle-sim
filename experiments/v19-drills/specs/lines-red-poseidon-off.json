@@ -1,0 +1,213 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "teams-global/red-poseidon.json",
+ "variants": [
+  {
+   "name": "aibell-atk6",
+   "purpose": "choice",
+   "unit": "aibell",
+   "set": {
+    "aibell.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "aibell-as6",
+   "purpose": "choice",
+   "unit": "aibell",
+   "set": {
+    "aibell.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "aibell-crit6",
+   "purpose": "choice",
+   "unit": "aibell",
+   "set": {
+    "aibell.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "aibell-critdmg6",
+   "purpose": "choice",
+   "unit": "aibell",
+   "set": {
+    "aibell.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "aibell-haste6",
+   "purpose": "choice",
+   "unit": "aibell",
+   "set": {
+    "aibell.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "hera-atk6",
+   "purpose": "choice",
+   "unit": "hera",
+   "set": {
+    "hera.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "hera-as6",
+   "purpose": "choice",
+   "unit": "hera",
+   "set": {
+    "hera.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "hera-crit6",
+   "purpose": "choice",
+   "unit": "hera",
+   "set": {
+    "hera.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "hera-critdmg6",
+   "purpose": "choice",
+   "unit": "hera",
+   "set": {
+    "hera.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "hera-haste6",
+   "purpose": "choice",
+   "unit": "hera",
+   "set": {
+    "hera.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "poseidon-atk6",
+   "purpose": "choice",
+   "unit": "poseidon",
+   "set": {
+    "poseidon.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "poseidon-as6",
+   "purpose": "choice",
+   "unit": "poseidon",
+   "set": {
+    "poseidon.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "poseidon-crit6",
+   "purpose": "choice",
+   "unit": "poseidon",
+   "set": {
+    "poseidon.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "poseidon-critdmg6",
+   "purpose": "choice",
+   "unit": "poseidon",
+   "set": {
+    "poseidon.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "poseidon-haste6",
+   "purpose": "choice",
+   "unit": "poseidon",
+   "set": {
+    "poseidon.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "saad-atk6",
+   "purpose": "choice",
+   "unit": "saad",
+   "set": {
+    "saad.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "saad-as6",
+   "purpose": "choice",
+   "unit": "saad",
+   "set": {
+    "saad.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "saad-crit6",
+   "purpose": "choice",
+   "unit": "saad",
+   "set": {
+    "saad.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "saad-critdmg6",
+   "purpose": "choice",
+   "unit": "saad",
+   "set": {
+    "saad.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "saad-haste6",
+   "purpose": "choice",
+   "unit": "saad",
+   "set": {
+    "saad.lines": {
+     "haste": 6
+    }
+   }
+  }
+ ]
+}

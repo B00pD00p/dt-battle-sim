@@ -1,0 +1,163 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "teams-global/ow-global.json",
+ "variants": [
+  {
+   "name": "urd-atk6",
+   "purpose": "choice",
+   "unit": "urd",
+   "set": {
+    "urd.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "urd-as6",
+   "purpose": "choice",
+   "unit": "urd",
+   "set": {
+    "urd.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "urd-crit6",
+   "purpose": "choice",
+   "unit": "urd",
+   "set": {
+    "urd.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "urd-critdmg6",
+   "purpose": "choice",
+   "unit": "urd",
+   "set": {
+    "urd.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "urd-haste6",
+   "purpose": "choice",
+   "unit": "urd",
+   "set": {
+    "urd.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "asmodeus-atk6",
+   "purpose": "choice",
+   "unit": "asmodeus",
+   "set": {
+    "asmodeus.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "asmodeus-as6",
+   "purpose": "choice",
+   "unit": "asmodeus",
+   "set": {
+    "asmodeus.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "asmodeus-crit6",
+   "purpose": "choice",
+   "unit": "asmodeus",
+   "set": {
+    "asmodeus.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "asmodeus-critdmg6",
+   "purpose": "choice",
+   "unit": "asmodeus",
+   "set": {
+    "asmodeus.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "asmodeus-haste6",
+   "purpose": "choice",
+   "unit": "asmodeus",
+   "set": {
+    "asmodeus.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "lupin-atk6",
+   "purpose": "choice",
+   "unit": "lupin",
+   "set": {
+    "lupin.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "lupin-as6",
+   "purpose": "choice",
+   "unit": "lupin",
+   "set": {
+    "lupin.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "lupin-crit6",
+   "purpose": "choice",
+   "unit": "lupin",
+   "set": {
+    "lupin.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "lupin-critdmg6",
+   "purpose": "choice",
+   "unit": "lupin",
+   "set": {
+    "lupin.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "lupin-haste6",
+   "purpose": "choice",
+   "unit": "lupin",
+   "set": {
+    "lupin.lines": {
+     "haste": 6
+    }
+   }
+  }
+ ]
+}

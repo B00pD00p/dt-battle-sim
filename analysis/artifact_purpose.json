@@ -1,0 +1,13 @@
+{
+ "_about": "What each artifact's effect touches (dtwiki effect texts, 2026-12-07), so drills judge it in the right mode: offense = only the team's damage can change (judge on the practice dummy); defense = only survival can change (judge in defense drills); both = energy, stat buffs on allies or enemy debuffs that matter in both. A pure addition is judged in its mode only; a change in the other mode is noise.",
+ "offense": ["eternal_spear", "mjolnir", "sea_gods_trident", "spear_of_longinus", "sword_of_damocles", "traders_scepter", "zeuss_thunder", "eye_of_horus", "flame_of_olympus", "golden_apple", "wings_of_icarus", "sun_gods_cloak", "aladdins_lamp"],
+ "defense": ["anubis_scales", "dagdas_cauldron", "dreamcatcher", "golden_fleece", "anka_rune", "orpheus_lyre", "sealed_magic_bottle", "sisyphus_monolith", "vajra", "solomons_ring", "midass_hand"],
+ "both": ["the_elysian_cup", "cupids_arrow", "holy_grail", "sages_stone", "necromancers_codex", "heimdalls_horn"],
+ "notes": {
+  "solomons_ring": "slows the enemy's Overdrive energy; the dummy casts no Overdrives, so only defense drills can show it",
+  "midass_hand": "Overdrive cost and stun on an enemy: the dummy casts nothing, so defense only (stunned attackers deal less)",
+  "cupids_arrow": "drops back-row allies' HP by 30%, then heals; HP-scaled damage and lowest-HP targeting (Elysian Cup) shift in offense too",
+  "eye_of_horus": "Crit for the middle row (offense); its Crit Resist line (level 5) is defensive, so 'both' at level 5+",
+  "aladdins_lamp": "random start buffs (ATK / Crit / Attack Speed): offense, but high variance; v17 showed the dummy overrates it"
+ }
+}

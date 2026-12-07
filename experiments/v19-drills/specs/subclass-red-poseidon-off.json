@@ -1,0 +1,174 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "teams-global/red-poseidon.json",
+ "variants": [
+  {
+   "name": "saad-vanguard",
+   "purpose": "swap",
+   "set": {
+    "saad.subclass": 40301
+   }
+  },
+  {
+   "name": "saad-berserker",
+   "purpose": "swap",
+   "set": {
+    "saad.subclass": 40303
+   }
+  },
+  {
+   "name": "saad-lord",
+   "purpose": "swap",
+   "set": {
+    "saad.subclass": 40304
+   }
+  },
+  {
+   "name": "galahad-templar",
+   "purpose": "swap",
+   "set": {
+    "galahad.subclass": 10302
+   }
+  },
+  {
+   "name": "galahad-lionheart-knight",
+   "purpose": "swap",
+   "set": {
+    "galahad.subclass": 10303
+   }
+  },
+  {
+   "name": "galahad-guardian",
+   "purpose": "swap",
+   "set": {
+    "galahad.subclass": 10304
+   }
+  },
+  {
+   "name": "galahad-avenger",
+   "purpose": "swap",
+   "set": {
+    "galahad.subclass": 10305
+   }
+  },
+  {
+   "name": "poseidon-astrologer",
+   "purpose": "swap",
+   "set": {
+    "poseidon.subclass": 60302
+   }
+  },
+  {
+   "name": "poseidon-grand-archmage",
+   "purpose": "swap",
+   "set": {
+    "poseidon.subclass": 60303
+   }
+  },
+  {
+   "name": "poseidon-rune-mage",
+   "purpose": "swap",
+   "set": {
+    "poseidon.subclass": 60304
+   }
+  },
+  {
+   "name": "poseidon-potion-master",
+   "purpose": "swap",
+   "set": {
+    "poseidon.subclass": 60305
+   }
+  },
+  {
+   "name": "aibell-elementalist",
+   "purpose": "swap",
+   "set": {
+    "aibell.subclass": 60301
+   }
+  },
+  {
+   "name": "aibell-grand-archmage",
+   "purpose": "swap",
+   "set": {
+    "aibell.subclass": 60303
+   }
+  },
+  {
+   "name": "aibell-rune-mage",
+   "purpose": "swap",
+   "set": {
+    "aibell.subclass": 60304
+   }
+  },
+  {
+   "name": "aibell-potion-master",
+   "purpose": "swap",
+   "set": {
+    "aibell.subclass": 60305
+   }
+  },
+  {
+   "name": "hera-bloodhunter",
+   "purpose": "swap",
+   "set": {
+    "hera.subclass": 50301
+   }
+  },
+  {
+   "name": "hera-bounty-hunter",
+   "purpose": "swap",
+   "set": {
+    "hera.subclass": 50302
+   }
+  },
+  {
+   "name": "hera-light-ranger",
+   "purpose": "swap",
+   "set": {
+    "hera.subclass": 50303
+   }
+  },
+  {
+   "name": "hera-sniper",
+   "purpose": "swap",
+   "set": {
+    "hera.subclass": 50305
+   }
+  },
+  {
+   "name": "morgana-high-priest",
+   "purpose": "swap",
+   "set": {
+    "morgana.subclass": 20301
+   }
+  },
+  {
+   "name": "morgana-bishop",
+   "purpose": "swap",
+   "set": {
+    "morgana.subclass": 20302
+   }
+  },
+  {
+   "name": "morgana-divine-officer",
+   "purpose": "swap",
+   "set": {
+    "morgana.subclass": 20304
+   }
+  },
+  {
+   "name": "morgana-inquisitor",
+   "purpose": "swap",
+   "set": {
+    "morgana.subclass": 20305
+   }
+  }
+ ]
+}

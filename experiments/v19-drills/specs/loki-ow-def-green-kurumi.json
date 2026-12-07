@@ -1,0 +1,35 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "teams-global/ow-global.json",
+ "opponent": "teams-global/green-kurumi.json",
+ "variants": [
+  {
+   "name": "lupin-loki",
+   "purpose": "swap",
+   "set": {
+    "lupin.gear": "__delete__",
+    "lupin.subclass": "__delete__",
+    "lupin.np": "__delete__",
+    "lupin.lines": "__delete__",
+    "lupin.hero": "loki"
+   }
+  },
+  {
+   "name": "lupin-loki-twNP",
+   "purpose": "swap",
+   "set": {
+    "lupin.gear": "__delete__",
+    "lupin.subclass": "__delete__",
+    "lupin.np": "__delete__",
+    "lupin.lines": "__delete__",
+    "lupin.hero": "loki",
+    "server": "tw"
+   }
+  }
+ ]
+}

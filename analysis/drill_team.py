@@ -15,7 +15,9 @@ for r in rows:
     L = [u for u in r['units'] if u['side'] == 'L' and u['slot'] != 9]
     if mode == 'offense':
         v = sum(u['dmg'][-1] for u in L)
-        by[r['name']][r['seed']] = (v,)
+        # own units that fell: offense drills cancel the dummy's damage, but self-costs (HP-paid skills, Cupid's Arrow)
+        # still kill units, so a defensive effect can legitimately raise damage; this column shows that mechanism
+        by[r['name']][r['seed']] = (v, sum(1 for u in L if u['fellAt'] is not None))
     else:
         T = r['windows'][-1] * 1000
         alive = [min(u['fellAt'], T) if u['fellAt'] is not None else T for u in L]
@@ -39,11 +41,13 @@ for name, d in by.items():
     if mode == 'defense':
         wm, ws = stats([d[s][1] - base[s][1] for s in seeds])
         line.update(wipe=stats([d[s][1] for s in seeds])[0], wdelta=wm, wse=ws)
+    else:
+        line.update(dead=stats([d[s][1] for s in seeds])[0], ddelta=stats([d[s][1] - base[s][1] for s in seeds])[0])
     out.append(line)
 out.sort(key=lambda x: -x['delta'])
 for x in out:
     flag = '*' if x['name'] != 'base' and abs(x['delta']) > 2 * x['se'] else ' '
     if mode == 'offense':
-        print(f"{flag} {x['name']:<28} dmg {x['mean']/1e6:8.1f}M  {x['pct']:+6.1f}% ±{x['pctse']:.1f}  (n={x['n']})")
+        print(f"{flag} {x['name']:<28} dmg {x['mean']/1e6:8.1f}M  {x['pct']:+6.1f}% ±{x['pctse']:.1f}  own deaths {x['dead']:.1f} ({x['ddelta']:+.1f})  (n={x['n']})")
     else:
         print(f"{flag} {x['name']:<28} unit-s {x['mean']:6.1f} {x['delta']:+5.1f} ±{x['se']:.1f}   last-alive {x['wipe']:5.1f}s {x['wdelta']:+5.1f} ±{x['wse']:.1f}  (n={x['n']})")
