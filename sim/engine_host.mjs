@@ -74,8 +74,10 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
     // Hook: globalThis.__dtImmune(world, target, buffRow, addRequest) is called whenever a buff is blocked by a buff-tag
     // immunity (Sanctuary, control immunity, cost-up immunity...). Unset = no cost. Used by sim/immune_count.mjs.
     ['l.BuffTagImmuneCountKit.Immune(_.buff_tag)||', '(l.BuffTagImmuneCountKit.Immune(_.buff_tag)&&(globalThis.__dtImmune&&globalThis.__dtImmune(this,e,_,t),!0))||'],
+    // Hook: globalThis.__dtBuffAdd(world, target, buffRow, addRequest) for every buff that passes the immunity checks.
+    ['s.Exe(this,_,e,t)', '(globalThis.__dtBuffAdd&&globalThis.__dtBuffAdd(this,e,_,t),s.Exe(this,_,e,t))'],
   ]) {
-    if (src.split(a).length !== 2) throw new Error('engine changed: extra-attribute / immunity hook not found; update sim/engine_host.mjs');
+    if (src.split(a).length !== 2) throw new Error('engine changed: extra-attribute / immunity / buff hook not found; update sim/engine_host.mjs');
     src = src.replace(a, b);
   }
   if (!process.env.DT_NO_SPEEDUPS) src = applySpeedups(src);

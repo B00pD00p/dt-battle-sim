@@ -80,3 +80,5 @@ A full battle turns any change into a re-roll (one extra hit draws a different r
 ## Immunity counts (`sim/immune_count.mjs`)
 
 Counts buffs blocked by buff-tag immunities (engine hook `globalThis.__dtImmune`), per target and buff, over full battles between two teams: `node sim/immune_count.mjs <teamA.json> <teamB.json> [--tier 30m] [--seeds 8] [--tags ...]` (default tags: Ophelia's Sanctuary list).
+
+`sim/buff_probe.mjs <teamA> <teamB>`: every debuff team B puts on team A, split into landed outside Sanctuary / landed on a unit holding Sanctuary / blocked (engine hooks `__dtBuffAdd`, `__dtImmune`).
