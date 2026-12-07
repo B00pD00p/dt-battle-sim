@@ -111,7 +111,7 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Substat EHP rerun | Uncapped Crit Resist / Block gain value | PDef +2.2 / +2.3, HP +1.9, Crit Resist +1.3 / +1.5, MDef +1.1, Block +0.5 / +0.9 (dealers / supports) | PDef and HP still lead but closer; Crit Resist now useful on everyone |
 | League rerun, 2 seeds | The bug explains Zeus's weakness and stall strength | Claude's +0.78, Otherworld +0.69, Dark +0.30, Blue -0.36, Green -0.37, Red -0.40, Light -0.64 | Order barely moved; those explanations don't hold. Bigger reruns queued in the overnight plan |
 
-## 2026-12-06 Round v12: Blue Tohka v2 vs a global-only field (30M; files in `experiments/v11/`, named before the parallel round v11 below; ran with the howlkin bug)
+## 2026-12-06 Round v12: Blue Tohka v2 vs a global-only field (30M; files in `experiments/v11/`, named before the parallel round v11 above; ran with the howlkin bug)
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
