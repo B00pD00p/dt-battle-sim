@@ -1,0 +1,1560 @@
+{
+ "_about": "v18 candidate list. isGlobal / globalDate from dtwiki characters.json (2026-12-07); q / cls / factions / ownNP from the simulator catalog; v7meanDelta = round v7 screen mean (pre-howlkin-fix, class-matched slots, see README).",
+ "units": {
+  "lorillin": {
+   "id": 5501,
+   "q": 5,
+   "cls": "archer",
+   "fac": [
+    "gold",
+    "red"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Lorilin",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:crassus",
+    "g-green-q5:hitomi"
+   ],
+   "v7meanDelta": null
+  },
+  "van-helsing": {
+   "id": 5502,
+   "q": 5,
+   "cls": "archer",
+   "fac": [
+    "blue",
+    "dark"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Van Helsing",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:crassus",
+    "g-green-q5:hitomi"
+   ],
+   "v7meanDelta": null
+  },
+  "fenrir": {
+   "id": 3501,
+   "q": 5,
+   "cls": "assassin",
+   "fac": [
+    "red",
+    "blue"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Fenrir",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:crassus",
+    "g-green-q5:hitomi"
+   ],
+   "v7meanDelta": null
+  },
+  "lancelot": {
+   "id": 3502,
+   "q": 5,
+   "cls": "assassin",
+   "fac": [
+    "gold",
+    "red"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Lancelot",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:crassus",
+    "g-green-q5:hitomi"
+   ],
+   "v7meanDelta": null
+  },
+  "nemesis": {
+   "id": 3503,
+   "q": 5,
+   "cls": "assassin",
+   "fac": [
+    "blue",
+    "dark"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Nemesis",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:crassus",
+    "g-green-q5:hitomi"
+   ],
+   "v7meanDelta": null
+  },
+  "drasill": {
+   "id": 1501,
+   "q": 5,
+   "cls": "guardian",
+   "fac": [
+    "green",
+    "blue"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Drasill",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:pompey",
+    "g-green-q5:prometheus"
+   ],
+   "v7meanDelta": null
+  },
+  "goren": {
+   "id": 1503,
+   "q": 5,
+   "cls": "guardian",
+   "fac": [
+    "gold",
+    "red"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Goren",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:pompey",
+    "g-green-q5:prometheus"
+   ],
+   "v7meanDelta": null
+  },
+  "gudong": {
+   "id": 1502,
+   "q": 5,
+   "cls": "guardian",
+   "fac": [
+    "otherworld",
+    "dark"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Gudong",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:pompey",
+    "g-green-q5:prometheus"
+   ],
+   "v7meanDelta": null
+  },
+  "herman": {
+   "id": 1504,
+   "q": 5,
+   "cls": "guardian",
+   "fac": [
+    "blue",
+    "dark"
+   ],
+   "simRelease": "2025-05-20",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Herman",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:pompey",
+    "g-green-q5:prometheus"
+   ],
+   "v7meanDelta": null
+  },
+  "oberonnie": {
+   "id": 1505,
+   "q": 5,
+   "cls": "guardian",
+   "fac": [
+    "red",
+    "green"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Oberonnie",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:pompey",
+    "g-green-q5:prometheus"
+   ],
+   "v7meanDelta": null
+  },
+  "cerberus": {
+   "id": 6501,
+   "q": 5,
+   "cls": "mage",
+   "fac": [
+    "dark",
+    "red"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Cerberus",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:crassus",
+    "g-green-q5:hitomi"
+   ],
+   "v7meanDelta": null
+  },
+  "melina": {
+   "id": 6502,
+   "q": 5,
+   "cls": "mage",
+   "fac": [
+    "red",
+    "gold"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Melina",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:crassus",
+    "g-green-q5:hitomi"
+   ],
+   "v7meanDelta": null
+  },
+  "nanalie": {
+   "id": 6505,
+   "q": 5,
+   "cls": "mage",
+   "fac": [
+    "green",
+    "blue"
+   ],
+   "simRelease": "2025-05-20",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Nanalie",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:crassus",
+    "g-green-q5:hitomi"
+   ],
+   "v7meanDelta": null
+  },
+  "telperion": {
+   "id": 6504,
+   "q": 5,
+   "cls": "mage",
+   "fac": [
+    "red",
+    "dark"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Telperion",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:crassus",
+    "g-green-q5:hitomi"
+   ],
+   "v7meanDelta": null
+  },
+  "atanith": {
+   "id": 2501,
+   "q": 5,
+   "cls": "priest",
+   "fac": [
+    "dark",
+    "blue"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Atanith",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:venus",
+    "g-green-q5:chiron"
+   ],
+   "v7meanDelta": null
+  },
+  "caligula": {
+   "id": 2502,
+   "q": 5,
+   "cls": "priest",
+   "fac": [
+    "green",
+    "otherworld"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Caligula (SSR)",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:venus",
+    "g-green-q5:chiron"
+   ],
+   "v7meanDelta": null
+  },
+  "asteros": {
+   "id": 4501,
+   "q": 5,
+   "cls": "warrior",
+   "fac": [
+    "green",
+    "otherworld"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Asteros (SSR)",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:crassus",
+    "g-green-q5:hitomi"
+   ],
+   "v7meanDelta": null
+  },
+  "beowulf": {
+   "id": 4502,
+   "q": 5,
+   "cls": "warrior",
+   "fac": [
+    "otherworld",
+    "blue"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Beowulf",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:crassus",
+    "g-green-q5:hitomi"
+   ],
+   "v7meanDelta": null
+  },
+  "guna": {
+   "id": 4503,
+   "q": 5,
+   "cls": "warrior",
+   "fac": [
+    "gold",
+    "dark"
+   ],
+   "simRelease": "2025-05-20",
+   "ownNP": false,
+   "group": "never",
+   "wiki": "Guna",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-q5:crassus",
+    "g-green-q5:hitomi"
+   ],
+   "v7meanDelta": null
+  },
+  "andvari": {
+   "id": 4609,
+   "q": 6,
+   "cls": "warrior",
+   "fac": [
+    "blue",
+    "dark"
+   ],
+   "simRelease": "2026-01-29",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Andvari",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.14
+  },
+  "ares": {
+   "id": 4701,
+   "q": 7,
+   "cls": "warrior",
+   "fac": [
+    "dark",
+    "blue"
+   ],
+   "simRelease": "2025-03-20",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Ares",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.08
+  },
+  "arthur": {
+   "id": 4603,
+   "q": 6,
+   "cls": "warrior",
+   "fac": [
+    "gold",
+    "dark"
+   ],
+   "simRelease": "",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Arthur",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.16
+  },
+  "brynhild": {
+   "id": 4601,
+   "q": 6,
+   "cls": "warrior",
+   "fac": [
+    "gold",
+    "otherworld"
+   ],
+   "simRelease": "2025-05-15",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Brynhild",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.13
+  },
+  "marylis": {
+   "id": 4602,
+   "q": 6,
+   "cls": "warrior",
+   "fac": [
+    "blue",
+    "green"
+   ],
+   "simRelease": "",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Marylis",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.1
+  },
+  "siegfried": {
+   "id": 4605,
+   "q": 6,
+   "cls": "warrior",
+   "fac": [
+    "red",
+    "green"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Siegfried",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.11
+  },
+  "thor": {
+   "id": 4702,
+   "q": 7,
+   "cls": "warrior",
+   "fac": [
+    "red",
+    "gold"
+   ],
+   "simRelease": "2025-08-07",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Thor",
+   "isGlobal": true,
+   "globalDate": "2026-06-11",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.14
+  },
+  "tyrfing": {
+   "id": 4606,
+   "q": 6,
+   "cls": "warrior",
+   "fac": [
+    "dark",
+    "green"
+   ],
+   "simRelease": "2025-02-27",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Tyrfing",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.11
+  },
+  "hermes": {
+   "id": 3702,
+   "q": 7,
+   "cls": "assassin",
+   "fac": [
+    "dark",
+    "red"
+   ],
+   "simRelease": "2026-03-05",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Hermes",
+   "isGlobal": true,
+   "globalDate": "2026-11-26",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.15
+  },
+  "jormungandr": {
+   "id": 3604,
+   "q": 6,
+   "cls": "assassin",
+   "fac": [
+    "gold",
+    "dark"
+   ],
+   "simRelease": "2025-01-27",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Jormungandr",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.16
+  },
+  "mordred": {
+   "id": 3605,
+   "q": 6,
+   "cls": "assassin",
+   "fac": [
+    "otherworld",
+    "red"
+   ],
+   "simRelease": "2025-04-24",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Mordred",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.15
+  },
+  "pan-junbao": {
+   "id": 3601,
+   "q": 6,
+   "cls": "assassin",
+   "fac": [
+    "green",
+    "dark"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Pan Junbao",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.09
+  },
+  "rin": {
+   "id": 3607,
+   "q": 6,
+   "cls": "assassin",
+   "fac": [
+    "gold",
+    "otherworld"
+   ],
+   "simRelease": "2025-12-18",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Rin",
+   "isGlobal": true,
+   "globalDate": "2026-08-27",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.01
+  },
+  "white-tiger": {
+   "id": 3603,
+   "q": 6,
+   "cls": "assassin",
+   "fac": [
+    "green",
+    "otherworld"
+   ],
+   "simRelease": "",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "White Tiger",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.06
+  },
+  "zagrus": {
+   "id": 3606,
+   "q": 6,
+   "cls": "assassin",
+   "fac": [
+    "red",
+    "blue"
+   ],
+   "simRelease": "2025-08-14",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Zagreus",
+   "isGlobal": true,
+   "globalDate": "2026-03-26",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.19
+  },
+  "himiko": {
+   "id": 5608,
+   "q": 6,
+   "cls": "archer",
+   "fac": [
+    "blue",
+    "green"
+   ],
+   "simRelease": "2026-05-07",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Himiko",
+   "isGlobal": true,
+   "globalDate": "2026-10-08",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-ow:lupin"
+   ],
+   "v7meanDelta": -0.28
+  },
+  "huginn-and-muninn": {
+   "id": 5602,
+   "q": 6,
+   "cls": "archer",
+   "fac": [
+    "green",
+    "dark"
+   ],
+   "simRelease": "",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Huginn & Muninn",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-ow:lupin"
+   ],
+   "v7meanDelta": -0.29
+  },
+  "medusa": {
+   "id": 5604,
+   "q": 6,
+   "cls": "archer",
+   "fac": [
+    "dark",
+    "otherworld"
+   ],
+   "simRelease": "2025-03-31",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Medusa",
+   "isGlobal": true,
+   "globalDate": "2026-04-20",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-ow:lupin"
+   ],
+   "v7meanDelta": -0.19
+  },
+  "orion": {
+   "id": 5603,
+   "q": 6,
+   "cls": "archer",
+   "fac": [
+    "red",
+    "dark"
+   ],
+   "simRelease": "2025-06-12",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Orion",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-ow:lupin"
+   ],
+   "v7meanDelta": -0.19
+  },
+  "gullveig": {
+   "id": 6602,
+   "q": 6,
+   "cls": "mage",
+   "fac": [
+    "otherworld",
+    "red"
+   ],
+   "simRelease": "",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Gullveig",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-ow:lupin"
+   ],
+   "v7meanDelta": -0.18
+  },
+  "tamamo": {
+   "id": 6608,
+   "q": 6,
+   "cls": "mage",
+   "fac": [
+    "green",
+    "gold"
+   ],
+   "simRelease": "2026-04-09",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Tamamo-no-Mae",
+   "isGlobal": true,
+   "globalDate": "2026-07-30",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-ow:lupin"
+   ],
+   "v7meanDelta": -0.28
+  },
+  "vermilion-bird": {
+   "id": 6607,
+   "q": 6,
+   "cls": "mage",
+   "fac": [
+    "red",
+    "dark"
+   ],
+   "simRelease": "2025-10-23",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Vermilion Bird",
+   "isGlobal": true,
+   "globalDate": "2026-04-09",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-ow:lupin"
+   ],
+   "v7meanDelta": -0.31
+  },
+  "anubis": {
+   "id": 1601,
+   "q": 6,
+   "cls": "guardian",
+   "fac": [
+    "otherworld",
+    "red"
+   ],
+   "simRelease": "",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Anubis",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:pompey",
+    "g-green:prometheus",
+    "g-ow:salome",
+    "g-red:galahad"
+   ],
+   "v7meanDelta": -0.37
+  },
+  "dvalin": {
+   "id": 1604,
+   "q": 6,
+   "cls": "guardian",
+   "fac": [
+    "green",
+    "red"
+   ],
+   "simRelease": "2025-07-03",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Dvalin",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:pompey",
+    "g-green:prometheus",
+    "g-ow:salome",
+    "g-red:galahad"
+   ],
+   "v7meanDelta": -0.42
+  },
+  "titania": {
+   "id": 2602,
+   "q": 6,
+   "cls": "priest",
+   "fac": [
+    "green",
+    "red"
+   ],
+   "simRelease": "",
+   "ownNP": true,
+   "group": "screen_only",
+   "wiki": "Titania",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark:venus",
+    "g-green:chiron",
+    "g-blue:ophelia"
+   ],
+   "v7meanDelta": -0.65
+  },
+  "catherine": {
+   "id": 6609,
+   "q": 6,
+   "cls": "mage",
+   "fac": [
+    "red",
+    "blue"
+   ],
+   "simRelease": "2026-03-12",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Yekaterina",
+   "isGlobal": false,
+   "globalDate": "2027-01-14",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-ow:lupin"
+   ],
+   "v7meanDelta": -0.27
+  },
+  "cleopatra": {
+   "id": 6605,
+   "q": 6,
+   "cls": "mage",
+   "fac": [
+    "otherworld",
+    "blue"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Cleopatra",
+   "isGlobal": false,
+   "globalDate": "",
+   "trials": [
+    "t-dark:crassus",
+    "t-ow:lupin"
+   ],
+   "v7meanDelta": -0.24
+  },
+  "erato": {
+   "id": 2611,
+   "q": 6,
+   "cls": "priest",
+   "fac": [
+    "gold",
+    "red"
+   ],
+   "simRelease": "2026-11-05",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Erato",
+   "isGlobal": false,
+   "globalDate": "",
+   "trials": [
+    "t-blue:ophelia",
+    "t-red:morgana",
+    "t-light:scheherazade"
+   ],
+   "v7meanDelta": -0.33
+  },
+  "sigurd": {
+   "id": 3602,
+   "q": 6,
+   "cls": "assassin",
+   "fac": [
+    "gold",
+    "blue"
+   ],
+   "simRelease": "2026-05-21",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Siegrid",
+   "isGlobal": false,
+   "globalDate": "2027-02-11",
+   "trials": [
+    "g-dark:crassus",
+    "g-green:hitomi",
+    "g-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.02
+  },
+  "hercules": {
+   "id": 4703,
+   "q": 7,
+   "cls": "warrior",
+   "fac": [
+    "green",
+    "blue"
+   ],
+   "simRelease": "2026-04-16",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Hercules",
+   "isGlobal": false,
+   "globalDate": "",
+   "trials": [
+    "t-dark:crassus",
+    "t-blue:azure-dragon"
+   ],
+   "v7meanDelta": 0.06
+  },
+  "pinocchio": {
+   "id": 3610,
+   "q": 6,
+   "cls": "assassin",
+   "fac": [
+    "dark",
+    "otherworld"
+   ],
+   "simRelease": "2026-07-16",
+   "ownNP": false,
+   "group": "screen_only",
+   "wiki": "Pinocchio",
+   "isGlobal": false,
+   "globalDate": "",
+   "trials": [
+    "t-dark:crassus",
+    "t-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.06
+  },
+  "drake": {
+   "id": 4613,
+   "q": 6,
+   "cls": "warrior",
+   "fac": [
+    "otherworld",
+    "blue"
+   ],
+   "simRelease": "2026-10-22",
+   "ownNP": false,
+   "group": "retrial",
+   "wiki": "Drake",
+   "isGlobal": false,
+   "globalDate": "",
+   "trials": [
+    "t-dark:crassus",
+    "t-ow:lupin",
+    "t-blue:azure-dragon"
+   ],
+   "v7meanDelta": -0.08
+  },
+  "dartagnan": {
+   "id": 5610,
+   "q": 6,
+   "cls": "archer",
+   "fac": [
+    "otherworld",
+    "blue"
+   ],
+   "simRelease": "2026-09-10",
+   "ownNP": false,
+   "group": "retrial",
+   "wiki": "D'Artagnan",
+   "isGlobal": false,
+   "globalDate": "",
+   "trials": [
+    "t-dark:crassus",
+    "t-ow:lupin"
+   ],
+   "v7meanDelta": -0.16
+  },
+  "hades": {
+   "id": 3701,
+   "q": 7,
+   "cls": "assassin",
+   "fac": [
+    "blue",
+    "otherworld"
+   ],
+   "simRelease": "",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Hades",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-re:crassus",
+    "g-ow-re:lupin"
+   ],
+   "v7meanDelta": -0.11
+  },
+  "jing": {
+   "id": 5607,
+   "q": 6,
+   "cls": "archer",
+   "fac": [
+    "green",
+    "otherworld"
+   ],
+   "simRelease": "2025-07-17",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Jing",
+   "isGlobal": true,
+   "globalDate": "2026-03-12",
+   "trials": [
+    "g-dark-re:crassus",
+    "g-ow-re:lupin"
+   ],
+   "v7meanDelta": -0.3
+  },
+  "apollo": {
+   "id": 5701,
+   "q": 7,
+   "cls": "archer",
+   "fac": [
+    "otherworld",
+    "gold"
+   ],
+   "simRelease": "2025-05-29",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Apollo",
+   "isGlobal": true,
+   "globalDate": "2026-02-05",
+   "trials": [
+    "g-dark-re:crassus",
+    "g-ow-re:lupin"
+   ],
+   "v7meanDelta": -0.32
+  },
+  "talos": {
+   "id": 6604,
+   "q": 6,
+   "cls": "mage",
+   "fac": [
+    "blue",
+    "green"
+   ],
+   "simRelease": "2025-07-31",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Talos",
+   "isGlobal": true,
+   "globalDate": "2026-06-18",
+   "trials": [
+    "g-dark-re:crassus",
+    "g-ow-re:lupin"
+   ],
+   "v7meanDelta": -0.34
+  },
+  "loki": {
+   "id": 6702,
+   "q": 7,
+   "cls": "mage",
+   "fac": [
+    "otherworld",
+    "green"
+   ],
+   "simRelease": "2025-09-18",
+   "ownNP": false,
+   "group": "retrial",
+   "wiki": "Loki",
+   "isGlobal": true,
+   "globalDate": "2026-04-30",
+   "trials": [
+    "g-dark-re:crassus",
+    "g-ow-re:lupin"
+   ],
+   "v7meanDelta": -0.38
+  },
+  "faust": {
+   "id": 6603,
+   "q": 6,
+   "cls": "mage",
+   "fac": [
+    "otherworld",
+    "dark"
+   ],
+   "simRelease": "2025-04-10",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Faust",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-re:crassus",
+    "g-ow-re:lupin"
+   ],
+   "v7meanDelta": -0.33
+  },
+  "mimir": {
+   "id": 5606,
+   "q": 6,
+   "cls": "archer",
+   "fac": [
+    "gold",
+    "blue"
+   ],
+   "simRelease": "2025-11-20",
+   "ownNP": false,
+   "group": "retrial",
+   "wiki": "Mimir",
+   "isGlobal": true,
+   "globalDate": "2026-07-02",
+   "trials": [
+    "g-dark-re:crassus",
+    "g-ow-re:lupin"
+   ],
+   "v7meanDelta": -0.37
+  },
+  "hel": {
+   "id": 2702,
+   "q": 7,
+   "cls": "priest",
+   "fac": [
+    "gold",
+    "otherworld"
+   ],
+   "simRelease": "2026-01-22",
+   "ownNP": false,
+   "group": "retrial",
+   "wiki": "Hela",
+   "isGlobal": true,
+   "globalDate": "2026-10-15",
+   "trials": [
+    "g-dark-re:venus",
+    "g-green-re:chiron"
+   ],
+   "v7meanDelta": -0.35
+  },
+  "caesar": {
+   "id": 1605,
+   "q": 6,
+   "cls": "guardian",
+   "fac": [
+    "gold",
+    "dark"
+   ],
+   "simRelease": "2025-09-25",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Caesar",
+   "isGlobal": true,
+   "globalDate": "2026-04-23",
+   "trials": [
+    "g-dark:pompey",
+    "g-red:galahad",
+    "g-ow-re:salome"
+   ],
+   "v7meanDelta": -0.29
+  },
+  "heidren": {
+   "id": 1608,
+   "q": 6,
+   "cls": "guardian",
+   "fac": [
+    "otherworld",
+    "green"
+   ],
+   "simRelease": "2026-04-23",
+   "ownNP": false,
+   "group": "retrial",
+   "wiki": "Heidrun",
+   "isGlobal": true,
+   "globalDate": "2026-11-05",
+   "trials": [
+    "g-dark-re:pompey",
+    "g-ow-re:salome",
+    "g-red-re:galahad"
+   ],
+   "v7meanDelta": -0.43
+  },
+  "xuanwu": {
+   "id": 1607,
+   "q": 6,
+   "cls": "guardian",
+   "fac": [
+    "gold",
+    "blue"
+   ],
+   "simRelease": "2026-06-04",
+   "ownNP": false,
+   "group": "retrial",
+   "wiki": "Xuanwu",
+   "isGlobal": true,
+   "globalDate": "2026-06-04",
+   "trials": [
+    "g-dark-re:pompey",
+    "g-ow-re:salome",
+    "g-red-re:galahad"
+   ],
+   "v7meanDelta": -0.47
+  },
+  "kotori-itsuka": {
+   "id": 1610,
+   "q": 6,
+   "cls": "guardian",
+   "fac": [
+    "red",
+    "otherworld"
+   ],
+   "simRelease": "2026-12-03",
+   "ownNP": false,
+   "group": "retrial",
+   "wiki": "Kotori Itsuka",
+   "isGlobal": true,
+   "globalDate": "2026-12-03",
+   "trials": [
+    "g-dark-re:pompey",
+    "g-ow-re:salome",
+    "g-red-re:galahad"
+   ],
+   "v7meanDelta": -0.46
+  },
+  "athena": {
+   "id": 1701,
+   "q": 7,
+   "cls": "guardian",
+   "fac": [
+    "gold",
+    "green"
+   ],
+   "simRelease": "",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Athena",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-re:pompey",
+    "g-ow-re:salome",
+    "g-red-re:galahad"
+   ],
+   "v7meanDelta": -0.26
+  },
+  "ophelia": {
+   "id": 2603,
+   "q": 6,
+   "cls": "priest",
+   "fac": [
+    "gold",
+    "dark"
+   ],
+   "simRelease": "2025-03-13",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Ophelia",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-re:venus",
+    "g-green-re:chiron"
+   ],
+   "v7meanDelta": -0.38
+  },
+  "scheherazade": {
+   "id": 2601,
+   "q": 6,
+   "cls": "priest",
+   "fac": [
+    "blue",
+    "gold"
+   ],
+   "simRelease": "",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Scheherazade",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-re:venus",
+    "g-green-re:chiron"
+   ],
+   "v7meanDelta": -0.52
+  },
+  "vivian": {
+   "id": 2604,
+   "q": 6,
+   "cls": "priest",
+   "fac": [
+    "red",
+    "gold"
+   ],
+   "simRelease": "2025-05-29",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Vivienne",
+   "isGlobal": true,
+   "globalDate": "2026-01-29",
+   "trials": [
+    "g-dark-re:venus",
+    "g-green-re:chiron"
+   ],
+   "v7meanDelta": -0.66
+  },
+  "morgana": {
+   "id": 2606,
+   "q": 6,
+   "cls": "priest",
+   "fac": [
+    "red",
+    "dark"
+   ],
+   "simRelease": "2026-01-01",
+   "ownNP": false,
+   "group": "retrial",
+   "wiki": "Morgana",
+   "isGlobal": true,
+   "globalDate": "2026-07-16",
+   "trials": [
+    "g-dark-re:venus",
+    "g-green-re:chiron"
+   ],
+   "v7meanDelta": -0.27
+  },
+  "spimo": {
+   "id": 2605,
+   "q": 6,
+   "cls": "priest",
+   "fac": [
+    "otherworld",
+    "green"
+   ],
+   "simRelease": "2025-09-11",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Spimo",
+   "isGlobal": true,
+   "globalDate": "2026-05-07",
+   "trials": [
+    "g-dark-re:venus",
+    "g-green-re:chiron"
+   ],
+   "v7meanDelta": -0.23
+  },
+  "chiron": {
+   "id": 2503,
+   "q": 5,
+   "cls": "priest",
+   "fac": [
+    "gold",
+    "green"
+   ],
+   "simRelease": "",
+   "ownNP": false,
+   "group": "retrial",
+   "wiki": "Chiron",
+   "isGlobal": true,
+   "globalDate": "",
+   "trials": [
+    "g-dark-re:venus"
+   ],
+   "v7meanDelta": null
+  },
+  "salome": {
+   "id": 1606,
+   "q": 6,
+   "cls": "guardian",
+   "fac": [
+    "red",
+    "otherworld"
+   ],
+   "simRelease": "2026-01-15",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Salome",
+   "isGlobal": true,
+   "globalDate": "2026-09-24",
+   "trials": [
+    "g-dark-re:pompey",
+    "g-red-re:galahad"
+   ],
+   "v7meanDelta": -0.19
+  },
+  "pompey": {
+   "id": 1603,
+   "q": 6,
+   "cls": "guardian",
+   "fac": [
+    "blue",
+    "dark"
+   ],
+   "simRelease": "2025-03-27",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Pompey",
+   "isGlobal": true,
+   "globalDate": "2026-02-26",
+   "trials": [
+    "g-ow-re:salome",
+    "g-red-re:galahad"
+   ],
+   "v7meanDelta": -0.37
+  },
+  "prometheus": {
+   "id": 1702,
+   "q": 7,
+   "cls": "guardian",
+   "fac": [
+    "green",
+    "blue"
+   ],
+   "simRelease": "2025-12-11",
+   "ownNP": false,
+   "group": "retrial",
+   "wiki": "Prometheus",
+   "isGlobal": true,
+   "globalDate": "2026-09-03",
+   "trials": [
+    "g-dark-re:pompey",
+    "g-ow-re:salome",
+    "g-red-re:galahad"
+   ],
+   "v7meanDelta": -0.38
+  },
+  "galahad": {
+   "id": 1609,
+   "q": 6,
+   "cls": "guardian",
+   "fac": [
+    "blue",
+    "red"
+   ],
+   "simRelease": "2026-09-24",
+   "ownNP": false,
+   "group": "retrial",
+   "wiki": "Galahad",
+   "isGlobal": false,
+   "globalDate": "",
+   "trials": [
+    "g-dark-re:pompey",
+    "g-ow-re:salome"
+   ],
+   "v7meanDelta": -0.32
+  },
+  "venus": {
+   "id": 2701,
+   "q": 7,
+   "cls": "priest",
+   "fac": [
+    "green",
+    "red"
+   ],
+   "simRelease": "2025-02-13",
+   "ownNP": true,
+   "group": "retrial",
+   "wiki": "Venus",
+   "isGlobal": true,
+   "globalDate": "2026-03-19",
+   "trials": [
+    "g-green-re:chiron"
+   ],
+   "v7meanDelta": -0.16
+  }
+ }
+}

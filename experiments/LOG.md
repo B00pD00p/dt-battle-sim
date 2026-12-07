@@ -168,6 +168,14 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Battles, 96 per candidate | Drill winners hold up | Blue + Midas + Codex +0.10; Red Flame -> Sage's Stone +0.06; Green / Dark + Orpheus +0.05 / +0.04; Red + Aladdin's Lamp -0.14 | Loadouts are near flat; only Blue's empty space was a real gain |
 
 
+## 2026-12-07 Round v18: fair trials for untested units (30M; `experiments/v18/README.md`)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Audit of what has been tested | Units get overlooked when they are only ever swapped for load-bearing units | 19 quality 5 units never tested; 31 quality 6-7 units only in the v7 screen, where mages, archers and priests replaced core units (Aibell, Hera, Arachne, Ningrose, Morgana, Hypnos) and every class had at most one soft slot, all before the howlkin fix | Pick swap slots from measured per-hero contribution (v13-v16 `pu` rows), give each unit 2-4 slots in different hosts, add controls. SSRs dropped except Atanith and Chiron (user). 2,340 battles, about 15 minutes on the PC |
+| v18 screen (results in `docs/findings.md`) | Some units were overlooked because v7 only swapped them for core units | Loki in Otherworld's Lupin slot (with his TW-only NP), Drake in TW Otherworld, any healer in Green's Chiron slot, White Tiger / Thor in Hitomi's slot while dealing almost nothing; Red and Blue have no soft slot | The finds came from slots more than units: several units sharing a slot's gain is stronger evidence than any single variant. When most variants beat the base, part of it is the base's luck on those seeds; compare with the slot's median too. A host that loses every fight (Dark global) can't rank swaps |
+
+
 ## 2026-12-07 Round v19 planned (overnight)
 
 | Round | Hypothesis | Result | Learned |

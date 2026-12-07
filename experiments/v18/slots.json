@@ -1,0 +1,396 @@
+{
+ "_about": "Round v18: fair trials for units never tested or only seen in the round v7 screen. Each host is built at run time from its current team file (make_hosts.mjs), so later edits to the field (e.g. artifact changes) are picked up and the mirror stays excluded. A pool key is the unit swapped OUT; each candidate takes its pos and Overdrive order. Slots were chosen because they are measurably soft (see README.md), never because the class matches. Controls are units already measured in that slot or role, to tell a hard slot from a weak unit.",
+ "hosts": {
+  "g-dark": {
+   "block": "A",
+   "from": "teams-global/dark-global.json",
+   "field": "teams-global",
+   "pool": {
+    "crassus": [
+     "andvari",
+     "ares",
+     "arthur",
+     "brynhild",
+     "marylis",
+     "siegfried",
+     "thor",
+     "tyrfing",
+     "hermes",
+     "jormungandr",
+     "mordred",
+     "pan-junbao",
+     "rin",
+     "white-tiger",
+     "zagrus",
+     "sigurd",
+     "himiko",
+     "huginn-and-muninn",
+     "medusa",
+     "orion",
+     "gullveig",
+     "tamamo",
+     "vermilion-bird",
+     "catherine",
+     "azure-dragon"
+    ],
+    "pompey": [
+     "anubis",
+     "dvalin",
+     "caesar"
+    ],
+    "venus": [
+     "titania"
+    ]
+   },
+   "controls": [
+    "azure-dragon",
+    "caesar"
+   ]
+  },
+  "g-green": {
+   "block": "A",
+   "from": "teams-global/green-kurumi.json",
+   "field": "teams-global",
+   "pool": {
+    "hitomi": [
+     "andvari",
+     "ares",
+     "arthur",
+     "brynhild",
+     "marylis",
+     "siegfried",
+     "thor",
+     "tyrfing",
+     "hermes",
+     "jormungandr",
+     "mordred",
+     "pan-junbao",
+     "rin",
+     "white-tiger",
+     "zagrus",
+     "sigurd",
+     "himiko",
+     "huginn-and-muninn",
+     "medusa",
+     "orion",
+     "gullveig",
+     "tamamo",
+     "vermilion-bird",
+     "catherine",
+     "arachne"
+    ],
+    "prometheus": [
+     "anubis",
+     "dvalin"
+    ],
+    "chiron": [
+     "titania"
+    ]
+   },
+   "controls": [
+    "arachne"
+   ]
+  },
+  "g-ow": {
+   "block": "A",
+   "from": "teams-global/ow-global.json",
+   "field": "teams-global",
+   "pool": {
+    "lupin": [
+     "himiko",
+     "huginn-and-muninn",
+     "medusa",
+     "orion",
+     "gullveig",
+     "tamamo",
+     "vermilion-bird",
+     "catherine",
+     "ningrose"
+    ],
+    "salome": [
+     "anubis",
+     "dvalin"
+    ]
+   },
+   "controls": [
+    "ningrose"
+   ]
+  },
+  "g-red": {
+   "block": "A",
+   "from": "teams-global/red-poseidon.json",
+   "field": "teams-global",
+   "pool": {
+    "galahad": [
+     "anubis",
+     "dvalin",
+     "caesar"
+    ]
+   },
+   "controls": [
+    "caesar"
+   ]
+  },
+  "g-blue": {
+   "block": "A",
+   "from": "teams/blue-tohka.json",
+   "field": "teams-global",
+   "pool": {
+    "azure-dragon": [
+     "andvari",
+     "ares",
+     "arthur",
+     "brynhild",
+     "marylis",
+     "siegfried",
+     "thor",
+     "tyrfing",
+     "hermes",
+     "jormungandr",
+     "mordred",
+     "pan-junbao",
+     "rin",
+     "white-tiger",
+     "zagrus",
+     "sigurd"
+    ],
+    "ophelia": [
+     "titania"
+    ]
+   },
+   "controls": []
+  },
+  "t-dark": {
+   "block": "B",
+   "from": "teams/dark-gaia.json",
+   "field": "teams",
+   "pool": {
+    "crassus": [
+     "hercules",
+     "pinocchio",
+     "cleopatra",
+     "drake",
+     "dartagnan"
+    ]
+   },
+   "controls": [
+    "drake"
+   ]
+  },
+  "t-ow": {
+   "block": "B",
+   "from": "teams/otherworld-improved.json",
+   "field": "teams",
+   "pool": {
+    "lupin": [
+     "cleopatra",
+     "dartagnan",
+     "drake"
+    ]
+   },
+   "controls": [
+    "drake"
+   ]
+  },
+  "t-blue": {
+   "block": "B",
+   "from": "teams/blue-tohka.json",
+   "field": "teams",
+   "pool": {
+    "azure-dragon": [
+     "hercules",
+     "pinocchio",
+     "drake"
+    ],
+    "ophelia": [
+     "erato"
+    ]
+   },
+   "controls": []
+  },
+  "t-red": {
+   "block": "B",
+   "from": "teams/red-poseidon.json",
+   "field": "teams",
+   "pool": {
+    "morgana": [
+     "erato"
+    ]
+   },
+   "controls": []
+  },
+  "t-light": {
+   "block": "B",
+   "from": "teams/light-zeus.json",
+   "field": "teams",
+   "pool": {
+    "scheherazade": [
+     "erato"
+    ]
+   },
+   "controls": []
+  },
+  "g-dark-q5": {
+   "block": "C",
+   "from": "teams-global/dark-global.json",
+   "field": "teams-global",
+   "pool": {
+    "crassus": [
+     "fenrir",
+     "lancelot",
+     "nemesis",
+     "asteros",
+     "beowulf",
+     "guna",
+     "lorillin",
+     "van-helsing",
+     "cerberus",
+     "melina",
+     "nanalie",
+     "telperion"
+    ],
+    "pompey": [
+     "drasill",
+     "goren",
+     "gudong",
+     "herman",
+     "oberonnie"
+    ],
+    "venus": [
+     "atanith",
+     "caligula"
+    ]
+   },
+   "controls": []
+  },
+  "g-green-q5": {
+   "block": "C",
+   "from": "teams-global/green-kurumi.json",
+   "field": "teams-global",
+   "pool": {
+    "hitomi": [
+     "fenrir",
+     "lancelot",
+     "nemesis",
+     "asteros",
+     "beowulf",
+     "guna",
+     "lorillin",
+     "van-helsing",
+     "cerberus",
+     "melina",
+     "nanalie",
+     "telperion"
+    ],
+    "prometheus": [
+     "drasill",
+     "goren",
+     "gudong",
+     "herman",
+     "oberonnie"
+    ],
+    "chiron": [
+     "atanith",
+     "caligula"
+    ]
+   },
+   "controls": []
+  },
+  "g-dark-re": {
+   "block": "D",
+   "from": "teams-global/dark-global.json",
+   "field": "teams-global",
+   "pool": {
+    "crassus": [
+     "hades",
+     "jing",
+     "apollo",
+     "talos",
+     "loki",
+     "faust",
+     "mimir"
+    ],
+    "pompey": [
+     "heidren",
+     "xuanwu",
+     "kotori-itsuka",
+     "athena",
+     "salome",
+     "prometheus",
+     "galahad"
+    ],
+    "venus": [
+     "hel",
+     "ophelia",
+     "scheherazade",
+     "vivian",
+     "morgana",
+     "spimo",
+     "chiron"
+    ]
+   },
+   "controls": []
+  },
+  "g-ow-re": {
+   "block": "D",
+   "from": "teams-global/ow-global.json",
+   "field": "teams-global",
+   "pool": {
+    "lupin": [
+     "hades",
+     "jing",
+     "apollo",
+     "talos",
+     "loki",
+     "faust",
+     "mimir"
+    ],
+    "salome": [
+     "caesar",
+     "heidren",
+     "xuanwu",
+     "kotori-itsuka",
+     "athena",
+     "pompey",
+     "prometheus",
+     "galahad"
+    ]
+   },
+   "controls": []
+  },
+  "g-red-re": {
+   "block": "D",
+   "from": "teams-global/red-poseidon.json",
+   "field": "teams-global",
+   "pool": {
+    "galahad": [
+     "heidren",
+     "xuanwu",
+     "kotori-itsuka",
+     "athena",
+     "salome",
+     "pompey",
+     "prometheus"
+    ]
+   },
+   "controls": []
+  },
+  "g-green-re": {
+   "block": "D",
+   "from": "teams-global/green-kurumi.json",
+   "field": "teams-global",
+   "pool": {
+    "chiron": [
+     "hel",
+     "ophelia",
+     "scheherazade",
+     "vivian",
+     "morgana",
+     "spimo",
+     "venus"
+    ]
+   },
+   "controls": []
+  }
+ }
+}
