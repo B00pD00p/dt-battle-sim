@@ -12,7 +12,7 @@
 | Guardian | Galahad | Gaia (irreplaceable) | 1 |
 | Priest | Morgana (load-bearing) | Hypnos (irreplaceable) | 0 |
 
-So mages, priests and archers lost by construction, and every unit had at most one slot where it could look good. The screen also ran before the howlkin fix (effects 6-11x too strong), before the Master auras, live overrides and the mirror fix, so all its numbers are provisional. Quality 5 (SSR) units were never tested at all.
+So mages, priests and archers lost by construction, and every unit had at most one slot where it could look good. The screen also ran before the howlkin fix (effects 6-11x too strong), before the Master auras, live overrides and the mirror fix, so all its numbers are provisional. Quality 5 (SSR) units were never tested at all (now dropped except Atanith and Chiron).
 
 ## How v18 avoids the wrong swap
 
@@ -41,9 +41,11 @@ So mages, priests and archers lost by construction, and every unit had at most o
 
 Server: dtwiki `characters.json` (fetched 2026-12-07). dtwiki's flag is known to be wrong for some units (Crassus; also Urd, Lupin, Hera, Galahad and Aibell are in the global field although dtwiki says not global), so treat "TW" as "dtwiki says not global". Full table with factions, own NP and planned slots: `units.json`.
 
-### Never tested (19, all global, quality 5 / SSR) - block C
+### SSR (quality 5) - block C
 
-Lorilin, Van Helsing (archers); Fenrir, Lancelot, Nemesis (assassins); Asteros, Beowulf, Guna (warriors); Cerberus, Melina, Nanalie, Telperion (mages); Drasill, Goren, Gudong, Herman, Oberonnie (guardians); Atanith, Caligula (priests). Each in Dark (global) and Green Kurumi.
+Dropped (user, 2026-12-07: too weak to be worth considering), except Atanith and Chiron. Atanith was never tested: Dark (global) Venus slot and Green Kurumi Chiron slot. Chiron is already in Green Kurumi and gets a re-trial in block D.
+
+Not tested: Lorilin, Van Helsing, Fenrir, Lancelot, Nemesis, Asteros, Beowulf, Guna, Cerberus, Melina, Nanalie, Telperion, Drasill, Goren, Gudong, Herman, Oberonnie, Caligula.
 
 ### Only in the v7 screen (31) - blocks A and B
 
@@ -71,6 +73,7 @@ Tested on purpose, but only before the howlkin fix or only in one slot: Drake an
 ### Left out
 
 - Powercrept (user, 2026-12-06): Ifrit, Gabriele, Quetzal, Bice (sim: Biqisi), Helveil.
+- SSR (quality 5) units other than Atanith and Chiron (user, 2026-12-07).
 - DoA collab (user): Honoka, Kasumi, Marie Rose.
 - Not in the simulator data: Asteros SSR+ (global since 2026-07-09; the sim only has the SSR version), Caligula SSR+ (TW). They need a newer data capture.
 - SR / R / N units.
@@ -83,10 +86,10 @@ Tested on purpose, but only before the howlkin fix or only in one slot: Drake an
 |---|---|---|---|
 | A | g-dark, g-green, g-ow, g-red, g-blue | 1,188 | global units from the v7 screen |
 | B | t-dark, t-ow, t-blue, t-red, t-light | 456 | TW units (+ Drake, D'Artagnan) |
-| C | g-dark-q5, g-green-q5 | 480 | quality 5, never tested |
+| C | g-dark-q5, g-green-q5 | 48 | Atanith, the only SSR kept |
 | D | g-dark-re, g-ow-re, g-red-re, g-green-re | 648 | re-trials |
 
-About 2,800 battles, roughly 6 CPU-hours. A and B first.
+About 2,350 battles, roughly 5 CPU-hours. A and B first.
 
 ## After the run
 
