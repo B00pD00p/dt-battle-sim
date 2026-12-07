@@ -38,7 +38,7 @@ node sim\league.mjs compare experiments\v18\screen\t-blue --field teams --tier 3
 node sim\league.mjs compare experiments\v18\screen\t-red --field teams --tier 30m --seeds 2 --out results\v18-t-red.jsonl > results\v18-t-red.txt
 node sim\league.mjs compare experiments\v18\screen\t-light --field teams --tier 30m --seeds 2 --out results\v18-t-light.jsonl > results\v18-t-light.txt
 #
-# v18 C. Quality 5 (SSR) units, never tested: Dark (global) and Green Kurumi soft slots.
+# v18 C. Atanith (the only SSR kept; user: other SSRs are too weak), priest slots of Dark (global) and Green Kurumi.
 node sim\league.mjs compare experiments\v18\screen\g-dark-q5 --field teams-global --tier 30m --seeds 2 --out results\v18-g-dark-q5.jsonl > results\v18-g-dark-q5.txt
 node sim\league.mjs compare experiments\v18\screen\g-green-q5 --field teams-global --tier 30m --seeds 2 --out results\v18-g-green-q5.jsonl > results\v18-g-green-q5.txt
 #

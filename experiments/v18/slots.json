@@ -235,30 +235,8 @@
    "from": "teams-global/dark-global.json",
    "field": "teams-global",
    "pool": {
-    "crassus": [
-     "fenrir",
-     "lancelot",
-     "nemesis",
-     "asteros",
-     "beowulf",
-     "guna",
-     "lorillin",
-     "van-helsing",
-     "cerberus",
-     "melina",
-     "nanalie",
-     "telperion"
-    ],
-    "pompey": [
-     "drasill",
-     "goren",
-     "gudong",
-     "herman",
-     "oberonnie"
-    ],
     "venus": [
-     "atanith",
-     "caligula"
+     "atanith"
     ]
    },
    "controls": []
@@ -268,30 +246,8 @@
    "from": "teams-global/green-kurumi.json",
    "field": "teams-global",
    "pool": {
-    "hitomi": [
-     "fenrir",
-     "lancelot",
-     "nemesis",
-     "asteros",
-     "beowulf",
-     "guna",
-     "lorillin",
-     "van-helsing",
-     "cerberus",
-     "melina",
-     "nanalie",
-     "telperion"
-    ],
-    "prometheus": [
-     "drasill",
-     "goren",
-     "gudong",
-     "herman",
-     "oberonnie"
-    ],
     "chiron": [
-     "atanith",
-     "caligula"
+     "atanith"
     ]
    },
    "controls": []
