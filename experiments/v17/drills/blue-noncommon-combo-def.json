@@ -1,0 +1,186 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "experiments/v17/drills/blue-noncommon-artbase.json",
+ "opponent": "teams-global/red-poseidon.json",
+ "variants": [
+  {
+   "name": "midas+codex+orpheus",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "midass_hand",
+     "necromancers_codex",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "midas+codex+cloak",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "midass_hand",
+     "necromancers_codex",
+     "sun_gods_cloak"
+    ]
+   }
+  },
+  {
+   "name": "midas+zeus",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "midass_hand",
+     "zeuss_thunder"
+    ]
+   }
+  },
+  {
+   "name": "midas+codex",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "midass_hand",
+     "necromancers_codex"
+    ]
+   }
+  },
+  {
+   "name": "codex+orpheus+cloak+anka",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "necromancers_codex",
+     "orpheus_lyre",
+     "sun_gods_cloak",
+     "anka_rune"
+    ]
+   }
+  },
+  {
+   "name": "midas+zeus+codex",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "midass_hand",
+     "zeuss_thunder",
+     "necromancers_codex"
+    ]
+   }
+  },
+  {
+   "name": "flame>midas+zeus+codex",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "vajra",
+     "eye_of_horus",
+     "midass_hand",
+     "zeuss_thunder",
+     "necromancers_codex"
+    ]
+   }
+  },
+  {
+   "name": "midas+dagda+codex",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "midass_hand",
+     "dagdas_cauldron",
+     "necromancers_codex"
+    ]
+   }
+  },
+  {
+   "name": "midas",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "midass_hand"
+    ]
+   }
+  },
+  {
+   "name": "codex",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "necromancers_codex"
+    ]
+   }
+  }
+ ]
+}

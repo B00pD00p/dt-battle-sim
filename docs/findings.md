@@ -328,6 +328,17 @@ Each healer in Venus's slot of improved Otherworld and Hypnos's slot of Dark Gai
 - Third host, Red (elemental, Morgana's slot; base -0.48), 24 battles each: Venus 102M healing / fight, team +0.31 (dies at about 30 s, the longest); Hypnos 59M, +0.22; Quetzal 51M, -0.02; Honoka 47M, -0.03 (dead at about 16 s in every battle, so her bigger kit never pays out); Morgana 36M; Erato 23M, +0.03. Here Venus both heals the most and gives the best result (about 2 standard errors), and Hypnos is second. Red's front doesn't protect the back row, so survival decides healing: Morgana was load-bearing in the v7 screen (old tier), so the corrected tier and Master auras may have changed that.
 - Files: `experiments/v17-healers/`, `results/v17-healers-*-30m.jsonl`.
 
+## Round v17: artifact loadouts for every global team (2026-12-07, 30M, live numbers)
+
+Method: drills first (`sim/artifact_drills.mjs`: each artifact dropped, each one that fits added; `sim/artifact_swaps.mjs`: one piece swapped for another; offense 16-20 seeds on the practice dummy, defense 10-12 seeds; team summary `analysis/drill_team.py`), then 96 battles per candidate (12 seeds, attack and defense vs the other four teams: `experiments/v17/field/`). The 30M grid is one 8x8 page without rotation; the default packing put a common in Red (Sisyphus Monolith) and Dark (Wings of Icarus), now removed.
+- Red (Poseidon): Flame of Olympus does nothing here (identical runs with and without it; it needs a middle-row holder that buffs allies, see mechanics-notes). Replacements in battles vs base -0.075: Sage's Stone -0.016, Midas's Hand -0.071, Dagda's Cauldron -0.216, Aladdin's Lamp -0.215, Lamp + Sage's Stone for Anubis Scales -0.125. Kept Sage's Stone (best, within noise; free swap). Drops: Elysian Cup and Trader's Scepter carry damage (-18% / -11% when dropped), Spear of Longinus -2.7%.
+- Dark (global): no drill change stood out; Orpheus Lyre in the free 2x2 +0.04 (noise), kept since it costs nothing. Solomon's Ring is defensive (no damage change, -13 unit-seconds alive when dropped). Dark stays weakest (-0.62).
+- Otherworld (global): Anubis Scales (-59% damage when dropped), Holy Grail (-32%) and Sealed Magic Bottle (-23%) carry it; no swap of Trident, Spear, Golden Fleece, Anka Rune or Zeus's Thunder was better in both drills. Unchanged.
+- Green (global best): + Orpheus Lyre in its free cells: +0.05 (0.287 -> 0.337, noise; defense drill +34 unit-seconds); Anka Rune +0.04. Kept Orpheus. Sealed Magic Bottle would cost 19% damage.
+- Blue: 16 free cells. + Midas's Hand + Necromancer's Codex: dummy damage +22%, battles -0.138 -> -0.036 (+0.10, attack wins 42% -> 46%, holds 48% -> 52%); adding Sun God's Cloak too was worse (-0.096). `experiments/v17/blue-v17.json`.
+- Lesson: practice-dummy damage overrates random or start-of-battle buffs. Aladdin's Lamp (two random buffs on a back-row unit at level 17) gave Red +33% dummy damage but -0.14 in battles (-0.4 vs Otherworld). Exact zeros in drills (an artifact that never acts) are the reliable drill result; gains under about 20% need battles.
+- Loadouts now in `teams-global/red-poseidon.json`, `dark-global.json`, `ow-global.json` (written out), `experiments/v17/green-global-best.json`, `experiments/v17/blue-v17.json`.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

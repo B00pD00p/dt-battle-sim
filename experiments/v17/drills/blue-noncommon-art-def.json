@@ -1,0 +1,396 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "experiments/v17/drills/blue-noncommon-artbase.json",
+ "opponent": "teams-global/red-poseidon.json",
+ "variants": [
+  {
+   "name": "add-orpheus_lyre",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "add-solomons_ring",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "solomons_ring"
+    ]
+   }
+  },
+  {
+   "name": "add-sealed_magic_bottle",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "sealed_magic_bottle"
+    ]
+   }
+  },
+  {
+   "name": "add-aladdins_lamp",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "aladdins_lamp"
+    ]
+   }
+  },
+  {
+   "name": "add-golden_fleece",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "golden_fleece"
+    ]
+   }
+  },
+  {
+   "name": "add-sun_gods_cloak",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "sun_gods_cloak"
+    ]
+   }
+  },
+  {
+   "name": "add-cupids_arrow",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "cupids_arrow"
+    ]
+   }
+  },
+  {
+   "name": "add-zeuss_thunder",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "zeuss_thunder"
+    ]
+   }
+  },
+  {
+   "name": "add-anka_rune",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "anka_rune"
+    ]
+   }
+  },
+  {
+   "name": "add-midass_hand",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "midass_hand"
+    ]
+   }
+  },
+  {
+   "name": "add-sea_gods_trident",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "sea_gods_trident"
+    ]
+   }
+  },
+  {
+   "name": "add-spear_of_longinus",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "spear_of_longinus"
+    ]
+   }
+  },
+  {
+   "name": "add-anubis_scales",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "anubis_scales"
+    ]
+   }
+  },
+  {
+   "name": "add-dreamcatcher",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "dreamcatcher"
+    ]
+   }
+  },
+  {
+   "name": "add-necromancers_codex",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "necromancers_codex"
+    ]
+   }
+  },
+  {
+   "name": "add-traders_scepter",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "traders_scepter"
+    ]
+   }
+  },
+  {
+   "name": "add-dagdas_cauldron",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus",
+     "dagdas_cauldron"
+    ]
+   }
+  },
+  {
+   "name": "drop-heimdalls_horn",
+   "set": {
+    "wyrm.artifacts": [
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-sages_stone",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-sword_of_damocles",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-holy_grail",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-the_elysian_cup",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "flame_of_olympus",
+     "vajra",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-flame_of_olympus",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "vajra",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-vajra",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-eye_of_horus",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "sages_stone",
+     "sword_of_damocles",
+     "holy_grail",
+     "the_elysian_cup",
+     "flame_of_olympus",
+     "vajra"
+    ]
+   }
+  }
+ ]
+}

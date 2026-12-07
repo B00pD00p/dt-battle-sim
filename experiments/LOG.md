@@ -158,3 +158,11 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | Venus / Hypnos / Erato / Honoka / Quetzal in Venus's slot (Otherworld) and Hypnos's slot (Dark Gaia), 24 battles each | A bigger healer is a better pick | Honoka heals most (196M / 106M per fight), Venus and Quetzal next in Otherworld, Hypnos and Erato little (shield kits); but each host is best with its own healer and every swap loses 0.17-0.42 | Raw healing is a poor proxy for a healer's value (`results/v17-healers-*-30m.jsonl`) |
+
+## 2026-12-07 Round v17: artifacts for every global team (30M)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Add/drop drills, all five teams | Default loadouts carry dead pieces | Flame of Olympus inert in Red; commons in Red and Dark; Blue had 16 empty cells | Exact zeros are the drill's clearest signal |
+| Swap drills (Red, Dark, Otherworld) | Free or dead space can hold Sage's Stone etc. | Many +10-33% dummy gains, all within 2 SE except Red's Aladdin's Lamp | Random start buffs look great on the dummy |
+| Battles, 96 per candidate | Drill winners hold up | Blue + Midas + Codex +0.10; Red Flame -> Sage's Stone +0.06; Green / Dark + Orpheus +0.05 / +0.04; Red + Aladdin's Lamp -0.14 | Loadouts are near flat; only Blue's empty space was a real gain |

@@ -1,0 +1,366 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "experiments/v17/drills/dark-global-artbase.json",
+ "variants": [
+  {
+   "name": "+orpheus_lyre",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "midass_hand>sages_stone",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "sages_stone"
+    ]
+   }
+  },
+  {
+   "name": "midass_hand>golden_fleece",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "golden_fleece"
+    ]
+   }
+  },
+  {
+   "name": "midass_hand>aladdins_lamp",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "aladdins_lamp"
+    ]
+   }
+  },
+  {
+   "name": "midass_hand>zeuss_thunder",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "zeuss_thunder"
+    ]
+   }
+  },
+  {
+   "name": "midass_hand>orpheus_lyre",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "necromancers_codex>orpheus_lyre",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "holy_grail>sages_stone",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "eye_of_horus",
+     "sages_stone"
+    ]
+   }
+  },
+  {
+   "name": "holy_grail>golden_fleece",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "eye_of_horus",
+     "golden_fleece"
+    ]
+   }
+  },
+  {
+   "name": "holy_grail>aladdins_lamp",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "eye_of_horus",
+     "aladdins_lamp"
+    ]
+   }
+  },
+  {
+   "name": "holy_grail>zeuss_thunder",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "eye_of_horus",
+     "zeuss_thunder"
+    ]
+   }
+  },
+  {
+   "name": "holy_grail>orpheus_lyre",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "eye_of_horus",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "spear_of_longinus>sages_stone",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "sages_stone"
+    ]
+   }
+  },
+  {
+   "name": "spear_of_longinus>golden_fleece",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "golden_fleece"
+    ]
+   }
+  },
+  {
+   "name": "spear_of_longinus>aladdins_lamp",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "aladdins_lamp"
+    ]
+   }
+  },
+  {
+   "name": "spear_of_longinus>zeuss_thunder",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "zeuss_thunder"
+    ]
+   }
+  },
+  {
+   "name": "spear_of_longinus>orpheus_lyre",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "sea_gods_trident>sages_stone",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "holy_grail",
+     "eye_of_horus",
+     "sages_stone"
+    ]
+   }
+  },
+  {
+   "name": "sea_gods_trident>golden_fleece",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "holy_grail",
+     "eye_of_horus",
+     "golden_fleece"
+    ]
+   }
+  },
+  {
+   "name": "sea_gods_trident>aladdins_lamp",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "holy_grail",
+     "eye_of_horus",
+     "aladdins_lamp"
+    ]
+   }
+  },
+  {
+   "name": "sea_gods_trident>zeuss_thunder",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "holy_grail",
+     "eye_of_horus",
+     "zeuss_thunder"
+    ]
+   }
+  },
+  {
+   "name": "sea_gods_trident>orpheus_lyre",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "holy_grail",
+     "eye_of_horus",
+     "orpheus_lyre"
+    ]
+   }
+  }
+ ]
+}

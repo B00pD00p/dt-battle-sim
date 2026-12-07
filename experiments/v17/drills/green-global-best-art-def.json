@@ -1,0 +1,385 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "experiments/v17/drills/green-global-best-artbase.json",
+ "opponent": "teams-global/red-poseidon.json",
+ "variants": [
+  {
+   "name": "add-orpheus_lyre",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "add-solomons_ring",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "solomons_ring"
+    ]
+   }
+  },
+  {
+   "name": "add-sealed_magic_bottle",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "sealed_magic_bottle"
+    ]
+   }
+  },
+  {
+   "name": "add-aladdins_lamp",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "aladdins_lamp"
+    ]
+   }
+  },
+  {
+   "name": "add-sun_gods_cloak",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "sun_gods_cloak"
+    ]
+   }
+  },
+  {
+   "name": "add-heimdalls_horn",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "heimdalls_horn"
+    ]
+   }
+  },
+  {
+   "name": "add-zeuss_thunder",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "zeuss_thunder"
+    ]
+   }
+  },
+  {
+   "name": "add-anka_rune",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "anka_rune"
+    ]
+   }
+  },
+  {
+   "name": "add-midass_hand",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "midass_hand"
+    ]
+   }
+  },
+  {
+   "name": "add-holy_grail",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "holy_grail"
+    ]
+   }
+  },
+  {
+   "name": "add-flame_of_olympus",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "flame_of_olympus"
+    ]
+   }
+  },
+  {
+   "name": "add-anubis_scales",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "anubis_scales"
+    ]
+   }
+  },
+  {
+   "name": "add-necromancers_codex",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "necromancers_codex"
+    ]
+   }
+  },
+  {
+   "name": "add-traders_scepter",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra",
+     "traders_scepter"
+    ]
+   }
+  },
+  {
+   "name": "drop-spear_of_longinus",
+   "set": {
+    "wyrm.artifacts": [
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "drop-dagdas_cauldron",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "drop-golden_fleece",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "drop-cupids_arrow",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "drop-eye_of_horus",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "drop-dreamcatcher",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "sages_stone",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "drop-the_elysian_cup",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "sages_stone",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "drop-sages_stone",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "drop-vajra",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone"
+    ]
+   }
+  }
+ ]
+}

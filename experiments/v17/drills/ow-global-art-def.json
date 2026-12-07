@@ -1,0 +1,172 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "experiments/v17/drills/ow-global-artbase.json",
+ "opponent": "teams-global/red-poseidon.json",
+ "variants": [
+  {
+   "name": "drop-golden_fleece",
+   "set": {
+    "wyrm.artifacts": [
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus"
+    ]
+   }
+  },
+  {
+   "name": "drop-cupids_arrow",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus"
+    ]
+   }
+  },
+  {
+   "name": "drop-sealed_magic_bottle",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus"
+    ]
+   }
+  },
+  {
+   "name": "drop-anubis_scales",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus"
+    ]
+   }
+  },
+  {
+   "name": "drop-zeuss_thunder",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus"
+    ]
+   }
+  },
+  {
+   "name": "drop-anka_rune",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus"
+    ]
+   }
+  },
+  {
+   "name": "drop-the_elysian_cup",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus"
+    ]
+   }
+  },
+  {
+   "name": "drop-sea_gods_trident",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus"
+    ]
+   }
+  },
+  {
+   "name": "drop-holy_grail",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "spear_of_longinus"
+    ]
+   }
+  },
+  {
+   "name": "drop-spear_of_longinus",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,454 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "experiments/v17/drills/ow-global-artbase.json",
+ "opponent": "teams-global/red-poseidon.json",
+ "variants": [
+  {
+   "name": "sea_gods_trident>sages_stone",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "sages_stone"
+    ]
+   }
+  },
+  {
+   "name": "sea_gods_trident>aladdins_lamp",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "aladdins_lamp"
+    ]
+   }
+  },
+  {
+   "name": "sea_gods_trident>heimdalls_horn",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "heimdalls_horn"
+    ]
+   }
+  },
+  {
+   "name": "sea_gods_trident>solomons_ring",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "solomons_ring"
+    ]
+   }
+  },
+  {
+   "name": "sea_gods_trident>eye_of_horus",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "sea_gods_trident>vajra",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "spear_of_longinus>sages_stone",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "sages_stone"
+    ]
+   }
+  },
+  {
+   "name": "spear_of_longinus>aladdins_lamp",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "aladdins_lamp"
+    ]
+   }
+  },
+  {
+   "name": "spear_of_longinus>heimdalls_horn",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "heimdalls_horn"
+    ]
+   }
+  },
+  {
+   "name": "spear_of_longinus>solomons_ring",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "solomons_ring"
+    ]
+   }
+  },
+  {
+   "name": "spear_of_longinus>eye_of_horus",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "spear_of_longinus>vajra",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "golden_fleece>sages_stone",
+   "set": {
+    "wyrm.artifacts": [
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "sages_stone"
+    ]
+   }
+  },
+  {
+   "name": "golden_fleece>aladdins_lamp",
+   "set": {
+    "wyrm.artifacts": [
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "aladdins_lamp"
+    ]
+   }
+  },
+  {
+   "name": "golden_fleece>heimdalls_horn",
+   "set": {
+    "wyrm.artifacts": [
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "heimdalls_horn"
+    ]
+   }
+  },
+  {
+   "name": "golden_fleece>solomons_ring",
+   "set": {
+    "wyrm.artifacts": [
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "solomons_ring"
+    ]
+   }
+  },
+  {
+   "name": "golden_fleece>eye_of_horus",
+   "set": {
+    "wyrm.artifacts": [
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "golden_fleece>vajra",
+   "set": {
+    "wyrm.artifacts": [
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "anka_rune>eye_of_horus",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "anka_rune>vajra",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "zeuss_thunder",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "zeuss_thunder>sages_stone",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "sages_stone"
+    ]
+   }
+  },
+  {
+   "name": "zeuss_thunder>aladdins_lamp",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "aladdins_lamp"
+    ]
+   }
+  },
+  {
+   "name": "zeuss_thunder>heimdalls_horn",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "heimdalls_horn"
+    ]
+   }
+  },
+  {
+   "name": "zeuss_thunder>solomons_ring",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "solomons_ring"
+    ]
+   }
+  },
+  {
+   "name": "zeuss_thunder>eye_of_horus",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "zeuss_thunder>vajra",
+   "set": {
+    "wyrm.artifacts": [
+     "golden_fleece",
+     "cupids_arrow",
+     "sealed_magic_bottle",
+     "anubis_scales",
+     "anka_rune",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "spear_of_longinus",
+     "vajra"
+    ]
+   }
+  }
+ ]
+}

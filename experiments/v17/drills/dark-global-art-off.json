@@ -1,0 +1,250 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "experiments/v17/drills/dark-global-artbase.json",
+ "variants": [
+  {
+   "name": "add-orpheus_lyre",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "add-sealed_magic_bottle",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "sealed_magic_bottle"
+    ]
+   }
+  },
+  {
+   "name": "add-sun_gods_cloak",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "sun_gods_cloak"
+    ]
+   }
+  },
+  {
+   "name": "add-cupids_arrow",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "cupids_arrow"
+    ]
+   }
+  },
+  {
+   "name": "add-vajra",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "add-anka_rune",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus",
+     "anka_rune"
+    ]
+   }
+  },
+  {
+   "name": "drop-heimdalls_horn",
+   "set": {
+    "wyrm.artifacts": [
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-solomons_ring",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-necromancers_codex",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-spear_of_longinus",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-midass_hand",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-the_elysian_cup",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "sea_gods_trident",
+     "holy_grail",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-sea_gods_trident",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "holy_grail",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-holy_grail",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "eye_of_horus"
+    ]
+   }
+  },
+  {
+   "name": "drop-eye_of_horus",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail"
+    ]
+   }
+  }
+ ]
+}

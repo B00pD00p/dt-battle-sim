@@ -77,6 +77,8 @@ A full battle turns any change into a re-roll (one extra hit draws a different r
 - Reading results: a change that doesn't alter the random sequence (e.g. a weapon whose only difference is an on-hit debuff) gives an exact paired comparison: every other unit's numbers are identical and the delta is the change's own effect. A change that alters crits, timing or targets diverges like a battle, but per-unit output over 30 s is still far less noisy than a win margin; use 30-100 seeds (about 1.3 s of CPU each).
 - Caveats: target-HP effects hit their caps against the dummy; the dummy's CC, shields and heals stay; in defense drills, healing that scales with damage dealt (lifesteal) is lost.
 
+Artifact drills: `node sim/artifact_drills.mjs <team.json> --out <dir> [--opponent t.json]` writes the team's tier loadout (commons removed) and one variant per artifact dropped or added (if it fits the grid); `node sim/artifact_swaps.mjs <artbase.json> --drop a,b --add x,y [--pairs]` writes swap variants. Summarize a drill at team level with `python3 -I analysis/drill_team.py results/x.jsonl` (total damage, or unit-seconds alive and last unit's survival time, as paired deltas vs base).
+
 ## Immunity counts (`sim/immune_count.mjs`)
 
 Counts buffs blocked by buff-tag immunities (engine hook `globalThis.__dtImmune`), per target and buff, over full battles between two teams: `node sim/immune_count.mjs <teamA.json> <teamB.json> [--tier 30m] [--seeds 8] [--tags ...]` (default tags: Ophelia's Sanctuary list).

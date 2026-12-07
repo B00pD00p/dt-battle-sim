@@ -1,6 +1,6 @@
 {
  "name": "Dark (global)",
- "notes": "Dark Gaia with the TW-only units replaced: Pompey for Gaia (user: the usual alternative), Venus for Hypnos (best non-Hypnos priest in the round v7 screen).",
+ "notes": "Dark Gaia with the TW-only units replaced: Pompey for Gaia (user: the usual alternative), Venus for Hypnos (best non-Hypnos priest in the round v7 screen). Artifacts (round v17): 30M default without Wings of Icarus (common), + Orpheus Lyre in the free 2x2 (neutral in battles).",
  "side": {
   "wyrm": {
    "id": "shadowbane_dragon",
@@ -9,6 +9,18 @@
     "reflect_aura",
     "punishing_roar",
     "ultimate_punishment"
+   ],
+   "artifacts": [
+    "heimdalls_horn",
+    "solomons_ring",
+    "necromancers_codex",
+    "spear_of_longinus",
+    "midass_hand",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "holy_grail",
+    "eye_of_horus",
+    "orpheus_lyre"
    ]
   },
   "heroes": [
