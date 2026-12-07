@@ -68,7 +68,7 @@ function buildHero(h, i, defaults = {}) {
     // Default: the hero's own Noble Phantasm when it has one (always its best relic, user 2026-12-06; hideoutgacha's
     // builds sometimes predate the NP), otherwise the site's generic relic.
     const own = c.DF.relics.find(r => r.owner === meta.id);
-    const relicId = np.id !== undefined ? lookup('relic', np.id).id : (own ? own.id : meta.relic);
+    const relicId = np.id !== undefined ? lookup('relic', np.id).id : (own && !h.siteRelic ? own.id : meta.relic);
     if (relicId) {
       out.relic = { id: relicId, rank: np.rank ?? 1, star: np.star ?? c.caps.relicStar, level: np.level ?? c.caps.relicLevel };
     }
@@ -89,7 +89,15 @@ function buildWyrm(w) {
 }
 
 export function buildSide(side) {
-  const out = { preset: side.preset ?? 'max', heroes: side.heroes.map((h, i) => buildHero(h, i, side.heroDefaults)) };
+  // builds: 'optimized' (default) uses the team file's per-hero builds; 'site' is the "badly built" setting most players
+  // copy from the wiki/site: every hero on hideoutgacha's default gear, subclass and relic (even where the site predates
+  // the hero's own Noble Phantasm). Set per side, or for a whole run with DT_BUILDS=site.
+  const mode = side.builds ?? process.env.DT_BUILDS ?? 'optimized';
+  if (!['optimized', 'site'].includes(mode)) throw new Error(`builds must be 'optimized' or 'site', got ${mode}`);
+  const heroes = mode === 'site'
+    ? side.heroes.map(h => { const { subclass, gear, np, ...rest } = h; return { ...rest, siteRelic: true, ...(np && typeof np === 'object' ? { np: { ...np, id: undefined } } : {}) }; })
+    : side.heroes;
+  const out = { preset: side.preset ?? 'max', heroes: heroes.map((h, i) => buildHero(h, i, side.heroDefaults)) };
   if (side.power !== undefined) out.power = side.power;
   if (side.level !== undefined) out.level = side.level;
   if (side.systems) out.systems = side.systems;

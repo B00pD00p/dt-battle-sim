@@ -25,7 +25,8 @@
    {
     "hero": "artemis",
     "pos": 6,
-    "order": 0
+    "order": 0,
+    "subclass": "Ranger"
    },
    {
     "hero": "ningrose",

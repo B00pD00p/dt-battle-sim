@@ -1,6 +1,6 @@
 {
  "name": "Blue Tohka v2 (user build 2026-12-06)",
- "notes": "User's build: Tohka Star Crystal Greatsword; Xuan Wu HP armor + Invincible Meow-Meow Fist + Spirit Turtle Talisman + Dwarven Warhammer; Artemis Star Crystal Greathammer; Azure Dragon HP armor + Arcane set; Ophelia Arcane set instead of Energy (Mana's Tide). Artifacts: Holy Grail (both priests back row), Vajra, Sage's Stone, rest of the 30M default loadout (Vajra replaces Necromancer's Codex, same 2x2 footprint).",
+ "notes": "User's build: Tohka Star Crystal Greatsword; Xuan Wu HP armor + Invincible Meow-Meow Fist + Spirit Turtle Talisman + Dwarven Warhammer; Artemis Star Crystal Greathammer; Azure Dragon HP armor + Arcane set; Ophelia Arcane set instead of Energy (Mana's Tide). Artifacts: Holy Grail (both priests back row), Vajra, Sage's Stone, rest of the 30M default loadout (Vajra replaces Necromancer's Codex, same 2x2 footprint). Updated: Xuan Wu on Flamelord's Sword, Artemis on Ranger (user, 2026-12-06).",
  "side": {
   "wyrm": {
    "id": "nymph_dragon",
@@ -43,7 +43,7 @@
     "order": 3,
     "gear": {
      "armor": "HP",
-     "weapon": "Invincible Meow-Meow Fist",
+     "weapon": "Flamelord's Sword",
      "accessory": "Spirit Turtle Talisman"
     },
     "np": {
@@ -66,7 +66,8 @@
     "order": 1,
     "np": {
      "id": "star_crystal_greathammer"
-    }
+    },
+    "subclass": "Ranger"
    },
    {
     "hero": "scheherazade",
