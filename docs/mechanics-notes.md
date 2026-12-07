@@ -42,7 +42,7 @@ Values that changed in the live game since the data was captured are listed in `
 - **Armor** (prop 62) = main armor x (1 + 420/100) + 421 when prop 420 >= 0, or main armor / (1 + |420|/100) when negative. Defense debuffs sum into 420.
 - **DefenseRate** (prop 28) = StarMag x LevelRate (`PostLevel`, 118.8 at level 1000) = about 251.9 at star 19.
 - Subclass bonuses: `HeroJob.TransferAttr` (e.g. Sharpshooter 105 ATK_Job +8 and 151 AS +16) and `BattleSkill.attribute` (Scout: `151_65` to `151_83` by level).
-- Gear substat lines (`EquipmentsExEntryValue`), value at top quality: ATK% +6, AS% +6, HP% +6, PDef% +9, MDef% +9, Crit +60, Crit Resist +60, Crit Damage +6%, Block +60, Haste +3. Gear pieces of the same slot have identical base stats across sets; only the set bonus differs.
+- Gear substat lines (`EquipmentsExEntryValue`), value at top quality (Quality 8, ids `xxx6` / `xxx7`): ATK% +6 (prop 102), AS% +6 (151), HP% +6 (302), PDef% +9 (402), MDef% +9 (502), Crit +60 (601, pool A), Crit Resist +60 (602, pool A), Crit Damage +6% (603), Block +60 (621, pool A), Haste +3 (730). The engine reads them from `EquipsList[].EntryList[].ValueId` and adds `Attr / AttrValue` to the hero; the simulator's scenario field `lines` sets them (see Simulator input facts). Gear pieces of the same slot have identical base stats across sets; only the set bonus differs.
 
 ## Damage formula
 
@@ -59,7 +59,8 @@ Each damage action has `other_param` (damage type), `other_param2` (formula id i
 
 - Crit chance = `clamp((Crit - target Crit Resist) / 1500, 0, 1)`. Crit multiplier = `1.5 + Crit Damage%/100`.
 - Dodge chance = `max(0, Dodge - Accuracy) / (that + 3000)`.
-- Block chance = `max(0, Block - Break) / 1500`; a blocked hit is multiplied by 0.7.
+- Block chance = `max(0, Block - Break) / 1500` (engine `_RandomBlc`; Block = prop 70 = min(621, 1500) + 624, Break = prop 71 = min(622, 1500) + 625; the Hope / Intelligence term in it is multiplied by 0, so it does nothing). A blocked non-crit is multiplied by `0.7 / (1 + Block Effect/100)` (prop 623 `dEfct`, 0 on every 30M meta unit). A blocked **crit** keeps only part of the crit bonus: `base x (0.4 x (m - 1) + 0.7) / (1 + Block Effect/100)` with m the crit multiplier, so a blocked crit at m = 2.0 deals 1.1x base instead of 2.0x (-45%), at m = 2.5 1.3x instead of 2.5x (-48%) (`_GetValueByEpuFlagCDB`).
+- Damage type ids on hits (`damageTypeId`): 1 physical, 2 magic, 6 true, 7 physical Overdrive (formula 7), 8 magic Overdrive (formula 8). Physical uses Armor (prop 62, personal % 402, ignore 430 / cap 431, immunity 904); magic uses Magic Resist (prop 63, personal % 502, ignore 530 / cap 531, immunity 905). Both subtract the attacker's flat Penetration (prop 64) after the ignore step (formulas 1001 / 1002).
 - Note 8 = guaranteed crit, checked before dodge, so it also can't be dodged (Tohka at 1,000 Spiritual Power). Note 9 = guaranteed dodge (no source in the data).
 - A dodged hit deals 0 but `Attack_After` still fires; `Buff_Add` actions run regardless of hit or miss (Kotori's Ignite lands through dodge).
 
@@ -202,6 +203,9 @@ Set bonuses are `EquipmentsExSkill` rows with `Type 0` (`Attribute` "prop_value"
 - Pool A (601/602): account and gear sources (gear Crit / Crit Resist lines, artifacts such as Eye of Horus). Pool B (605/606): in-battle buffs and debuffs (e.g. buff factor 200501 +750, UA 34022201 +1200), uncapped.
 - Star Crystal Bow (relic 855003, `Property.BattleLogic` ranks 1-6 -> BattleSkill 97031-97036): `attribute` 605_400 at rank 1 up to 605_750 at rank 6, i.e. Crit **B**, which sits on top of the 1,500 cap on pool A. +400 = +26.7 points of crit chance unless she is already at 100%. Test (2026-12-06, 30M, Green Kurumi, 24 battles each): bow -0.50 vs Star Crystal Greatsword -0.60 (noise about ±0.13), Kurumi 306M vs 295M damage per fight: a small edge, not a big one. All 12 generic relics on Kurumi (no own NP): Star Crystal Greathammer and Bow come out about +0.1 margin and +3-10% damage over the Greatsword over 72 battles each (Greathammer 311M, Bow 292M, Greatsword 283M per fight), about 1 standard error; the other nine are within noise.
 - Eye of Horus (3501, Mastery 3501x, all allied heroes): Crit A +150 -> +300 and Crit Resist A 0 -> +150 at level 20. Flat points: +300 = +20% crit chance unless pool A reaches 1,500, crit chance is already 100%, or the enemy's resist exceeds your crit.
+
+- Pool A caps (`Prop.Limit`): 1,500 for Crit 601, Crit Resist 602, Dodge 611, Accuracy 612, Block 621, Break 622; 150 for Crit Damage 603. The B props (605, 606, 624, 625) have no cap. A gear line that lands in a capped pool A does nothing.
+- Where 30M accounts sit (`sim/tiers.json` 30m, all 42 units of the 7 meta teams, read from the engine at battle start, 2026-12-06): Crit A is at the 1,500 cap on every unit. Crit Resist A and Block A are at 1,500 on tanks, healers and supports (Gaia, Hypnos, Xuan Wu, Galahad, Prometheus, Chiron, Spimo, Venus, Ophelia, Scheherazade, Vivian, Morgana) and on some fighters' Block (Tohka, Hitomi, Saad, Azure Dragon, Asmodeus); damage dealers sit at 690-720 Crit Resist (Asmodeus 990) and 30 Block. Break: 30 (tanks/supports, Urd, Lilith), 894 (most ranged and assassin damage dealers), 1,500 (Tohka, Hitomi, Saad, Azure Dragon, Asmodeus). Flat Penetration (prop 64) is 113,261 on every unit (account systems). DefenseRate (prop 28) is 127.5 at 30M, so the defense floor K = 125 x 127.5 = 15,937, tiny next to 0.5-1.9M Armor.
 
 ## Flame of Olympus "Legacy" (artifact 3605, checked in data)
 

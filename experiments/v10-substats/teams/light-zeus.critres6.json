@@ -1,0 +1,80 @@
+{
+ "name": "Light Zeus +6 critres",
+ "notes": "Vivian possesses the unit directly behind her (Zeus at +3 = the same column, one row back). Zeus on Last Whisper + Eagle Warrior Portrait, first in Overdrive order (big Overdrive hits). Poseidon gives the early Overdrive (alternatives: Hitomi, Talos). Tank alternatives: Athena, Caesar. Defense aura: Drain (best of empty / Reflect / Drain, 2026-12-06).",
+ "side": {
+  "wyrm": {
+   "id": "heavenglow_dragon",
+   "spells": [
+    "agility_aura",
+    "drain_aura",
+    "rallying_roar",
+    "radiant_smite"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "xuanwu",
+    "pos": 1,
+    "order": 3,
+    "lines": {
+     "critres": 6
+    }
+   },
+   {
+    "hero": "poseidon",
+    "pos": 3,
+    "order": 1,
+    "lines": {
+     "critres": 6
+    }
+   },
+   {
+    "hero": "vivian",
+    "pos": 4,
+    "order": 2,
+    "lines": {
+     "critres": 6
+    }
+   },
+   {
+    "hero": "ophelia",
+    "pos": 6,
+    "order": 4,
+    "lines": {
+     "critres": 6
+    }
+   },
+   {
+    "hero": "zeus",
+    "pos": 7,
+    "order": 0,
+    "gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "lines": {
+     "critres": 6
+    }
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 8,
+    "order": 5,
+    "lines": {
+     "critres": 6
+    }
+   }
+  ]
+ },
+ "pool": {
+  "xuanwu": [
+   "athena",
+   "caesar"
+  ],
+  "scheherazade": [
+   "caesar",
+   "talos"
+  ]
+ },
+ "id": "light-zeus.critres6"
+}

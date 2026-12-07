@@ -96,7 +96,28 @@ export function buildSide(side) {
   const w = buildWyrm(side.wyrm);
   if (w !== undefined) out.wyrm = w;
   if (side.account) out.account = side.account;  // read by the hook below, ignored by the engine
+  // gear substat lines per hero ("lines": { "hp": 6, "pdef": 2 }), applied by the hook (see GEAR_LINES)
+  const gearLines = {};
+  side.heroes.forEach((h, i) => { if (h.lines) gearLines[out.heroes[i].id] = gearLineIds(h.lines); });
+  if (Object.keys(gearLines).length) out.account = { ...(out.account || {}), gearLines };
   return out;
+}
+
+// Gear substat lines (EquipmentsExEntryValue): the website's input has no field for them, but the engine reads
+// EquipsList[].EntryList[].ValueId and adds each line's Attr / AttrValue to the hero (same sum as the set stats).
+// Top quality (8) values: ATK% +6 (102), AS% +6 (151), HP% +6 (302), PDef% +9 (402), MDef% +9 (502), Crit +60 (601),
+// Crit Resist +60 (602), Crit Damage +6 (603), Block +60 (621), Haste +3 (730).
+export const GEAR_LINES = { atk: 102, as: 151, hp: 302, pdef: 402, mdef: 502, crit: 601, critres: 602, critdmg: 603, block: 621, haste: 730 };
+function gearLineIds(lines) {
+  const rows = tables().rows('EquipmentsExEntryValue');
+  const ids = [];
+  for (const [k, n] of Object.entries(lines)) {
+    const attr = GEAR_LINES[k] ?? Number(k);
+    const top = rows.filter(r => r.Attr === attr).reduce((a, r) => (!a || r.Quality > a.Quality ? r : a), null);
+    if (!top) throw new Error(`unknown gear line ${k}; known: ${Object.keys(GEAR_LINES).join(', ')}`);
+    for (let j = 0; j < n; j++) ids.push(top.id);
+  }
+  return ids;
 }
 
 // Account tiers (sim/tiers.json) keep both teams at equal power: scenario "tier": "<name>" applies that tier's account
@@ -312,6 +333,15 @@ export function applyAccount(player, account) {
     const step = Math.max(1, Math.min(37, Number(account.starChart)));
     player.RelationBattleList = player.RelationBattleList.map(r => r.RelaId === 201 || r.RelaId === 202
       ? { ...r, TaskIdList: [r.RelaId * 1000 + 100 + Math.min(step, 27), r.RelaId * 1000 + step] } : r);
+  }
+  if (account.gearLines) {
+    // spread each hero's substat lines over its gear pieces (the engine just sums them)
+    for (const squad of player.SquadDetailList || []) for (const f of squad.FightersList || []) {
+      const ids = account.gearLines[Math.abs(f.Tid)];
+      if (!ids || !f.EquipsList?.length) continue;
+      f.EquipsList = f.EquipsList.map(e => ({ ...e, EntryList: [...(e.EntryList || [])] }));
+      ids.forEach((v, j) => f.EquipsList[j % f.EquipsList.length].EntryList.push({ ValueId: v }));
+    }
   }
   if (account.patch) Object.assign(player, account.patch);
   return player;

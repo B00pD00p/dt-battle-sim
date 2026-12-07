@@ -1,6 +1,6 @@
 # Where things stand (handoff for new chats)
 
-Last updated 2026-12-06 (round v9). Read `CLAUDE.md`, then `docs/mechanics-notes.md` (verified mechanics) and `docs/findings.md` (results and standing assumptions). This file is the short version plus the open threads.
+Last updated 2026-12-06 (round v10). Read `CLAUDE.md`, then `docs/mechanics-notes.md` (verified mechanics) and `docs/findings.md` (results and standing assumptions). This file is the short version plus the open threads.
 
 ## What exists
 
@@ -20,7 +20,8 @@ Tohka (Arcane Duelist, 4 Haste, Last Whisper + Eagle, gold wyrm Radiant + Rallyi
 2. **Kurumi's team energy**: uses generic "Ally A/B" slots and the green wyrm; name the real allies to tighten it.
 3. **Generic ally slots** on Tohka's team (Ally A/B) decide how much energy competes with her.
 4. **Untested assumptions** worth checking in game: Kurumi's D6 marker buff lasts only 4 s in the data; Lord's Overdrive bonus is 100x smaller than described; whether all of Tohka's Enhanced Basic Attacks deal damage; Lilith's talent L7 has no Echo-of-Pain check in the data.
-5. **Earlier Tohka subclass and stat-priority results** (before the 2026-12-06 skill-priority fix) understate her and should be rerun.
+5. **Gear substat lines** (round v10): the simulator now takes per-hero `"lines"` (gear substats; the engine reads `EquipsList[].EntryList`). Defensive lines at 30M: PDef% best for most units (about +3% effective HP per max line), HP% close behind (+2.2%) and best for units hit mostly by true damage; Crit Resist and Block do nothing on tanks/supports (pool A already at 1,500) and little on damage dealers (Crit Resist +1.3%, Block +0.15%); MDef% about +1%. Open: offensive lines, other tiers (caps), whether real accounts have the 1,500 pool A values the 30m tier gives.
+6. **Earlier Tohka subclass and stat-priority results** (before the 2026-12-06 skill-priority fix) understate her and should be rerun.
 
 ## How the person likes answers
 
