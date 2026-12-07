@@ -35,7 +35,8 @@
    {
     "hero": "artemis",
     "pos": 7,
-    "order": 1
+    "order": 1,
+    "subclass": "Ranger"
    },
    {
     "hero": "chiron",

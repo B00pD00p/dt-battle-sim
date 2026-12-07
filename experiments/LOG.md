@@ -110,3 +110,12 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | User check: Karakasa Spirit (SR, star 7, +6) shows Archer Break 144; Artemis has 174 Break | The sim's 894 Break is the formula, not the game | Engine: (a + b x Level) x EffectUp(star) x EffectLevel; 144 = (50 + 30) x 1.8 x 1. The tiers had "+N" as EffectLevel (x6-11) and SSR+ levels at 10 | "+N" = Level, EffectLevel = 1. Every howlkin stat was 6-11x too big at 30m / 55m; all earlier tier results are provisional |
 | Substat EHP rerun | Uncapped Crit Resist / Block gain value | PDef +2.2 / +2.3, HP +1.9, Crit Resist +1.3 / +1.5, MDef +1.1, Block +0.5 / +0.9 (dealers / supports) | PDef and HP still lead but closer; Crit Resist now useful on everyone |
 | League rerun, 2 seeds | The bug explains Zeus's weakness and stall strength | Claude's +0.78, Otherworld +0.69, Dark +0.30, Blue -0.36, Green -0.37, Red -0.40, Light -0.64 | Order barely moved; those explanations don't hold. Bigger reruns queued in the overnight plan |
+
+## 2026-12-06 Round v12: Blue Tohka v2 vs a global-only field (30M; files in `experiments/v11/`, named before the parallel round v11 above; ran with the howlkin bug)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| User's v2 build vs previous build, field `teams-global/` (no Gaia / Hypnos / Zeus / Tohka) | New relics / gear / artifacts improve it | v2 +0.21, old +0.08 (64 battles each) | v2 is better, mostly vs Dark (`experiments/v11/confirm-report.txt`) |
+| 52 one-change variants raced (4 seeds), top 11 + a stacked build on fresh seeds 4-7 | Subclass / Overdrive / wyrmspell tweaks add more | Best fresh: Artemis Ranger +0.38, Scheherazade Overdrive first +0.34, Arcane Frenzy +0.34 vs base +0.26; stacked +0.19 | All within one SE; gains only vs Red. Otherworld (global) wipes it every time by outhealing (4.5B healing vs 0.4B damage) |
+| Otherworld without Venus (Hel / Faust); Xuan Wu Flamelord's Sword / Requiem; Azure Champion again (24 battles each) | Venus is why Otherworld wins; Requiem's anti-heal helps | Hel version still 8/8 wipes; Faust version Blue wins 1-3/8. Weapons within noise. Champion ahead for the third time | Spimo carries Otherworld's healing; Champion vs Vanguard suggestive only. Sanctuary checked: blocks Poseidon's healing debuff, not cost layers |
+| Ophelia Overdrive first vs Red only (24 battles each) | Earlier Sanctuary / cost-up protection turns the Red matchup | -0.07 vs -0.03 | No effect. Champion on Azure judged noise (her damage <2% of the team's; extra hits shift the random sequence) |

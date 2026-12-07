@@ -1,0 +1,42 @@
+== fresh seeds 4-7
+  artemis-subclass-ranger                      n 32 +0.38±0.16   dark-g +0.97 green- +1.00 ow-glo -1.00 red-po +0.55
+  scheherazade-od-first                        n 32 +0.34±0.15   dark-g +0.97 green- +0.99 ow-glo -1.00 red-po +0.40
+  wyrmspell-efficiency-mastery-arcane-frenzy   n 32 +0.34±0.14   dark-g +0.96 green- +0.98 ow-glo -0.99 red-po +0.40
+  azure-dragon-subclass-champion               n 32 +0.30±0.15   dark-g +1.00 green- +0.95 ow-glo -1.00 red-po +0.26
+  azure-dragon-od-off                          n 32 +0.29±0.15   dark-g +0.93 green- +0.86 ow-glo -1.00 red-po +0.38
+  xuanwu-od-first                              n 32 +0.28±0.15   dark-g +0.98 green- +0.99 ow-glo -1.00 red-po +0.15
+  base                                         n 32 +0.26±0.16   dark-g +0.96 green- +0.93 ow-glo -1.00 red-po +0.14
+  tohka-yatogami-subclass-champion             n 32 +0.24±0.15   dark-g +0.92 green- +0.76 ow-glo -0.99 red-po +0.27
+  artemis-od-first                             n 32 +0.23±0.16   dark-g +0.96 green- +0.99 ow-glo -1.00 red-po -0.01
+  stacked-v3                                   n 32 +0.19±0.16   dark-g +0.97 green- +0.99 ow-glo -1.00 red-po -0.21
+  artemis-subclass-scout                       n 32 +0.16±0.16   dark-g +0.98 green- +0.76 ow-glo -1.00 red-po -0.11
+  wyrmspell-reflect-aura-drain-aura            n 32 +0.09±0.16   dark-g +0.75 green- +0.78 ow-glo -1.00 red-po -0.17
+  old-build-v1                                 n 32 -0.02±0.16   dark-g +0.34 green- +0.71 ow-glo -1.00 red-po -0.12
+== race seeds 0-3
+  tohka-yatogami-subclass-champion             n 32 +0.30±0.16   dark-g +0.97 green- +0.98 ow-glo -0.98 red-po +0.24
+  azure-dragon-subclass-champion               n 32 +0.29±0.15   dark-g +0.94 green- +0.98 ow-glo -1.00 red-po +0.24
+  stacked-v3                                   n 32 +0.29±0.16   dark-g +0.97 green- +0.99 ow-glo -1.00 red-po +0.19
+  artemis-subclass-ranger                      n 32 +0.28±0.15   dark-g +0.92 green- +0.97 ow-glo -1.00 red-po +0.23
+  scheherazade-od-first                        n 32 +0.26±0.15   dark-g +0.98 green- +0.99 ow-glo -1.00 red-po +0.09
+  artemis-od-first                             n 32 +0.26±0.16   dark-g +0.94 green- +0.96 ow-glo -0.99 red-po +0.14
+  artemis-subclass-scout                       n 32 +0.26±0.16   dark-g +0.92 green- +0.98 ow-glo -1.00 red-po +0.14
+  azure-dragon-od-off                          n 32 +0.25±0.15   dark-g +0.97 green- +0.94 ow-glo -1.00 red-po +0.08
+  wyrmspell-reflect-aura-drain-aura            n 32 +0.24±0.15   dark-g +0.89 green- +0.99 ow-glo -1.00 red-po +0.06
+  wyrmspell-efficiency-mastery-arcane-frenzy   n 32 +0.23±0.15   dark-g +0.95 green- +0.97 ow-glo -1.00 red-po +0.01
+  xuanwu-od-first                              n 32 +0.23±0.15   dark-g +0.96 green- +1.00 ow-glo -1.00 red-po -0.05
+  old-build-v1                                 n 32 +0.18±0.15   dark-g +0.82 green- +0.93 ow-glo -1.00 red-po -0.04
+  base                                         n 32 +0.17±0.16   dark-g +0.76 green- +0.98 ow-glo -0.98 red-po -0.08
+== all
+  artemis-subclass-ranger                      n 64 +0.33±0.11   dark-g +0.94 green- +0.98 ow-glo -1.00 red-po +0.39
+  scheherazade-od-first                        n 64 +0.30±0.10   dark-g +0.97 green- +0.99 ow-glo -1.00 red-po +0.25
+  azure-dragon-subclass-champion               n 64 +0.30±0.11   dark-g +0.97 green- +0.96 ow-glo -1.00 red-po +0.25
+  wyrmspell-efficiency-mastery-arcane-frenzy   n 64 +0.29±0.10   dark-g +0.95 green- +0.97 ow-glo -0.99 red-po +0.21
+  azure-dragon-od-off                          n 64 +0.27±0.11   dark-g +0.95 green- +0.90 ow-glo -1.00 red-po +0.23
+  tohka-yatogami-subclass-champion             n 64 +0.27±0.11   dark-g +0.94 green- +0.87 ow-glo -0.99 red-po +0.26
+  xuanwu-od-first                              n 64 +0.25±0.11   dark-g +0.97 green- +0.99 ow-glo -1.00 red-po +0.05
+  artemis-od-first                             n 64 +0.25±0.11   dark-g +0.95 green- +0.97 ow-glo -1.00 red-po +0.07
+  stacked-v3                                   n 64 +0.24±0.11   dark-g +0.97 green- +0.99 ow-glo -1.00 red-po -0.01
+  base                                         n 64 +0.21±0.11   dark-g +0.86 green- +0.95 ow-glo -0.99 red-po +0.03
+  artemis-subclass-scout                       n 64 +0.21±0.11   dark-g +0.95 green- +0.87 ow-glo -1.00 red-po +0.02
+  wyrmspell-reflect-aura-drain-aura            n 64 +0.16±0.11   dark-g +0.82 green- +0.89 ow-glo -1.00 red-po -0.06
+  old-build-v1                                 n 64 +0.08±0.11   dark-g +0.58 green- +0.82 ow-glo -1.00 red-po -0.08

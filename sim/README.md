@@ -65,3 +65,14 @@ Speed: about 6-7 s of CPU per 120 s battle after the engine patches in `engine_h
 - The engine is the website's own code, so results match the website for the same inputs. `sim/engine_host.mjs` patches one line to let `account` settings edit each side's account data before the battle is built.
 - About 8 s of CPU per 120 s battle; battles run in parallel across cores.
 - Max vs max teams often end at time-up with few deaths, so single seeds are noisy: use 8+ seeds and read the margin together with the damage ratio.
+
+## Drills (`sim/drill.mjs`): small changes without full battles
+
+A full battle turns any change into a re-roll (one extra hit draws a different random number and the fight diverges), so a 1% improvement disappears in win/loss noise. A drill fixes the environment and measures the team's own output per unit.
+
+- `offense`: the team hits the practice dummy (`sim/dummy.json`: six ATK-only units, Overdrives off, no wyrmspells, HP pools +100000% / +1000000%, outgoing damage cancelled via Bonus Damage / Holy -100000) for `seconds` (default 30). Reports damage per unit (by window), healing, Overdrive count and first-Overdrive time, with SE and deltas vs base.
+- `defense`: the team faces a real opponent at full strength while its own damage is cancelled, so the opponent never dies. Reports how long each unit survives, healing, Overdrives.
+- Spec: `{ "tier", "mode", "seconds", "team", "opponent", "windows", "account", "variants": [{ "name", "set": { "xuanwu.gear.weapon": "Requiem" } }] }`. A hero slug as the first `set` key picks that hero.
+- Engine hook: a side's `account.patch.__dtExtraAttrs = { attrId: value }` adds attributes to all its heroes in the howlkin attribute step (`sim/engine_host.mjs`).
+- Reading results: a change that doesn't alter the random sequence (e.g. a weapon whose only difference is an on-hit debuff) gives an exact paired comparison: every other unit's numbers are identical and the delta is the change's own effect. A change that alters crits, timing or targets diverges like a battle, but per-unit output over 30 s is still far less noisy than a win margin; use 30-100 seeds (about 1.3 s of CPU each).
+- Caveats: target-HP effects hit their caps against the dummy; the dummy's CC, shields and heals stay; in defense drills, healing that scales with damage dealt (lifesteal) is lost.
