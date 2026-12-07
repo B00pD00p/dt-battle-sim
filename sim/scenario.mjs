@@ -39,12 +39,19 @@ function buildGear(spec, heroDefault) {
   return out;
 }
 
+let _npAvail;
+export function npAvailability() {
+  return _npAvail ??= JSON.parse(fs.readFileSync(new URL('./np-availability.json', import.meta.url), 'utf8'));
+}
+
 function buildHero(h, i, defaults = {}) {
   const c = catalog();
   const meta = lookup('hero', h.hero ?? h.id);
   // tier hero investment (star, promotion, topJob, awake; npAwake for heroes that own a Noble Phantasm), unless the hero sets it
   // Owning a Noble Phantasm decides Divinity, not which relic is equipped.
-  const hasNp = c.DF.relics.some(r => r.owner === meta.id);
+  const ownNp = c.DF.relics.find(r => r.owner === meta.id);
+  const npOff = ownNp && npAvailability().notGlobal.includes(ownNp.slug);   // NP not out on global (sim/np-availability.json)
+  const hasNp = !!ownNp && !npOff;
   const d = { ...defaults };
   if (hasNp && d.npAwake !== undefined) d.awake = d.npAwake;
   delete d.npAwake;
@@ -67,8 +74,10 @@ function buildHero(h, i, defaults = {}) {
     const np = h.np || {};
     // Default: the hero's own Noble Phantasm when it has one (always its best relic, user 2026-12-06; hideoutgacha's
     // builds sometimes predate the NP), otherwise the site's generic relic.
-    const own = c.DF.relics.find(r => r.owner === meta.id);
-    const relicId = np.id !== undefined ? lookup('relic', np.id).id : (own && !h.siteRelic ? own.id : meta.relic);
+    const own = hasNp ? ownNp : null;
+    // site default, unless that is an NP the hero can't have on global: then a generic relic by class
+    const siteDefault = npOff && meta.relic === ownNp.id ? lookup('relic', npAvailability().classFallback[meta.cls]).id : meta.relic;
+    const relicId = np.id !== undefined ? lookup('relic', np.id).id : (own && !h.siteRelic ? own.id : siteDefault);
     if (relicId) {
       out.relic = { id: relicId, rank: np.rank ?? 1, star: np.star ?? c.caps.relicStar, level: np.level ?? c.caps.relicLevel };
     }

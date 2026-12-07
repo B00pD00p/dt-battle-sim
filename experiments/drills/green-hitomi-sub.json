@@ -1,0 +1,26 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "team": "experiments/v16/green-athena.json",
+ "variants": [
+  {
+   "name": "hitomi-swordsman",
+   "set": {
+    "hitomi.subclass": "Swordsman"
+   }
+  },
+  {
+   "name": "hitomi-arcane-duelist",
+   "set": {
+    "hitomi.subclass": "Arcane Duelist"
+   }
+  },
+  {
+   "name": "hitomi-champion",
+   "set": {
+    "hitomi.subclass": "Champion"
+   }
+  }
+ ]
+}

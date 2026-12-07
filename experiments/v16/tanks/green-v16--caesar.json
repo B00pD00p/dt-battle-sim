@@ -1,0 +1,63 @@
+{
+ "name": "Green Kurumi (round v16 base: Trident out, Kurumi on Star Crystal Bow)",
+ "notes": "Kurumi carry with Artemis and Lilith, tank Prometheus (alternative: Athena), plus two of Arachne / Chiron / Venus / Hitomi. Wild Advance + Invigorating Roar. Defense aura: Reflect (current field, 2026-12-06).",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "invigorating_roar",
+    "wild_advance"
+   ],
+   "artifacts": [
+    "sisyphus_monolith",
+    "spear_of_longinus",
+    "dagdas_cauldron",
+    "golden_fleece",
+    "cupids_arrow",
+    "eye_of_horus",
+    "dreamcatcher",
+    "the_elysian_cup"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "caesar",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "hitomi",
+    "pos": 4,
+    "order": 4
+   },
+   {
+    "hero": "kurumi-tokisaki",
+    "pos": 6,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_bow"
+    }
+   },
+   {
+    "hero": "artemis",
+    "pos": 7,
+    "order": 1,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "chiron",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ },
+ "base": "green-kurumi",
+ "id": "green-v16--caesar"
+}

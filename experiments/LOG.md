@@ -144,3 +144,11 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | Drills and battles with and without live-overrides.json | The live Tohka / Kurumi numbers change results | Tohka +35% / Kurumi +81% damage per 30 s; Green -0.13 -> +0.07 vs the global field; Blue +0.07 -> 0.00 (its Green opponent gains more) | Live overrides matter for any team with or against them; keep them on. Sanctuary candidate reverted (user saw healing debuffs land in Sanctuary) |
 
+## 2026-12-07 Round v16: Green on global (30M, global field)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Tank swaps for Prometheus | Most players lack Prometheus; others may do as well | Athena +0.38 only with her NP (not on global); without it -0.13. Caesar +0.21 best global | Check NP availability before ranking units (`sim/np-availability.json`) |
+| Arachne for Hitomi / Chiron, with Athena (NP and not) and Caesar | Hitomi adds little | For Hitomi: +0.19 / +0.04 / +0.25 over base; for Chiron worse each time | Hitomi deals nothing in drills; Green global best +0.28 with Caesar |
+| Artifact drills, Green and Blue | Loadouts were never tuned | Sage's Stone, Elysian Cup, Cupid's Arrow carry; several SSR+ / SSR artifacts inert at 30M levels | Drills rank artifacts cheaply; battle check within noise |
+
