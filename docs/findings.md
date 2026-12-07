@@ -357,6 +357,8 @@ Caveat: the PC's `teams-global/` predated round v17 (default artifacts with comm
 - Red: Galahad stays (Salome +0.05; Dvalin -0.12; every other tank -0.2 to -0.47).
 - Blue: Azure Dragon is not a soft slot: all 17 swaps were worse (Ares -0.18 best). Titania for Ophelia -0.38.
 - TW Erato: +0.00 for Ophelia (Blue), +0.03 for Morgana (Red), +0.08 for Scheherazade (Light). Hercules, Pinocchio, Cleopatra: nothing.
+- How the finds work (per-hero rows, same seeds): with Loki for Lupin every Otherworld unit is alive at the end of every fight. With Hel or Spimo for Chiron, Kurumi lives to the end on average (112 s vs 82 s) at the same damage, so Green lacked sustain. The Hitomi-slot gains are unexplained: White Tiger deals 3M and dies at 5 s, yet Kurumi deals 139M vs 122M and Lilith lives longer; Zagreus, who also dies at once, is -0.38. Apollo for Crassus deals 2M, but Artemis and Arachne live 2-3x longer.
+- Many variants of one slot beating the same base (Dark Crassus slot: median about +0.08; Green Hitomi slot: about +0.03) means part of every gain there is the base's luck on those seeds: compare a unit with the slot's median as well as with the base.
 
 ## Team budgets and the global field sync (2026-12-07)
 
