@@ -1,0 +1,2 @@
+{ "tier": "30m", "mode": "defense", "seconds": 60, "team": "experiments/v11/blue-v2.json", "opponent": "teams-global/red-poseidon.json",
+  "windows": [60], "variants": [ { "name": "azure-champion", "set": { "azure-dragon.subclass": "Champion" } } ] }
