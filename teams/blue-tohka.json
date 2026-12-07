@@ -48,7 +48,8 @@
     "pos": 8,
     "order": 2
    }
-  ]
+  ],
+  "server": "tw"
  },
  "pool": {
   "azure-dragon": [

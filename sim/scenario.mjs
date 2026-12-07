@@ -6,7 +6,7 @@ import { packLoadout, sizeOf, fits, isGlobal } from './grid.mjs';
 
 const ARMOR_PARTS = [1, 2, 3, 4];
 
-function lookup(kind, q) {
+export function lookup(kind, q) {
   const c = catalog();
   const r = c[kind](q);
   if (!r) throw new Error(`unknown ${kind}: ${JSON.stringify(q)}`);
@@ -44,13 +44,14 @@ export function npAvailability() {
   return _npAvail ??= JSON.parse(fs.readFileSync(new URL('./np-availability.json', import.meta.url), 'utf8'));
 }
 
-function buildHero(h, i, defaults = {}) {
+function buildHero(h, i, defaults = {}, server = 'global') {
   const c = catalog();
   const meta = lookup('hero', h.hero ?? h.id);
   // tier hero investment (star, promotion, topJob, awake; npAwake for heroes that own a Noble Phantasm), unless the hero sets it
   // Owning a Noble Phantasm decides Divinity, not which relic is equipped.
   const ownNp = c.DF.relics.find(r => r.owner === meta.id);
-  const npOff = ownNp && npAvailability().notGlobal.includes(ownNp.slug);   // NP not out on global (sim/np-availability.json)
+  // NP not out on global (sim/np-availability.json); a side with server 'tw' (side.server or DT_SERVER) keeps them
+  const npOff = server !== 'tw' && ownNp && npAvailability().notGlobal.includes(ownNp.slug);
   const hasNp = !!ownNp && !npOff;
   const d = { ...defaults };
   if (hasNp && d.npAwake !== undefined) d.awake = d.npAwake;
@@ -106,7 +107,9 @@ export function buildSide(side) {
   const heroes = mode === 'site'
     ? side.heroes.map(h => { const { subclass, gear, np, ...rest } = h; return { ...rest, siteRelic: true, ...(np && typeof np === 'object' ? { np: { ...np, id: undefined } } : {}) }; })
     : side.heroes;
-  const out = { preset: side.preset ?? 'max', heroes: heroes.map((h, i) => buildHero(h, i, side.heroDefaults)) };
+  const server = side.server ?? process.env.DT_SERVER ?? 'global';
+  if (!['global', 'tw'].includes(server)) throw new Error(`server must be 'global' or 'tw', got ${server}`);
+  const out = { preset: side.preset ?? 'max', heroes: heroes.map((h, i) => buildHero(h, i, side.heroDefaults, server)) };
   if (side.power !== undefined) out.power = side.power;
   if (side.level !== undefined) out.level = side.level;
   if (side.systems) out.systems = side.systems;

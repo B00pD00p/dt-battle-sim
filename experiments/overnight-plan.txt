@@ -2,18 +2,33 @@
 # Every command resumes from its results file, so a stopped run picks up where it left off; finished commands
 # cost nothing when run again. Replace this plan after reading the results; each block says what it should teach.
 #
-# 2026-12-06 howlkin fix (commit 550ad05): the 30m / 55m tiers used to multiply every howlkin effect 6-11x. All
-# results files below have new names ("-cal"), so nothing resumes from older runs. 2026-12-06 later: oath promotions 0 and Oath Values from the user's screens (commits 2562bd9, e6433c2, e1f3928); "-hk" files from before that are superseded.
+# ===== Round v19 (planned 2026-12-07). Earlier plans (30M / 55M leagues, defensive substats, round v18 screen) are done;
+# results in docs/findings.md. Global field = teams-global\ (synced 2026-12-07: Red, Dark, Otherworld, Green with Caesar /
+# Arachne, Blue Tohka; round v17 artifacts). TW field = teams\ (server "tw": TW-only Noble Phantasms such as Loki's are on).
+# Variants are in experiments\v19\<host>\ (rebuild with: python experiments\v19\make.py). 30M.
 #
-# 1. Ranking with the corrected tier. 7 current teams (teams\), 30M, 6 battles per attacker/defender pair.
-#    Learn: the real pecking order and matchup matrix now that units aren't sitting at the 1,500 caps.
-node sim\league.mjs league teams --tier 30m --seeds 6 --out results\plan1-league-30m-cal.jsonl > results\plan1-league-30m-cal.txt
+# 0. Team budgets (no battles): cost in SSR+ copies (EX 4, SSR+ 1, SSR 0.25, own NP +1; sim\unit-costs.json) and shared units.
+node sim\budget.mjs teams-global > results\v19-budget-global.txt
+node sim\budget.mjs teams > results\v19-budget-tw.txt
 #
-# 2. Same at 55M, 4 battles per pair. Learn: which teams scale with corrected howlkins.
-node sim\league.mjs league teams --tier 55m --seeds 4 --out results\plan2-league-55m-cal.jsonl > results\plan2-league-55m-cal.txt
+# A. Loki in global Otherworld WITHOUT his TW-only NP (v18 had +0.96 with it). 6 seeds vs the 5-team global field.
+#    Learn: whether Loki-Otherworld is the global team to beat or the NP did the work.
+node sim\league.mjs compare experiments\v19\ow-global --field teams-global --tier 30m --seeds 6 --out results\v19-ow-global.jsonl > results\v19-ow-global.txt
 #
-# 3. Defensive gear substats in battle: +6 lines of HP / PDef / MDef / Crit Resist / Block on every hero of each team,
-#    2 seeds against the field. Learn: whether PDef vs HP vs Crit Resist separate in actual fights (EHP estimate:
-#    PDef 2.2, HP 1.9, Crit Resist 1.3-1.5, MDef 1.1, Block 0.5-0.9 % per line).
-node experiments\v11-substats\make_variants.mjs 6
-node sim\league.mjs compare experiments\v11-substats\teams --field teams --tier 30m --seeds 2 --out results\v11-substats-30m-cal.jsonl > results\v11-substats-30m-cal.txt
+# B. TW Otherworld: Loki with his NP, and Drake (v18 +0.94, 24/24), for Lupin. 4 seeds vs the TW field.
+#    Learn: the TW-side strength of both; candidates for the TW meta refresh.
+node sim\league.mjs compare experiments\v19\tw-ow --field teams --tier 30m --seeds 4 --out results\v19-tw-ow.jsonl > results\v19-tw-ow.txt
+#
+# C. Current global Green: Loki for Arachne / Chiron; confirm v18's Chiron-slot priests (Spimo, Hel, Venus, Ophelia, Atanith)
+#    and Hitomi-slot units now in Arachne's slot (White Tiger, Thor, Tyrfing, Catherine); Artemis replaced by SSR+ archers.
+#    Learn: Green's best global five-plus-one, and how much it needs Artemis (she's in 3 global teams).
+node sim\league.mjs compare experiments\v19\green --field teams-global --tier 30m --seeds 6 --out results\v19-green.jsonl > results\v19-green.txt
+#
+# D. Dark (global): Loki / Ares / Apollo / Rin for Crassus, Ophelia for Venus, the two best combos; Artemis replaced.
+node sim\league.mjs compare experiments\v19\dark --field teams-global --tier 30m --seeds 6 --out results\v19-dark.jsonl > results\v19-dark.txt
+#
+# E. Blue without Artemis (SSR+ archers). Learn: which of Green / Dark / Blue should give Artemis up in a three-team set.
+node sim\league.mjs compare experiments\v19\blue --field teams-global --tier 30m --seeds 6 --out results\v19-blue.jsonl > results\v19-blue.txt
+#
+# F. Global league with the synced field (5 teams), 6 seeds: the new baseline.
+node sim\league.mjs league teams-global --tier 30m --seeds 6 --out results\v19-league-global-30m.jsonl > results\v19-league-global-30m.txt

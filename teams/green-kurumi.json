@@ -43,7 +43,8 @@
     "pos": 8,
     "order": 3
    }
-  ]
+  ],
+  "server": "tw"
  },
  "pool": {
   "prometheus": [
