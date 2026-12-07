@@ -1,6 +1,6 @@
 # Where things stand (handoff for new chats)
 
-Last updated 2026-12-06 (round v9). Read `CLAUDE.md`, then `docs/mechanics-notes.md` (verified mechanics) and `docs/findings.md` (results and standing assumptions). This file is the short version plus the open threads.
+Last updated 2026-12-06 (round v11, howlkin fix). Read `CLAUDE.md`, then `docs/mechanics-notes.md` (verified mechanics) and `docs/findings.md` (results and standing assumptions). This file is the short version plus the open threads.
 
 ## What exists
 
@@ -20,7 +20,8 @@ Tohka (Arcane Duelist, 4 Haste, Last Whisper + Eagle, gold wyrm Radiant + Rallyi
 2. **Kurumi's team energy**: uses generic "Ally A/B" slots and the green wyrm; name the real allies to tighten it.
 3. **Generic ally slots** on Tohka's team (Ally A/B) decide how much energy competes with her.
 4. **Untested assumptions** worth checking in game: Kurumi's D6 marker buff lasts only 4 s in the data; Lord's Overdrive bonus is 100x smaller than described; whether all of Tohka's Enhanced Basic Attacks deal damage; Lilith's talent L7 has no Echo-of-Pain check in the data.
-5. **Earlier Tohka subclass and stat-priority results** (before the 2026-12-06 skill-priority fix) understate her and should be rerun.
+5. **Howlkin fix and gear substat lines** (round v11, commit 550ad05). The in-game "+N" on a howlkin is its level; the engine's EffectLevel multiplier is 1 on real accounts. The 30m / 55m tiers had put "+N" into EffectLevel, so every howlkin effect was 6-11x too strong in all earlier tier results (units sat at the 1,500 Crit / Crit Resist / Block caps, HP about 2.5x too high). Fixed in `sim/tiers.json`; earlier 30M / 55M results are provisional until rerun (`experiments/overnight-plan.txt` reruns the league, 55M and the substat A/B). First rerun: league order about the same (Claude's Reflect, Otherworld, Dark on top; Light Zeus last). The simulator now takes per-hero `"lines"` (gear substats). Defensive lines per max roll at 30M: PDef% +2.2-2.3% effective HP, HP% +1.9% (first on units taking much magic / true damage), Crit Resist +1.3-1.5%, MDef% +1.1%, Block +0.5-0.9%. Open: what raises EffectLevel in game (max preset uses 11), offensive lines, other tiers. Next: calibrate the other account systems the same way (artifacts and wyrmspells first, see docs/TODO.md); the user's Artemis without gear has HP 5.27M / ATK 667.5K in game vs 6.79M / about 1.03M in the simulator, so something besides howlkins is still too strong.
+6. **Earlier Tohka subclass and stat-priority results** (before the 2026-12-06 skill-priority fix) understate her and should be rerun.
 
 ## How the person likes answers
 

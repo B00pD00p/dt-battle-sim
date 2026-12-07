@@ -93,7 +93,25 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Every non-NP unit on one relic, 12 relics x 7 teams, 1 seed | Greathammer best (heal 11% of bearer HP per enemy Overdrive), stat +400 relics worst | All within 0.12 of the site defaults (±0.07); Greathammer +0.00 top, Quiver -0.12 bottom | A single relic never beats the site's role-matched mix (`experiments/v10/relics-report.txt`) |
 | Tank only / damage dealer only, 5 relics each | Greathammer or Greatshield on tanks, Bow on carries | All within -0.06 to +0.03 | Rank-1 generic relics are a minor lever (<0.05); Greathammer helps Light and hurts Red in every test (`experiments/v10/roles-report.txt`) |
 
-## 2026-12-06 Round v11: Blue Tohka v2 vs a global-only field (30M)
+
+
+## 2026-12-06 Round v11: defensive gear substats (30M, field `teams/`; EHP on the current tier setup, A/B battles on the setup before e4f1d68, mirror left out)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Per-line EHP from recorded hits (84 battles) | Crit Resist / Block compete with HP and PDef | PDef +3.1% (damage dealers) / +2.9% (capped units) per line, HP +2.2 / +2.1, Crit Resist +1.3 / 0, MDef +1.0 / +1.0, Block +0.14 / 0 | Pool A is at 1,500 on tanks and supports at 30M, so Crit Resist and Block lines do nothing there; Block also needs to exceed the attacker's Break (`analysis/substat_*`, `results/substat-*-30m.json`) |
+| A/B battles, +6 lines on every hero of each of the 7 teams (168 battles per stat without the mirror, 2 seeds) | The EHP ranking shows up in battles | PDef and HP clearly positive (margin +0.05 / +0.06, deaths -0.23 / -0.16); Crit Resist, MDef ~0; Block small | Battles confirm the top pair but can't separate PDef from HP (`experiments/v11-substats/`, `results/v11-substats-30m-premaster.jsonl`) |
+| Bug (again) | Team files with an `"id"` key override variant ids | Fixed in `make_variants.mjs` by setting each variant's `id`; Otherworld rerun | `compare` now stops on duplicate ids (bug-check commit), so this can't recur silently |
+
+## 2026-12-06 Howlkin fix (commit 550ad05)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| User check: Karakasa Spirit (SR, star 7, +6) shows Archer Break 144; Artemis has 174 Break | The sim's 894 Break is the formula, not the game | Engine: (a + b x Level) x EffectUp(star) x EffectLevel; 144 = (50 + 30) x 1.8 x 1. The tiers had "+N" as EffectLevel (x6-11) and SSR+ levels at 10 | "+N" = Level, EffectLevel = 1. Every howlkin stat was 6-11x too big at 30m / 55m; all earlier tier results are provisional |
+| Substat EHP rerun | Uncapped Crit Resist / Block gain value | PDef +2.2 / +2.3, HP +1.9, Crit Resist +1.3 / +1.5, MDef +1.1, Block +0.5 / +0.9 (dealers / supports) | PDef and HP still lead but closer; Crit Resist now useful on everyone |
+| League rerun, 2 seeds | The bug explains Zeus's weakness and stall strength | Claude's +0.78, Otherworld +0.69, Dark +0.30, Blue -0.36, Green -0.37, Red -0.40, Light -0.64 | Order barely moved; those explanations don't hold. Bigger reruns queued in the overnight plan |
+
+## 2026-12-06 Round v12: Blue Tohka v2 vs a global-only field (30M; files in `experiments/v11/`, named before the parallel round v11 below; ran with the howlkin bug)
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|

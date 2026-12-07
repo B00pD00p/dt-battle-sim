@@ -76,6 +76,14 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
     src = src.replace(a, b);
   }
   if (!process.env.DT_NO_SPEEDUPS) src = applySpeedups(src);
+  // Probe hook for analysis scripts (DT_EXPOSE_BATTLE=1): after each run, globalThis.__dtBattle is the battle and
+  // globalThis.__dtNum converts the engine's fixed-point values, so unit stats can be read with
+  // __dtNum(__dtBattle.GetE(uid).GetCompProp().GetProp__World_EnumProp(__dtBattle, propId)).
+  if (process.env.DT_EXPOSE_BATTLE) {
+    const a = 'let S=a.Battlefield.copyInfo.battleTimeMilliseconds';
+    if (src.split(a).length !== 2) throw new Error('engine changed: probe anchor not found; update sim/engine_host.mjs');
+    src = src.replace(a, 'globalThis.__dtBattle=a;globalThis.__dtNum=Da;' + a);
+  }
   vm.runInThisContext(src, { filename: 'engine.js' });
   await new Promise(r => setTimeout(r, 0));
   const send = data => self.onmessage({ data });

@@ -57,7 +57,8 @@ Speed: about 6-7 s of CPU per 120 s battle after the engine patches in `engine_h
 - `pos`: formation slot 0-8 (0-2 front, 3-5 middle, 6-8 back). `order`: Overdrive priority (0 first).
 - `np`: Noble Phantasm; lowest rank (1) unless set; `false` for none.
 - Names match the simulator's lists (slugs or display names, case and punctuation ignored).
-- Not modeled by the website's input format: individual gear substat lines and gem choices beyond `gems` ids.
+- Gear substat lines aren't in the website's input format, but the engine reads them: a hero's `"lines": { "hp": 6, "pdef": 2 }` adds that many top-quality lines (spread over its gear pieces). Names: `atk`, `as`, `hp`, `pdef`, `mdef`, `crit`, `critres`, `critdmg`, `block`, `haste` (values in docs/mechanics-notes.md). Gem choices beyond `gems` ids are not modeled.
+- `DT_EXPOSE_BATTLE=1` lets analysis scripts read unit stats after a run (see `sim/engine_host.mjs`, `analysis/substat_factors.mjs`).
 
 ## Notes
 

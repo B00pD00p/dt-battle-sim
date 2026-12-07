@@ -14,6 +14,8 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 - Defense-aura slot (user): Reflect and Drain are the two most popular (both UR); Crit Resist helps in some matchups, Shield Efficiency in some shield teams.
 - 30M details (user): all heroes Diamond; Divinity 1, 3 with a Noble Phantasm; relics rank 1 with 4 stars; wyrm Red 4; wyrmspells UR; Class Destinies max; codex 30%; artifact parts at their artifact's level; runestones multiply the four artifact attributes (strength / intellect / agility / versatility) to about 1200 (550%). Power can't be read off a single system.
 - Variant comparisons leave out the mirror (bug check 2026-12-06): a variant playing the original team it was made from. The base copy playing its original is the same battle on both sides, so its margin there is exactly 0 by construction, which favoured every variant that beats the original head-to-head. `compare` and the screen reports skip that matchup (`--mirror` keeps it). Before the fix the v7 screens and confirms and round v9 included it; their key numbers are restated below without it.
+- **Howlkin fix (2026-12-06, commit 550ad05): every 30M and 55M result before it ran with howlkin effects 6-11x too strong.** The tiers put the in-game "+N" (the howlkin's level) into the engine's EffectLevel multiplier; on real accounts EffectLevel is 1 (checked against the user's Artemis: 174 Break). That inflated every howlkin stat on both sides (Artemis: Max HP 22.9M instead of 8.7M, Crit at the 1,500 cap instead of 692, supports at the 1,500 Crit Resist / Block caps, Penetration 113k instead of 12.9k). Everything below that was run at 30m / 55m is from the old setup unless it says otherwise; treat its conclusions as provisional until rerun. First rerun (league, 2 seeds) below in "Defensive gear substats". The user confirmed the fix (level cap 10 in game too) and accepted the corrected 55M assumptions (SR +9, SSR 9 stars +9, SSR+ 5 stars +9, UR 4 stars +10).
+- Stat check against the game (user, 2026-12-06): his Artemis at grade IV level 83 with gear and relic removed shows HP 5.27M, ATK 667.5K, Crit Resist 124. The simulator at the 30m tier, same grade, no gear, no relic: HP 6.79M, ATK 1.27M (1.03M without the wyrm, whose aura buff the panel doesn't show), Crit Resist 118. Crit Resist matches; HP is about 1.3x and ATK about 1.55x too high, so some account system is still overstated. Systems that each move her ATK by about 25-30% when switched off: howlkins, wyrmspells / stellar ("spells"), oaths ("relations"), Class Destinies ("jobTrees"); artifacts, crown, atlas and friendship move it 1-3%. Calibrating the account systems one by one is in docs/TODO.md.
 - Test rounds: judge a round by what it taught, not only by whether it found a better team; keep a short log of hypothesis / result / lesson (user, 2026-12-06).
 - When improving a team: change things for a stated reason based on earlier numbers, several at once if still comparable (user, 2026-12-06).
 - Three teams at once (user, 2026-12-06): in PvE and PvP players usually field three teams side by side, so stacking the strongest units (newer generations such as Gaia and Hypnos, plus the long-standing EX Artemis) into one team weakens the other two. Claude's Reflect does exactly that: it shows the ceiling of one all-in team, not a balanced account. Balancing three teams is postponed (docs/TODO.md).
@@ -273,6 +275,30 @@ Build (`experiments/v11/blue-v2.json`): Tohka Star Crystal Greatsword; Xuan Wu H
 - Kurumi (Scout): Crit first, then Bonus Damage, Haste ~ ATK, Break.
 - Tohka: Bonus/Physical Damage > Defense Ignore > Overdrive Damage > ATK; Crit and Accuracy early, Haste and Crit Damage late. Attack Speed and Break do nothing.
 - Crit Damage gear for Tohka only pays off past about 50 s, and only as a 2 Haste + 2 Crit Damage split.
+
+## Defensive gear substats (round v11, 2026-12-06, 30M, real engine, corrected howlkins)
+
+Question: which max-roll gear line adds the most survivability: HP% +6, PDef% +9, MDef% +9, Crit Resist +60 or Block +60? Method: every enemy hit in the 30M league (7 teams, both directions, 2 seeds, 84 battles) recomputed with one extra line on the target, using the attacker's and target's start-of-battle stats (`analysis/substat_factors.mjs`, `substat_ehp.mjs`, `substat_report.py`).
+
+What one line does to the unit (engine, all 42 units):
+- HP% +6 lands in pool 302 next to gear sets, gems, talents and Sisyphus Monolith, and other HP layers sit on top: **+1.7% to +2.3% Max HP**.
+- PDef% / MDef% +9 land in pools 402 / 502 (units have about +10% there): **+2.8% to +5.1% Armor or Magic Resist**. Armor is far above the defense floor (K about 16k vs 0.2-0.8M), so damage falls almost in proportion.
+- Crit Resist +60 (pool A): -4 points of enemy crit chance per line. Damage dealers have 118-148 Crit Resist, guardians and priests 406-506, attackers about 550-1,440 Crit, so no one is near the 1,500 cap.
+- Block +60 (pool A): only works above the attacker's Break: 30 for guardians, priests and assassins, 174 for archers and mages, 410 for warriors (howlkins, see mechanics-notes). Damage dealers have 30 Block, so a line only blocks guardians, priests and assassins; guardians and priests (318-433 Block) block everyone but warriors.
+
+Incoming damage at 30M: about 55% physical (incl. physical Overdrive), 27% magic, 17% true (true ignores Armor, Crit Resist and Block; only HP helps).
+
+Effective HP per max line (averaged weighted by damage taken / HP):
+
+| Unit group | HP% | PDef% | MDef% | Crit Resist | Block |
+|---|---|---|---|---|---|
+| Damage dealers (assassins, warriors, archers, mages; 23 units) | +1.9% | **+2.2%** | +1.1% | +1.3% | +0.5% |
+| Guardians and priests (19 units) | +1.9% | **+2.3%** | +1.1% | +1.5% | +0.9% |
+
+- PDef and HP are close: PDef is first for 25 of 42 units, HP for 16 (units taking a lot of magic or true damage: Spimo, Hypnos, Xuan Wu and Ophelia in Blue Tohka, Urd, Kurumi, Artemis in Claude's Reflect and Green Kurumi, Venus, Morgana, Chiron, Aibell), MDef for one (Gaia in Claude's Reflect, 39% magic). Crit Resist is third for most units and worth about 60-70% of a PDef line; Block is last except on some tanks against non-warrior teams (Venus, Prometheus +1.3-1.4%).
+- Before the howlkin fix the same analysis said PDef +3.0, HP +2.2, Crit Resist 0 on supports (capped), Block ~0. The A/B battles from that run (`results/v11-substats-30m-premaster.jsonl`) used the inflated howlkins and are superseded; rerun queued in `experiments/overnight-plan.txt`.
+- League with the corrected tier (2 seeds, 84 battles, no time-outs, fights 13-88 s): Claude's Reflect +0.78 (75% attack / 92% hold), improved Otherworld +0.69 (83% / 100%), Dark Gaia +0.30, Blue Tohka -0.36, Green Kurumi -0.37, Red -0.40, Light Zeus -0.64 (`results/league-30m-howlkinfix.jsonl`). The order is about the same as before the fix, so the inflated howlkins don't explain Light Zeus's weakness or the strength of the heal-heavy Otherworld teams; Zeus now crits about 60-70% of the time against supports and Light still loses.
+- Not counted: HP also scales heals and shields that are a % of Max HP, and loses value against %-of-current-HP damage (capped by ATK). In-battle Crit B buffs and Crit Resist B debuffs move crit chances but not the per-line step.
 
 ## Open questions to test in game
 
