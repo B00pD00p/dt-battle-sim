@@ -8,7 +8,7 @@ if not exist results mkdir results
 for /f "usebackq eol=# delims=" %%L in ("experiments\overnight-plan.txt") do (
   echo.
   echo === %%L
-  call %%L
+  cmd /c %%L
 )
 echo Done. Reports are the .txt files in the results folder.
 pause

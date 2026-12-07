@@ -46,6 +46,7 @@ for host, (src, variants) in PLAN.items():
     d = os.path.join(HERE, host); os.makedirs(d, exist_ok=True)
     for f in os.listdir(d):
         if f.endswith('.json'): os.remove(os.path.join(d, f))
+    base.pop('id', None)  # a copied team keeps its id field, which league.mjs rejects as a duplicate
     json.dump(base, open(os.path.join(d, f'{field}--base.json'), 'w'), indent=1, ensure_ascii=False)
     for name, swap in variants:
         t = copy.deepcopy(base)

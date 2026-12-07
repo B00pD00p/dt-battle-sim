@@ -172,4 +172,6 @@ One line per round: why it was run, what happened, what it taught. A round that 
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
-| Field sync, Loki NP TW-only, budgets | v18's Loki result rode on a TW-only NP; cheap teams matter for three-team play | Pending (`experiments/overnight-plan.txt`) | Green is the cheapest global team (10.25) and the strongest so far |
+| Field sync, Loki NP TW-only, budgets | v18's Loki result rode on a TW-only NP; cheap teams matter for three-team play | Loki global +0.10 in Otherworld; TW with NP +0.28 | Green is the cheapest global team (10.25) |
+| Green slots, Artemis-less teams, Dark | v18 leads hold in the current Green | Venus for Chiron +0.33; Catherine for Arachne +0.15; Artemis needed by Green / Blue, not Dark | Venus is contested with Otherworld |
+| Drills: subclasses, spells, substat lines | Small tests find build gains | Current builds best; ATK > Crit Damage per line; 2 drill gains reversed in battles | Drills eliminate, battles promote |
