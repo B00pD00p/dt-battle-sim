@@ -64,6 +64,17 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
   if (!src.includes(anchor)) throw new Error('engine changed: arena anchor not found; update sim/engine_host.mjs');
   src = src.replace(anchor, '{copy:10,players:globalThis.__dtPlayers([t,DS(o.right,0x3b9aca02,2)],o)}');
   globalThis.__dtPlayers = globalThis.__dtPlayers || ((players) => players);
+  // Hook: extra per-side attributes (practice dummies, sim/drill.mjs). A side's player data may carry
+  // __dtExtraAttrs = { attrId: value } (set through account.patch); the engine adds them to every hero of that side
+  // with the account (howlkin) attributes, i.e. into the same attribute pools (e.g. 310 HP%, 110 ATK%).
+  for (const [a, b] of [
+    ['let r=t||{},s=Object.keys(r).filter(t=>!gw.has(t))', 'let r=t||{},s=Object.keys(r).filter(t=>!gw.has(t)&&t!=="__dtExtraAttrs")'],
+    ['this.initDemons(r.DemonList??null,r.DemonRelationLvList),', 'this.initDemons(r.DemonList??null,r.DemonRelationLvList),this.__dtExtra=r.__dtExtraAttrs||null,'],
+    ['demonAttrs(t,e,i){for(let[t,e]of this.demon_base)i.add(t,e);', 'demonAttrs(t,e,i){if(this.__dtExtra)for(let[k,v]of Object.entries(this.__dtExtra))i.add(+k,v);for(let[t,e]of this.demon_base)i.add(t,e);'],
+  ]) {
+    if (src.split(a).length !== 2) throw new Error('engine changed: extra-attribute hook not found; update sim/engine_host.mjs');
+    src = src.replace(a, b);
+  }
   if (!process.env.DT_NO_SPEEDUPS) src = applySpeedups(src);
   vm.runInThisContext(src, { filename: 'engine.js' });
   await new Promise(r => setTimeout(r, 0));

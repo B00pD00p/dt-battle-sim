@@ -46,6 +46,21 @@ export function summarize(result) {
   };
 }
 
+// Compact per-unit output for drills (sim/drill.mjs): damage dealt by time window, healing, Overdrive cast times, fall time.
+export function drillSummary(result, { windows = [10, 20, 30, 60] } = {}) {
+  const tl = result.timeline, ms = windows.map(w => w * 1000);
+  const units = {};
+  for (const u of result.units) units[u.uid] = { side: u.self ? 'L' : 'R', hero: u.hero, slot: u.formate, dmg: ms.map(() => 0), heal: 0, ods: [], fellAt: result.totals[u.uid].fellAt, hpMax: Math.round(u.hpMax) };
+  for (const e of tl.events) {
+    if (e.k !== 'hit' || !(e.src in units)) continue;
+    const u = units[e.src];
+    if (e.v < 0 && e.src !== e.tar) ms.forEach((m, i) => { if (e.t <= m) u.dmg[i] -= e.v; });
+    else if (e.v > 0 && e.dmgType === 4) u.heal += e.v;
+  }
+  for (const o of tl.ults) if (o.uid in units) units[o.uid].ods.push(o.t);
+  return { ms: result.ms, windows, units: Object.values(units).map(u => ({ ...u, dmg: u.dmg.map(Math.round), heal: Math.round(u.heal) })) };
+}
+
 function setPath(obj, dotted, value) {
   const keys = dotted.split('.');
   let o = obj;
@@ -78,8 +93,8 @@ if (!isMainThread) {
   parentPort.on('message', async job => {
     try {
       const match = buildMatch(job.scenario);
-      const [r] = await eng.run(match, [job.seed], { maxFrames: job.maxFrames });
-      parentPort.postMessage({ id: job.id, ok: true, summary: summarize(r.result) });
+      const [r] = await eng.run(match, [job.seed], { maxFrames: job.maxFrames, record: !!job.drill });
+      parentPort.postMessage({ id: job.id, ok: true, summary: job.drill ? drillSummary(r.result, job.drill) : summarize(r.result) });
     } catch (e) {
       parentPort.postMessage({ id: job.id, ok: false, error: String(e && e.stack || e) });
     }
@@ -90,7 +105,7 @@ if (!isMainThread) {
 export async function runAll(cases, { seeds = 10, workers = defaultWorkers(), seconds = 120, onResult = () => {}, skip = new Set(), deadline = Infinity } = {}) {
   // skip: Set of `${name}|${seed}` already done (resume). deadline: ms timestamp after which no new battles start.
   const jobs = [];
-  for (let s = 0; s < seeds; s++) for (const c of cases) if (!skip.has(`${c.name}|${s}`)) jobs.push({ id: jobs.length, name: c.name, scenario: c.scenario, seed: s, maxFrames: Math.round(seconds * 1000 / 40) });
+  for (let s = 0; s < seeds; s++) for (const c of cases) if (!skip.has(`${c.name}|${s}`)) jobs.push({ id: jobs.length, name: c.name, scenario: c.scenario, seed: s, maxFrames: Math.round(seconds * 1000 / 40), drill: c.drill });
   if (!jobs.length) return [];
   const results = new Array(jobs.length);
   let next = 0, done = 0;
@@ -104,7 +119,7 @@ export async function runAll(cases, { seeds = 10, workers = defaultWorkers(), se
       const feed = () => {
         if (next >= jobs.length || Date.now() > deadline) { w.__idle = true; finish(); return; }
         const j = jobs[next++];
-        w.postMessage({ id: j.id, scenario: j.scenario, seed: j.seed, maxFrames: j.maxFrames });
+        w.postMessage({ id: j.id, scenario: j.scenario, seed: j.seed, maxFrames: j.maxFrames, drill: j.drill });
       };
       w.on('message', m => {
         if (m.ready) return feed();
