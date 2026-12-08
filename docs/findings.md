@@ -404,6 +404,8 @@ Setup: Otherworld Faust team (`experiments/v20/new/otherworld-faust.json`, globa
 
 - Faust's meta jobs in battles (user: opening burst on the enemy dragon, Stun to interrupt openers, Krul as a distraction; 30 battles per build, 5 global teams, both sides; `experiments/faust-early/role.mjs`). Default / Elementalist + Last Whisper + Eagle / Elementalist + Touch of the Undying Flame + Eagle / default + 4 HP pieces: strike 0.51 / 0.84 / 0.87 / 0.43M (6.7 / 11.2 / 11.6 / 5.7% of the target's HP); Stun landed 28/30 for every build; Krul lived 28.7 / 27.9 / 27.3 / 27.1 s and took 2.4 / 1.9 / 1.7 / 2.2% of enemy damage in the first 10 s; margins -0.43 / -0.40 / -0.44 / -0.47 (±0.14): no build changes the role. What decides it is the slot: the NP picks the farthest enemy hero in the column across from her, never the wyrm, and does nothing if that column is empty.
 
+- Faust in the middle column with the wyrm-target candidate fix (30 battles each, 5 global teams, both sides): the strike hit the wyrm in 22 of 30 (the rest: no strike recorded vs Otherworld / Green), for 1.6-1.8% of its HP. Enemy wyrm killed 11/30 at 23.8 s on average (slot 7) vs 9/30 at 28-34 s without the fix (slots 7 / 8); margins -0.37 (fix, slot 7), -0.53 (fix, slot 4), -0.41 (data, slot 7), -0.43 (data, slot 8), all ±0.15: within noise. The opening burst alone can't threaten the wyrm at 30M; Krul parked on it brings the kill a few seconds earlier. With the fix the Stun goes to the wyrm too, so no hero opener is interrupted from the middle.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
