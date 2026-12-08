@@ -155,6 +155,7 @@ Four groups: battle-start passives at 40 ms (engine clock; earlier written as 0 
 - **Scout** (50202): +11% ATK (job), +65-83% AS (`attribute`), and -30 Bonus Damage on the unit's own basic-attack-type hits (event 6, attacker side). For Kurumi that includes every Zayin.
 - **Sharpshooter** (50304): +8% ATK, +16% AS; every 5 basic-attack-type casts (event 16, skill types 1 and 4; Zayins count), the next one gets +1,500 Crit and +90-144% Crit Damage.
 - **Lord** (40304): counts category-2 buffs, adds `count x (0.30 + 0.01 x (Lv-1))` to Bonus Damage on Overdrive hits (100x smaller than the description), then dispels categories 2 and 5 at skill end.
+- **Crusader** (40302, warrior tier 3; `HeroJob` 40302, destiny node `JobTree` 4020309 next to Vanguard 4020109 and Berserker 4020509; PSkill 40302001). The site's catalog has no name or text for it (it shows "HP +8%, Break +280"); dtwiki names it. TransferAttr HP_Job (305) +8 +0.5 per level, Break (622) +120 +20 per level; JobAttr 305 1.6 +0.1, 622 24 +4. dtwiki effect: each skill use has a 32-50% chance to raise Break by 300-480 for 6 s and give a random Attack Stat Buff (description values `32-300` ... `50-480` in `BattleSkill.SkillDesValue`). Best single change in round v25's XW carry screen (on Azure Dragon).
 - **Arcane Duelist** (40201): +10.5% ATK per category-2 buff, max 4.
 - **Sword Master** (40305): -2.7% defense per basic/skill on the current target, 10 stacks, primary target only.
 - **Champion** (40204): extra 44% ATK hit on each damage event per target.

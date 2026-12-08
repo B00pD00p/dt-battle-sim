@@ -572,6 +572,44 @@ XW carry dominated the global meta for about five months; against the newer glob
 
 Dvalin in Caesar's slot (same position and Overdrive order, her default build) vs the current global Green Kurumi: own HP margin +0.25 vs +0.29 (SE about 0.08 each), win rate 75% for both. By opponent: Blue Tohka -0.22 vs +0.08, Dark +0.74 vs +0.59, Otherworld -0.15 vs -0.23, Red +0.12 vs +0.15, Xuan Wu carry +0.74 vs +0.89. She heals herself more (14M vs 2M per fight) but takes less of the enemy's damage (29M vs 40M), falls about as often and as early (33 vs 27 of 60, at about 20.5 s), and Kurumi deals a little less (130M vs 146M). No gain over Caesar; the round v18 lead (+0.16 over Prometheus in the older Green, 12 battles) didn't carry over.
 
+## Round v25: TW pool league, global league with XW carry, Light and XW carry optimization (2026-12-08, user's PC, 30M; `experiments/v25/`, `results/v25-*.jsonl`)
+
+6,652 battles; every row carries the same provenance (engine / data / overrides `ba8f4c1aad0b`, the snapshot's). Margins are own HP margin.
+
+**TW pool league** (20 teams: the 7 TW field teams plus the 13 leads found against them since round v22; 4 seeds, 1,520 battles). Each lead against its own field team on the same opponents, sides and seeds (every team of the other archetypes; ±0.04-0.08):
+
+| Lead | Screen Δ (v22 / v23) | Pool Δ | Team margin |
+|---|---|---|---|
+| Gaia-Hypnos: Claude's Reflect with Drake | +0.31 | **+0.41** | +0.61 (84% wins) |
+| Green: Tohka for Caesar | +0.25 | **+0.31** | -0.22 |
+| Dark: Tohka for Arachne | +0.13 | **+0.27** | +0.24 |
+| Blue: Tohka for Urd | +0.13 | **+0.26** | +0.55 |
+| Otherworld: Loki for Drake | +0.25 | **+0.26** | +0.33 |
+| Blue: Venus for Honoka | +0.12 | **+0.22** | +0.50 |
+| Gaia-Hypnos: Tohka for Azure Dragon | +0.10 | **+0.22** | +0.42 |
+| Blue: Spimo for Honoka | +0.20 | **+0.20** | +0.48 |
+| Light: Tohka for Vivian | +0.31 | +0.18 | -0.59 |
+| Light: Tohka for Poseidon | +0.26 | +0.15 | -0.62 |
+| Otherworld: Tohka for Asmodeus | +0.14 | +0.15 | +0.22 |
+| Green: Tohka for Hera | +0.15 | +0.11 (1.8 SE) | -0.43 |
+| Gaia-Hypnos: Tohka for Venus | +0.10 | +0.09 (1.1 SE) | +0.29 |
+
+- 11 of 13 leads held at 2 SE or more, and on average they didn't shrink (+0.19 in their screens, +0.22 here): these had already survived 48-battle screens. Only Light's two shrank, and they stay real. Field teams: Blue +0.28, Gaia-Hypnos +0.20, Otherworld +0.07, Dark -0.02, Green -0.54, Red -0.74, Light -0.77 (team margin = vs every team of another archetype, unweighted).
+- `pick_field.mjs` (archetype-weighted) picks the candidate field `teams-tw-field-v25/` (on the PC, not yet promoted): Claude's Reflect with Drake (Gaia-Hypnos), Blue with Tohka for Urd, Otherworld with Loki, Dark with Tohka for Arachne, Green with Tohka for Caesar, Light with Tohka for Vivian, Red unchanged. In Blue, Venus for Honoka ties Tohka for Urd (+0.22 vs +0.26 matched). Tohka is in five of the seven.
+- Tohka adds +0.15 to +0.31 to every archetype except Gaia-Hypnos's Venus slot, but only lifts Green and Light from very bad to bad; Red still has no lead.
+
+**Global league with XW carry** (6 teams, 6 seeds, 180 battles): Otherworld +0.71 (83% attack wins / 90% holds), Green +0.29 (77 / 73), Blue Tohka +0.08, Red -0.03, Dark -0.41, XW carry -0.63 (10 / 13). Leaving out the XW matchups, the others are where round v22 had them (Otherworld +0.63, Green +0.15, Blue -0.03, Red -0.07, Dark -0.68): XW carry joins at the bottom and loses to every team (vs it: Otherworld +1.00, Green +0.89, Dark +0.66, Blue +0.49, Red +0.14). Dark's only winning matchup is XW carry.
+
+**XW carry optimization** (76 single changes, 40 battles each vs the global field; base -0.63; one difference has SE about 0.075, so the best of 76 lands near +0.16 by chance):
+- Azure Dragon on **Crusader** (subclass 40302, unnamed in the site's catalog; mechanics-notes) +0.21 ±0.08, the only change past chance: vs Blue -0.49 -> +0.02, vs Green -0.91 -> -0.48. A lead to confirm on fresh seeds. Her other subclasses: Berserker / Sword Master / Gladiator +0.10, Arcane Duelist +0.08, Lord / Knight 0, Champion -0.05.
+- Flex pair (the file has Ophelia + Scheherazade): Artemis in either slot is best (Ophelia + Artemis +0.17 ±0.11, Scheherazade + Artemis +0.13 ±0.12); Hel is worst (Scheherazade + Hel -0.22, Ophelia + Hel -0.15).
+- Overdrive order: each unit off or first, all within ±0.08: not a lever. Other subclasses within ±0.10; the dwarf's subclasses change almost nothing (-0.01 to +0.06).
+- If Crusader and the Artemis flex added up fully, XW carry would reach about -0.25, level with Dark: worth one combined test, but no single change brings it near the field.
+
+**Light optimization** (51 subclass changes, every unit on every tier-2 / tier-3 option, 36 battles each vs the TW field; base -0.62; SE of a difference about 0.045, best of 51 expected near +0.10 by chance): nothing past chance. Best Venus Hermit +0.08, Athena Martyr +0.06, Vivian Bishop +0.05; clear losses Zeus Sorcerer -0.09, Ophelia Fanatic -0.08, Poseidon Rune Mage -0.07. Light's subclasses are as good as any; with every one of them it loses to every archetype except Red. Its only measured gain is Tohka for Vivian (+0.18), which leaves it at -0.59.
+
+- Lesson: the subclass and Overdrive-order screens of two former meta teams found one lead in 127 variants. For Light and XW carry the setup errors that single changes can reach explain little of the loss; what is left to try is multi-unit changes (XW: Crusader + Artemis together).
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

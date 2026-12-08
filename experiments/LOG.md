@@ -242,3 +242,7 @@ One line per round: why it was run, what happened, what it taught. A round that 
 - Result: +0.25 vs +0.29 over 60 battles each (6 seeds, global field): no gain. She absorbs less damage than Caesar (29M vs 40M taken) and Kurumi deals a little less.
 - Lesson: a 12-battle lead in an older team version doesn't transfer; Caesar stays.
 
+## 2026-12-08 Round v25 (user's PC): TW pool league, global league with XW carry, Light and XW carry optimization
+- Hypothesis: the 13 leads found against the TW field since round v22 shrink when re-measured together (winner's curse); Light and XW carry lose partly through setup errors (subclasses, Overdrive order, flex picks) that a screen can find.
+- Result: 11 of 13 leads held (+0.22 on average vs +0.19 in their screens); candidate TW field written (Tohka in five of seven teams). XW carry joins the global field last (-0.63) and loses to everyone. Its screen found one lead past chance (Crusader on Azure Dragon +0.21; Artemis as flex +0.13 to +0.17); Overdrive order isn't a lever. Light's 51 subclass variants: nothing past chance.
+- Lesson: leads that already passed a 48-battle screen are trustworthy; wide single-change screens of former meta teams mostly confirm the current setup. Their remaining gap needs multi-unit changes, not tuning.
