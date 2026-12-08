@@ -182,6 +182,13 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | Otherworld without Venus, new candidate teams, Catherine anywhere, Blue shell / Light dragon, TW league with Loki / Drake Otherworld | An accessible Otherworld and new global teams make better three-team sets | Pending | |
 
+## 2026-12-07 Round v20 results
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Otherworld without Venus | An accessible priest replaces Venus | Hel +0.25, Loki + Hel +0.34 vs base +0.50; equal or better vs Blue / Dark / Red, every variant loses to Green (base 54%, variants ~0%, confirmed on fresh seeds and with exact base copies) | A team's average can hinge on one knife-edge matchup; read the columns, and check the base with copies before blaming every variant |
+| Blue slots, Catherine anywhere, 9 new global teams, TW league | Blue's shell or slots hold it back; Catherine fits somewhere; hideoutgacha comps compete | Galahad for Xuan Wu +0.18 (lead, dents Otherworld); Catherine nowhere clear; every new team -0.41 or worse; TW league led by Drake / Loki Otherworld | Published PvP comps are no shortcut at 30M; the TW meta moved to Otherworld |
+
 ## 2026-12-07 Round v21 planned: Kurumi's piercing
 
 | Round | Hypothesis | Result | Learned |
