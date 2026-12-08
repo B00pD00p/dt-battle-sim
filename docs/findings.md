@@ -36,6 +36,51 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 - Enemy: estimated near-max unit. Physical Defense 140k, 55 damage-reduction points (20 DR + 35 PvP Physical Damage Immunity), Crit Resist 200, Dodge 300, Block 200, Max HP 1.5M, Holy Res 0.
 - 6v6: Zayin pierces 2 targets, Halvanhelev hits 4, Twin Slash and Enhanced Basic Attacks hit 2. Runs before r15 fire Overdrives whenever off cooldown; r15 and later use the team energy model (`model/team_energy.py`).
 
+## Key finding: site entry is at 120 ms, so every opening cast starts at 160 ms (2026-12-08, real engine)
+
+Engine hooks on `_SiteEnterBattle` and `NoteASkillPlay` (`/tmp/casts.mjs`, `/tmp/order160.mjs`, 30M tier, 7 battles, both sides) show that units enter the site at **120 ms**, not 40 ms, in every battle. The start-of-battle priority list (Claude Doc, rev 18) and earlier notes assumed 40 ms. Timeline on the engine clock (the same clock the doc's delayed rows already use):
+
+- 40 ms: creation passives (CreateRole / BattlefieldBegin, no delay). The doc labels this frame 0 ms; delays still count from 0, so CreateRole + d lands at `40 * ceil(d / 40)` (Pompey's +33 ms is the same 40 ms frame, Darkmoon's +200 ms is 200 ms).
+- 120 ms: site entry (`BattleBegin`, event 4).
+- 160 ms: site-entry passives with no delay; then, in the same frame, every opening auto-cast begins. Inside that frame all passives (site-entry and CreateRole + 160 ones) resolve before the first cast, in both orientations.
+- Site entry + d: counted from 120 ms, rounded up to a frame (Ningrose + 33 -> 160, Lupin + 167 -> 320).
+- Casts: effect at `160 + 40 * ceil(d / (40 s))`. Every cast row moves +120 ms at equal attack speed; cast-vs-cast order, jitter spreads and the speed needed to gain a frame are unchanged (the formula's `T' - 40` becomes `T' - 160`). Fixed-speed casts measured exactly +120 (Vivian 760, Pan Junbao 1360, Urd 160).
+
+Changes to the priority list (old -> new, ms):
+
+| Row | Old | New |
+|---|---|---|
+| Battle-start passives (Zeus, Himiko, Hypnos mark, Urd immunity, Gaia, Kotori, energy starts, CreateRole NPs ...) | 0 | 40 (label only, order unchanged) |
+| Site-entry passives: Pan Junbao opener buff, Salome, Spimo, Xuan Wu's second Mystic Sun, Seven Veils, Night Tale Lamp (BattleBegin part), Acolyte / Fanatic / High Priest / Executor | 40 | 160 |
+| Ningrose debuff (BattleBegin + 33) | 80 | 160 |
+| Lupin / Arsene Robin, Prismatic Mechanism (BattleBegin + 167) | 240 | 320 |
+| Urd, Shadow Shift | 40 | 160 |
+| Anubis, Scale 1 (then 560, 960) | 160 | 280 (then 680, 1080) |
+| Caligula | 320 (320-360) | 440 (440-480) |
+| Lilith teleport; Poseidon blizzard | 360 | 480 |
+| Talos launch | 440 (440-480) | 560 (560-600) |
+| Thor throw | 520 (520-560) | 640 (640-680) |
+| Quetzal | 600 (560-640) | 720 (680-760) |
+| Vivian possession (fixed) | 640 | 760 |
+| Gabriele | 840 (840-920) | 960 (960-1040) |
+| Azure Dragon | 880 (840-920) | 1000 (960-1040) |
+| Hela throw | 960 (920-1040) | 1080 (1040-1160) |
+| Lilith missiles; Pinocchio hit | 1080 | 1200 |
+| Pan Junbao taunt (fixed) | 1240 | 1360 |
+| Animationstun column | as listed | +120 each |
+
+Unchanged (CreateRole + delay, measured): Pompey 40, Xuan Wu 80 / 120 / 160, Hypnos / Hera / Gaia / Orion / Gullveig 120, Faust's Homunculus and Drasill 160, Apollo, Darkmoon, Ningrose's Scarlet Poison, Mimir 200, Artemis 280 / 520, Rockflow Cut 320, Talos Mech Spheres 800, Jormungandr 1000, Pinocchio 4000, Hades 4520, Morgana 5000, Ophelia 10000.
+
+Order flips this causes (casts vs fixed passives; cast-vs-cast order is unchanged):
+
+1. Urd is no longer first. Every passive up to 160 ms now lands before Shadow Shift: Pompey's Intimidation and taunt, Xuan Wu's Fervor / Morale / buffs, Hypnos's follow-up, Hera, Gaia, Orion, Gullveig's Lich Soul Box, the Ningrose debuff, all site-entry passives, and (same frame, passives first) Faust's Homunculus stun and Drasill's pulse. Urd still beats every 200 ms effect, including Darkmoon.
+2. Anubis's first Scale moves from before to after Apollo's Fervor, Artemis's Darkmoon, Ningrose's Scarlet Poison and Mimir's Flask (200 ms), and shares the 280 ms frame with Artemis's second buff, which goes first.
+3. Talos's launch (560) moves behind Artemis's third effect (520).
+4. Jormungandr's Ringbound Demonblade (1000) moves ahead of Hela (1080) and ties Azure Dragon (passive first).
+5. Lupin's Prismatic Mechanism (+20% Attack Speed) now lands 160 ms into every opening wind-up instead of 200 ms, so it covers slightly more of each. It still lands after Anubis and before Caligula.
+
+Still true: passives before casts in the same frame; cast order among themselves; NP start effects are all passives. The old caveat "a walk-in to the first site would shift casts" stays: 120 ms is what the simulator's arena setup produced in every battle tried.
+
 ## Kurumi vs Tohka
 
 - Kurumi reaches full output about 4 s in (Wild); Tohka ramps with Spiritual Power (about 300 at 15 s, 620 at 30 s, cap 1,000 at about 50 s).

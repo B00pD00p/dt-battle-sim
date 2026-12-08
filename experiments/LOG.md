@@ -190,3 +190,8 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | 24 single changes on Faust, offense drill, windows 3-30 s | The site build (Astrologer + Energy set) is best | Astrologer costs 13-29% early (its -20% skill damage hits the strike and Krul); Last Whisper + Eagle +27-40%; Crit Damage lines > ATK lines | The strike counts as Overdrive damage for Judgment |
 | Combined builds + defense drill | Gains add up without a survival cost | Rune Mage / Elementalist + Last Whisper + Eagle +46-81% in the first 15 s; Faust's survival vs Red unchanged | Dropping the Energy set shifts Spimo's Overdrive timing: judge in battles |
 
+## 2026-12-08 Start-of-battle timing check (engine hooks)
+- Hypothesis: site entry is one frame after creation (40 ms) and opening casts start then (the start-of-battle priority list's premise).
+- Result: `_SiteEnterBattle` runs at 120 ms in all 7 battles; site-entry passives land at 160 ms; every opening cast starts at 160 ms, after all passives in that frame (both orientations). Fixed-speed casts land exactly +120 ms later than listed (Vivian 760, Pan Junbao 1360, Urd 160).
+- Lesson: measure frame-level timing in the engine instead of deriving it from the code path. Four order flips against fixed passives (Urd no longer first, Anubis behind the 200 ms passives, Talos behind Artemis's 520 ms effect, Jormungandr's NP ahead of Hela). Recorded as a key finding in docs/findings.md.
+
