@@ -533,6 +533,32 @@ User statements this round: the Gaia-Hypnos wall was expected; the question is h
 - What does move: Dark vs Otherworld turns from even at 30M to Dark winning both ways from 55M (Otherworld attacking -0.88 / -0.96; Dark attacking +0.42 / +0.48); Gaia-Hypnos vs Blue goes from Gaia-Hypnos's favour at 30M to even or Blue's at 80M. 21 of 168 battles change winner 30M -> 55M, 18 55M -> 80M.
 - Fights get longer with investment: time-outs 11 / 13 / 19 of 168, average 46 / 51 / 54 s. Tohka's long-fight edge was only tested at 30M, so higher tiers may suit her better.
 
+## Round v24: Tohka in global Green Kurumi (2026-12-08, user's PC, 30M; `experiments/v24/`, `results/v24-*.jsonl`)
+
+**Confirmation** (Tohka on her haste build replacing one unit; Δ vs Green's base on the same seeds, ±0.07-0.12):
+
+| Tohka replaces | Seeds 0-5 (round v23) | Fresh seeds 6-11 | All 12 seeds, field only (96 battles) | Head-to-head vs original Green (24) |
+|---|---|---|---|---|
+| Arachne | +0.34 | -0.06 | +0.14 | +0.42 |
+| Chiron | +0.32 | +0.07 | +0.19 | +0.04 |
+| Lilith | +0.27 | +0.20 | **+0.24** (to +0.43, 81% wins) | -0.07 |
+
+- The gain is real but about half the first estimate (winner's curse). The Lilith slot held up best. The part that holds on both seed sets is the Blue Tohka matchup (base +0.23 -> +0.50 to +0.71); vs Otherworld it is unstable (Arachne slot +0.20 on the first seeds, -0.53 on the fresh ones).
+
+**What she brings** (same seeds 0-5; each patch switches one part of her kit off on both sides, and the base is rerun under it):
+
+| Patch | Δ, Arachne slot | Δ, Chiron slot |
+|---|---|---|
+| none | +0.35 | +0.27 |
+| no projectile blocking | +0.15 | +0.06 |
+| no talent L7 (her 6 s undying after the two saves; also her free Overdrive and cooldown reset) | +0.09 | +0.03 |
+| no saves (so no L7 either) | +0.03 | -0.17 |
+
+- The user's hypothesis holds: the gain is utility. Removing her cheat death erases it, mostly through talent L7; removing projectile blocking takes away about half. Her damage (16-26M per fight) never mattered.
+- Side finding: with projectile blocking off on both sides, Green's base does much better against Blue Tohka (+0.08 -> +0.39). Blue Tohka's barrier blocking Kurumi's Zayins and clone bullets is a large part of why Blue beats Green.
+
+**Support build** (Arcane set + Star Crystal Greathammer, user's idea; 60 battles each, paired with the haste build on the same seeds): no gain anywhere. Arachne / Chiron slot: support -0.07 / -0.05, support with HP armor -0.10 / -0.12, Arcane set alone -0.13 / -0.03, Greathammer alone -0.02 / -0.08 (±0.07-0.09). Subclasses on the support build (Arachne slot, vs Sword Master's -0.07): Arcane Duelist +0.01, Gladiator -0.05, Vanguard / Berserker -0.06, Fighter -0.07, Knight -0.08: no warrior subclass helps. She stays on the haste build: her value is the barrier and the saves, which no build changes.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

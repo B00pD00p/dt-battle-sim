@@ -233,3 +233,7 @@ One line per round: why it was run, what happened, what it taught. A round that 
 - Hypothesis: Tohka (haste build) adds most where fights run long, as a secondary carry. Result: in TW the strong hosts gain +0.10-0.14 overall and +0.23-0.50 in their long fights; Tohka-built shells lose. Surprise: global Green Kurumi gains +0.27-0.34 in three different slots while Tohka deals only 9-13% of the damage. Lesson: her value there is support (blessings / survival), not damage; isolate it with a drill before building on it.
 - Tiers: 4 seeds shrink the 2-seed 30M -> 55M swings; no team moves more than 0.25 across 30M / 55M / 80M. Lesson: 2-seed tier comparisons overstate shifts.
 
+### 2026-12-08 round v24 (user's PC): Tohka in global Green
+- Hypothesis (user): Tohka helps Green as utility (projectile blocking, cheat death), not damage. Result: confirmed by ablation: switching off her saves / talent L7 erases the gain, switching off projectile blocking halves it. The gain itself is about half the first estimate on fresh seeds (+0.14 to +0.24 over 12 seeds; Lilith slot best). The support build (Arcane + Greathammer) and support-leaning warrior subclasses don't beat her haste build.
+- Lesson: a +0.3 lead from one 6-seed screen with 30 variants shrank to about +0.15 on fresh seeds; confirm before calling a finding. Ablation patches (both sides, base rerun under each) are a clean way to name a mechanism.
+
