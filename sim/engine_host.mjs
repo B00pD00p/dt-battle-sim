@@ -133,6 +133,26 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
     if (src.split(a).length !== 2) throw new Error('engine changed: hit hook anchor not found; update sim/engine_host.mjs');
     src = src.replace(a, 'this._isAttack&&nn.CalcAttackAddAnger(t,r),(globalThis.__dtHit&&globalThis.__dtHit(t,e,h,d,g,s)),fs.EventComputeAfter(t,e,h,g,P,p,m)');
   }
+  // Timing hooks (DT_TIMING_HOOKS=1), used by sim/start_order_test.mjs to check start-of-battle ordering:
+  //   __dtSite(world)                         a side enters the site (_SiteEnterBattle)
+  //   __dtCast(world, casterUid, askillId)    an active skill starts (NoteASkillPlay)
+  //   __dtAFactor(world, factor, e, i)        an active-skill factor fires (factor._id, its delay in the data)
+  //   __dtPFactor(world, factor, ownerUid)    a passive-skill factor runs (factor.pskillDictId / dictId / delayTime)
+  //   __dtATick(world, factor, skillUid, casterUid, deltaMs)  an active-skill factor advances by one frame's delta
+  //   __dtBFactor(world, factor, e)            a buff's timed factor runs (factor.dictId = BuffFactor id)
+  if (process.env.DT_TIMING_HOOKS) {
+    for (const [a, b] of [
+      ['t.Kit_Port().NoteASkillPlay(i,this.UID,this.DictId)', '(globalThis.__dtCast&&globalThis.__dtCast(t,this.UID,this.DictId),t.Kit_Port().NoteASkillPlay(i,this.UID,this.DictId))'],
+      ['_SiteEnterBattle(t){let e,i;for(t.ChangeTo(1),', '_SiteEnterBattle(t){globalThis.__dtSite&&globalThis.__dtSite(this.W);let e,i;for(t.ChangeTo(1),'],
+      ['u__NormalExe(t,e,i){let o,l,_,r;o=t.cache.listIntPool.Spawn()', 'u__NormalExe(t,e,i){globalThis.__dtAFactor&&globalThis.__dtAFactor(t,this,e,i);let o,l,_,r;o=t.cache.listIntPool.Spawn()'],
+      ['RealExe(t,e,i,o,l){let _,r,s,n,a,u,c,h,p', 'RealExe(t,e,i,o,l){globalThis.__dtPFactor&&globalThis.__dtPFactor(t,this,e);let _,r,s,n,a,u,c,h,p'],
+      ['u__NormalExe(t,e){let i,o,l,_,r,s,n;i=t.cache.listIntPool.Spawn()', 'u__NormalExe(t,e){globalThis.__dtBFactor&&globalThis.__dtBFactor(t,this,e);let i,o,l,_,r,s,n;i=t.cache.listIntPool.Spawn()'],
+      ['Tick__World_i_i_i(t,e,i,o){if(this.IsEndless)', 'Tick__World_i_i_i(t,e,i,o){globalThis.__dtATick&&globalThis.__dtATick(t,this,e,i,o);if(this.IsEndless)'],
+    ]) {
+      if (src.split(a).length !== 2) throw new Error('engine changed: timing hook anchor not found; update sim/engine_host.mjs');
+      src = src.replace(a, b);
+    }
+  }
   if (!process.env.DT_NO_SPEEDUPS) src = applySpeedups(src);
   // Probe hook for analysis scripts (DT_EXPOSE_BATTLE=1): after each run, globalThis.__dtBattle is the battle and
   // globalThis.__dtNum converts the engine's fixed-point values, so unit stats can be read with
