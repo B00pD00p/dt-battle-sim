@@ -181,3 +181,10 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | Otherworld without Venus, new candidate teams, Catherine anywhere, Blue shell / Light dragon, TW league with Loki / Drake Otherworld | An accessible Otherworld and new global teams make better three-team sets | Pending | |
+
+## 2026-12-07 Round v21 planned: Kurumi's piercing
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Pierce probe + 23 Green variants (user) | Pulls, taunts and pushes line enemies up for Zayins and raise Kurumi's output | Pending (`results/v21-pierce.txt`). Engine: Zayins hit everything within 0.55 of their line; baseline 1.9 hits per Zayin, 2.7 vs Otherworld | Measure the mechanism (hits per Zayin) next to the margin, so a unit that lines enemies up but costs elsewhere shows as such |
+

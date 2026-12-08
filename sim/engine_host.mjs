@@ -125,6 +125,14 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
     if (src.split(a).length !== 2) throw new Error('engine changed: extra-attribute / immunity / buff hook not found; update sim/engine_host.mjs');
     src = src.replace(a, b);
   }
+  // Hit hook for analysis scripts (DT_HIT_HOOK=1): globalThis.__dtHit(world, request, targetUid, actionId, value,
+  // srcRoleEntity) after each damage / heal value is computed (Action_Prop_Export_Hp), before shields and export.
+  // Used by sim/pierce_probe.mjs to count how many enemies each Zayin hits.
+  if (process.env.DT_HIT_HOOK) {
+    const a = 'this._isAttack&&nn.CalcAttackAddAnger(t,r),fs.EventComputeAfter(t,e,h,g,P,p,m)';
+    if (src.split(a).length !== 2) throw new Error('engine changed: hit hook anchor not found; update sim/engine_host.mjs');
+    src = src.replace(a, 'this._isAttack&&nn.CalcAttackAddAnger(t,r),(globalThis.__dtHit&&globalThis.__dtHit(t,e,h,d,g,s)),fs.EventComputeAfter(t,e,h,g,P,p,m)');
+  }
   if (!process.env.DT_NO_SPEEDUPS) src = applySpeedups(src);
   // Probe hook for analysis scripts (DT_EXPOSE_BATTLE=1): after each run, globalThis.__dtBattle is the battle and
   // globalThis.__dtNum converts the engine's fixed-point values, so unit stats can be read with

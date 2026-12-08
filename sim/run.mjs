@@ -12,7 +12,10 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 // One battle engine per worker uses about 0.4 GB, so don't start more workers than free memory allows.
 // Leaves two cores free, and runs at low priority (below), so the PC stays usable while a batch runs.
+// DT_WORKERS=N sets the default for every tool (overnight.cmd uses it for its background mode); --workers N still wins.
 export function defaultWorkers() {
+  const env = Math.floor(Number(process.env.DT_WORKERS));
+  if (env >= 1) return env;
   return Math.max(1, Math.min(os.cpus().length - 2, Math.floor(os.freemem() / 0.5e9)));
 }
 function lowPriority() {

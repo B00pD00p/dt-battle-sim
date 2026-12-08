@@ -26,3 +26,9 @@ node sim\league.mjs compare experiments\v20\blue --field teams-global --tier 30m
 #
 # F. TW league with the two new Otherworld teams (9 teams, 4 seeds). Learn: the new TW pecking order before the meta refresh.
 node sim\league.mjs league teams --tier 30m --seeds 4 --out results\v20-league-tw-30m.jsonl > results\v20-league-tw-30m.txt
+#
+# ===== Round v21 (planned 2026-12-07, user): teammates that line enemies up for Kurumi's piercing Zayins. See experiments\v21\README.md.
+#    23 variants of global Green (pullers, taunters, pushers, combos, Kurumi's position) vs the global field, 4 seeds (32 battles each).
+#    Learn: which effects raise Kurumi's hits per Zayin (baseline 1.9) and whether that wins fights. Report: results\v21-pierce.txt.
+node experiments\v21\make.mjs
+node sim\pierce_probe.mjs experiments\v21\green --field teams-global --tier 30m --seeds 4 --out results\v21-pierce.jsonl > results\v21-pierce.txt
