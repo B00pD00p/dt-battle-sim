@@ -30,9 +30,13 @@ export function catalog() {
   const sets = DF.gear.sets;
   const pieceByName = new Map();
   for (const s of sets) for (const [part, p] of Object.entries(s.pieces)) pieceByName.set(norm(p.name), { ...p, part: Number(part), set: s });
+  const heroIdx = index(DF.heroes, 'slug');
   _cat = {
     DF,
-    hero: index(DF.heroes, 'slug'),
+    // Heroes missing from the site's catalog (it stops at SR; e.g. the common dwarf guardian 1301) resolve by game id,
+    // or by "hero-<id>", from the game's Heroes table, with their class's most common site defaults (gear, subclass)
+    // and the class's generic relic (sim/np-availability.json classFallback). Added 2026-12-08.
+    hero: q => heroIdx(q) || coreHero(DF, q),
     subclass: index(DF.subclasses, 'name'),
     wyrm: index(DF.wyrms, 'slug', 'name'),
     spell: index(DF.spells, 'slug', 'name'),
@@ -58,4 +62,27 @@ export function tables() {
   };
   _tables = { rows };
   return _tables;
+}
+
+const CLS = { 1: 'guardian', 2: 'priest', 3: 'assassin', 4: 'warrior', 5: 'archer', 6: 'mage' };
+const _coreHeroes = new Map();
+function coreHero(DF, q) {
+  const m = /^(?:hero-)?(\d+)$/.exec(String(q));
+  if (!m) return null;
+  const id = Number(m[1]);
+  if (_coreHeroes.has(id)) return _coreHeroes.get(id);
+  const row = tables().rows('Heroes').find(r => r.id === id);
+  if (!row) return null;
+  const same = DF.heroes.filter(h => h.post === row.Post);
+  const mode = f => { const n = new Map(); for (const h of same) { const k = JSON.stringify(f(h)); n.set(k, (n.get(k) || 0) + 1); }
+    return JSON.parse([...n].sort((a, b) => b[1] - a[1])[0][0]); };
+  const cls = CLS[row.Post];
+  const fallback = JSON.parse(fs.readFileSync(new URL('./np-availability.json', import.meta.url), 'utf8')).classFallback[cls];
+  const relic = DF.relics.find(r => r.slug === fallback);
+  // star cap = the highest star with a skill row (HeroesSkill id = hero id x 100 + star); commons stop at 9
+  const stars = tables().rows('HeroesSkill').filter(r => Math.floor(r.id / 100) === id).map(r => r.Star);
+  const meta = { id, slug: `hero-${id}`, quality: row.Quality, post: row.Post, cls, starMax: Math.max(...stars), awakeMax: 0, gear: mode(h => h.gear),
+    subclass: mode(h => h.subclass), relic: relic ? relic.id : null, fromCore: true };
+  _coreHeroes.set(id, meta);
+  return meta;
 }

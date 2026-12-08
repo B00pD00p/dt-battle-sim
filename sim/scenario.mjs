@@ -67,6 +67,10 @@ function buildHero(h, i, defaults = {}, server = 'global') {
   if (!(slot >= 0 && slot <= 8)) throw new Error(`hero ${meta.slug}: pos must be 0-8`);
   const out = { id: meta.id, pos: slot + 1, order: h.order ?? i };
   for (const k of ['star', 'level', 'promotion', 'awake', 'awakeSkills', 'odOff', 'topJob']) if (h[k] !== undefined) out[k] = h[k];
+  // a tier's star / Divinity never exceeds what the hero can reach (low-rarity heroes cap below star 19 and have
+  // no Divinity); past the cap the engine finds no skill row for that star and the hero casts nothing (2026-12-08)
+  if (out.star !== undefined && meta.starMax !== undefined) out.star = Math.min(out.star, meta.starMax);
+  if (out.awake !== undefined && meta.awakeMax !== undefined) out.awake = Math.min(out.awake, meta.awakeMax);
   if (h.subclass !== undefined) out.subJob = typeof h.subclass === 'number' ? h.subclass : lookup('subclass', h.subclass).id;
   out.gear = buildGear(h.gear, meta.gear);
   if (h.gems) out.gems = h.gems;
