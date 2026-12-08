@@ -473,6 +473,19 @@ User statements this round: the Gaia-Hypnos wall was expected; the question is h
 
 **Why the TW tests ran on our weaker teams**: the TW field was this project's own builds (`teams/`) until the user's 20 live compositions arrived on 2026-12-08; round v22's block A picked the best version of each archetype into `teams-tw-field/`, but its single-change block had been planned on the old teams. From now on `teams-tw-field/` is the TW field and the source of TW hosts.
 
+## Round v23 overnight results (2026-12-08, user's PC; 30M unless noted; `results/v23-tohka-*.jsonl`, `v23-tiers-*.jsonl`)
+
+**Tohka drop-ins** (haste build; she takes each unit's slot, position and Overdrive order; 48 battles per variant, Δ vs the host's base on the same seeds, about ±0.1; 40-odd variants per field, so the top few carry a winner's curse until rerun on fresh seeds). "Long" = battles whose base version lasted over 60 s (17-22 per host in TW, 1-5 in global, too few there to read).
+- **Global Green Kurumi is her best home:** for Arachne +0.34 (+0.49, 90% wins), for Chiron +0.32, for Lilith +0.27, for Caesar +0.17; for Artemis -0.06, for Kurumi -0.63. Three slots agree, so it's unlikely to be chance, but Tohka herself deals little there (20-33M per fight, 9-13% of the team's damage): the gain isn't her damage. Likely candidates: her Enhanced Basic Attacks' blessings on allies (Morale / Fervor for Kurumi) and a sturdier back row (she is alive at the end in 54-62% of battles). Not isolated yet.
+- Global, other hosts: Otherworld for Salome +0.17 (+0.81, 94% wins); Dark for Arachne +0.22 / Crassus +0.18 (Dark stays at -0.5); Red: only Salome's slot is neutral (+0.07), the rest -0.25 to -0.42.
+- **TW:** strong hosts gain a little, and more in long fights: Otherworld for Asmodeus +0.14 (long fights +0.50), Blue for Urd +0.13 (long +0.48), Dark for Arachne +0.13, Gaia-Hypnos for Venus / Azure Dragon +0.10 (long +0.23 / +0.33). There she deals 110-220M (19-33%) and lives to the end in 69-79%. Light gains the most (+0.22 to +0.31 for Vivian, Poseidon, Ophelia) but only from -0.65 to -0.34. Red: no slot helps. Replacing Gaia, Hypnos, Artemis, Venus (Otherworld), Urd (Otherworld) or Kurumi costs 0.3-0.8.
+- **Tohka-built teams lose:** our TW Blue Tohka -0.78, gold Athena shell -0.67 (she dies early: alive in 4-11%), global gold Xuan Wu shell -0.30; global Blue Tohka -0.03 (a derived Overdrive order gave the same order, so identical battles). She works as a secondary carry in a team that already holds, not as the core.
+
+**Tiers, TW field, 4 seeds (168 battles each):** 30M: Gaia-Hypnos +0.55, Blue +0.47, Otherworld +0.39, Dark +0.32, Green -0.36, Light -0.65, Red -0.73. 55M: Gaia-Hypnos +0.56, Dark +0.52, Blue +0.50, Otherworld +0.20, Green -0.48, Light -0.53, Red -0.76. 80M (extrapolated tier): Blue +0.64, Gaia-Hypnos +0.56, Dark +0.37, Otherworld +0.22, Green -0.41, Light -0.66, Red -0.73.
+- No team moves more than 0.25 between tiers; the bottom three never move. The 2-seed run that suggested bigger swings (Otherworld +0.62 -> +0.20) was mostly noise: with 4 seeds Otherworld goes +0.39 -> +0.20.
+- What does move: Dark vs Otherworld turns from even at 30M to Dark winning both ways from 55M (Otherworld attacking -0.88 / -0.96; Dark attacking +0.42 / +0.48); Gaia-Hypnos vs Blue goes from Gaia-Hypnos's favour at 30M to even or Blue's at 80M. 21 of 168 battles change winner 30M -> 55M, 18 55M -> 80M.
+- Fights get longer with investment: time-outs 11 / 13 / 19 of 168, average 46 / 51 / 54 s. Tohka's long-fight edge was only tested at 30M, so higher tiers may suit her better.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.

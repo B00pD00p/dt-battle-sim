@@ -228,3 +228,8 @@ One line per round: why it was run, what happened, what it taught. A round that 
 ### 2026-12-08 (later): 80M tier, max paused, swap pool pruned
 - User: max always times out, so pause it and add an 80M tier. `sim/tiers.json` 80m continues the 30M -> 55M step to the data caps (stellar title 64 / level 640, NP star 6, promotion 700, howlkins level 10). Smoke test (Gaia-Hypnos, Blue, Green, 1 seed): about 9 s per battle, 4 of 6 ended, Blue vs Gaia-Hypnos timed out both ways. Block K now runs 30m / 55m / 80m.
 - User pruned 14 more powercrept units from the swap pool (Tyrfing, White Tiger, Pan Junbao, Orion, Medusa, Marylis, Jormungandr, Huginn & Muninn, Dvalin, Cleopatra, Brynhild, Arthur, Andvari, Anubis); older units only on request.
+
+### 2026-12-08 overnight (user's PC): round v23 blocks T and K
+- Hypothesis: Tohka (haste build) adds most where fights run long, as a secondary carry. Result: in TW the strong hosts gain +0.10-0.14 overall and +0.23-0.50 in their long fights; Tohka-built shells lose. Surprise: global Green Kurumi gains +0.27-0.34 in three different slots while Tohka deals only 9-13% of the damage. Lesson: her value there is support (blessings / survival), not damage; isolate it with a drill before building on it.
+- Tiers: 4 seeds shrink the 2-seed 30M -> 55M swings; no team moves more than 0.25 across 30M / 55M / 80M. Lesson: 2-seed tier comparisons overstate shifts.
+
