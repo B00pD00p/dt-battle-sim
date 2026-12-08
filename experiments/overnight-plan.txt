@@ -2,21 +2,31 @@
 # Every command resumes from its results file, so a stopped run picks up where it left off; finished commands
 # cost nothing when run again. Replace this plan after reading the results; each block says what it should teach.
 #
-# ===== Round v23 (planned 2026-12-08). See experiments\v23\README.md. About 4,700 battles:
-# roughly 30 minutes with "overnight.cmd full", about 2 hours in background mode.
+# ===== Round v24 (planned 2026-12-08): why Tohka helps global Green Kurumi. See experiments\v24\README.md.
+# About 2,000 battles: roughly 10-15 minutes with "overnight.cmd full".
+# (Round v23's blocks T and K are done: results\v23-*.jsonl.)
 #
 # Pre-run check (sim\selftest.mjs): stops nothing by itself; read its last line ("passed") before trusting the results.
 node sim\selftest.mjs
 #
-# T. Tohka search (user 2026-12-08): Tohka on her haste build (4 Haste, Last Whisper, Eagle Warrior Portrait) dropped
-#    into every slot of every TW field team and every global team, plus dedicated shells (gold wyrm with Radiant Smite +
-#    Rallying Roar; Blue Tohka with round v22's derived Overdrive order). Learn: where she lifts a team, especially in
-#    long fights (experiments\v23\tohka_report.py splits by fight length).
-node sim\league.mjs compare experiments\v23\tohka-tw --field teams-tw-field --tier 30m --seeds 4 --out results\v23-tohka-tw.jsonl > results\v23-tohka-tw.txt
-node sim\league.mjs compare experiments\v23\tohka-g --field teams-global --tier 30m --seeds 6 --out results\v23-tohka-g.jsonl > results\v23-tohka-g.txt
+# C. Confirm (user: "a huge finding"): Green with Tohka for Arachne / Chiron / Lilith on 6 fresh seeds (6-11; seeds 0-5
+#    are reused from round v23), and now against the original Green too (the mirror, which round v23 left out).
+if not exist results\v24-confirm.jsonl copy results\v23-tohka-g.jsonl results\v24-confirm.jsonl
+node sim\league.mjs compare experiments\v23\tohka-g\g-green-kurumi--base.json experiments\v23\tohka-g\g-green-kurumi--tohka-for-arachne.json experiments\v23\tohka-g\g-green-kurumi--tohka-for-chiron.json experiments\v23\tohka-g\g-green-kurumi--tohka-for-lilith.json --field teams-global --tier 30m --seeds 12 --mirror --out results\v24-confirm.jsonl > results\v24-confirm.txt
 #
-# K. Tier comparison on the new TW field (user: how much do 30M, 55M and the top tier differ?). max and max-hk1
-#    time out or stall in most matchups and are paused (user, 2026-12-08); 80m (extrapolated, sim/tiers.json) replaces them.
-node sim\league.mjs league teams-tw-field --tier 30m --seeds 4 --out results\v23-tiers-30m.jsonl > results\v23-tiers-30m.txt
-node sim\league.mjs league teams-tw-field --tier 55m --seeds 4 --out results\v23-tiers-55m.jsonl > results\v23-tiers-55m.txt
-node sim\league.mjs league teams-tw-field --tier 80m --seeds 4 --out results\v23-tiers-80m.jsonl > results\v23-tiers-80m.txt
+# A. Ablations (user's hypothesis: utility, not damage): the haste drop-ins and the base, run unpatched and with one
+#    part of Tohka's kit switched off in the data (the patch applies to both sides, so each Tohka team is compared with
+#    the base under the same patch). no-intercept: her barrier stops destroying projectiles. no-saves: no 1.5 s undying
+#    saves (and so no talent L7 either). no-l7: saves stay, her own 6 s undying window goes. The part whose removal
+#    erases the gain is what she brings.
+node sim\league.mjs compare experiments\v24\ablate --field teams-global --tier 30m --seeds 6 --mirror --out results\v24-abl-none.jsonl > results\v24-abl-none.txt
+set DT_OVERRIDES=overrides\live-overrides.json,experiments\v24\overrides\no-intercept.json&& node sim\league.mjs compare experiments\v24\ablate --field teams-global --tier 30m --seeds 6 --mirror --out results\v24-abl-no-intercept.jsonl > results\v24-abl-no-intercept.txt
+set DT_OVERRIDES=overrides\live-overrides.json,experiments\v24\overrides\no-saves.json&& node sim\league.mjs compare experiments\v24\ablate --field teams-global --tier 30m --seeds 6 --mirror --out results\v24-abl-no-saves.jsonl > results\v24-abl-no-saves.txt
+set DT_OVERRIDES=overrides\live-overrides.json,experiments\v24\overrides\no-l7.json&& node sim\league.mjs compare experiments\v24\ablate --field teams-global --tier 30m --seeds 6 --mirror --out results\v24-abl-no-l7.jsonl > results\v24-abl-no-l7.txt
+#
+# B. Support build (user): Arcane set (weapon + accessory) + Star Crystal Greathammer, with Haste or HP armor, against
+#    her haste build, in the Arachne and Chiron slots; halfway steps (haste + Greathammer, Arcane + Greatsword) show which
+#    piece matters. Subclasses on the support build in the Arachne slot: warriors have no healing / buffing subclass, so
+#    the closest fits: Gladiator (team-wide defense shred), Knight, Vanguard, Berserker, Fighter (survival), and Arcane
+#    Duelist; her site default is Sword Master.
+node sim\league.mjs compare experiments\v24\tohka-green --field teams-global --tier 30m --seeds 6 --mirror --out results\v24-builds.jsonl > results\v24-builds.txt

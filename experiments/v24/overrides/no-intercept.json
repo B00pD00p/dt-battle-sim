@@ -1,0 +1,14 @@
+{
+ "_about": "Round v24 ablation (experiments/v24/make.py). Applies to both sides.",
+ "overrides": [
+  {
+   "what": "Ablation: Tohka's barrier stops destroying projectiles (its in-logic never fires within the 5 s field)",
+   "table": "ProjectileLogic",
+   "id": 46145402,
+   "field": "exe_delay",
+   "old": 0,
+   "new": 100000,
+   "source": "round v24 test, not a game fix"
+  }
+ ]
+}
