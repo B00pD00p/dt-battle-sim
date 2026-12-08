@@ -1,7 +1,7 @@
 {
  "name": "TW light--athena-venus",
  "archetype": "light",
- "notes": "Live TW composition read out by the user (2026-12-08): Light: the same team with an Athena tank and Venus included (guess: the first Light team with Athena for Xuan Wu and Venus for Galahad, Venus in the middle row). Wyrm, wyrmspells and artifacts from teams/light-zeus.json.",
+ "notes": "Live TW composition read out by the user (2026-12-08): Light: the same team with an Athena tank and Venus included (confirmed by the user 2026-12-08: the first Light team with Athena for Xuan Wu and Venus for Galahad, Venus in the middle row). Wyrm, wyrmspells and artifacts from teams/light-zeus.json.",
  "side": {
   "wyrm": {
    "id": "heavenglow_dragon",

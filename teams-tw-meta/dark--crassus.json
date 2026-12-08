@@ -1,7 +1,7 @@
 {
  "name": "TW dark--crassus",
  "archetype": "dark",
- "notes": "Live TW composition read out by the user (2026-12-08): Dark: the same with Crassus in the back instead of Lilith (guess: Artemis moves to the middle row to make room). Wyrm, wyrmspells and artifacts from teams/dark-gaia.json.",
+ "notes": "Live TW composition read out by the user (2026-12-08): Dark: the same with Crassus in the back instead of Lilith (confirmed by the user 2026-12-08: Artemis moves to the middle row to make room). Wyrm, wyrmspells and artifacts from teams/dark-gaia.json.",
  "side": {
   "wyrm": {
    "id": "shadowbane_dragon",

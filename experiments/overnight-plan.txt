@@ -2,8 +2,8 @@
 # Every command resumes from its results file, so a stopped run picks up where it left off; finished commands
 # cost nothing when run again. Replace this plan after reading the results; each block says what it should teach.
 #
-# ===== Round v22 (planned 2026-12-07, revised 2026-12-08). See experiments\v22\README.md. About 5,000 battles:
-# roughly 30 minutes with "overnight.cmd full", about 2 hours in background mode.
+# ===== Round v22 (planned 2026-12-07, revised 2026-12-08). See experiments\v22\README.md. About 10,500 battles:
+# roughly an hour with "overnight.cmd full" (best overnight), about 4 hours in background mode.
 node experiments\v22\build_tw.mjs
 #
 # A. TW pool league: the user's 20 live TW compositions (pre-DoA, plus three Kurumi Greens) and this project's 9 TW teams,
@@ -31,3 +31,32 @@ node sim\pierce_probe.mjs experiments\v22\g-green --field teams-global --tier 30
 #
 # E. Global league with Salome Red (new baseline).
 node sim\league.mjs league teams-global --tier 30m --seeds 6 --out results\v22-league-global-30m.jsonl > results\v22-league-global-30m.txt
+#
+# F. Overdrive orders (user: derive them from simulations). For every TW field team and every global team: each unit
+#    with its Overdrive off (critical or wasteful?) and moved first, 3 seeds; then a derived order is checked against the original.
+node experiments\v22\od_variants.mjs
+node sim\league.mjs compare experiments\v22\od\tw-dark --field teams-tw-field --tier 30m --seeds 3 --out results\v22-od-tw-dark.jsonl > results\v22-od-tw-dark.txt
+node sim\league.mjs compare experiments\v22\od\tw-light --field teams-tw-field --tier 30m --seeds 3 --out results\v22-od-tw-light.jsonl > results\v22-od-tw-light.txt
+node sim\league.mjs compare experiments\v22\od\tw-otherworld --field teams-tw-field --tier 30m --seeds 3 --out results\v22-od-tw-otherworld.jsonl > results\v22-od-tw-otherworld.txt
+node sim\league.mjs compare experiments\v22\od\tw-gaia-hypnos --field teams-tw-field --tier 30m --seeds 3 --out results\v22-od-tw-gaia-hypnos.jsonl > results\v22-od-tw-gaia-hypnos.txt
+node sim\league.mjs compare experiments\v22\od\tw-red --field teams-tw-field --tier 30m --seeds 3 --out results\v22-od-tw-red.jsonl > results\v22-od-tw-red.txt
+node sim\league.mjs compare experiments\v22\od\tw-blue --field teams-tw-field --tier 30m --seeds 3 --out results\v22-od-tw-blue.jsonl > results\v22-od-tw-blue.txt
+node sim\league.mjs compare experiments\v22\od\tw-green --field teams-tw-field --tier 30m --seeds 3 --out results\v22-od-tw-green.jsonl > results\v22-od-tw-green.txt
+node sim\league.mjs compare experiments\v22\od\g-blue-tohka --field teams-global --tier 30m --seeds 3 --out results\v22-od-g-blue-tohka.jsonl > results\v22-od-g-blue-tohka.txt
+node sim\league.mjs compare experiments\v22\od\g-dark-global --field teams-global --tier 30m --seeds 3 --out results\v22-od-g-dark-global.jsonl > results\v22-od-g-dark-global.txt
+node sim\league.mjs compare experiments\v22\od\g-green-kurumi --field teams-global --tier 30m --seeds 3 --out results\v22-od-g-green-kurumi.jsonl > results\v22-od-g-green-kurumi.txt
+node sim\league.mjs compare experiments\v22\od\g-ow-global --field teams-global --tier 30m --seeds 3 --out results\v22-od-g-ow-global.jsonl > results\v22-od-g-ow-global.txt
+node sim\league.mjs compare experiments\v22\od\g-red-poseidon --field teams-global --tier 30m --seeds 3 --out results\v22-od-g-red-poseidon.jsonl > results\v22-od-g-red-poseidon.txt
+node experiments\v22\derive_order.mjs > results\v22-od-orders.txt
+node sim\league.mjs compare experiments\v22\od-validate\tw-dark --field teams-tw-field --tier 30m --seeds 4 --out results\v22-odval-tw-dark.jsonl > results\v22-odval-tw-dark.txt
+node sim\league.mjs compare experiments\v22\od-validate\tw-light --field teams-tw-field --tier 30m --seeds 4 --out results\v22-odval-tw-light.jsonl > results\v22-odval-tw-light.txt
+node sim\league.mjs compare experiments\v22\od-validate\tw-otherworld --field teams-tw-field --tier 30m --seeds 4 --out results\v22-odval-tw-otherworld.jsonl > results\v22-odval-tw-otherworld.txt
+node sim\league.mjs compare experiments\v22\od-validate\tw-gaia-hypnos --field teams-tw-field --tier 30m --seeds 4 --out results\v22-odval-tw-gaia-hypnos.jsonl > results\v22-odval-tw-gaia-hypnos.txt
+node sim\league.mjs compare experiments\v22\od-validate\tw-red --field teams-tw-field --tier 30m --seeds 4 --out results\v22-odval-tw-red.jsonl > results\v22-odval-tw-red.txt
+node sim\league.mjs compare experiments\v22\od-validate\tw-blue --field teams-tw-field --tier 30m --seeds 4 --out results\v22-odval-tw-blue.jsonl > results\v22-odval-tw-blue.txt
+node sim\league.mjs compare experiments\v22\od-validate\tw-green --field teams-tw-field --tier 30m --seeds 4 --out results\v22-odval-tw-green.jsonl > results\v22-odval-tw-green.txt
+node sim\league.mjs compare experiments\v22\od-validate\g-blue-tohka --field teams-global --tier 30m --seeds 4 --out results\v22-odval-g-blue-tohka.jsonl > results\v22-odval-g-blue-tohka.txt
+node sim\league.mjs compare experiments\v22\od-validate\g-dark-global --field teams-global --tier 30m --seeds 4 --out results\v22-odval-g-dark-global.jsonl > results\v22-odval-g-dark-global.txt
+node sim\league.mjs compare experiments\v22\od-validate\g-green-kurumi --field teams-global --tier 30m --seeds 4 --out results\v22-odval-g-green-kurumi.jsonl > results\v22-odval-g-green-kurumi.txt
+node sim\league.mjs compare experiments\v22\od-validate\g-ow-global --field teams-global --tier 30m --seeds 4 --out results\v22-odval-g-ow-global.jsonl > results\v22-odval-g-ow-global.txt
+node sim\league.mjs compare experiments\v22\od-validate\g-red-poseidon --field teams-global --tier 30m --seeds 4 --out results\v22-odval-g-red-poseidon.jsonl > results\v22-odval-g-red-poseidon.txt
