@@ -402,6 +402,8 @@ Setup: Otherworld Faust team (`experiments/v20/new/otherworld-faust.json`, globa
 - Survival (defense drill vs Red, 16 seeds): no measurable cost from dropping the Energy set's 20% HP or Astrologer's 8% HP: Faust lasted 16.3 s vs 16.7 s (base), team unit-seconds +2.4 ±4.2.
 - Not settled by drills: dropping the Energy set moved Spimo's first Overdrive from 4.6 s to 6.8 s and team damage on the dummy rose 30-55%, mostly Spimo, whose damage scales with the dummy's inflated HP. That is a team-energy interaction to judge in battles, not a Faust gain. Losing the +1 Overdrive point also matters if Faust's Overdrive is set early in the order.
 
+- Faust's meta jobs in battles (user: opening burst on the enemy dragon, Stun to interrupt openers, Krul as a distraction; 30 battles per build, 5 global teams, both sides; `experiments/faust-early/role.mjs`). Default / Elementalist + Last Whisper + Eagle / Elementalist + Touch of the Undying Flame + Eagle / default + 4 HP pieces: strike 0.51 / 0.84 / 0.87 / 0.43M (6.7 / 11.2 / 11.6 / 5.7% of the target's HP); Stun landed 28/30 for every build; Krul lived 28.7 / 27.9 / 27.3 / 27.1 s and took 2.4 / 1.9 / 1.7 / 2.2% of enemy damage in the first 10 s; margins -0.43 / -0.40 / -0.44 / -0.47 (±0.14): no build changes the role. What decides it is the slot: the NP picks the farthest enemy hero in the column across from her, never the wyrm, and does nothing if that column is empty.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
