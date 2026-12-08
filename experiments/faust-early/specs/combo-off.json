@@ -1,0 +1,66 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 20,
+ "windows": [
+  3,
+  5,
+  8,
+  10,
+  15,
+  20
+ ],
+ "team": "experiments/v20/new/otherworld-faust.json",
+ "variants": [
+  {
+   "name": "rune+pen",
+   "set": {
+    "faust.subclass": 60304,
+    "faust.gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "elem+pen",
+   "set": {
+    "faust.subclass": 60301,
+    "faust.gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "rune+magic",
+   "set": {
+    "faust.subclass": 60304,
+    "faust.gear": {
+     "weapon": "Touch of the Undying Flame",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "rune+pen+cdarmor",
+   "set": {
+    "faust.subclass": 60304,
+    "faust.gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait",
+     "armor": "Crit Damage"
+    }
+   }
+  },
+  {
+   "name": "astro+pen",
+   "set": {
+    "faust.gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  }
+ ]
+}

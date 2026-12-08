@@ -390,6 +390,18 @@ Caveat: the PC's `teams-global/` predated round v17 (default artifacts with comm
 - Catherine (Yekaterina, global 2027-01-14) gets tried in every non-tank slot of all five global teams, any class (user: assassins / archers / mages blur).
 - Three-team search: `analysis/three_team.py` ranks sets of three teams with no shared unit by summed margin against one field, with cost and reach. On round v19's data the best set is Red + Green (Catherine for Arachne) + Otherworld (Loki), +1.08 summed; the best all-accessible set waits on round v20's Otherworld without Venus.
 
+## Faust: gear and subclass for early damage (2026-12-07, 30M, offense drills)
+
+Setup: Otherworld Faust team (`experiments/v20/new/otherworld-faust.json`, global), practice dummy, 24 seeds, one change at a time; Faust's damage includes Krul's (credited to her by the recorder). Specs: `experiments/faust-early/specs/`; summary `analysis/drill_hero.py`. Base build is the site's: Astrologer, 4 Dragon Hunter (Attack) pieces, Mana's Tide + Mana's Tear (Energy set: +20% HP, +1 initial Overdrive point), Bottled Homunculus rank 1. Faust never cast her Overdrive in these drills (order 5 behind four Overdrives), so Krul comes from the NP alone. Numbers are Faust's damage vs base: strike only (3 s window) / first 5 s / 8-15 s.
+
+- Subclass: every ATK subclass beats Astrologer early, because Astrologer's -20% skill damage hits the strike and Krul: Rune Mage and Elementalist +29% / +15% / +12-36%, Arcane Master and Magister (tier 2) about the same, Grand Archmage slightly lower, Potion Master +21% / +8% / +3-10%.
+- Weapon and accessory (replacing the Energy set): Last Whisper + Eagle Warrior Portrait +40% / +27% / +29-32% (best from 5 s on); Touch of the Undying Flame + Eagle +53% / +24% / +18-21% (best strike); Infinite Holy Sword + Eagle +19-24% from 5 s; Ship Slayer, Bloodseeker or Chaos +7-21%. Only swapping Mana's Tear for the Eagle: +15% strike, +4-8% after.
+- Armor: the default 4 Dragon Hunter pieces are right. 4 Crit Damage pieces are equal from 8 s (+1-2%) and worse on the strike (-10%); 4 Crit -8-9% from 8 s; Haste or Attack Speed -14%.
+- Substat lines (6 lines, ranked against each other, 8-15 s): Crit Damage +18% > ATK +13% > Attack Speed +9-11% (helps the first Krul hits land earlier) > Crit +6-7% > Haste 0 (Haste only pays after about 15 s).
+- Combined: Rune Mage or Elementalist + Last Whisper + Eagle Warrior Portrait (Dragon Hunter armor) +81% strike, +48% in 5 s, +46-69% at 8-15 s. Same with Touch of the Undying Flame: +89% / +43% / +33-45%. Last Whisper on Astrologer: +40% / +27% / +29-32%.
+- Survival (defense drill vs Red, 16 seeds): no measurable cost from dropping the Energy set's 20% HP or Astrologer's 8% HP: Faust lasted 16.3 s vs 16.7 s (base), team unit-seconds +2.4 ±4.2.
+- Not settled by drills: dropping the Energy set moved Spimo's first Overdrive from 4.6 s to 6.8 s and team damage on the dummy rose 30-55%, mostly Spimo, whose damage scales with the dummy's inflated HP. That is a team-energy interaction to judge in battles, not a Faust gain. Losing the +1 Overdrive point also matters if Faust's Overdrive is set early in the order.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
