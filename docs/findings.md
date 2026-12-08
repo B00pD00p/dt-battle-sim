@@ -631,6 +631,13 @@ TW forecast with Tohka (`teams-tw-field/`): Blue with Tohka +0.66 (83% / 88%) an
 
 Global (round v25 league; forecast units marked): Otherworld (Lupin, out 2026-12-31) +0.71 (83% / 90%); Green Kurumi +0.29 (77% / 73%); Blue Tohka (Tohka, 2026-12-17) +0.08; Red (Hera, 2027-02-04) -0.03; Dark -0.41; XW carry -0.63. Only Green, Dark and XW carry use released units alone, so today's global meta among these teams is Green first; versions of Otherworld and Red without their unreleased units haven't been tested.
 
+**Why Tohka carries in TW but not on global** (2026-12-08, from the round v25 rows; `analysis/unit_diff.py`; a reading of the data, the causes beyond fight length are untested):
+- Fight length. Same 30M tier, but TW pool battles average 55-65 s for the top teams (about 40-53% go past 60 s) and global league battles 28-37 s (3-12% past 60 s). Tohka ramps with Spiritual Power (about 620 at 30 s, the 1,000 cap at 35-50 s). In TW Blue she deals 251M per battle (38% of the team's damage) and is up until about 50 s; in global Blue Tohka 131M and out at about 29 s. Within TW her damage follows fight length too: Light (38 s) 133M, Green (46 s, she's out at 27 s) 50M.
+- Why TW fights run long: the TW-only sustain core (Gaia, Hypnos, Honoka; Drake as the main carry) that the top TW teams share. Teams deal 550-680M per battle in TW vs 115-220M on global, so each side absorbs far more. Global teams have none of these units.
+- Host, not core. Round v23: Tohka-built teams lose; she adds on top of a team that already holds. TW Blue holds without her (+0.40, Drake 48% of damage); global Blue Tohka is built around her.
+- Global splash results (rounds v23-v24): Green Kurumi for Lilith +0.24 (to +0.43, confirmed on fresh seeds) is the best, from her saves and projectile blocking, not her damage (16-26M); Otherworld for Salome +0.17 and Dark for Arachne +0.22 were first-pass only (Dark stays near -0.5); Red: no slot. None of these variants is in `teams-global/` yet, so the global league above has no Green with Tohka.
+- Untested ideas: more Overdrives in the TW hosts (Hypnos and Honoka cost cuts) giving her Awakening faster; higher tiers (longer fights) suiting her more on both servers.
+
 - Lesson: the subclass and Overdrive-order screens of two former meta teams found one lead in 127 variants. For Light and XW carry the setup errors that single changes can reach explain little of the loss; what is left to try is multi-unit changes (XW: Crusader + Artemis together).
 
 ## Stat priorities (per gear substat line)

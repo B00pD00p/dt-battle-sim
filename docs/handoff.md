@@ -37,4 +37,4 @@ Tohka (Arcane Duelist, 4 Haste, Last Whisper + Eagle, gold wyrm Radiant + Rallyi
 - Questions like "where does X apply?" mean "is X as big as described?": give the pool, what shares it, and the real gain on a realistic build.
 - The game doesn't nerf after release; trust the data's mechanics, and only mention live differences that were actually found.
 - Noble Phantasms at their lowest rank unless told otherwise.
-- Tier lists and league reports always list each team's actual units and name the units carrying it (damage / healing share from `analysis/team_units.py`); a team name alone is not enough (user, 2026-12-08). Answer the question asked first, then the follow-ups.
+- Tier lists and league reports always list each team's actual units, its primary damage carry with a quick damage %, its biggest difference maker, and its best / worst matchups (no healing shares); a team name alone is not enough (user, 2026-12-08). Answer the question asked first, then the follow-ups.
