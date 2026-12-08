@@ -1,0 +1,51 @@
+{
+ "id": "blue--spimo-for-honoka",
+ "name": "Blue, Spimo for Honoka (v23 +0.20)",
+ "archetype": "blue",
+ "from": "experiments/v23/honoka",
+ "side": {
+  "wyrm": {
+   "id": "nymph_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "aether_roar",
+    "efficiency_mastery"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "artemis",
+    "pos": 4,
+    "order": 0,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 1
+   },
+   {
+    "hero": "drake",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "hypnos",
+    "pos": 6,
+    "order": 3
+   },
+   {
+    "hero": "spimo",
+    "pos": 7,
+    "order": 4
+   },
+   {
+    "hero": "urd",
+    "pos": 8,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ }
+}

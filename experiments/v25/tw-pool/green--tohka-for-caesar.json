@@ -1,0 +1,58 @@
+{
+ "id": "green--tohka-for-caesar",
+ "name": "Green, Tohka for Caesar (v23 +0.25)",
+ "archetype": "green",
+ "from": "experiments/v23/tohka-tw",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "invigorating_roar",
+    "wild_advance"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "kurumi-tokisaki",
+    "pos": 7,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_bow"
+    }
+   },
+   {
+    "hero": "lilith",
+    "pos": 4,
+    "order": 1
+   },
+   {
+    "hero": "hercules",
+    "pos": 0,
+    "order": 2
+   },
+   {
+    "hero": "tohka-yatogami",
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "pos": 1,
+    "order": 3
+   },
+   {
+    "hero": "hera",
+    "pos": 6,
+    "order": 4
+   },
+   {
+    "hero": "venus",
+    "pos": 8,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ }
+}
