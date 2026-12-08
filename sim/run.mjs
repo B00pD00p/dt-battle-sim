@@ -7,6 +7,7 @@ import { Worker, isMainThread, parentPort, workerData } from 'node:worker_thread
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { envInfo, shortHash, latestRows } from './provenance.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -96,8 +97,11 @@ if (!isMainThread) {
   parentPort.on('message', async job => {
     try {
       const match = buildMatch(job.scenario);
+      // probe: build the battle without running it, to learn its input hash (sim/provenance.mjs)
+      if (job.probe) { await eng.run(match, [0], { maxFrames: 0 }); parentPort.postMessage({ id: job.id, ok: true, input: globalThis.__dtLastInput }); return; }
       const [r] = await eng.run(match, [job.seed], { maxFrames: job.maxFrames, record: !!job.drill });
-      parentPort.postMessage({ id: job.id, ok: true, summary: job.drill ? drillSummary(r.result, job.drill) : summarize(r.result) });
+      const input = globalThis.__dtLastInput;
+      parentPort.postMessage({ id: job.id, ok: true, input, summary: job.drill ? drillSummary(r.result, job.drill) : summarize(r.result) });
     } catch (e) {
       parentPort.postMessage({ id: job.id, ok: false, error: String(e && e.stack || e) });
     }
@@ -105,36 +109,72 @@ if (!isMainThread) {
   parentPort.postMessage({ ready: true });
 }
 
-export async function runAll(cases, { seeds = 10, workers = defaultWorkers(), seconds = 120, onResult = () => {}, skip = new Set(), deadline = Infinity } = {}) {
-  // skip: Set of `${name}|${seed}` already done (resume). deadline: ms timestamp after which no new battles start.
-  const jobs = [];
-  for (let s = 0; s < seeds; s++) for (const c of cases) if (!skip.has(`${c.name}|${s}`)) jobs.push({ id: jobs.length, name: c.name, scenario: c.scenario, seed: s, maxFrames: Math.round(seconds * 1000 / 40), drill: c.drill });
-  if (!jobs.length) return [];
-  const results = new Array(jobs.length);
-  let next = 0, done = 0;
-  await new Promise((resolve, reject) => {
-    const pool = [];
-    const n = Math.max(1, Math.min(workers, jobs.length));
-    for (let i = 0; i < n; i++) {
+// Starts `n` engine workers and feeds them jobs ({ ...message }); calls onDone(job, reply) per job.
+function pool(jobs, n, { deadline = Infinity, onDone }) {
+  if (!jobs.length) return Promise.resolve();
+  let next = 0;
+  return new Promise((resolve, reject) => {
+    const ws = [];
+    for (let i = 0; i < Math.max(1, Math.min(n, jobs.length)); i++) {
       const w = new Worker(new URL(import.meta.url), { workerData: {} });
-      pool.push(w);
-      const finish = () => { if (pool.every(p => p.__idle)) { pool.forEach(p => p.terminate()); resolve(); } };
+      ws.push(w);
+      const finish = () => { if (ws.every(p => p.__idle)) { ws.forEach(p => p.terminate()); resolve(); } };
       const feed = () => {
         if (next >= jobs.length || Date.now() > deadline) { w.__idle = true; finish(); return; }
-        const j = jobs[next++];
-        w.postMessage({ id: j.id, scenario: j.scenario, seed: j.seed, maxFrames: j.maxFrames, drill: j.drill });
+        w.postMessage(jobs[next++]);
       };
       w.on('message', m => {
         if (m.ready) return feed();
         const j = jobs[m.id];
-        if (!m.ok) { reject(new Error(`${j.name} seed ${j.seed}: ${m.error}`)); pool.forEach(p => p.terminate()); return; }
-        results[m.id] = { name: j.name, seed: j.seed, ...m.summary };
-        onResult(results[m.id], ++done, jobs.length);
+        if (!m.ok) { reject(new Error(`${j.name} seed ${j.seed ?? '-'}: ${m.error}`)); ws.forEach(p => p.terminate()); return; }
+        onDone(j, m);
         feed();
       });
       w.on('error', reject);
     }
   });
+}
+
+// Input hash of each case (one build per case, no battle). Returns Map name -> hash of (player data, battle length).
+export async function probeInputs(cases, { workers = defaultWorkers(), seconds = 120 } = {}) {
+  const out = new Map();
+  const maxFrames = Math.round(seconds * 1000 / 40);
+  await pool(cases.map((c, id) => ({ id, name: c.name, scenario: c.scenario, probe: true })), workers,
+    { onDone: (j, m) => out.set(j.name, shortHash(m.input + '|' + maxFrames)) });
+  return out;
+}
+
+export async function runAll(cases, { seeds = 10, workers = defaultWorkers(), seconds = 120, onResult = () => {}, skip = new Set(), done = null, deadline = Infinity, quiet = false } = {}) {
+  // Resume: pass `done` (rows already in the results file). A row is reused only if its provenance (sim/provenance.mjs)
+  // matches this run's engine / data / overrides and the case's input hash; else the battle runs again. Rows without
+  // a label are reused with a warning. `skip` (a Set of `${name}|${seed}`) is the older form: reused unchecked.
+  // deadline: ms timestamp after which no new battles start.
+  const maxFrames = Math.round(seconds * 1000 / 40);
+  const { env } = envInfo();
+  skip = new Set(skip);
+  if (done && done.length) {
+    const inputs = await probeInputs(cases, { workers, seconds });
+    const want = new Set(cases.map(c => c.name));
+    let legacy = 0, stale = 0;
+    for (const r of latestRows(done)) {
+      if (!want.has(r.name)) continue;
+      if (!r.prov) { legacy++; skip.add(`${r.name}|${r.seed}`); continue; }
+      if (r.prov.env === env && r.prov.input === inputs.get(r.name)) skip.add(`${r.name}|${r.seed}`);
+      else if (r.seed < seeds) stale++;
+    }
+    if (!quiet && legacy) process.stderr.write(`WARNING: reusing ${legacy} finished battles that have no provenance label (made before 2026-12-08); their inputs can't be checked. Delete the results file to rerun them.\n`);
+    if (!quiet && stale) process.stderr.write(`NOTE: ${stale} finished battles ran with other inputs (team files, tiers, code, engine, data or overrides changed); running them again.\n`);
+  }
+  const jobs = [];
+  for (let s = 0; s < seeds; s++) for (const c of cases) if (!skip.has(`${c.name}|${s}`)) jobs.push({ id: jobs.length, name: c.name, scenario: c.scenario, seed: s, maxFrames, drill: c.drill });
+  if (!jobs.length) return [];
+  const results = new Array(jobs.length);
+  let count = 0;
+  const at = new Date().toISOString().slice(0, 10);
+  await pool(jobs, workers, { deadline, onDone: (j, m) => {
+    results[j.id] = { name: j.name, seed: j.seed, ...m.summary, prov: { env, input: shortHash(m.input + '|' + maxFrames), at } };
+    onResult(results[j.id], ++count, jobs.length);
+  } });
   return results.filter(Boolean);
 }
 

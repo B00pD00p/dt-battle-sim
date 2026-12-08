@@ -52,11 +52,14 @@ export function fits(rects, pages, { rotate = false } = {}) {
 
 // Default loadout for a tier: walk the candidates in order (the wyrm's own list first), keep each artifact that is
 // owned (level > 0), allowed (global) and still fits.
-export function packLoadout(candidates, { pages, rotate = false, levelOf = () => 20, globalOnly = true } = {}) {
+// noCommons: skip quality-2 artifacts (Sisyphus Monolith, Wings of Icarus); user rule 2026-12-07, applied to the default
+// packing from 2026-12-08 (before, teams without an explicit artifact list got one of them).
+export function packLoadout(candidates, { pages, rotate = false, levelOf = () => 20, globalOnly = true, noCommons = true } = {}) {
   const out = [];
   for (const a of candidates) {
     if (levelOf(a) <= 0) continue;
     if (globalOnly && !isGlobal(a)) continue;
+    if (noCommons && catalog().artifact(a)?.quality === 2) continue;
     if (out.includes(a)) continue;
     if (fits([...out, a].map(sizeOf), pages, { rotate })) out.push(a);
   }

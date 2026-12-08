@@ -4,13 +4,15 @@
 enemy deaths. Marks: ++ better on one side and not worse on the other (beyond 2 SE); -- worse on one, not better on
 the other; +- trade-off. Usage: python3 -I analysis/drill_combine.py results/v19d-subclass-red-poseidon [--all]"""
 import json, sys, math, glob, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from results import read_rows
 from collections import defaultdict
 stem = sys.argv[1]
 def stats(xs):
     n = len(xs); m = sum(xs) / n
     return m, (math.sqrt(sum((x - m) ** 2 for x in xs) / (n - 1) / n) if n > 1 else float('nan'))
 def load(path):
-    rows = [json.loads(l) for l in open(path)]
+    rows = read_rows(path)
     mode = 'defense' if rows[0]['windows'][-1] > 30 else 'offense'
     d = defaultdict(dict)
     for r in rows:

@@ -1,0 +1,24 @@
+{
+ "_about": "Which units can be fielded on the global server, for the team-file check in sim/selftest.mjs. A team counts as global unless its side has \"server\": \"tw\". notGlobal: not on global, confirmed by the user (a global team using one fails the check). unconfirmed: dtwiki marks the unit not global with no release date, and its flag is sometimes wrong (findings: \"dtwiki's global flag\"); a global team using one gets a warning. scheduled: global release date from dtwiki's release_date; a global team using one before that date gets a warning (the team is a forecast). Noble Phantasms are in np-availability.json, artifacts in artifacts.json. Slugs are the simulator's. Update as units reach global.",
+ "notGlobal": {
+  "galahad": "User 2026-12-07: TW-only (dtwiki agrees). Global Red uses Salome.",
+  "gaia": "User 2026-12-06: not on global yet.",
+  "hypnos": "User 2026-12-06: not on global yet.",
+  "honoka": "DoA collab; user 2026-12-07: likely never coming to global.",
+  "kasumi": "DoA collab; user 2026-12-07: likely never coming to global.",
+  "marie-rose": "DoA collab; user 2026-12-07: likely never coming to global."
+ },
+ "unconfirmed": {
+  "drake": "dtwiki: not global, no release date (checked 2026-12-06).",
+  "dartagnan": "dtwiki: not global, no release date; none found (2026-12-06)."
+ },
+ "scheduled": {
+  "tohka-yatogami": "2026-12-17",
+  "lupin": "2026-12-31",
+  "zeus": "2027-01-07",
+  "catherine": "2027-01-14",
+  "hera": "2027-02-04",
+  "quetzal": "2027-02-25"
+ },
+ "scheduledNotes": "Dates from dtwiki release_date as recorded in docs/findings.md (snapshot 2026-12-06, Catherine and Quetzal from rounds v19-v20). Re-check dtwiki before relying on one."
+}

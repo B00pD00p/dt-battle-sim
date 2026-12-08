@@ -4,6 +4,7 @@ Rows against each host's own original (the mirror) are left out unless --mirror.
 import json, sys, os, collections, math, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths as DTP
+from results import read_rows
 from mirror import drop_mirror
 
 def load_heroes(f):
@@ -19,7 +20,7 @@ H = load_heroes(hfile)
 SLUG = {h['slug']: h for h in H.values()}
 hosts = []
 for spec in argv:
-    rows = [json.loads(l) for f in spec.split(',') for l in open(f)]
+    rows = read_rows(spec.split(','))
     rows, _ = drop_mirror(rows, keep_mirror)  # the base copy vs its own original is 0 by construction
     by = collections.defaultdict(list)
     for r in rows: by[r['meta']['team']].append(r['meta']['sign'] * r['margin'])

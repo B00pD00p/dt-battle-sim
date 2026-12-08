@@ -24,6 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runAll, defaultWorkers } from './run.mjs';
 import { variants } from './sweep.mjs';
+import { readRows, latestRows, printWarnings } from './provenance.mjs';
 
 export function loadTeams(arg) {
   const files = fs.statSync(arg).isDirectory()
@@ -35,38 +36,39 @@ export function loadTeams(arg) {
 const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
 const vr = a => a.length > 1 ? a.reduce((x, y) => x + (y - mean(a)) ** 2, 0) / (a.length - 1) : 0;
 
-function readDone(out) {
-  return fs.existsSync(out) ? fs.readFileSync(out, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
-}
+// Finished rows, latest per name|seed (a rerun after an input change supersedes the old row; sim/provenance.mjs).
+function readDone(out) { return latestRows(readRows(out)); }
 
 // groups: [[cases, seeds], ...] run in order (e.g. baselines first, with more seeds)
 async function execute(groups, { seconds, workers, budget, out, deadline: dl }) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const done = readDone(out);
-  const skip = new Set(done.map(r => `${r.name}|${r.seed}`));
   const stream = fs.createWriteStream(out, { flags: 'a' });
   const t0 = Date.now();
-  const all = groups.flatMap(([cs]) => cs);
-  const todo = groups.reduce((n, [cs, sd]) => n + cs.length * sd - done.filter(r => r.seed < sd && cs.some(c => c.name === r.name)).length, 0);
-  process.stderr.write(`${all.length} matchups; ${todo} battles to run on ${workers} workers\n`);
-  let count = 0;
+  process.stderr.write(`${groups.reduce((n, [cs]) => n + cs.length, 0)} matchups on ${workers} workers\n`);
   for (const [cases, seeds] of groups) {
+    const meta = new Map(cases.map(c => [c.name, c.meta]));
     await runAll(cases, {
-      seeds, seconds, workers, skip, deadline: dl ?? (budget ? t0 + budget * 1000 : Infinity),
-      onResult: r => {
+      seeds, seconds, workers, done, deadline: dl ?? (budget ? t0 + budget * 1000 : Infinity),
+      onResult: (r, d, n) => {
         // per-unit detail is large; keep side totals plus a compact row per hero: [side, hero id, damage, healing, taken, fellAt]
         const { units, ...slim } = r;
         const pu = (units || []).map(u => [u.side, u.hero, u.dmg, u.heal, u.taken, u.fellAt ?? null]);
-        stream.write(JSON.stringify({ ...slim, pu, meta: cases.find(c => c.name === r.name).meta }) + '\n');
-        process.stderr.write(`\r${++count}/${todo} battles, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+        stream.write(JSON.stringify({ ...slim, pu, meta: meta.get(r.name) }) + '\n');
+        process.stderr.write(`\r${d}/${n} battles, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
       },
     });
   }
   await new Promise(r => stream.end(r));
   process.stderr.write('\n');
   const limit = new Map(groups.flatMap(([cs, sd]) => cs.map(c => [c.name, sd])));
-  return readDone(out).filter(r => r.seed < (limit.get(r.name) ?? 0));
+  const rows = readDone(out).filter(r => r.seed < (limit.get(r.name) ?? 0));
+  printWarnings(rows);
+  return rows;
 }
+
+// --report: rows as they are, with a warning for anything stale or mixed (inputs can't be re-checked without a run)
+function reportRows(out) { const rows = readDone(out); printWarnings(rows); return rows; }
 
 function leagueCases(teams, tier) {
   const cases = [];
@@ -167,7 +169,7 @@ if (isCli) {
   if (cmd === 'league') {
     const teams = loadTeams(target || 'teams');
     out = out || path.join('results', `league-${tier}.jsonl`);
-    const rows = reportOnly ? readDone(out) : await execute([[leagueCases(teams, tier), seeds]], { seconds, workers, budget, out });
+    const rows = reportOnly ? reportRows(out) : await execute([[leagueCases(teams, tier), seeds]], { seconds, workers, budget, out });
     leagueReport(rows, teams);
   } else if (cmd === 'impact') {
     const [team] = loadTeams(target);
@@ -176,7 +178,7 @@ if (isCli) {
     // baselines get 3x the seeds: every change is compared with them
     const cases = impactCases(team, field, tier, { defense, power });
     const base = cases.filter(c => c.meta.change === 'baseline');
-    const rows = reportOnly ? readDone(out) : await execute([[base, seeds * 3], [cases.filter(c => c.meta.change !== 'baseline'), seeds]], { seconds, workers, budget, out });
+    const rows = reportOnly ? reportRows(out) : await execute([[base, seeds * 3], [cases.filter(c => c.meta.change !== 'baseline'), seeds]], { seconds, workers, budget, out });
     impactReport(rows);
   } else if (cmd === 'variants') {
     // variants <team file> --dir <out dir> [--only pool,od,subclass,np,spell,artifact]: writes one team file per
@@ -223,7 +225,7 @@ if (isCli) {
     }
     out = out || path.join('results', `compare-${tier}.jsonl`);
     let rows;
-    if (reportOnly) rows = readDone(out);
+    if (reportOnly) rows = reportRows(out);
     else if (race) {
       // Racing: one seed round at a time; after each round drop variants whose mean own margin is clearly below the
       // best (by more than 2.5 x 0.45 / sqrt(battles) after the first round, 2x after that; 0.45 is the typical

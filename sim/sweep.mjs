@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { runAll, defaultWorkers } from './run.mjs';
+import { readRows, latestRows, printWarnings } from './provenance.mjs';
 import { catalog } from './catalog.mjs';
 import { tiers, resolveSide, artifactLevel } from './scenario.mjs';
 import { fits, sizeOf, isGlobal } from './grid.mjs';
@@ -128,17 +129,15 @@ if (isCli) {
   const sides = sideOpt === 'both' ? ['left', 'right'] : [sideOpt];
   const cases = [{ name: 'baseline', side: null, scenario: base }, ...variants(base, sides, { pool: doc.pool || {}, power: !args.includes('--no-power'), systems: args.includes('--systems') })];
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  const done = fs.existsSync(out) ? fs.readFileSync(out, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
-  const skip = new Set(done.map(r => `${r.name}|${r.seed}`));
+  const done = latestRows(readRows(out));
   const t0 = Date.now();
   const stream = fs.createWriteStream(out, { flags: 'a' });
-  const todo = cases.length * seeds - [...skip].filter(k => Number(k.split('|').pop()) < seeds).length;
-  process.stderr.write(`${cases.length} cases x ${seeds} seeds; ${todo} battles to run\n`);
+  process.stderr.write(`${cases.length} cases x ${seeds} seeds (baseline ${baseSeeds})\n`);
   const onResult = (r, d, n) => { stream.write(JSON.stringify(r) + '\n'); process.stderr.write(`\r${d}/${n} battles, ${((Date.now() - t0) / 1000).toFixed(0)} s`); };
   // the baseline gets extra seeds: every variant is compared with its mean, so its noise is shared by all rows
-  await runAll(cases.slice(0, 1), { seeds: baseSeeds, seconds, workers, skip, deadline: budget ? t0 + budget * 1000 : Infinity, onResult });
+  await runAll(cases.slice(0, 1), { seeds: baseSeeds, seconds, workers, done, deadline: budget ? t0 + budget * 1000 : Infinity, onResult });
   await runAll(cases.slice(1), {
-    seeds, seconds, workers, skip,
+    seeds, seconds, workers, done,
     deadline: budget ? t0 + budget * 1000 : Infinity,
     onResult,
   });
@@ -148,7 +147,8 @@ if (isCli) {
 }
 
 export function report(file, cases, seeds, baseSeeds = seeds) {
-  const rows = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+  const rows = latestRows(readRows(file));
+  printWarnings(rows);
   const by = new Map();
   for (const r of rows) {
     if (r.seed >= (r.name === 'baseline' ? baseSeeds : seeds)) continue;

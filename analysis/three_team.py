@@ -11,6 +11,8 @@ from different compare runs are comparable when they faced the same field with t
 (files "<host>--<name>.json") count as different teams. Budgets come from `node sim/budget.mjs --json` (cost in SSR+
 copies, reach = share of players owning every unit, from sim/unit-costs.json)."""
 import json, sys, os, math, itertools, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from results import read_rows
 from collections import defaultdict
 
 args = sys.argv[1:]
@@ -28,8 +30,8 @@ min_n, score_kind = int(opt('--min-n', 24)), opt('--score', 'sum')
 
 margins = defaultdict(list)
 for f in result_files:
-    for line in open(f):
-        r = json.loads(line); m = r.get('meta', {})
+    for r in read_rows(f):
+        m = r.get('meta', {})
         if 'team' in m: margins[m['team']].append(r['margin'] * m['sign'])           # compare row
         elif 'attacker' in m:                                                         # league row (left = attacker)
             margins[m['attacker']].append(r['margin']); margins[m['defender']].append(-r['margin'])

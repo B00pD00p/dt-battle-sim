@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runAll, defaultWorkers } from './run.mjs';
+import { readRows, latestRows, printWarnings } from './provenance.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const NO_DAMAGE = { 801: -100000, 803: -100000 };
@@ -119,16 +120,16 @@ if (isCli) {
   const spec = JSON.parse(fs.readFileSync(args[0], 'utf8'));
   const cases = drillCases(spec);
   let rows = [];
-  if (out && fs.existsSync(out)) rows = fs.readFileSync(out, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
+  if (out) rows = latestRows(readRows(out));
   if (!reportOnly) {
-    const skip = new Set(rows.map(r => `${r.name}|${r.seed}`));
     const stream = out ? fs.createWriteStream(out, { flags: 'a' }) : null;
     const t0 = Date.now();
-    const fresh = await runAll(cases, { seeds, workers, seconds: spec.seconds || 30, skip,
+    const fresh = await runAll(cases, { seeds, workers, seconds: spec.seconds || 30, done: rows,
       onResult: (r, d, n) => { stream?.write(JSON.stringify(r) + '\n'); process.stderr.write(`\r${d}/${n} drills, ${((Date.now() - t0) / 1000).toFixed(0)} s`); } });
     stream?.end();
     process.stderr.write('\n');
-    rows = rows.concat(fresh);
+    rows = latestRows(rows.concat(fresh));
   }
+  printWarnings(rows);
   console.log(report(rows, spec.mode || 'offense'));
 }

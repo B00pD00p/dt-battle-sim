@@ -1,9 +1,12 @@
 """Blanket relic test report: per relic, mean Δ margin vs each team's default (team-matched), plus per-team cells.
 Usage: python3 -I analysis/relic_report.py results/v10-relics-30m.jsonl"""
 import json, sys, collections, math
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from results import read_rows
 by = collections.defaultdict(lambda: collections.defaultdict(list))
-for l in open(sys.argv[1]):
-    r = json.loads(l); team, relic = r['meta']['team'].split('--relic-')
+for r in read_rows(sys.argv[1]):
+    team, relic = r['meta']['team'].split('--relic-')
     by[relic][team].append(r['meta']['sign'] * r['margin'])
 teams = sorted(by['default'])
 base = {t: sum(v) / len(v) for t, v in by['default'].items()}

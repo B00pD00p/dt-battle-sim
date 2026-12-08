@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import { catalog, tables } from './catalog.mjs';
 import { packLoadout, sizeOf, fits, isGlobal } from './grid.mjs';
+import { inputHash } from './provenance.mjs';
 
 const ARMOR_PARTS = [1, 2, 3, 4];
 
@@ -383,6 +384,9 @@ export function installHook() {
   globalThis.__dtPlayers = (players, match) => {
     const sides = [match.left, match.right];
     // clone first: the engine shares its cached max-account lists (TreasureList etc.) between battles
-    return players.map((p, i) => sides[i]?.account ? applyAccount(structuredClone(p), sides[i].account) : p);
+    const out = players.map((p, i) => sides[i]?.account ? applyAccount(structuredClone(p), sides[i].account) : p);
+    // provenance: hash of the exact player data this battle gets (sim/provenance.mjs)
+    globalThis.__dtLastInput = inputHash(out);
+    return out;
   };
 }

@@ -3,11 +3,14 @@
 # unit-seconds alive and wipe time (defense), as deltas vs base with paired-by-seed SE. Sorted by effect.
 #   python3 -I analysis/drill_team.py results/x.jsonl [--mode offense|defense]
 import json, sys, math
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from results import read_rows
 from collections import defaultdict
 
 path = sys.argv[1]
 mode = sys.argv[sys.argv.index('--mode') + 1] if '--mode' in sys.argv else None
-rows = [json.loads(l) for l in open(path)]
+rows = read_rows(path)
 if mode is None:
     mode = 'defense' if rows[0]['windows'][-1] > 30 else 'offense'
 by = defaultdict(dict)

@@ -3,6 +3,8 @@ unit's own damage / healing / survival. Usage: python3 -I analysis/screen_report
 Rows against the host's own original (the mirror) are left out unless --mirror."""
 import json, sys, os, collections, math, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from results import read_rows
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths as DTP
 from mirror import drop_mirror
 
@@ -16,7 +18,7 @@ else: hfile = None
 keep_mirror = '--mirror' in argv
 args = [a for a in argv if a != '--mirror']
 H = {k: h['slug'] for k, h in load_heroes(hfile).items()}
-rows = [json.loads(l) for f in args for l in open(f)]
+rows = read_rows(args)
 rows, MIRROR = drop_mirror(rows, keep_mirror)  # the base copy vs its own original is 0 by construction
 by = collections.defaultdict(list)
 for r in rows: by[r['meta']['team']].append(r)
