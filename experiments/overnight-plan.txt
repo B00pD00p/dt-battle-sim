@@ -2,33 +2,27 @@
 # Every command resumes from its results file, so a stopped run picks up where it left off; finished commands
 # cost nothing when run again. Replace this plan after reading the results; each block says what it should teach.
 #
-# ===== Round v20 (planned 2026-12-07). Round v19 is done (docs/findings.md). Global field = teams-global\ (5 teams),
-# TW field = teams\ (now 9 teams: + Otherworld Loki and Otherworld Drake). Variants: experiments\v20\<host>\, new
-# candidate teams: experiments\v20\new\ (rebuild everything with: python experiments\v20\make.py). 30M, 6 seeds
-# (48 battles per variant, 60 per new team). Realism rule: rare units (Venus, 10% of 30M players) are premium variants.
+# ===== Round v22 (planned 2026-12-07). Rounds v20 and v21 are done (docs/findings.md). See experiments\v22\README.md.
+# TW field = teams\ (7 teams: one Otherworld, the Drake version; Loki / Lupin versions are its variants).
+# Global field = teams-global\ (Red now with Salome for Galahad). 48 battles per variant. Rebuild variants first:
+node experiments\v22\make.mjs
 #
-# B. Otherworld (global) without Venus: Hel / Faust / Chiron / Ophelia / Scheherazade / Vivian / Atanith / Morgana for
-#    Venus, Loki for Lupin with Hel or Faust; plus Catherine in any non-tank slot. Learn: the accessible Otherworld.
-node sim\league.mjs compare experiments\v20\ow --field teams-global --tier 30m --seeds 6 --out results\v20-ow.jsonl > results\v20-ow.txt
+# A. TW refresh: Otherworld (Drake vs Loki vs Lupin), Claude's Reflect retune (Ningrose slot), TW Green with the global
+#    upgrades, TW Blue with Galahad, Red's Venus lead. Honoka (TW-only, defines the live TW meta) in every TW team.
+node sim\league.mjs compare experiments\v22\tw-otherworld --field teams --tier 30m --seeds 4 --out results\v22-tw-otherworld.jsonl > results\v22-tw-otherworld.txt
+node sim\league.mjs compare experiments\v22\tw-claude --field teams --tier 30m --seeds 4 --out results\v22-tw-claude.jsonl > results\v22-tw-claude.txt
+node sim\pierce_probe.mjs experiments\v22\tw-green --field teams --tier 30m --seeds 4 --out results\v22-tw-green.jsonl > results\v22-tw-green.txt
+node sim\league.mjs compare experiments\v22\tw-blue --field teams --tier 30m --seeds 4 --out results\v22-tw-blue.jsonl > results\v22-tw-blue.txt
+node sim\league.mjs compare experiments\v22\tw-red --field teams --tier 30m --seeds 4 --out results\v22-tw-red.jsonl > results\v22-tw-red.txt
+node sim\league.mjs compare experiments\v22\tw-dark --field teams --tier 30m --seeds 4 --out results\v22-tw-dark.jsonl > results\v22-tw-dark.txt
+node sim\league.mjs compare experiments\v22\tw-light --field teams --tier 30m --seeds 4 --out results\v22-tw-light.jsonl > results\v22-tw-light.txt
 #
-# D. New global candidate teams for the three-team search (hideoutgacha PvP comps + a community team, no powercrept
-#    units): three Illusion teams, two Otherworld teams without Venus, Elemental Echo, Sanctum Mimir, Arcane Mimir, Wild Loki.
-node sim\league.mjs compare experiments\v20\new --field teams-global --tier 30m --seeds 6 --out results\v20-new.jsonl > results\v20-new.txt
+# B. Red build screen (global): priests, Elemental Echo damage dealers, wyrmspells, Overdrive order. Learn: what Red is built around.
+node sim\league.mjs compare experiments\v22\g-red --field teams-global --tier 30m --seeds 6 --out results\v22-g-red.jsonl > results\v22-g-red.txt
 #
-# A. Catherine in any non-tank slot of Dark, Green and Red (any class: user, assassins / archers / mages blur).
-node sim\league.mjs compare experiments\v20\dark --field teams-global --tier 30m --seeds 6 --out results\v20-dark.jsonl > results\v20-dark.txt
-node sim\league.mjs compare experiments\v20\green --field teams-global --tier 30m --seeds 6 --out results\v20-green.jsonl > results\v20-green.txt
-node sim\league.mjs compare experiments\v20\red --field teams-global --tier 30m --seeds 6 --out results\v20-red.jsonl > results\v20-red.txt
+# C. Green Kurumi (global) after the piercing round: Kurumi's position (the only lever that raised hits per Zayin), Ares, Venus, combinations.
+node sim\pierce_probe.mjs experiments\v22\g-green --field teams-global --tier 30m --seeds 6 --out results\v22-g-green.jsonl > results\v22-g-green.txt
 #
-# C. Blue: Light dragon (Rallying Roar + Radiant Smite); 7 tanks for Xuan Wu; 6 priests for Scheherazade and for Ophelia;
-#    Catherine in four slots. Learn: whether Blue's shell or only its wyrm / slots hold it back.
-node sim\league.mjs compare experiments\v20\blue --field teams-global --tier 30m --seeds 6 --out results\v20-blue.jsonl > results\v20-blue.txt
-#
-# F. TW league with the two new Otherworld teams (9 teams, 4 seeds). Learn: the new TW pecking order before the meta refresh.
-node sim\league.mjs league teams --tier 30m --seeds 4 --out results\v20-league-tw-30m.jsonl > results\v20-league-tw-30m.txt
-#
-# ===== Round v21 (planned 2026-12-07, user): teammates that line enemies up for Kurumi's piercing Zayins. See experiments\v21\README.md.
-#    23 variants of global Green (pullers, taunters, pushers, combos, Kurumi's position) vs the global field, 4 seeds (32 battles each).
-#    Learn: which effects raise Kurumi's hits per Zayin (baseline 1.9) and whether that wins fights. Report: results\v21-pierce.txt.
-node experiments\v21\make.mjs
-node sim\pierce_probe.mjs experiments\v21\green --field teams-global --tier 30m --seeds 4 --out results\v21-pierce.jsonl > results\v21-pierce.txt
+# D. New baselines: TW league with the one-Otherworld field, global league with Salome Red.
+node sim\league.mjs league teams --tier 30m --seeds 4 --out results\v22-league-tw-30m.jsonl > results\v22-league-tw-30m.txt
+node sim\league.mjs league teams-global --tier 30m --seeds 6 --out results\v22-league-global-30m.jsonl > results\v22-league-global-30m.txt

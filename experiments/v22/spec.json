@@ -1,0 +1,97 @@
+{
+ "_about": "Round v22 (2026-12-07): TW refresh (user-approved batch: TW Green with the global upgrades, TW Blue with Galahad, Red's Venus lead on new seeds, Claude's Reflect retune), Honoka quick test in every TW team (user: DoA units are likely never coming to global, but Honoka defines the live TW meta), Red build work, and Green Kurumi after the piercing round. TW field = teams/ (7 teams, one Otherworld); global field = teams-global/ (Red now with Salome).",
+ "hosts": {
+  "tw-otherworld": {
+   "from": "teams/otherworld.json", "field": "teams", "tool": "compare",
+   "variants": {
+    "loki":          [["swap", "drake", "loki"]],
+    "lupin":         [["swap", "drake", "lupin"]],
+    "honoka-venus":  [["swap", "venus", "honoka"]],
+    "honoka-spimo":  [["swap", "spimo", "honoka"]]
+   }
+  },
+  "tw-claude": {
+   "from": "teams/claude-dark-reflect.json", "field": "teams", "tool": "compare",
+   "variants": {
+    "ningrose-loki":       [["swap", "ningrose", "loki"]],
+    "ningrose-drake":      [["swap", "ningrose", "drake"]],
+    "ningrose-lupin":      [["swap", "ningrose", "lupin"]],
+    "ningrose-dartagnan":  [["swap", "ningrose", "dartagnan"]],
+    "spimo-venus":         [["swap", "spimo", "venus"]],
+    "spimo-honoka":        [["swap", "spimo", "honoka"]],
+    "hypnos-honoka":       [["swap", "hypnos", "honoka"]]
+   }
+  },
+  "tw-green": {
+   "from": "teams/green-kurumi.json", "field": "teams", "tool": "pierce",
+   "variants": {
+    "caesar":                    [["swap", "prometheus", "caesar"]],
+    "arachne":                   [["swap", "hitomi", "arachne"]],
+    "caesar+arachne":            [["swap", "prometheus", "caesar"], ["swap", "hitomi", "arachne"]],
+    "caesar+arachne+backmid":    [["swap", "prometheus", "caesar"], ["swap", "hitomi", "arachne"], ["swappos", "kurumi-tokisaki", "artemis"]],
+    "caesar+arachne+venus":      [["swap", "prometheus", "caesar"], ["swap", "hitomi", "arachne"], ["swap", "chiron", "venus"]],
+    "caesar+arachne+venus+backmid": [["swap", "prometheus", "caesar"], ["swap", "hitomi", "arachne"], ["swap", "chiron", "venus"], ["swappos", "kurumi-tokisaki", "artemis"]],
+    "caesar+arachne+honoka":     [["swap", "prometheus", "caesar"], ["swap", "hitomi", "arachne"], ["swap", "chiron", "honoka"]]
+   }
+  },
+  "tw-blue": {
+   "from": "teams/blue-tohka.json", "field": "teams", "tool": "compare",
+   "variants": {
+    "galahad":              [["swap", "xuanwu", "galahad"]],
+    "honoka-scheherazade":  [["swap", "scheherazade", "honoka"]],
+    "honoka-ophelia":       [["swap", "ophelia", "honoka"]]
+   }
+  },
+  "tw-red": {
+   "from": "teams/red-poseidon.json", "field": "teams", "tool": "compare",
+   "variants": {
+    "venus-morgana":   [["swap", "morgana", "venus"]],
+    "honoka-morgana":  [["swap", "morgana", "honoka"]]
+   }
+  },
+  "tw-dark": {
+   "from": "teams/dark-gaia.json", "field": "teams", "tool": "compare",
+   "variants": { "honoka-hypnos": [["swap", "hypnos", "honoka"]] }
+  },
+  "tw-light": {
+   "from": "teams/light-zeus.json", "field": "teams", "tool": "compare",
+   "variants": {
+    "honoka-ophelia":       [["swap", "ophelia", "honoka"]],
+    "honoka-scheherazade":  [["swap", "scheherazade", "honoka"]]
+   }
+  },
+  "g-red": {
+   "from": "teams-global/red-poseidon.json", "field": "teams-global", "tool": "compare",
+   "variants": {
+    "venus-morgana":     [["swap", "morgana", "venus"]],
+    "erato-morgana":     [["swap", "morgana", "erato"]],
+    "titania-morgana":   [["swap", "morgana", "titania"]],
+    "thor-saad":         [["swap", "saad", "thor"]],
+    "siegfried-saad":    [["swap", "saad", "siegfried"]],
+    "mordred-saad":      [["swap", "saad", "mordred"]],
+    "zagrus-saad":       [["swap", "saad", "zagrus"]],
+    "hermes-saad":       [["swap", "saad", "hermes"]],
+    "vermilion-poseidon":[["swap", "poseidon", "vermilion-bird"]],
+    "gullveig-poseidon": [["swap", "poseidon", "gullveig"]],
+    "catherine-poseidon":[["swap", "poseidon", "catherine"]],
+    "charging-roar":     [["spell", "surging_roar", "charging_roar"]],
+    "winters-wrath":     [["spell", "scorching_devastation", "winters_wrath"]],
+    "drain-aura":        [["spell", "reflect_aura", "drain_aura"]],
+    "aibell-od-first":   [["swaporder", "poseidon", "aibell"]]
+   }
+  },
+  "g-green": {
+   "from": "teams-global/green-kurumi.json", "field": "teams-global", "tool": "pierce",
+   "variants": {
+    "backmid":              [["swappos", "kurumi-tokisaki", "artemis"]],
+    "backbottom":           [["swappos", "kurumi-tokisaki", "chiron"]],
+    "ares":                 [["swap", "arachne", "ares"]],
+    "backmid+ares":         [["swappos", "kurumi-tokisaki", "artemis"], ["swap", "arachne", "ares"]],
+    "venus":                [["swap", "chiron", "venus"]],
+    "backmid+venus":        [["swappos", "kurumi-tokisaki", "artemis"], ["swap", "chiron", "venus"]],
+    "backmid+ares+venus":   [["swappos", "kurumi-tokisaki", "artemis"], ["swap", "arachne", "ares"], ["swap", "chiron", "venus"]],
+    "backmid+azure":        [["swappos", "kurumi-tokisaki", "artemis"], ["swap", "arachne", "azure-dragon"]]
+   }
+  }
+ }
+}

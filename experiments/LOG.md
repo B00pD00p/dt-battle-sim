@@ -195,3 +195,10 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | Pierce probe + 23 Green variants (user) | Pulls, taunts and pushes line enemies up for Zayins and raise Kurumi's output | Pending (`results/v21-pierce.txt`). Engine: Zayins hit everything within 0.55 of their line; baseline 1.9 hits per Zayin, 2.7 vs Otherworld | Measure the mechanism (hits per Zayin) next to the margin, so a unit that lines enemies up but costs elsewhere shows as such |
 
+## 2026-12-07 Round v21 results, v22 planned
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v21 pierce probe, 23 Green variants (768 battles) | Pullers, taunters and pushers line enemies up for Zayins | None raised hits per Zayin (most -0.1 to -0.4); Kurumi in the back-middle slot did (+0.21, margin +0.19); Venus for Chiron again +0.27 | Measuring the mechanism next to the margin killed a plausible idea cheaply; her own position matters more than teammates |
+| v22 planned | TW refresh + Honoka + Red build screen + Green combos | Pending (`experiments/v22/README.md`) | TW field now has one Otherworld; global Red uses Salome |
+

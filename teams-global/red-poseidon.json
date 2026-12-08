@@ -1,6 +1,6 @@
 {
  "name": "Red Poseidon",
- "notes": "From the user (2026-12-06): Poseidon, Hera, Galahad, Aibell + two of Saad / Zeus / Lupin / Morgana. Wyrmspells not settled: red UR roars Surging / Charging, UR specials Scorching Devastation / Winter's Wrath; Reflect in the defense slot like the rest of the field. Pool (any slot): Salome, Kotori (tanks, for 2-tank setups), Zeus, Lupin (for no-tank setups). Artifacts (round v17, 2026-12-07): 30M default without Sisyphus Monolith (common), Flame of Olympus (inert here: it needs a middle-row unit that buffs allies) -> Sage's Stone.",
+ "notes": "From the user (2026-12-06): Poseidon, Hera, Galahad, Aibell + two of Saad / Zeus / Lupin / Morgana. Wyrmspells not settled: red UR roars Surging / Charging, UR specials Scorching Devastation / Winter's Wrath; Reflect in the defense slot like the rest of the field. Pool (any slot): Salome, Kotori (tanks, for 2-tank setups), Zeus, Lupin (for no-tank setups). Artifacts (round v17, 2026-12-07): 30M default without Sisyphus Monolith (common), Flame of Olympus (inert here: it needs a middle-row unit that buffs allies) -> Sage's Stone. 2026-12-07: Salome replaces Galahad (user: Galahad is TW-only; Salome was the best global tank in Galahad's slot in round v18, +0.05).",
  "side": {
   "wyrm": {
    "id": "blazing_dragon",
@@ -29,7 +29,7 @@
     "order": 3
    },
    {
-    "hero": "galahad",
+    "hero": "salome",
     "pos": 1,
     "order": 5
    },
