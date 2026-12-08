@@ -1,7 +1,7 @@
 {
- "name": "TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]",
+ "name": "Claude's Reflect, Drake for Ningrose (v22 +0.31) [TW field: gaia-hypnos]",
  "archetype": "gaia-hypnos",
- "notes": "Best variation of gaia-hypnos in the round v22 pool league (gaia-hypnos--venus-drake, from teams-tw-meta\\gaia-hypnos--venus-drake.json).",
+ "notes": "Best variation of gaia-hypnos in the round v25 pool league (gaia-hypnos--claude-drake, from teams/claude-dark-reflect.json).",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -14,35 +14,35 @@
   },
   "heroes": [
    {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "urd",
+    "pos": 4,
+    "order": 2
+   },
+   {
     "hero": "artemis",
-    "pos": 8,
+    "pos": 6,
     "order": 0,
     "subclass": "Ranger"
    },
    {
-    "hero": "hypnos",
-    "pos": 6,
+    "hero": "drake",
+    "pos": 7,
     "order": 1
    },
    {
-    "hero": "gaia",
-    "pos": 1,
-    "order": 2
-   },
-   {
-    "hero": "azure-dragon",
-    "pos": 0,
+    "hero": "spimo",
+    "pos": 8,
     "order": 3
    },
    {
-    "hero": "drake",
-    "pos": 2,
+    "hero": "hypnos",
+    "pos": 3,
     "order": 4
-   },
-   {
-    "hero": "venus",
-    "pos": 7,
-    "order": 5
    }
   ],
   "server": "tw"

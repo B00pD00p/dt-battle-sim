@@ -1,7 +1,7 @@
 {
- "name": "TW dark--lilith [TW field: dark]",
+ "name": "Dark, Tohka for Arachne (v23 +0.13) [TW field: dark]",
  "archetype": "dark",
- "notes": "Best variation of dark in the round v22 pool league (dark--lilith, from teams-tw-meta\\dark--lilith.json). Overdrive order from round v22-v23: Arachne on and last (her Overdrive costs 12 but is free after her Ultimate mark lands; second in the order she spent 12 energy whenever she could). +0.39 over the old order (round v23).",
+ "notes": "Best variation of dark in the round v25 pool league (dark--tohka-for-arachne, from experiments/v23/tohka-tw).",
  "side": {
   "wyrm": {
    "id": "shadowbane_dragon",
@@ -20,7 +20,12 @@
     "subclass": "Ranger"
    },
    {
-    "hero": "arachne",
+    "hero": "tohka-yatogami",
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
     "pos": 4,
     "order": 5
    },

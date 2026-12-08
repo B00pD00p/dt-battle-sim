@@ -1,7 +1,7 @@
 {
- "name": "Otherworld (TW) [TW field: otherworld]",
+ "name": "Otherworld, Loki for Drake (v22 +0.25) [TW field: otherworld]",
  "archetype": "otherworld",
- "notes": "Best variation of otherworld in the round v22 pool league (ours--otherworld--otherworld, from teams\\otherworld.json).",
+ "notes": "Best variation of otherworld in the round v25 pool league (otherworld--loki-for-drake, from teams-tw-field/otherworld.json).",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -41,7 +41,7 @@
    {
     "pos": 8,
     "order": 4,
-    "hero": "drake"
+    "hero": "loki"
    }
   ],
   "server": "tw"

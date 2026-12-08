@@ -1,7 +1,7 @@
 {
- "name": "TW red--morgana-lupin [TW field: red]",
+ "name": "red (current field) [TW field: red]",
  "archetype": "red",
- "notes": "Best variation of red in the round v22 pool league (red--morgana-lupin, from teams-tw-meta\\red--morgana-lupin.json).",
+ "notes": "Best variation of red in the round v25 pool league (red--field, from teams-tw-field/red.json).",
  "side": {
   "wyrm": {
    "id": "blazing_dragon",

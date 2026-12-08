@@ -1,7 +1,7 @@
 {
- "name": "TW green--kurumi-for-arachne [TW field: green]",
+ "name": "Green, Tohka for Caesar (v23 +0.25) [TW field: green]",
  "archetype": "green",
- "notes": "Best variation of green in the round v22 pool league (green--kurumi-for-arachne, from teams-tw-meta\\green--kurumi-for-arachne.json).",
+ "notes": "Best variation of green in the round v25 pool league (green--tohka-for-caesar, from experiments/v23/tohka-tw).",
  "side": {
   "wyrm": {
    "id": "jade_dragon",
@@ -32,7 +32,12 @@
     "order": 2
    },
    {
-    "hero": "caesar",
+    "hero": "tohka-yatogami",
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
     "pos": 1,
     "order": 3
    },

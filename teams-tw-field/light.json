@@ -1,7 +1,7 @@
 {
- "name": "TW light--athena-venus [TW field: light]",
+ "name": "Light, Tohka for Vivian (v23 +0.31) [TW field: light]",
  "archetype": "light",
- "notes": "Best variation of light in the round v22 pool league (light--athena-venus, from teams-tw-meta\\light--athena-venus.json).",
+ "notes": "Best variation of light in the round v25 pool league (light--tohka-for-vivian, from experiments/v23/tohka-tw).",
  "side": {
   "wyrm": {
    "id": "heavenglow_dragon",
@@ -28,7 +28,12 @@
     "order": 1
    },
    {
-    "hero": "vivian",
+    "hero": "tohka-yatogami",
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
     "pos": 5,
     "order": 2
    },

@@ -65,7 +65,7 @@ const servers = JSON.parse(fs.readFileSync(path.join(HERE, 'servers.json'), 'utf
 const today = new Date().toISOString().slice(0, 10);
 // Default: the current fields. Older experiment folders (teams-global-q2, teams-red-only...) are left as they were run;
 // name them with --dirs to check them too.
-const DEFAULT_DIRS = ['teams', 'teams-global', 'teams-tw-meta', 'teams-tw-field'];
+const DEFAULT_DIRS = ['teams', 'teams-global', 'teams-tw-meta', 'teams-tw-field', 'teams-tw-field-no-tohka'];
 const teamDirs = (dirsArg ? dirsArg.split(',') : DEFAULT_DIRS)
   .map(d => path.join(REPO, d)).filter(d => fs.existsSync(d) && fs.statSync(d).isDirectory());
 
