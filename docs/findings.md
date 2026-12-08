@@ -66,6 +66,7 @@ Changes to the priority list (old -> new, ms):
 | Site-entry passives: Pan Junbao opener buff, Salome, Spimo, Xuan Wu's second Mystic Sun, Seven Veils, Night Tale Lamp (BattleBegin part), Acolyte / Fanatic / High Priest / Executor | 40 | 160 |
 | Ningrose debuff (BattleBegin + 33) | 80 | 160 |
 | Lupin / Arsene Robin, Prismatic Mechanism (BattleBegin + 167) | 240 | 320 |
+| Drasill first heal pulse (loop buff `15014301` added at site entry, first tick after 100 ms, then every 1 s) | 160 | 280 (loop buff measured at 160; pulse derived from the buff timer) |
 | Urd, Shadow Shift | 40 | 160 |
 | Anubis, Scale 1 (then 560, 960) | 160 | 280 (then 680, 1080) |
 | Caligula | 320 (320-360) | 440 (440-480) |
@@ -81,11 +82,11 @@ Changes to the priority list (old -> new, ms):
 | Pan Junbao taunt (fixed) | 1240 | 1360 |
 | Animationstun column | as listed | +120 each |
 
-Unchanged (CreateRole + delay, measured): Pompey 40, Xuan Wu 80 / 120 / 160, Hypnos / Hera / Gaia / Orion / Gullveig 120, Faust's Homunculus and Drasill 160, Apollo, Darkmoon, Ningrose's Scarlet Poison, Mimir 200, Artemis 280 / 520, Rockflow Cut 320, Talos Mech Spheres 800, Jormungandr 1000, Pinocchio 4000, Hades 4520, Morgana 5000, Ophelia 10000.
+Unchanged (CreateRole + delay, measured): Pompey 40, Xuan Wu 80 / 120 / 160, Hypnos / Hera / Gaia / Orion / Gullveig 120, Faust's Homunculus 160, Apollo, Darkmoon, Ningrose's Scarlet Poison, Mimir 200, Artemis 280 / 520, Rockflow Cut 320, Talos Mech Spheres 800, Jormungandr 1000, Pinocchio 4000, Hades 4520, Morgana 5000, Ophelia 10000.
 
 Order flips this causes (casts vs fixed passives; cast-vs-cast order is unchanged):
 
-1. Urd is no longer first. Every passive up to 160 ms now lands before Shadow Shift: Pompey's Intimidation and taunt, Xuan Wu's Fervor / Morale / buffs, Hypnos's follow-up, Hera, Gaia, Orion, Gullveig's Lich Soul Box, the Ningrose debuff, all site-entry passives, and (same frame, passives first) Faust's Homunculus stun and Drasill's pulse. Urd still beats every 200 ms effect, including Darkmoon.
+1. Urd is no longer first. Every passive up to 160 ms now lands before Shadow Shift: Pompey's Intimidation and taunt, Xuan Wu's Fervor / Morale / buffs, Hypnos's follow-up, Hera, Gaia, Orion, Gullveig's Lich Soul Box, the Ningrose debuff, all site-entry passives, and (same frame, passives first) Faust's Homunculus stun and Drasill's loop buff. Urd still beats every 200 ms effect, including Darkmoon.
 2. Anubis's first Scale moves from before to after Apollo's Fervor, Artemis's Darkmoon, Ningrose's Scarlet Poison and Mimir's Flask (200 ms), and shares the 280 ms frame with Artemis's second buff, which goes first.
 3. Talos's launch (560) moves behind Artemis's third effect (520).
 4. Jormungandr's Ringbound Demonblade (1000) moves ahead of Hela (1080) and ties Azure Dragon (passive first).
