@@ -21,6 +21,14 @@ Needs Node 18+ and the site files in `local/site/` (`97801.<hash>.js` engine, `9
 
 A failure means: find out why before running battles. If the change is intended (a tier fix, a new override, a site redeploy), rerun with `--update` and give the reason in the commit message.
 
+## Start-of-battle ordering test (`sim/start_order_test.mjs`)
+
+    node sim/start_order_test.mjs                 # 12 battles (3 lineups x both sides x seeds 0,1), about 25 s
+    node sim/start_order_test.mjs --verbose       # every check, plus passives that first ran late (conditions)
+    node sim/start_order_test.mjs --dump hera,gaia   # those heroes' passive runs and buff adds
+
+Checks the start-of-battle rules in `docs/mechanics-notes.md` and the rows of the start-of-battle priority list against the engine, through timing hooks that `sim/engine_host.mjs` adds when `DT_TIMING_HOOKS=1` (site entry, skill start, active-skill factor ticks and firing, passive factor runs, buff timer runs). Engine-wide rules (every passive and skill in the battles): R1 site entry at 120 ms; R2 / R3 battle-start passives at 40 ms + delay, site-entry passives at 160 ms + delay; R4-R6 no skill before 160 ms, start passives before skills in that frame, opening skills in creation order; R7 per-frame skill delta = ceil(40 x speed) in the engine's fixed-point arithmetic, and a factor fires on the frame after its accumulated delta reaches its delay; R9 instant before delayed passives, attacker first at battle start, creation order at site entry; R10 buff timers. Doc rows: R8 (casts) and R11 (passives) at the times the doc gives; R12 the doc's Holy Sword Fragment note. Lineups use slots 0-2, 4, 6, 8 so every lane holds a hero (column-targeted openers need one). Exit code 1 when a rule fails: a failure means the doc (or a rule in mechanics-notes) is wrong, not the engine.
+
 ## Result labels (`sim/provenance.mjs`)
 
 Every result row carries `prov: { env, input, at }`. `env` hashes the engine chunks, the game data and the override files in use; `input` hashes the exact player data the engine got (after the account hook) plus the battle length, so it covers team files, tiers, NP availability, the artifact packing and the hook code; `at` is the run date. When a command resumes from its results file, a finished battle is reused only if both hashes match; otherwise it runs again and the new row is appended. Readers (`league`, `sweep`, `drill`, `pierce_probe`, `analysis/results.py` for the Python reports) take the latest row per name and seed, and warn about rows without a label (made before 2026-12-08: reused unchecked), rows from another engine / data / override version, and matchups whose seeds ran with different inputs. `--report` alone can't see team-file or tier changes (that needs a run); rerunning the command checks them.
