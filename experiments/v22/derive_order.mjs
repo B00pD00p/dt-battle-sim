@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readRows, latestRows } from '../../sim/provenance.mjs';
 
 const THRESH = 0.15;   // about 1.2 standard errors at 36 battles per variant
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -20,7 +21,7 @@ let md = '# Overdrive orders derived from the screen (round v22)\n\nΔ = own HP 
 for (const id of fs.existsSync(odRoot) ? fs.readdirSync(odRoot).sort() : []) {
   const res = path.join(root, 'results', `v22-od-${id}.jsonl`);
   if (!fs.existsSync(res)) { console.error(`skip ${id}: no ${res}`); continue; }
-  const rows = fs.readFileSync(res, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+  const rows = latestRows(readRows(res));
   const own = r => (r.name.includes(' ATT ') ? 1 : -1) * r.margin;          // compare rows: "<team> ATT|DEF <opp>"
   const by = {};
   for (const r of rows) ((by[r.meta.team] ??= new Map()).set(`${r.meta.opp}|${r.seed}|${r.name.includes(' ATT ')}`, own(r)));

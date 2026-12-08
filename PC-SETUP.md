@@ -6,6 +6,9 @@ The simulator runs the hideoutgacha battle engine under Node.js. On Windows it c
 2. Double-click `overnight.cmd` in this folder. It runs the commands in `experiments\overnight-plan.txt` in order: a
    planned batch with a note on what each block should teach. Reports go to `results\*.txt`, raw results to
    `results\*.jsonl`. Stopping it is safe: run it again and it skips battles that already finished.
+   Before the plan it runs a self-test (about 3 minutes, report in `results\selftest.txt`) and stops if anything
+   fails, so a broken setup or an out-of-date copy of the project doesn't cost a night. If it fails after an intended
+   change, run `node sim\selftest.mjs --update`; `set DT_SKIP_SELFTEST=1` skips it.
 3. Keep the PC plugged in and set it not to sleep while it runs (Settings > System > Power).
 
 Single runs, from a terminal in this folder:

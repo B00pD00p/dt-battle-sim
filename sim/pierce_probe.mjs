@@ -23,7 +23,9 @@ if (process.env.DT_PROBE_CHILD) {
   const { startEngine } = await import('./engine_host.mjs');
   const { buildMatch, installHook } = await import('./scenario.mjs');
   const { summarize } = await import('./run.mjs');
+  const { envInfo, shortHash } = await import('./provenance.mjs');
   const eng = await startEngine(); installHook();
+  const { env } = envInfo(), at = new Date().toISOString().slice(0, 10);
   let hits = null;
   globalThis.__dtHit = (t, e, target, action) => {
     if (action !== ZAYIN_ACTION || !hits) return;
@@ -51,6 +53,7 @@ if (process.env.DT_PROBE_CHILD) {
       margin: ownLeft ? s.margin : -s.margin, win: ownLeft ? !!s.win : !s.win,
       kurumiDmg: kur.reduce((a, u) => a + u.dmg, 0), kurumiFellAt: kur[0]?.fellAt ?? null,
       zayins, hits: total, hist,
+      prov: { env, input: shortHash(globalThis.__dtLastInput + '|10000'), at },
     }) + '\n');
   }
   process.disconnect?.();
@@ -68,7 +71,24 @@ const teams = loadTeams(target);
 const field = loadTeams(fieldDir);
 const baseSide = new Map(teams.filter(t => t.id.endsWith('--base')).map(t => [t.base ?? t.id.replace(/--base$/, ''), canon(t.side)]));
 const outFile = out ?? path.join('results', `pierce-${path.basename(target, '.json')}.jsonl`);
-const done = fs.existsSync(outFile) ? fs.readFileSync(outFile, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
+const { readRows, latestRows, printWarnings, envInfo } = await import('./provenance.mjs');
+const { probeInputs } = await import('./run.mjs');
+// Resume: a finished battle counts only if it ran on the same engine / data / overrides and the same player data
+// (sim/provenance.mjs); rows from before the labels are reused with a warning.
+let done = latestRows(readRows(outFile));
+if (done.length && !report) {
+  const named = new Map();
+  for (const t of teams) for (const o of field) for (const own of ['left', 'right'])
+    named.set(`${t.id} ${own === 'left' ? 'ATT' : 'DEF'} ${o.id}`, { tier, left: own === 'left' ? t.side : o.side, right: own === 'left' ? o.side : t.side });
+  const want = [...new Set(done.map(d => d.name))].filter(n => named.has(n)).map(n => ({ name: n, scenario: named.get(n) }));
+  const inputs = await probeInputs(want, { workers, seconds: 400 });
+  const { env } = envInfo();
+  const before = done.length;
+  const legacy = done.filter(d => !d.prov).length;
+  done = done.filter(d => !d.prov || (d.prov.env === env && d.prov.input === inputs.get(d.name)));
+  if (legacy) process.stderr.write(`WARNING: reusing ${legacy} finished battles that have no provenance label (made before 2026-12-08); their inputs can't be checked.\n`);
+  if (done.length < before) process.stderr.write(`NOTE: ${before - done.length} finished battles ran with other inputs; running them again.\n`);
+}
 
 const cases = [];
 for (const t of teams) {
@@ -112,7 +132,8 @@ if (!report && cases.length) {
 }
 
 // report: per team, with differences from its base on the same opponents and seeds
-const rows = fs.existsSync(outFile) ? fs.readFileSync(outFile, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
+const rows = latestRows(readRows(outFile));
+printWarnings(rows);
 const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
 const se = a => a.length > 1 ? Math.sqrt(a.reduce((x, y) => x + (y - mean(a)) ** 2, 0) / (a.length - 1) / a.length) : NaN;
 const byTeam = new Map();

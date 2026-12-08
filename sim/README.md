@@ -4,6 +4,27 @@ Runs the hideoutgacha.com battle-simulator engine (the game's own battle logic, 
 
 Needs Node 18+ and the site files in `local/site/` (`97801.<hash>.js` engine, `92619.<hash>.js` runtime chunk, `core.json.gz`; see `docs/data-sources.md`). Point elsewhere with `DT_LOCAL=/path`.
 
+## Before a batch: self-test (`sim/selftest.mjs`)
+
+    node sim/selftest.mjs            # full, about 3 minutes on 2 cores
+    node sim/selftest.mjs --quick    # no liveness / dummy checks, about 25 s
+    node sim/selftest.mjs --static   # team files only, under a second
+    node sim/selftest.mjs --update   # rewrite sim/selftest-snapshot.json after an intended change
+
+`overnight.cmd` runs it first and stops on a failure (`set DT_SKIP_SELFTEST=1` skips it). Checks:
+- **Team files** (`teams`, `teams-global`, `teams-tw-meta`, `teams-tw-field`; others with `--dirs`): each builds at the tier; slots unique; units, Noble Phantasms and artifacts legal for the team's server (`sim/servers.json`, `np-availability.json`, `artifacts.json`); no common artifacts; wyrmspells match the wyrm's faction. Units with a scheduled global date still ahead get a warning.
+- **Determinism and provenance**: the same battle twice gives the same result; seeds and the build-only probe share one input hash.
+- **Speed patches** leave results unchanged (`check_speedups.mjs`, one short battle).
+- **Stat snapshot**: start-of-battle stats (HP, ATK, Armor, Magic Resist, Penetration, Crit, Crit Resist, Block, Break, Dodge, Haste, AS%, Bonus Damage, Damage Reduction...) of every hero in `teams-global` and `teams` at 30m, plus the calibration unit (the user's Artemis: IV 83, no gear / relic, Ranger, no wyrm) at 30m / 55m / max, against `sim/selftest-snapshot.json`. The snapshot stores each setup's side, so editing a team file doesn't trip it: it catches changes to the tiers, the scenario code, the engine, the game data and the overrides (the howlkin EffectLevel bug would have failed here). The calibration unit is printed next to its in-game values (now +10% HP, +9% ATK, Break and Dodge exact).
+- **Liveness** (full only): each artifact and wyrmspell of every global team is taken off in turn; if a 30 s battle and every start stat stay identical, the item is inert. Known-inert items are stored with `--update`; a newly inert item fails (the wyrmspell-quality bug that disabled the Master auras would have failed here).
+- **Practice dummy** (full only): no unit of a global team may fall in a 30 s offense drill (the Blazing Dragon dummy bug would have failed here).
+
+A failure means: find out why before running battles. If the change is intended (a tier fix, a new override, a site redeploy), rerun with `--update` and give the reason in the commit message.
+
+## Result labels (`sim/provenance.mjs`)
+
+Every result row carries `prov: { env, input, at }`. `env` hashes the engine chunks, the game data and the override files in use; `input` hashes the exact player data the engine got (after the account hook) plus the battle length, so it covers team files, tiers, NP availability, the artifact packing and the hook code; `at` is the run date. When a command resumes from its results file, a finished battle is reused only if both hashes match; otherwise it runs again and the new row is appended. Readers (`league`, `sweep`, `drill`, `pierce_probe`, `analysis/results.py` for the Python reports) take the latest row per name and seed, and warn about rows without a label (made before 2026-12-08: reused unchecked), rows from another engine / data / override version, and matchups whose seeds ran with different inputs. `--report` alone can't see team-file or tier changes (that needs a run); rerunning the command checks them.
+
 ## Run a scenario
 
     node sim/run.mjs scenarios/tohka-vs-kurumi.json --seeds 20 [--seconds 120] [--workers 2] [--out results/x.jsonl]

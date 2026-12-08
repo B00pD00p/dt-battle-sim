@@ -202,3 +202,8 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | v21 pierce probe, 23 Green variants (768 battles) | Pullers, taunters and pushers line enemies up for Zayins | None raised hits per Zayin (most -0.1 to -0.4); Kurumi in the back-middle slot did (+0.21, margin +0.19); Venus for Chiron again +0.27 | Measuring the mechanism next to the margin killed a plausible idea cheaply; her own position matters more than teammates |
 | v22 planned (revised 2026-12-08) | The live TW meta (20 user compositions) reorders our TW picture; TW refresh + Honoka + Red build screen + Green combos | Pending (`experiments/v22/README.md`) | TW field now built from the user's compositions (best variation per archetype); global Red uses Salome |
 
+## 2026-12-08 Self-test and result labels
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Pre-run checks (`sim/selftest.mjs`) and row provenance (`sim/provenance.mjs`) | Most past corrections (howlkin EffectLevel, mirror, Master-aura quality, dummy wyrm, Galahad on global, stale PC teams) were silent config or data problems a check could catch | Negative tests: a howlkin effect x6 at 30m fails 365 snapshot stats; the Blazing Dragon dummy fails 8 drills; Holy Grail added to Green is reported inert. Static check found Galahad in three old global folders and commons in every TW team packed by the tier (packer fixed) | Check the setup before spending a night on it; keep labels on every row so stale rows rerun instead of mixing |

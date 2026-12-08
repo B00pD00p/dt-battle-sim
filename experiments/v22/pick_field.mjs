@@ -7,13 +7,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readRows, latestRows } from '../../sim/provenance.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
 const resFile = path.join(root, process.argv[2] || 'results/v22-tw-league.jsonl');
 const pool = path.join(here, 'tw-league');
 const teams = Object.fromEntries(fs.readdirSync(pool).filter(f => f.endsWith('.json')).map(f => [path.basename(f, '.json'), JSON.parse(fs.readFileSync(path.join(pool, f), 'utf8'))]));
-const rows = fs.readFileSync(resFile, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+const rows = latestRows(readRows(resFile));
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 
 const own = {};   // own[team][oppArch] = [margins]
