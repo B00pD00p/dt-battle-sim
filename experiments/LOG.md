@@ -237,3 +237,8 @@ One line per round: why it was run, what happened, what it taught. A round that 
 - Hypothesis (user): Tohka helps Green as utility (projectile blocking, cheat death), not damage. Result: confirmed by ablation: switching off her saves / talent L7 erases the gain, switching off projectile blocking halves it. The gain itself is about half the first estimate on fresh seeds (+0.14 to +0.24 over 12 seeds; Lilith slot best). The support build (Arcane + Greathammer) and support-leaning warrior subclasses don't beat her haste build.
 - Lesson: a +0.3 lead from one 6-seed screen with 30 variants shrank to about +0.15 on fresh seeds; confirm before calling a finding. Ablation patches (both sides, base rerun under each) are a clean way to name a mechanism.
 
+## 2026-12-08 Dvalin for Caesar in global Green (quick check)
+- Hypothesis: round v18 had Dvalin +0.16 over Prometheus as Green's tank; she might beat Caesar too.
+- Result: +0.25 vs +0.29 over 60 battles each (6 seeds, global field): no gain. She absorbs less damage than Caesar (29M vs 40M taken) and Kurumi deals a little less.
+- Lesson: a 12-battle lead in an older team version doesn't transfer; Caesar stays.
+

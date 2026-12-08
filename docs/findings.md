@@ -568,6 +568,10 @@ XW carry dominated the global meta for about five months; against the newer glob
 - Shield setup (user: Holy Shield Roar and shield efficiency in the auras, since the damage is Xuan Wu turning shields into damage with his Ultimate; Shield Aura with Master Damage Reduction and Shield Heal Aura in its sub-slots, 53.9 shield efficiency on every unit): -0.48 (Red -0.11, Dark -0.21, Blue -0.23, Green -0.83, Otherworld -1.00); Xuan Wu 125M, alive 26 s. This is the version in `teams-global/xw-carry.json`.
 - Why it was dominant (user): power for its cost. It needed only Xuan Wu and Vivian at Red 1 (8 copies each; the dwarf is free) and could one-shot teams without enough protection. That is history, not something to test: no cheap-version runs (a Red 1 file, `experiments/xw/xw-carry--red1.json`, was run once at -0.83 and is not part of any plan).
 
+## Dvalin as global Green's tank (2026-12-08, 30M, global field, 6 seeds, 60 battles per version; `experiments/dvalin/`)
+
+Dvalin in Caesar's slot (same position and Overdrive order, her default build) vs the current global Green Kurumi: own HP margin +0.25 vs +0.29 (SE about 0.08 each), win rate 75% for both. By opponent: Blue Tohka -0.22 vs +0.08, Dark +0.74 vs +0.59, Otherworld -0.15 vs -0.23, Red +0.12 vs +0.15, Xuan Wu carry +0.74 vs +0.89. She heals herself more (14M vs 2M per fight) but takes less of the enemy's damage (29M vs 40M), falls about as often and as early (33 vs 27 of 60, at about 20.5 s), and Kurumi deals a little less (130M vs 146M). No gain over Caesar; the round v18 lead (+0.16 over Prometheus in the older Green, 12 battles) didn't carry over.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
