@@ -1,0 +1,49 @@
+{
+ "name": "TW red--morgana-lupin",
+ "archetype": "red",
+ "notes": "Live TW composition read out by the user (2026-12-08): Red: back Aibell, Hera, Lupin; mid Morgana, Poseidon; front Galahad. Wyrm, wyrmspells and artifacts from teams/red-poseidon.json.",
+ "side": {
+  "wyrm": {
+   "id": "blazing_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "surging_roar",
+    "scorching_devastation"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "poseidon",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "aibell",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "hera",
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "morgana",
+    "pos": 3,
+    "order": 3
+   },
+   {
+    "hero": "galahad",
+    "pos": 1,
+    "order": 4
+   },
+   {
+    "hero": "lupin",
+    "pos": 8,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ }
+}

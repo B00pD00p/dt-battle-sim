@@ -1,0 +1,49 @@
+{
+ "name": "TW red--venus-lupin",
+ "archetype": "red",
+ "notes": "Live TW composition read out by the user (2026-12-08): Red: back Venus, Hera, Aibell; mid Lupin; front Galahad, Salome. Wyrm, wyrmspells and artifacts from teams/red-poseidon.json.",
+ "side": {
+  "wyrm": {
+   "id": "blazing_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "surging_roar",
+    "scorching_devastation"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "aibell",
+    "pos": 8,
+    "order": 0
+   },
+   {
+    "hero": "hera",
+    "pos": 7,
+    "order": 1
+   },
+   {
+    "hero": "galahad",
+    "pos": 1,
+    "order": 2
+   },
+   {
+    "hero": "salome",
+    "pos": 0,
+    "order": 3
+   },
+   {
+    "hero": "lupin",
+    "pos": 4,
+    "order": 4
+   },
+   {
+    "hero": "venus",
+    "pos": 6,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ }
+}

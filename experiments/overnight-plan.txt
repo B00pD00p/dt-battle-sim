@@ -2,27 +2,32 @@
 # Every command resumes from its results file, so a stopped run picks up where it left off; finished commands
 # cost nothing when run again. Replace this plan after reading the results; each block says what it should teach.
 #
-# ===== Round v22 (planned 2026-12-07). Rounds v20 and v21 are done (docs/findings.md). See experiments\v22\README.md.
-# TW field = teams\ (7 teams: one Otherworld, the Drake version; Loki / Lupin versions are its variants).
-# Global field = teams-global\ (Red now with Salome for Galahad). 48 battles per variant. Rebuild variants first:
+# ===== Round v22 (planned 2026-12-07, revised 2026-12-08). See experiments\v22\README.md. About 5,000 battles:
+# roughly 30 minutes with "overnight.cmd full", about 2 hours in background mode.
+node experiments\v22\build_tw.mjs
+#
+# A. TW pool league: the user's 20 live TW compositions (pre-DoA, plus three Kurumi Greens) and this project's 9 TW teams,
+#    2 seeds (112 battles per team). Learn: the real TW pecking order, each team as a variation of its archetype.
+node sim\league.mjs league experiments\v22\tw-league --tier 30m --seeds 2 --out results\v22-tw-league.jsonl > results\v22-tw-league.txt
+#    Writes results\v22-tw-variations.md and the new TW field teams-tw-field\ (best variation per archetype).
+node experiments\v22\pick_field.mjs > results\v22-tw-variations.txt
 node experiments\v22\make.mjs
 #
-# A. TW refresh: Otherworld (Drake vs Loki vs Lupin), Claude's Reflect retune (Ningrose slot), TW Green with the global
-#    upgrades, TW Blue with Galahad, Red's Venus lead. Honoka (TW-only, defines the live TW meta) in every TW team.
-node sim\league.mjs compare experiments\v22\tw-otherworld --field teams --tier 30m --seeds 4 --out results\v22-tw-otherworld.jsonl > results\v22-tw-otherworld.txt
-node sim\league.mjs compare experiments\v22\tw-claude --field teams --tier 30m --seeds 4 --out results\v22-tw-claude.jsonl > results\v22-tw-claude.txt
-node sim\pierce_probe.mjs experiments\v22\tw-green --field teams --tier 30m --seeds 4 --out results\v22-tw-green.jsonl > results\v22-tw-green.txt
-node sim\league.mjs compare experiments\v22\tw-blue --field teams --tier 30m --seeds 4 --out results\v22-tw-blue.jsonl > results\v22-tw-blue.txt
-node sim\league.mjs compare experiments\v22\tw-red --field teams --tier 30m --seeds 4 --out results\v22-tw-red.jsonl > results\v22-tw-red.txt
-node sim\league.mjs compare experiments\v22\tw-dark --field teams --tier 30m --seeds 4 --out results\v22-tw-dark.jsonl > results\v22-tw-dark.txt
-node sim\league.mjs compare experiments\v22\tw-light --field teams --tier 30m --seeds 4 --out results\v22-tw-light.jsonl > results\v22-tw-light.txt
+# B. Single changes against the new TW field: Otherworld (Drake / Loki / Lupin), Claude's Reflect's Ningrose slot,
+#    TW Green upgrades and the Crassus / Kurumi lining-up idea, TW Blue with Galahad, Red's Venus lead, Honoka everywhere.
+node sim\league.mjs compare experiments\v22\tw-otherworld --field teams-tw-field --tier 30m --seeds 4 --out results\v22-tw-otherworld.jsonl > results\v22-tw-otherworld.txt
+node sim\league.mjs compare experiments\v22\tw-claude --field teams-tw-field --tier 30m --seeds 4 --out results\v22-tw-claude.jsonl > results\v22-tw-claude.txt
+node sim\pierce_probe.mjs experiments\v22\tw-green --field teams-tw-field --tier 30m --seeds 4 --out results\v22-tw-green.jsonl > results\v22-tw-green.txt
+node sim\league.mjs compare experiments\v22\tw-blue --field teams-tw-field --tier 30m --seeds 4 --out results\v22-tw-blue.jsonl > results\v22-tw-blue.txt
+node sim\league.mjs compare experiments\v22\tw-red --field teams-tw-field --tier 30m --seeds 4 --out results\v22-tw-red.jsonl > results\v22-tw-red.txt
+node sim\league.mjs compare experiments\v22\tw-dark --field teams-tw-field --tier 30m --seeds 4 --out results\v22-tw-dark.jsonl > results\v22-tw-dark.txt
+node sim\league.mjs compare experiments\v22\tw-light --field teams-tw-field --tier 30m --seeds 4 --out results\v22-tw-light.jsonl > results\v22-tw-light.txt
 #
-# B. Red build screen (global): priests, Elemental Echo damage dealers, wyrmspells, Overdrive order. Learn: what Red is built around.
+# C. Red build screen (global, Salome tank): Elemental Echo priests / damage dealers, wyrmspells, Overdrive order.
 node sim\league.mjs compare experiments\v22\g-red --field teams-global --tier 30m --seeds 6 --out results\v22-g-red.jsonl > results\v22-g-red.txt
 #
-# C. Green Kurumi (global) after the piercing round: Kurumi's position (the only lever that raised hits per Zayin), Ares, Venus, combinations.
+# D. Green Kurumi (global): position, Ares, Venus, combinations, Crassus in a back corner with Kurumi back-middle.
 node sim\pierce_probe.mjs experiments\v22\g-green --field teams-global --tier 30m --seeds 6 --out results\v22-g-green.jsonl > results\v22-g-green.txt
 #
-# D. New baselines: TW league with the one-Otherworld field, global league with Salome Red.
-node sim\league.mjs league teams --tier 30m --seeds 4 --out results\v22-league-tw-30m.jsonl > results\v22-league-tw-30m.txt
+# E. Global league with Salome Red (new baseline).
 node sim\league.mjs league teams-global --tier 30m --seeds 6 --out results\v22-league-global-30m.jsonl > results\v22-league-global-30m.txt

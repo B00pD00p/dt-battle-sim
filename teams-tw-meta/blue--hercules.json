@@ -1,0 +1,50 @@
+{
+ "name": "TW blue--hercules",
+ "archetype": "blue",
+ "notes": "Live TW composition read out by the user (2026-12-08): Blue: back Hypnos, Honoka; mid Artemis, Drake; front Gaia, Hercules. Wyrm, wyrmspells and artifacts from teams/blue-tohka.json.",
+ "side": {
+  "wyrm": {
+   "id": "nymph_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "aether_roar",
+    "efficiency_mastery"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "artemis",
+    "pos": 3,
+    "order": 0,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "hercules",
+    "pos": 0,
+    "order": 1
+   },
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 2
+   },
+   {
+    "hero": "drake",
+    "pos": 4,
+    "order": 3
+   },
+   {
+    "hero": "hypnos",
+    "pos": 6,
+    "order": 4
+   },
+   {
+    "hero": "honoka",
+    "pos": 7,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ }
+}

@@ -200,5 +200,5 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | v21 pierce probe, 23 Green variants (768 battles) | Pullers, taunters and pushers line enemies up for Zayins | None raised hits per Zayin (most -0.1 to -0.4); Kurumi in the back-middle slot did (+0.21, margin +0.19); Venus for Chiron again +0.27 | Measuring the mechanism next to the margin killed a plausible idea cheaply; her own position matters more than teammates |
-| v22 planned | TW refresh + Honoka + Red build screen + Green combos | Pending (`experiments/v22/README.md`) | TW field now has one Otherworld; global Red uses Salome |
+| v22 planned (revised 2026-12-08) | The live TW meta (20 user compositions) reorders our TW picture; TW refresh + Honoka + Red build screen + Green combos | Pending (`experiments/v22/README.md`) | TW field now built from the user's compositions (best variation per archetype); global Red uses Salome |
 
