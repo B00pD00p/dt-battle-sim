@@ -1,0 +1,41 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "experiments/v20/new/otherworld-faust.json",
+ "variants": [
+  {
+   "name": "rune+pen",
+   "set": {
+    "faust.subclass": 60304,
+    "faust.gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "rune+magic",
+   "set": {
+    "faust.subclass": 60304,
+    "faust.gear": {
+     "weapon": "Touch of the Undying Flame",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "astro+pen",
+   "set": {
+    "faust.gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  }
+ ],
+ "opponent": "teams-global/red-poseidon.json"
+}

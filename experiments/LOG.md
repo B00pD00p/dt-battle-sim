@@ -207,3 +207,12 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | Pre-run checks (`sim/selftest.mjs`) and row provenance (`sim/provenance.mjs`) | Most past corrections (howlkin EffectLevel, mirror, Master-aura quality, dummy wyrm, Galahad on global, stale PC teams) were silent config or data problems a check could catch | Negative tests: a howlkin effect x6 at 30m fails 365 snapshot stats; the Blazing Dragon dummy fails 8 drills; Holy Grail added to Green is reported inert. Static check found Galahad in three old global folders and commons in every TW team packed by the tier (packer fixed) | Check the setup before spending a night on it; keep labels on every row so stale rows rerun instead of mixing |
+
+## 2026-12-07 Faust early-damage drills
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Krul stat probe (engine) | Krul copies Faust | NP Krul: ATK / PDEF / MDEF x1.30, HP / Pen / AS x1.00, snapshot at the 160 ms summon; Crit Damage copied | Faust's stats at 160 ms set Krul's for the fight |
+| 24 single changes on Faust, offense drill, windows 3-30 s | The site build (Astrologer + Energy set) is best | Astrologer costs 13-29% early (its -20% skill damage hits the strike and Krul); Last Whisper + Eagle +27-40%; Crit Damage lines > ATK lines | The strike counts as Overdrive damage for Judgment |
+| Combined builds + defense drill | Gains add up without a survival cost | Rune Mage / Elementalist + Last Whisper + Eagle +46-81% in the first 15 s; Faust's survival vs Red unchanged | Dropping the Energy set shifts Spimo's Overdrive timing: judge in battles |
+
