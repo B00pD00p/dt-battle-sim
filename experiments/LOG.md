@@ -216,3 +216,11 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | 24 single changes on Faust, offense drill, windows 3-30 s | The site build (Astrologer + Energy set) is best | Astrologer costs 13-29% early (its -20% skill damage hits the strike and Krul); Last Whisper + Eagle +27-40%; Crit Damage lines > ATK lines | The strike counts as Overdrive damage for Judgment |
 | Combined builds + defense drill | Gains add up without a survival cost | Rune Mage / Elementalist + Last Whisper + Eagle +46-81% in the first 15 s; Faust's survival vs Red unchanged | Dropping the Energy set shifts Spimo's Overdrive timing: judge in battles |
 
+
+## 2026-12-08 Round v22 results, round v23 part 1
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v22 TW pool league, single changes, Red screen, Green combos, Overdrive orders (about 10,500 battles, user's PC) | The user's live TW compositions reorder our TW picture; Red and Green have untried improvements; Overdrive orders can be derived from simulations | The user's versions top almost every archetype; Claude's Reflect +0.31 with Drake for Ningrose, Otherworld +0.25 with Loki; Red only gains from Drain Aura (+0.15); Green back-middle + Ares +0.34; derived orders: TW Dark +0.32, global Blue Tohka +0.17 | Test the strongest versions; single-change hosts must come from the field picked by the league (`teams-tw-field/`) |
+| v23 Honoka out of TW Blue / Dark (48 battles per variant) | The Gaia-Hypnos teams' strength comes from Honoka | Spimo for Honoka +0.20 in Blue, Venus +0.12; any healer about equal in Dark; Ningrose (our old Dark) -0.12 to -0.23 | It's the healer slot, not Honoka |
+| v23 Arachne's Overdrive on and last vs off (TW Dark) | The v22 "off" verdict came from her place in the order, not from the Overdrive (user) | On and last +0.32, off +0.27, original second place -0.07 | Conditional free Overdrives belong last; test "last" before switching one off |

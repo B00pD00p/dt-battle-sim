@@ -1,6 +1,6 @@
 {
  "name": "Dark (global)",
- "notes": "Dark Gaia with the TW-only units replaced: Pompey for Gaia (user: the usual alternative), Venus for Hypnos (best non-Hypnos priest in the round v7 screen). Artifacts (round v17): 30M default without Wings of Icarus (common), + Orpheus Lyre in the free 2x2 (neutral in battles).",
+ "notes": "Dark Gaia with the TW-only units replaced: Pompey for Gaia (user: the usual alternative), Venus for Hypnos (best non-Hypnos priest in the round v7 screen). Artifacts (round v17): 30M default without Wings of Icarus (common), + Orpheus Lyre in the free 2x2 (neutral in battles). Arachne moved last in the Overdrive order (user rule 2026-12-08: on, at the back; free after her Ultimate mark). Not yet validated on this team.",
  "side": {
   "wyrm": {
    "id": "shadowbane_dragon",
@@ -27,17 +27,17 @@
    {
     "hero": "pompey",
     "pos": 1,
-    "order": 4
+    "order": 3
    },
    {
     "hero": "crassus",
     "pos": 3,
-    "order": 2
+    "order": 1
    },
    {
     "hero": "arachne",
     "pos": 4,
-    "order": 1
+    "order": 5
    },
    {
     "hero": "artemis",
@@ -48,12 +48,12 @@
    {
     "hero": "ningrose",
     "pos": 7,
-    "order": 3
+    "order": 2
    },
    {
     "hero": "venus",
     "pos": 8,
-    "order": 5
+    "order": 4
    }
   ]
  }

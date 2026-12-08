@@ -2,6 +2,10 @@
 
 Things deliberately postponed. Move an item up when it starts to matter.
 
+- **Audit phase** (user, 2026-12-08): go through older findings and experiments on GitHub and mark which rest on setups since found faulty: inflated howlkins (before commit 550ad05), Master auras inert (quality fix), mirror rows in variant comparisons, the old practice dummy, site instead of live Kurumi / Tohka numbers (before live overrides were applied by default), our older TW teams as the field (before `teams-tw-field/`), Overdrive orders that put a conditional Overdrive (Arachne) early. For each finding: still valid / superseded / needs a rerun, and rerun the ones that still steer decisions. `sim/provenance.mjs` labels rows from now on, which makes this easier for new results.
+- **Tohka search** (round v23 block T, queued on the PC): read `results/v23-tohka-tw.jsonl` / `v23-tohka-g.jsonl` with `python3 -I experiments/v23/tohka_report.py`; for the leaders test Tohka first vs her slot's Overdrive order, then the Overdrive-order screen.
+- **Validate Arachne last in the global Dark** (rule applied to `teams-global/dark-global.json` without a battle check).
+
 - **Testing and realism plan** (agreed with the user 2026-12-08; the self-test and result labels are done, see sim/README.md). In order:
   1. **Rating model**: fit Bradley-Terry (or a margin model) over league / compare rows so every team gets one rating with an error bar and a predicted win chance for matchups never played; report the smallest effect a round can detect before it runs (one battle's margin varies by about ±0.8, so a +0.1 difference needs about 500 battles per variant at 2 SE); re-test leaders on fresh seeds by default.
   2. **Multi-change screening**: give each battle a random combination of several candidate changes and fit a regression of the margin on them (fractional factorial), so every battle informs every change and pairs show interactions. Replaces one-at-a-time screens for wide searches.

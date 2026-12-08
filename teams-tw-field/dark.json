@@ -1,0 +1,50 @@
+{
+ "name": "TW dark--lilith [TW field: dark]",
+ "archetype": "dark",
+ "notes": "Best variation of dark in the round v22 pool league (dark--lilith, from teams-tw-meta\\dark--lilith.json). Overdrive order from round v22-v23: Arachne on and last (her Overdrive costs 12 but is free after her Ultimate mark lands; second in the order she spent 12 energy whenever she could). +0.39 over the old order (round v23).",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "punishing_roar",
+    "ultimate_punishment"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 5
+   },
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 1
+   },
+   {
+    "hero": "hypnos",
+    "pos": 8,
+    "order": 2
+   },
+   {
+    "hero": "lilith",
+    "pos": 3,
+    "order": 3
+   },
+   {
+    "hero": "honoka",
+    "pos": 7,
+    "order": 4
+   }
+  ],
+  "server": "tw"
+ }
+}

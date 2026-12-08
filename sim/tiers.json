@@ -269,6 +269,79 @@
    "wyrm": {
     "star": 16
    }
+  },
+  "max-hk1": {
+   "grid": {
+    "pages": [
+     [
+      8,
+      8
+     ],
+     [
+      6,
+      6
+     ]
+    ]
+   },
+   "account": {
+    "artifacts": {
+     "default": 20
+    },
+    "spellQuality": {
+     "default": 8
+    },
+    "subSpells": {
+     "agility_aura": [
+      "brutality_aura",
+      "crit_aura",
+      "swiftstorm_aura",
+      "master_damage_boost_aura"
+     ],
+     "reflect_aura": [
+      "master_damage_reduction_aura",
+      "drain_aura"
+     ],
+     "drain_aura": [
+      "master_damage_reduction_aura",
+      "reflect_aura"
+     ]
+    },
+    "howlkins": {
+     "byQuality": {
+      "3": {
+       "star": 7,
+       "level": 10,
+       "effect": 1
+      },
+      "4": {
+       "star": 7,
+       "level": 10,
+       "effect": 1
+      },
+      "5": {
+       "star": 13,
+       "level": 10,
+       "effect": 1
+      },
+      "6": {
+       "star": 13,
+       "level": 10,
+       "effect": 1
+      },
+      "8": {
+       "star": 7,
+       "level": 10,
+       "effect": 1
+      },
+      "9": {
+       "star": 13,
+       "level": 10,
+       "effect": 1
+      }
+     }
+    }
+   },
+   "_about": "Max account with howlkins at their real-account multiplier (level 10, top star, EffectLevel 1, see mechanics-notes). The plain \"max\" tier is the site preset, whose howlkin EffectLevel 11 multiplies every howlkin effect by 11 (stalemates). Added 2026-12-08 for the tier comparison."
   }
  }
 }
