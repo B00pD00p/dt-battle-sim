@@ -2,6 +2,7 @@
 
 Things deliberately postponed. Move an item up when it starts to matter.
 
+- **80M tier guesses** (2026-12-08): check with the user the parts extrapolated without game data: Magical Star Chart step (kept at 1), artifact grid (one 8x8 page; max has a second 6x6), Divinity 4, Oath Values 9,500, howlkin stars.
 - **Audit phase** (user, 2026-12-08): go through older findings and experiments on GitHub and mark which rest on setups since found faulty: inflated howlkins (before commit 550ad05), Master auras inert (quality fix), mirror rows in variant comparisons, the old practice dummy, site instead of live Kurumi / Tohka numbers (before live overrides were applied by default), our older TW teams as the field (before `teams-tw-field/`), Overdrive orders that put a conditional Overdrive (Arachne) early. For each finding: still valid / superseded / needs a rerun, and rerun the ones that still steer decisions. `sim/provenance.mjs` labels rows from now on, which makes this easier for new results.
 - **Tohka search** (round v23 block T, queued on the PC): read `results/v23-tohka-tw.jsonl` / `v23-tohka-g.jsonl` with `python3 -I experiments/v23/tohka_report.py`; for the leaders test Tohka first vs her slot's Overdrive order, then the Overdrive-order screen.
 - **Validate Arachne last in the global Dark** (rule applied to `teams-global/dark-global.json` without a battle check).

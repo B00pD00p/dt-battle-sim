@@ -15,9 +15,8 @@ node sim\selftest.mjs
 node sim\league.mjs compare experiments\v23\tohka-tw --field teams-tw-field --tier 30m --seeds 4 --out results\v23-tohka-tw.jsonl > results\v23-tohka-tw.txt
 node sim\league.mjs compare experiments\v23\tohka-g --field teams-global --tier 30m --seeds 6 --out results\v23-tohka-g.jsonl > results\v23-tohka-g.txt
 #
-# K. Tier comparison on the new TW field (user: how much do 30M, 55M and max differ?). max = the site preset
-#    (howlkin effects x11); max-hk1 = max account with real-account howlkin multipliers.
+# K. Tier comparison on the new TW field (user: how much do 30M, 55M and the top tier differ?). max and max-hk1
+#    time out or stall in most matchups and are paused (user, 2026-12-08); 80m (extrapolated, sim/tiers.json) replaces them.
 node sim\league.mjs league teams-tw-field --tier 30m --seeds 4 --out results\v23-tiers-30m.jsonl > results\v23-tiers-30m.txt
 node sim\league.mjs league teams-tw-field --tier 55m --seeds 4 --out results\v23-tiers-55m.jsonl > results\v23-tiers-55m.txt
-node sim\league.mjs league teams-tw-field --tier max-hk1 --seeds 4 --out results\v23-tiers-max-hk1.jsonl > results\v23-tiers-max-hk1.txt
-node sim\league.mjs league teams-tw-field --tier max --seeds 2 --out results\v23-tiers-max.jsonl > results\v23-tiers-max.txt
+node sim\league.mjs league teams-tw-field --tier 80m --seeds 4 --out results\v23-tiers-80m.jsonl > results\v23-tiers-80m.txt

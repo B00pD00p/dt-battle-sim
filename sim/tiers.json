@@ -14,7 +14,8 @@
   "55m howlkins (corrected 2026-12-06, user accepted): SR +9 star 7, SSR 9 stars +9, SSR+ 5 stars +9, UR 4 stars +10, EffectLevel 1.",
   "oaths.promote (user, 2026-12-06): oath promotions are an extreme late-game sink for spare units; most players have little or no progress, so 30m and 55m set them to 0. Before this the tiers gave class pages promotion 30 and faction pages 40 (about +25-45K flat ATK and +31-57% ATK per page).",
   "oaths.classValue / factionValue = Oath Value per page (user's screens, 2026-12-06: Archer class page Oath Value 7,515 = sum of its 5 heroes' oath ratings, grade A+, +40% ATK / HP; the 'Rating 16.8K' on the oath tree is power, not Oath Value). 30m class pages 7,515 (+40%), 55m 8,500 (+45%, guess). Faction pages keep the preset's 10,000 (+50%) until checked.",
-  "oaths.factionValue (user screen 2026-12-06): Arcane Wisdom faction page Oath Level 61 (+110%), Oath Value 8,109, grade A+, +40% ATK / HP; page ATK 4,054 + 4,459 = 0.5 x 8,109 x 2.10. 30m faction pages 8,100, 55m 8,500 (guess)."
+  "oaths.factionValue (user screen 2026-12-06): Arcane Wisdom faction page Oath Level 61 (+110%), Oath Value 8,109, grade A+, +40% ATK / HP; page ATK 4,054 + 4,459 = 0.5 x 8,109 x 2.10. 30m faction pages 8,100, 55m 8,500 (guess).",
+  "max (site preset, howlkin EffectLevel 11) and max-hk1 time out or stall in most matchups: paused (user, 2026-12-08); 80m replaces them as the top tier."
  ],
  "tiers": {
   "max": {
@@ -342,6 +343,112 @@
     }
    },
    "_about": "Max account with howlkins at their real-account multiplier (level 10, top star, EffectLevel 1, see mechanics-notes). The plain \"max\" tier is the site preset, whose howlkin EffectLevel 11 multiplies every howlkin effect by 11 (stalemates). Added 2026-12-08 for the tier comparison."
+  },
+  "80m": {
+   "grid": {
+    "pages": [
+     [
+      8,
+      8
+     ]
+    ]
+   },
+   "heroes": {
+    "star": 19,
+    "promotion": 700,
+    "topJob": -1,
+    "awake": 4,
+    "npAwake": 4,
+    "np": {
+     "rank": 1,
+     "star": 6
+    }
+   },
+   "account": {
+    "artifacts": {
+     "default": 0,
+     "byQuality": {
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 18,
+      "6": 14,
+      "8": 8,
+      "9": "none"
+     }
+    },
+    "howlkins": {
+     "byQuality": {
+      "3": {
+       "star": 7,
+       "level": 10,
+       "effect": 1
+      },
+      "4": {
+       "star": 7,
+       "level": 10,
+       "effect": 1
+      },
+      "5": {
+       "star": 13,
+       "level": 10,
+       "effect": 1
+      },
+      "6": {
+       "star": 9,
+       "level": 10,
+       "effect": 1
+      },
+      "8": {
+       "star": 6,
+       "level": 10,
+       "effect": 1
+      },
+      "9": {
+       "star": 6,
+       "level": 10,
+       "effect": 1
+      }
+     }
+    },
+    "oaths": {
+     "classLevel": 62,
+     "factionLevel": 100,
+     "promote": 0,
+     "classValue": 9500,
+     "factionValue": 9500
+    },
+    "spellQuality": {
+     "default": 8
+    },
+    "subSpells": {
+     "agility_aura": [
+      "brutality_aura",
+      "crit_aura",
+      "swiftstorm_aura",
+      "master_damage_boost_aura"
+     ],
+     "reflect_aura": [
+      "master_damage_reduction_aura",
+      "drain_aura"
+     ],
+     "drain_aura": [
+      "master_damage_reduction_aura",
+      "reflect_aura"
+     ]
+    },
+    "artifactParts": "match",
+    "codex": 0.9,
+    "stellar": {
+     "title": 64,
+     "attrLevel": 640
+    },
+    "starChart": 1
+   },
+   "wyrm": {
+    "star": 18
+   },
+   "_about": "80m (Claude, 2026-12-08, extrapolated: user asked for an 80M tier while max is paused for time-outs). Each setting continues the 30m -> 55m step and stops at the data's cap: promotion 700 (grade IV top); Divinity 4 (npAwake 4); NP rank 1 (standing rule) star 6; artifacts R/SR/common 20, SSR 18, SSR+ 14, UR 8, UR+ none; howlkins level 10 (cap), stars q3/4 7, SSR 13, SSR+ 9, UR q8 6 / q9 6, EffectLevel 1; oaths class 62 / faction 100, Oath Value 9,500 each; codex 90%; stellar title 64 / level 640 (data max); wyrm star 18 (Red 6). Guesses to check with the user: starChart kept at step 1, grid kept at one 8x8 page, Divinity 4."
   }
  }
 }
