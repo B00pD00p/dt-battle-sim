@@ -1,14 +1,14 @@
 {
  "name": "XW carry (global)",
  "archetype": "xw-carry",
- "notes": "User 2026-12-08: the team that has defined the global meta for months. Core: Xuan Wu as the carry (4 Crit armor, Last Whisper, Spirit Turtle Talisman, Star Crystal Bow); Vivian directly behind him with nobody behind her, so her opening possession snaps onto him; the common dwarf guardian (game id 1301, not in the site's catalog) next to him, whose opening Ultimate gives Morale to itself and the nearest ally, to get Xuan Wu into grace early; Azure Dragon for shields. The last two slots are the account's flex picks (Ophelia, Scheherazade, Artemis, Poseidon, Hel, Atanith); this file uses Ophelia + Scheherazade. Wyrm, wyrmspells, subclasses and Overdrive order are Claude's first guesses, pending the user and the Overdrive-order screen.",
+ "notes": "User 2026-12-08: the team that has defined the global meta for months. Core: Xuan Wu as the carry (4 Crit armor, Last Whisper, Spirit Turtle Talisman, Star Crystal Bow); Vivian directly behind him with nobody behind her, so her opening possession snaps onto him; the common dwarf guardian (game id 1301, not in the site's catalog) next to him, whose opening Ultimate gives Morale to itself and the nearest ally, to get Xuan Wu into grace early; Azure Dragon for shields. The last two slots are the account's flex picks (Ophelia, Scheherazade, Artemis, Poseidon, Hel, Atanith); this file uses Ophelia + Scheherazade. Wyrm (user, 2026-12-08): Holy Shield Roar and shield efficiency in the auras, because the team's damage is Xuan Wu turning shields into damage with his Ultimate: Shield Aura (+44 shield efficiency at UR) with Master Damage Reduction and Shield Heal Aura in its two 30M sub-slots (Claude's pick of the shield auras). Subclasses and Overdrive order are still the site defaults / Claude's guess, pending the Overdrive-order screen. Cost (user): the team works at high power with only Xuan Wu and Vivian at Red 1 (8 copies each); the dwarf is free. See experiments/xw/.",
  "side": {
   "wyrm": {
    "id": "heavenglow_dragon",
    "spells": [
     "agility_aura",
-    "drain_aura",
-    "rallying_roar",
+    "shield_aura",
+    "holy_shield_roar",
     "holy_light_shield_bash"
    ]
   },
@@ -51,6 +51,20 @@
     "pos": 8,
     "order": 2
    }
-  ]
+  ],
+  "account": {
+   "subSpells": {
+    "agility_aura": [
+     "brutality_aura",
+     "crit_aura",
+     "swiftstorm_aura",
+     "master_damage_boost_aura"
+    ],
+    "shield_aura": [
+     "master_damage_reduction_aura",
+     "shield_heal_aura"
+    ]
+   }
+  }
  }
 }
