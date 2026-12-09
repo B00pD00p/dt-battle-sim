@@ -6,6 +6,9 @@
 # See experiments\v26\README.md (rebuild the files with: python experiments\v26\make.py). (Round v25 is done: results\v25-*.jsonl.)
 # Red 1 = star 13, Divinity 0 (Divinity 1 needs Diamond, user). About 1,800 battles plus drills: well under an hour.
 #
+# Pre-run check (sim\selftest.mjs): read its last line ("passed") before trusting the results.
+node sim\selftest.mjs
+#
 # A. Kurumi: star (Diamond / Red 1) x support, same seeds for all 11 teams (12 seeds = 120 battles each).
 #    Q1: k26--base vs k26--base-red1. Q3: k26--weak-diamond (Hitomi for Arachne; no Venus, Arachne or Tohka) vs
 #    k26--good-red1 (Venus for Chiron + Tohka for Lilith) and k26--good-no-tohka-red1 (Venus for Chiron only).
