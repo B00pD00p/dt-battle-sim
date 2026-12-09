@@ -1,0 +1,20 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "teams-global/green-kurumi.json",
+ "opponent": "teams-global/red-poseidon.json",
+ "variants": [
+  {
+   "name": "red1",
+   "purpose": "swap",
+   "set": {
+    "kurumi-tokisaki.star": 13,
+    "kurumi-tokisaki.awake": 0
+   }
+  }
+ ]
+}

@@ -2,27 +2,29 @@
 # Every command resumes from its results file, so a stopped run picks up where it left off; finished commands
 # cost nothing when run again. Replace this plan after reading the results; each block says what it should teach.
 #
-# ===== Round v25 (planned 2026-12-08): TW league with our updated teams, and the first optimization pass.
-# See experiments\v25\README.md. About 6,700 battles: roughly 25-30 minutes with "overnight.cmd full".
-# (Round v24 is done: results\v24-*.jsonl.)
+# ===== Round v26 (planned 2026-12-09): Kurumi and Tohka at Red 1 instead of Diamond, global field (teams-global\, 6 teams), 30M.
+# See experiments\v26\README.md (rebuild the files with: python experiments\v26\make.py). (Round v25 is done: results\v25-*.jsonl.)
+# Red 1 = star 13, Divinity 0 (Divinity 1 needs Diamond, user). About 1,800 battles plus drills: well under an hour.
 #
-# Pre-run check (sim\selftest.mjs): stops nothing by itself; read its last line ("passed") before trusting the results.
-node sim\selftest.mjs
+# A. Kurumi: star (Diamond / Red 1) x support, same seeds for all 11 teams (12 seeds = 120 battles each).
+#    Q1: k26--base vs k26--base-red1. Q3: k26--weak-diamond (Hitomi for Arachne; no Venus, Arachne or Tohka) vs
+#    k26--good-red1 (Venus for Chiron + Tohka for Lilith) and k26--good-no-tohka-red1 (Venus for Chiron only).
+#    k26--tohka-red1t: Tohka herself at Red 1 in her best global home (Lilith's slot), Kurumi Diamond.
+node sim\league.mjs compare experiments\v26\kurumi --field teams-global --tier 30m --seeds 12 --out results\v26-kurumi.jsonl > results\v26-kurumi.txt
 #
-# L. TW league with our updated teams (user): the 7 current TW field teams plus the 13 leads found against them since
-#    round v22 (Tohka drop-ins, Spimo / Venus for Honoka, Loki for Drake, Claude's Reflect with Drake), 20 teams, 4 seeds.
-#    pick_field ranks each team within its archetype (archetype-weighted) into results\v25-tw-pool.md and writes the best
-#    of each archetype to teams-tw-field-v25\ (a candidate field, reviewed before it replaces teams-tw-field\).
-node sim\league.mjs league experiments\v25\tw-pool --tier 30m --seeds 4 --out results\v25-tw-pool.jsonl > results\v25-tw-pool.txt
-node experiments\v25\pick_field.mjs results\v25-tw-pool.jsonl > results\v25-tw-pool-pick.txt
+# B. Tohka: global Blue Tohka with Tohka at Red 1 vs Diamond (Q2), 12 seeds = 120 battles each.
+node sim\league.mjs compare experiments\v26\tohka --field teams-global --tier 30m --seeds 12 --out results\v26-tohka.jsonl > results\v26-tohka.txt
 #
-# G. Global league with XW carry in the field (6 teams, 6 seeds).
-node sim\league.mjs league teams-global --tier 30m --seeds 6 --out results\v25-league-global.jsonl > results\v25-league-global.txt
+# C. Drills, the star change alone (low noise): own damage on the dummy over 60 s (Tohka ramps past 30 s), and
+#    survival with the team's damage cancelled vs two attackers. Summary: python analysis\drill_team.py <jsonl>.
+node sim\drill.mjs experiments\v26\drills\kurumi-star-off.json --seeds 30 --out results\v26d-kurumi-star-off.jsonl > results\v26d-kurumi-star-off.txt
+node sim\drill.mjs experiments\v26\drills\kurumi-star-def-red-poseidon.json --seeds 12 --out results\v26d-kurumi-star-def-red-poseidon.jsonl > results\v26d-kurumi-star-def-red-poseidon.txt
+node sim\drill.mjs experiments\v26\drills\kurumi-star-def-dark-global.json --seeds 12 --out results\v26d-kurumi-star-def-dark-global.jsonl > results\v26d-kurumi-star-def-dark-global.txt
+node sim\drill.mjs experiments\v26\drills\tohka-star-off.json --seeds 30 --out results\v26d-tohka-star-off.jsonl > results\v26d-tohka-star-off.txt
+node sim\drill.mjs experiments\v26\drills\tohka-star-def-red-poseidon.json --seeds 12 --out results\v26d-tohka-star-def-red-poseidon.jsonl > results\v26d-tohka-star-def-red-poseidon.txt
+node sim\drill.mjs experiments\v26\drills\tohka-star-def-green-kurumi.json --seeds 12 --out results\v26d-tohka-star-def-green-kurumi.jsonl > results\v26d-tohka-star-def-green-kurumi.txt
 #
-# O. Optimization pass, Light Zeus and XW carry first (user: assume every team carries some setup error).
-#    Light (TW field): every unit on every tier-2 / tier-3 subclass of its class, vs the TW field, 3 seeds (36 battles each).
-#    XW carry (global): the same subclass screen, Overdrive off / first per unit, and the 15 flex pairs from Ophelia,
-#    Scheherazade, Artemis, Poseidon, Hel and Atanith, vs the global field, 4 seeds (40 battles each).
-#    Report: python3 -I experiments\v23\tohka_report.py results\v25-opt-light.jsonl (and v25-opt-xw).
-node sim\league.mjs compare experiments\v25\opt-light --field teams-tw-field --tier 30m --seeds 3 --out results\v25-opt-light.jsonl > results\v25-opt-light.txt
-node sim\league.mjs compare experiments\v25\opt-xw --field teams-global --tier 30m --seeds 4 --out results\v25-opt-xw.jsonl > results\v25-opt-xw.txt
+# D. Does Red 1 Tohka keep her saves and talent L7 (round v24: her Green value is the saves + L7)? Probe counts both,
+#    Tohka in Green's Lilith slot at Diamond and at Red 1, vs Blue Tohka, 8 battles each.
+set DT_HIT_HOOK=1&& node experiments\v24\probe.mjs experiments\v26\kurumi\k26--tohka-diamond.json teams-global\blue-tohka.json --tier 30m --seeds 8 > results\v26-probe-tohka-diamond.txt
+set DT_HIT_HOOK=1&& node experiments\v24\probe.mjs experiments\v26\kurumi\k26--tohka-red1t.json teams-global\blue-tohka.json --tier 30m --seeds 8 > results\v26-probe-tohka-red1.txt

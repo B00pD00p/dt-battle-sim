@@ -1,0 +1,20 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "teams-global/blue-tohka.json",
+ "opponent": "teams-global/green-kurumi.json",
+ "variants": [
+  {
+   "name": "red1",
+   "purpose": "swap",
+   "set": {
+    "tohka-yatogami.star": 13,
+    "tohka-yatogami.awake": 0
+   }
+  }
+ ]
+}

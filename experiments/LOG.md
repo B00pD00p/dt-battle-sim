@@ -246,3 +246,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 - Hypothesis: the 13 leads found against the TW field since round v22 shrink when re-measured together (winner's curse); Light and XW carry lose partly through setup errors (subclasses, Overdrive order, flex picks) that a screen can find.
 - Result: 11 of 13 leads held (+0.22 on average vs +0.19 in their screens); candidate TW field written (Tohka in five of seven teams). XW carry joins the global field last (-0.63) and loses to everyone. Its screen found one lead past chance (Crusader on Azure Dragon +0.21; Artemis as flex +0.13 to +0.17); Overdrive order isn't a lever. Light's 51 subclass variants: nothing past chance.
 - Lesson: leads that already passed a 48-battle screen are trustworthy; wide single-change screens of former meta teams mostly confirm the current setup. Their remaining gap needs multi-unit changes, not tuning.
+
+## 2026-12-09 Round v26 planned (overnight)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Kurumi and Tohka at Red 1 (star 13, Divinity 0) vs Diamond on the global field; Kurumi star x support (weak / current / Venus / Tohka / Venus + Tohka); star-only drills; Tohka's saves and L7 at Red 1 | Red 1 costs a carry its star stats and star-19 talents; premium supports may outweigh that for Kurumi | Pending | |
