@@ -1,6 +1,6 @@
 # Where things stand (handoff for new chats)
 
-Last updated 2026-12-06 (round v11, howlkin fix). Read `CLAUDE.md`, then `docs/mechanics-notes.md` (verified mechanics) and `docs/findings.md` (results and standing assumptions). This file is the short version plus the open threads.
+Last updated 2026-12-09 (round v26 planned). **Work from the newest branch, not `main` or `headless-sim`**: rounds stack as a chain of open PRs (newest now `v26-red1`, PR #10, on `v23-honoka-tohka`, PR #9); pick the branch with the latest commit. Read `CLAUDE.md`, then `docs/mechanics-notes.md` (verified mechanics) and `docs/findings.md` (results and standing assumptions). This file is the short version plus the open threads.
 
 ## What exists
 
@@ -31,6 +31,10 @@ Tohka (Arcane Duelist, 4 Haste, Last Whisper + Eagle, gold wyrm Radiant + Rallyi
 10. **Round v22 results and round v23 (2026-12-08)**: findings "Round v22 results" and "Round v23, first part". The TW field is now `teams-tw-field/` (user's live compositions); Honoka is not the source of the Gaia-Hypnos teams' strength (a healer in that slot is; Spimo beats her in Blue); Arachne's Overdrive stays on, last in the order; Overdrive-order screens are a standing test; swap candidates in `sim/candidates.json` (pruned twice on 2026-12-08: powercrept units stay out of meta testing). Tiers: max / max-hk1 paused (time-outs), `80m` extrapolated as the top tier. Queued on the PC: round v23 block T (Tohka in every slot of both fields plus shells) and block K (30M / 55M / 80M leagues). PR #9. Next: an audit of older findings (TODO).
 
 11. **Round v25 results (2026-12-08)**: findings "Round v25" (with tier lists). The TW leads held in a 20-team pool league; the new TW field is promoted (`teams-tw-field/`, Tohka in five of seven teams) and `teams-tw-field-no-tohka/` holds the current meta, since Tohka isn't out on either server (user). Global teams with unreleased units (Otherworld: Lupin, Red: Hera, Blue: Tohka) are forecasts; released-only versions of Otherworld and Red are untested. XW carry is last in the global league (-0.63); one lead from its 76-variant screen (Crusader on Azure Dragon, subclass 40302) plus the Artemis flex, to confirm together. Light Zeus: no subclass helps. Next: confirm XW Crusader + Artemis on fresh seeds; Overdrive-order screens for any team promoted into the TW field.
+
+12. **Round v26 (planned 2026-12-09, `experiments/v26/`, in `experiments/overnight-plan.txt`)**: what Kurumi and Tohka lose at Red 1 (star 13, Divinity 0: Divinity 1 needs Diamond, user) instead of Diamond on the global field; global Green with Kurumi at Diamond / Red 1 under five support levels (weak: Hitomi for Arachne; current; Venus for Chiron; Tohka for Lilith; Venus + Tohka); Blue Tohka with Tohka at Red 1; star-only drills; a probe of whether Red 1 Tohka keeps her saves and talent L7. Results pending (user's PC).
+
+**How tests reach the user**: he runs batches on his PC with `overnight.cmd`, which runs the self-test and then every line of `experiments/overnight-plan.txt`. A request for tests means: write the next round (`experiments/vN/`, generator script + README), replace the plan with that round's block once the previous round's results are in findings, log it in `experiments/LOG.md`, push a branch off the newest one and open a PR.
 
 ## How the person likes answers
 
