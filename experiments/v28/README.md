@@ -1,5 +1,7 @@
 # Round v28: how to build Kotori for Ignite (30M, global field)
 
+**Status (2026-12-10):** the core builds ran in the cloud (findings "Round v28, core builds only"). Blocks `ow/` (rest) and `od/` are superseded by round v31 (the user's new defaults: Asmodeus's Overdrive first, Faust's and Poseidon's off, Poseidon's NP not on global); only `cross/` stays in the overnight plan.
+
 Question (user, 2026-12-10): Kotori is a cheap tank whose value is her diamond talent: every Ignite she applies stacks
 -2% PDef / MDef and -1% Healing Received on the target (50 stacks, permanent). Her basics only Ignite during Flame
 Shroud (10 s at the start and after each Regeneration Form), so she "wants to die" to restart it, and Martyr fires on

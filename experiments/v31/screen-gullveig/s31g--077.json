@@ -1,0 +1,101 @@
+{
+ "id": "s31g--077",
+ "base": "ow31-gullveig",
+ "name": "s31g--077",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "physical_resistance_aura",
+    "soulguard_roar",
+    "graveyard_guardian"
+   ],
+   "artifacts": [
+    "golden_fleece",
+    "sealed_magic_bottle",
+    "anubis_scales",
+    "zeuss_thunder",
+    "anka_rune",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "holy_grail",
+    "midass_hand",
+    "dagdas_cauldron",
+    "orpheus_lyre"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "kotori-itsuka",
+    "pos": 1,
+    "order": 4,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Invincible Meow-Meow Fist",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "subclass": "Templar",
+    "np": {
+     "id": "star_crystal_greathammer"
+    }
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 0
+   },
+   {
+    "hero": "faust",
+    "pos": 4,
+    "order": 5,
+    "odOff": true,
+    "gear": {
+     "armor": "Attack Speed",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "subclass": "Elementalist"
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "gullveig",
+    "pos": 7,
+    "order": 2,
+    "gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait",
+     "armor": "Attack"
+    }
+   },
+   {
+    "hero": "loki",
+    "pos": 8,
+    "order": 3,
+    "gear": {
+     "armor": "Crit",
+     "weapon": "Last Whisper",
+     "accessory": "Dragonblood Seal"
+    }
+   }
+  ],
+  "account": {
+   "subSpells": {
+    "agility_aura": [
+     "brutality_aura",
+     "crit_aura",
+     "swiftstorm_aura",
+     "master_damage_boost_aura"
+    ],
+    "physical_resistance_aura": [
+     "master_damage_reduction_aura",
+     "shield_resistance_aura"
+    ]
+   }
+  }
+ }
+}

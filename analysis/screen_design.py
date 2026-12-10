@@ -18,7 +18,7 @@ Spec:
     "tohka-sub": [ {"name": "champion", "hero": {"tohka-yatogami": {"subclass": "Champion"}}} ],
     "wyrm": [ {"name": "gold", "wyrm": "heavenglow_dragon", "spells": {"2": "rallying_roar", "3": "radiant_smite"}} ] } }
 Ops in one option are applied together: swap [old hero, new hero] (+ optional "build": {...}), artifacts {drop, add},
-spells {position: name}, hero {slug: {field: value}}, wyrm (id), account (merged into side.account).
+spells {position: name}, hero {slug: {field: value}} (dict fields such as gear merge), wyrm (id), account (merged into side.account).
 Writes OUTDIR/<prefix>--<n>.json, OUTDIR/<prefix>--base.json and OUTDIR/design.json.txt (levels per file; not .json, so league.mjs doesn't read it as a team).
 """
 import copy, json, os, random, sys
@@ -44,7 +44,9 @@ def apply(side, opt):
             s['wyrm']['spells'][int(k)] = v
     if 'hero' in opt:
         for slug, fields in opt['hero'].items():
-            next(h for h in s['heroes'] if h['hero'] == slug).update(fields)
+            h = next(h for h in s['heroes'] if h['hero'] == slug)
+            for k, v in fields.items():  # dict fields (gear, lines, np) merge, so two groups can change one hero's gear
+                h[k] = {**h[k], **v} if isinstance(v, dict) and isinstance(h.get(k), dict) else v
     if 'account' in opt:
         s['account'] = {**s.get('account', {}), **opt['account']}
     return s

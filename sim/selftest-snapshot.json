@@ -962,9 +962,9 @@
    "stats": {
     "poseidon": {
      "hpMax": 6531112,
-     "atk": 1669933.607,
-     "armor": 375832.137,
-     "mres": 345328.432,
+     "atk": 1755145.117,
+     "armor": 391127.348,
+     "mres": 378976.507,
      "pen": 12932.8,
      "crit": 1326,
      "critRes": 178,
@@ -982,7 +982,7 @@
     },
     "aibell": {
      "hpMax": 6761972,
-     "atk": 1585586.887,
+     "atk": 1584315.822,
      "armor": 328511.932,
      "mres": 357273.749,
      "pen": 12932.8,
@@ -1002,7 +1002,7 @@
     },
     "hera": {
      "hpMax": 6732201,
-     "atk": 1689731.489,
+     "atk": 1688690.336,
      "armor": 370516.304,
      "mres": 345525.209,
      "pen": 12932.8,
@@ -1022,7 +1022,7 @@
     },
     "saad": {
      "hpMax": 7021034,
-     "atk": 1119228.983,
+     "atk": 1118187.831,
      "armor": 464235.152,
      "mres": 450001.552,
      "pen": 12932.8,
@@ -1042,7 +1042,7 @@
     },
     "morgana": {
      "hpMax": 8702057,
-     "atk": 939748.853,
+     "atk": 938791.816,
      "armor": 313475.642,
      "mres": 374377.858,
      "pen": 12932.8,
@@ -1062,7 +1062,7 @@
     },
     "salome": {
      "hpMax": 9747942,
-     "atk": 820135.095,
+     "atk": 819178.058,
      "armor": 435718.396,
      "mres": 519558.808,
      "pen": 12932.8,
@@ -2470,8 +2470,15 @@
   }
  },
  "inert": {
-  "blue-tohka": [
-   "artifact Flame of Olympus"
+  "dark-global": [
+   "artifact Solomon's Ring",
+   "artifact Holy Grail"
+  ],
+  "ow-global": [
+   "artifact Anubis Scales"
+  ],
+  "red-poseidon": [
+   "wyrmspell Scorching Devastation"
   ]
  }
 }

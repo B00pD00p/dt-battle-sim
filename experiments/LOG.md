@@ -301,3 +301,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | User: Eye of Horus runs about 6 levels above other SSR artifacts (30M: 11). It only buffs middle-row heroes (dtwiki, engine). Blue rechecked at 11 (cloud): current / formation / formation + package vs Green and the field. Round v30 planned: 97 one-change Green variants (formation, units, Kurumi's kit, artifacts, inlay, Overdrive order) vs that Blue | The formation result might depend on the Eye of Horus level | Current Blue vs Green -0.26 -> -0.05 at level 11; formation +0.90 (48/48), formation + package +0.79; field +0.32 / +0.39 | The formation holds; Eye of Horus is a mid-row artifact, which my notes had as team-wide |
 
+
+## 2026-12-10 Round v31 planned: the user's global Otherworld vs the optimized global field (overnight, after round v30)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| The user's Otherworld (Kotori front; Asmodeus, Faust middle; Spimo, Poseidon or Gullveig, Loki back; Asmodeus's Overdrive first, Faust's and Poseidon's off; Poseidon's NP now off on global) vs the best measured version of each global team (`experiments/v31/field/`). Two multi-change screens (120 random combinations each: defense aura and inlays, roar, special, three artifact slots, Overdrive order, Loki / Faust / flex gear, Faust subclass, Kotori subclass and relic; 24 battles each, 5,808 battles) + both defaults at 8 seeds (192) | Gear and wyrm options are small and roughly independent on a fixed lineup, so the screen can rank them in one night; Crit Damage gear suits Loki and Faust (crit carries), and Sea God's Trident is wasted without red units | Queued | |
