@@ -5,34 +5,6 @@
 # Pre-run check (sim\selftest.mjs): read its last line ("passed") before trusting the results.
 node sim\selftest.mjs
 #
-# ===== Round v30 (planned 2026-12-10): global Green Kurumi vs the new Blue Tohka formation. 30M.
-# See experiments\v30\README.md (rebuild: python experiments\v30\make.py). 97 one-change variants (4,656 battles) plus a 96-file combination screen (1,920).
-# Opponent: experiments\v30\opp-blue (Tohka slot 4, Azure Dragon slot 0 + artifact loadout + Shield Resistance + lines).
-#
-# G. Combinations (user: needed for this kind of question): 96 files, each a balanced random mix of one level from each
-#    of 9 groups (formation, Arachne / Chiron / Caesar slot, Kurumi's relic and lines, two artifact slots, defense
-#    inlay; experiments\v30\screen.json), vs the new Blue, 10 seeds = 1,920 battles. Runs first.
-#    Report: python analysis\screen_fit.py results\v30-screen.jsonl experiments\v30\screen --pairs 6
-node sim\league.mjs compare experiments\v30\screen --field experiments\v30\opp-blue --tier 30m --seeds 10 --out results\v30-screen.jsonl > results\v30-screen.txt
-#
-# A. Formation.
-node sim\league.mjs compare experiments\v30\form --field experiments\v30\opp-blue --tier 30m --seeds 24 --out results\v30-form.jsonl > results\v30-form.txt
-#
-# B. Unit swaps.
-node sim\league.mjs compare experiments\v30\units --field experiments\v30\opp-blue --tier 30m --seeds 24 --out results\v30-units.jsonl > results\v30-units.txt
-#
-# C. Kurumi kit.
-node sim\league.mjs compare experiments\v30\kit --field experiments\v30\opp-blue --tier 30m --seeds 24 --out results\v30-kit.jsonl > results\v30-kit.txt
-#
-# D. Artifacts.
-node sim\league.mjs compare experiments\v30\art --field experiments\v30\opp-blue --tier 30m --seeds 24 --out results\v30-art.jsonl > results\v30-art.txt
-#
-# E. Defense inlay.
-node sim\league.mjs compare experiments\v30\wyrm --field experiments\v30\opp-blue --tier 30m --seeds 24 --out results\v30-wyrm.jsonl > results\v30-wyrm.txt
-#
-# F. Overdrive order.
-node sim\league.mjs compare experiments\v30\od --field experiments\v30\opp-blue --tier 30m --seeds 24 --out results\v30-od.jsonl > results\v30-od.txt
-#
 # ===== Round v31 (planned 2026-12-10): the user's global Otherworld (Kotori, Asmodeus, Faust, Spimo, Poseidon / Gullveig, Loki)
 # against the optimized global field (experiments\v31\field). 30M. See experiments\v31\README.md (rebuild: python experiments\v31\make.py).
 # About 6,000 battles (A 5,808, B 192). Runs after round v30; if the night ends first, the next run resumes where it stopped.

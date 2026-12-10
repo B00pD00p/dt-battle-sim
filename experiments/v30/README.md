@@ -35,7 +35,7 @@ the leaders get confirmed one at a time and stacked. Excluded (user): Venus, Hel
 `python3 -I experiments/v23/tohka_report.py results/v30-<block>.jsonl`. Next: stack the leaders and check them against
 the global field.
 
-**Results so far (2026-12-10, findings "Round v30, partial"):** blocks G, A, B, C done; D 74%; E, F not run. Ares for Arachne
-+1.05 (to +0.26), Caesar to slot 2 +0.96, Ares for Lilith +0.63; kit and artifacts nothing. **Stack check** (`stack/`,
-cloud, `python3 -I experiments/v30/stack/make.py`, same 24 seeds, `results/v30-stack.jsonl`): Ares + Spimo for Chiron +1.28
-(to +0.50, 85% wins), Ares + Atanith +1.22; Ares and Caesar's move overlap (together +0.70).
+**Results (2026-12-10, findings "Round v30"):** all blocks done. Ares for Arachne +1.05, Caesar to slot 2 +0.96, Lilith's
+Overdrive first +0.35; kit, artifacts, inlay: nothing. **Stacks** (cloud, same 24 seeds; `python3 -I experiments/v30/stack/make.py`
+writes `stack/` and `stack2/`; `results/v30-stack.jsonl`, `v30-stack2.jsonl`): Caesar 2 + Erato +1.38 (to +0.59, 90% wins),
+Ares + Spimo +1.28 (85%), Ares + Atanith +1.22, Caesar 2 + Atanith +1.19; Ares and Caesar 2 overlap (together +0.70).

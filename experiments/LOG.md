@@ -314,3 +314,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | Global Green Kurumi vs the new Blue Tohka (formation swap + package), 48 battles per variant: screen (96 combos), formation, units, Kurumi's kit, artifacts (74%); then 10 stacks of the leaders in the cloud on the same seeds | Green needs several changes at once to beat the new Blue | Base -0.79 (8% wins). Ares for Arachne +1.05, Caesar to slot 2 +0.96, Ares for Lilith +0.63; kit and artifacts within ±0.14. Stacks: Ares + Spimo +1.28 (to +0.50, 85% wins), Ares + Atanith +1.22; Ares + Caesar 2 only +0.70 | One unit (Ares) does most of it; Spimo only helps next to him (screen interaction, confirmed). Two big single changes can be the same effect (both give Kurumi ~15 s more): stack before believing the sum. The screen found the big lever and its pair, not the small effects (correlation 0.19 without Ares) |
 
+## 2026-12-10 Round v30 complete (blocks D-F) and a second stack batch without Ares (cloud)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Artifacts, inlay and Overdrive order finished on the PC; 8 combinations of the non-Ares leads (Caesar to slot 2, Lilith's Overdrive first, Hitomi, Erato, Atanith) and Lilith first on the Ares leaders, same 24 seeds | Caesar's move can replace Ares if it gets the same healer partner | Artifacts / inlay / order: nothing past Lilith first (+0.35). Caesar 2 + Erato +1.38 (to +0.59, 90% wins), Caesar 2 + Atanith +1.19; Lilith first lowers every stack it joins | The win needs one "keep Kurumi up" change (Ares, or Caesar in the empty front slot) plus a healer; healers that do nothing alone pay on top of it. Gains that come from the same effect don't add |
+
