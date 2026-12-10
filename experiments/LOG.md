@@ -270,3 +270,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | Static audit of every team file that went into a battle (user: guardians front only, warriors not in back, priests / archers / mages not in front) | Some team files break the game's placement rules, which the engine doesn't enforce | 83 illegal files: 61 with a warrior in the back row (fine by the user's criterion), 9 squishies in front and 13 guardians out of front, all in old Red / Otherworld screens (v4, v5, v7, v8, v20) plus one planned v27 variant. Nothing in use is affected | The engine is no check on game rules; placement now enforced in `sim/scenario.mjs`. Rerun the TW field |
+
+## 2026-12-10 Round v29 planned: Xuan Wu's survival in global Blue Tohka (overnight, first in the plan)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Xuan Wu's own build only, Blue Tohka vs global Green, 24 seeds = 48 battles each: 10 other guardian subclasses (she stays on Guardian), 36 gear options (armor, weapon, accessory, 2-piece sets, relics), 12 substat-line setups, 22 options in the defense aura's second sub-slot (team-wide); 80 variants, 3,840 battles; `experiments/v29/xw_report.py` (her time on the field, paired vs base) | She falls at 23 s (alive 19%), before Green's Caesar (25 s, 42%), while taking less damage. Defense in place of raw HP, or survival effects (Wild regen, Shield Heal), may keep her up longer; Guardian's 20%-of-current-HP ally shield may cost her | Pending. Start stats (cloud): every variant changes what it should, none inert; auras land by 160 ms, not 80 | Read start stats after the auras land (frame 4); at 80 ms the defense aura and its inlays don't show |
