@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-shield-guard",
+ "id": "k28o--default-lionheart-knight",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with Shield Guard",
+ "name": "User's Otherworld, Kotori default build with Lionheart Knight",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,11 +30,11 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
-    "subclass": "Shield Guard",
+    "subclass": "Lionheart Knight",
     "np": {
      "id": "star_crystal_greathammer"
     }

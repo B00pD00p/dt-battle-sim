@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-relic-elven-shortsword",
+ "id": "k28o--default-relic-elven-quiver",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with elven_shortsword",
+ "name": "User's Otherworld, Kotori default build with elven_quiver",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,13 +30,13 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
     "subclass": "Martyr",
     "np": {
-     "id": "elven_shortsword"
+     "id": "elven_quiver"
     }
    },
    {

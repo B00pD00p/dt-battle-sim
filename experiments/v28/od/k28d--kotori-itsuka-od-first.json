@@ -1,6 +1,6 @@
 {
  "id": "k28d--kotori-itsuka-od-first",
- "base": "ow-kotori-user",
+ "base": "ow-kotori-default",
  "name": "kotori-itsuka OD first",
  "side": {
   "wyrm": {
@@ -30,7 +30,7 @@
     "pos": 1,
     "order": -1,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },

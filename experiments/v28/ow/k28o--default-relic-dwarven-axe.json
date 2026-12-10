@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-templar",
+ "id": "k28o--default-relic-dwarven-axe",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with Templar",
+ "name": "User's Otherworld, Kotori default build with dwarven_axe",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,13 +30,13 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
-    "subclass": "Templar",
+    "subclass": "Martyr",
     "np": {
-     "id": "star_crystal_greathammer"
+     "id": "dwarven_axe"
     }
    },
    {

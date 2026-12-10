@@ -1,7 +1,7 @@
 {
- "id": "k28red--kotori-user",
+ "id": "k28red--kotori-default",
  "base": "red-poseidon",
- "name": "red-poseidon: Kotori (user build) for salome",
+ "name": "red-poseidon: Kotori (default build) for salome",
  "side": {
   "wyrm": {
    "id": "blazing_dragon",
@@ -34,7 +34,7 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },

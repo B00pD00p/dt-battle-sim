@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-relic-star-crystal-bow",
+ "id": "k28o--default-relic-dwarven-warhammer",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with star_crystal_bow",
+ "name": "User's Otherworld, Kotori default build with dwarven_warhammer",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,13 +30,13 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
     "subclass": "Martyr",
     "np": {
-     "id": "star_crystal_bow"
+     "id": "dwarven_warhammer"
     }
    },
    {

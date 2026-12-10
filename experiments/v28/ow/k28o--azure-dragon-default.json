@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-relic-elven-quiver",
+ "id": "k28o--azure-dragon-default",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with elven_quiver",
+ "name": "User's Otherworld with azure-dragon, Kotori default build",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,13 +30,13 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
     "subclass": "Martyr",
     "np": {
-     "id": "elven_quiver"
+     "id": "star_crystal_greathammer"
     }
    },
    {
@@ -46,7 +46,7 @@
    },
    {
     "hero": "faust",
-    "pos": 4,
+    "pos": 7,
     "order": 0
    },
    {
@@ -55,8 +55,8 @@
     "order": 1
    },
    {
-    "hero": "poseidon",
-    "pos": 7,
+    "hero": "azure-dragon",
+    "pos": 4,
     "order": 3
    },
    {

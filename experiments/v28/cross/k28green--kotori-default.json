@@ -1,7 +1,7 @@
 {
- "id": "k28green--kotori-user",
+ "id": "k28green--kotori-default",
  "base": "green-kurumi",
- "name": "green-kurumi: Kotori (user build) for caesar",
+ "name": "green-kurumi: Kotori (default build) for caesar",
  "side": {
   "wyrm": {
    "id": "jade_dragon",
@@ -30,7 +30,7 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },

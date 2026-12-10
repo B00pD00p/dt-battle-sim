@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-relic-dwarven-musket",
+ "id": "k28o--default-relic-star-crystal-greatsword",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with dwarven_musket",
+ "name": "User's Otherworld, Kotori default build with star_crystal_greatsword",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,13 +30,13 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
     "subclass": "Martyr",
     "np": {
-     "id": "dwarven_musket"
+     "id": "star_crystal_greatsword"
     }
    },
    {

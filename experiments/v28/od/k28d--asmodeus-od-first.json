@@ -1,6 +1,6 @@
 {
  "id": "k28d--asmodeus-od-first",
- "base": "ow-kotori-user",
+ "base": "ow-kotori-default",
  "name": "asmodeus OD first",
  "side": {
   "wyrm": {
@@ -30,7 +30,7 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },

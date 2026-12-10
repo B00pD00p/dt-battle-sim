@@ -1,7 +1,7 @@
 {
- "id": "k28dark--kotori-user",
+ "id": "k28dark--kotori-default",
  "base": "dark-global",
- "name": "dark-global: Kotori (user build) for pompey",
+ "name": "dark-global: Kotori (default build) for pompey",
  "side": {
   "wyrm": {
    "id": "shadowbane_dragon",
@@ -30,7 +30,7 @@
     "pos": 1,
     "order": 3,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },

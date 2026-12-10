@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-relic-star-crystal-spear",
+ "id": "k28o--default-relic-star-crystal-spear",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with star_crystal_spear",
+ "name": "User's Otherworld, Kotori default build with star_crystal_spear",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,7 +30,7 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },

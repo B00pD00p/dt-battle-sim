@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-avenger",
+ "id": "k28o--default-relic-star-crystal-bow",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with Avenger",
+ "name": "User's Otherworld, Kotori default build with star_crystal_bow",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,13 +30,13 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
-    "subclass": "Avenger",
+    "subclass": "Martyr",
     "np": {
-     "id": "star_crystal_greathammer"
+     "id": "star_crystal_bow"
     }
    },
    {

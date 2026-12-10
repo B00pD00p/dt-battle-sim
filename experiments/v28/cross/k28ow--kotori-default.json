@@ -1,7 +1,7 @@
 {
- "id": "k28o--azure-dragon-user",
- "base": "ow-kotori",
- "name": "User's Otherworld with azure-dragon, Kotori user build",
+ "id": "k28ow--kotori-default",
+ "base": "ow-global",
+ "name": "ow-global: Kotori (default build) for salome",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,7 +30,7 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
@@ -45,8 +45,8 @@
     "order": 2
    },
    {
-    "hero": "faust",
-    "pos": 7,
+    "hero": "urd",
+    "pos": 4,
     "order": 0
    },
    {
@@ -55,12 +55,12 @@
     "order": 1
    },
    {
-    "hero": "azure-dragon",
-    "pos": 4,
+    "hero": "venus",
+    "pos": 7,
     "order": 3
    },
    {
-    "hero": "loki",
+    "hero": "lupin",
     "pos": 8,
     "order": 4
    }

@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-standard-bearer",
+ "id": "k28o--default-shield-guard",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with Standard Bearer",
+ "name": "User's Otherworld, Kotori default build with Shield Guard",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,11 +30,11 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
-    "subclass": "Standard Bearer",
+    "subclass": "Shield Guard",
     "np": {
      "id": "star_crystal_greathammer"
     }

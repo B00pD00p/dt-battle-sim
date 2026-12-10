@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-relic-elven-greatshield",
+ "id": "k28o--default-avenger",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with elven_greatshield",
+ "name": "User's Otherworld, Kotori default build with Avenger",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,13 +30,13 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
-    "subclass": "Martyr",
+    "subclass": "Avenger",
     "np": {
-     "id": "elven_greatshield"
+     "id": "star_crystal_greathammer"
     }
    },
    {

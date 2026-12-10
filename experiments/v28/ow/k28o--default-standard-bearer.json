@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-relic-dwarven-codex",
+ "id": "k28o--default-standard-bearer",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with dwarven_codex",
+ "name": "User's Otherworld, Kotori default build with Standard Bearer",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,13 +30,13 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
-    "subclass": "Martyr",
+    "subclass": "Standard Bearer",
     "np": {
-     "id": "dwarven_codex"
+     "id": "star_crystal_greathammer"
     }
    },
    {

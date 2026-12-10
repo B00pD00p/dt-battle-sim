@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-lionheart-knight",
+ "id": "k28o--gullveig-default",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with Lionheart Knight",
+ "name": "User's Otherworld with gullveig, Kotori default build",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,11 +30,11 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
-    "subclass": "Lionheart Knight",
+    "subclass": "Martyr",
     "np": {
      "id": "star_crystal_greathammer"
     }
@@ -55,7 +55,7 @@
     "order": 1
    },
    {
-    "hero": "poseidon",
+    "hero": "gullveig",
     "pos": 7,
     "order": 3
    },

@@ -31,6 +31,7 @@ COMMON = {"gear": {"armor": "HP", "weapon": "Flamelord's Sword", "accessory": "S
           "subclass": "Guardian", "np": {"id": "star_crystal_greathammer"}}
 USER = {"gear": {"armor": "Attack Speed", "weapon": "Invincible Meow-Meow Fist", "accessory": "Spirit Turtle Talisman"},
         "subclass": "Martyr", "np": {"id": "star_crystal_greathammer"}}
+DEFAULT = None  # set below: the user's standing Kotori build (2026-12-10)
 SITE = {}  # simulator default: HP armor, Flamelord's Sword, Spirit Turtle Talisman, Templar, Elven Greatshield
 
 
@@ -43,6 +44,11 @@ def with_(build, **kw):
             b[k] = v
     return b
 
+
+# User (2026-12-10, after the core block): Kotori's default build for his teams is HP armor, Invincible Meow-Meow Fist,
+# Spirit Turtle Talisman, Martyr, Star Crystal Greathammer (more HP also means bigger Greathammer heals). The subclass,
+# relic, flex, Overdrive-order and cross-faction blocks use it.
+DEFAULT = with_(USER, armor="HP")
 
 STEPS = {  # the steps between the common and the user's build, one change at a time from either end
     "user": USER,
@@ -108,26 +114,26 @@ def main():
         write(d, f"k28o--{k}", "ow-kotori", f"User's Otherworld, Kotori {k}", ow_team(b)); n += 1
     for sc in SUBCLASSES:
         k = sc.lower().replace(" ", "-")
-        write(d, f"k28o--user-{k}", "ow-kotori", f"User's Otherworld, Kotori user build with {sc}", ow_team(with_(USER, subclass=sc))); n += 1
+        write(d, f"k28o--default-{k}", "ow-kotori", f"User's Otherworld, Kotori default build with {sc}", ow_team(with_(DEFAULT, subclass=sc))); n += 1
     for r in RELICS:
-        write(d, f"k28o--user-relic-{r.replace('_', '-')}", "ow-kotori", f"User's Otherworld, Kotori user build with {r}",
-              ow_team(with_(USER, np={"id": r}))); n += 1
+        write(d, f"k28o--default-relic-{r.replace('_', '-')}", "ow-kotori", f"User's Otherworld, Kotori default build with {r}",
+              ow_team(with_(DEFAULT, np={"id": r}))); n += 1
     for flex in ("azure-dragon", "gullveig"):
-        for k, b in (("common", COMMON), ("user", USER)):
+        for k, b in (("common", COMMON), ("default", DEFAULT)):
             write(d, f"k28o--{flex}-{k}", "ow-kotori", f"User's Otherworld with {flex}, Kotori {k} build", ow_team(b, flex)); n += 1
     print("ow", n)
 
     d = os.path.join(ROOT, "od"); clear(d)
-    side = ow_team(USER)
-    write(d, "k28d--base", "ow-kotori-user", "User's Otherworld, Kotori user build (Overdrive order as guessed)", side, notes)
+    side = ow_team(DEFAULT)
+    write(d, "k28d--base", "ow-kotori-default", "User's Otherworld, Kotori default build (HP armor, Fist, Turtle, Martyr, Greathammer)", side, notes)
     n = 1
     lo = min(h["order"] for h in side["heroes"])
     for i, h in enumerate(side["heroes"]):
         s = copy.deepcopy(side); s["heroes"][i]["odOff"] = True
-        write(d, f"k28d--{h['hero']}-od-off", "ow-kotori-user", f"{h['hero']} OD off", s); n += 1
+        write(d, f"k28d--{h['hero']}-od-off", "ow-kotori-default", f"{h['hero']} OD off", s); n += 1
         if h["order"] != lo:
             s = copy.deepcopy(side); s["heroes"][i]["order"] = lo - 1
-            write(d, f"k28d--{h['hero']}-od-first", "ow-kotori-user", f"{h['hero']} OD first", s); n += 1
+            write(d, f"k28d--{h['hero']}-od-first", "ow-kotori-default", f"{h['hero']} OD first", s); n += 1
     print("od", n)
 
     d = os.path.join(ROOT, "cross"); clear(d)
@@ -137,7 +143,7 @@ def main():
         side = json.load(open(f))["side"]
         write(d, f"k28{tag}--base", host, f"{host} (base)", side); n += 1
         i = next(i for i, h in enumerate(side["heroes"]) if h["hero"] == slot)
-        for k, b in (("common", COMMON), ("user", USER)):
+        for k, b in (("common", COMMON), ("default", DEFAULT)):
             s = copy.deepcopy(side)
             old = s["heroes"][i]
             s["heroes"][i] = kotori(old["pos"], old.get("order", i), b)

@@ -1,7 +1,7 @@
 {
  "id": "k28d--base",
- "base": "ow-kotori-user",
- "name": "User's Otherworld, Kotori user build (Overdrive order as guessed)",
+ "base": "ow-kotori-default",
+ "name": "User's Otherworld, Kotori default build (HP armor, Fist, Turtle, Martyr, Greathammer)",
  "notes": "User's Otherworld (2026-12-10): Kotori, Asmodeus and Loki (no global NPs: sim/np-availability.json), Spimo, Faust, flex.",
  "side": {
   "wyrm": {
@@ -31,7 +31,7 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },

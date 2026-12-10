@@ -1,7 +1,7 @@
 {
- "id": "k28o--user-relic-dwarven-warhammer",
+ "id": "k28o--default-relic-elven-shortsword",
  "base": "ow-kotori",
- "name": "User's Otherworld, Kotori user build with dwarven_warhammer",
+ "name": "User's Otherworld, Kotori default build with elven_shortsword",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -30,13 +30,13 @@
     "pos": 1,
     "order": 5,
     "gear": {
-     "armor": "Attack Speed",
+     "armor": "HP",
      "weapon": "Invincible Meow-Meow Fist",
      "accessory": "Spirit Turtle Talisman"
     },
     "subclass": "Martyr",
     "np": {
-     "id": "dwarven_warhammer"
+     "id": "elven_shortsword"
     }
    },
    {
