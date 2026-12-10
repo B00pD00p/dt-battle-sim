@@ -184,9 +184,10 @@ section('stat snapshot');
 const snap = fs.existsSync(SNAP_FILE) ? JSON.parse(fs.readFileSync(SNAP_FILE, 'utf8')) : null;
 const now = { _about: 'Written by node sim/selftest.mjs --update. Start-of-battle stats of reference setups (the side each was built from is stored with it, so team-file edits do not change the check) and items known to do nothing (liveness, global teams). Update only for intended changes, and say why in the commit.', env: envInfo(), setups: {}, inert: snap?.inert ?? {} };
 // Calibration unit (docs/findings.md, "Stat check against the game"): the user's Artemis, grade IV level 83, no gear,
-// no relic, Ranger, no wyrm. In game: HP 5.27M, ATK 667.5K, Break 174, Dodge 448.
+// no relic, Ranger, no wyrm. In game: HP 5.27M, ATK 667.5K, Break 174, Dodge 448. Back row (pos 6) since the placement
+// rules (2026-12-10): archers can't stand in front; her start-of-battle stats don't depend on the slot.
 const CAL = { name: 'calibration: Artemis (user, IV 83, no gear / relic, Ranger, no wyrm)', game: { hpMax: 5.27e6, atk: 667.5e3, brk: 174, dodge: 448 },
-  side: { heroes: [{ hero: 'artemis', subclass: 'Ranger', level: 83, promotion: 533, gear: [0, 0, 0, 0, 0, 0], np: false }], wyrm: null } };
+  side: { heroes: [{ hero: 'artemis', pos: 6, subclass: 'Ranger', level: 83, promotion: 533, gear: [0, 0, 0, 0, 0, 0], np: false }], wyrm: null } };
 const setups = {};
 if (update || !snap) {
   for (const t of ['30m', '55m', 'max']) setups[`${t}/calibration-artemis`] = { tier: t, side: CAL.side };

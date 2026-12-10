@@ -45,7 +45,7 @@ export function npAvailability() {
   return _npAvail ??= JSON.parse(fs.readFileSync(new URL('./np-availability.json', import.meta.url), 'utf8'));
 }
 
-function buildHero(h, i, defaults = {}, server = 'global') {
+function buildHero(h, i, defaults = {}, server = 'global', anyPos = false) {
   const c = catalog();
   const meta = lookup('hero', h.hero ?? h.id);
   // tier hero investment (star, promotion, topJob, awake; npAwake for heroes that own a Noble Phantasm), unless the hero sets it
@@ -66,10 +66,11 @@ function buildHero(h, i, defaults = {}, server = 'global') {
   const slot = h.pos ?? i;
   if (!(slot >= 0 && slot <= 8)) throw new Error(`hero ${meta.slug}: pos must be 0-8`);
   // Placement rules (user, 2026-12-10; the engine accepts any slot, the game doesn't): guardians front only; warriors
-  // front or middle; assassins anywhere; priests, archers and mages middle or back. DT_ANY_POS=1 skips (probes only).
+  // front or middle; assassins anywhere; priests, archers and mages middle or back. DT_ANY_POS=1 or side.anyPos skips
+  // (probes and the practice dummy only).
   const cls = meta.cls ?? { 1: 'guardian', 2: 'priest', 3: 'assassin', 4: 'warrior', 5: 'archer', 6: 'mage' }[meta.post];
   const allowedRows = { guardian: [0], warrior: [0, 1], assassin: [0, 1, 2], priest: [1, 2], archer: [1, 2], mage: [1, 2] }[cls];
-  if (allowedRows && !allowedRows.includes(Math.floor(slot / 3)) && !process.env.DT_ANY_POS)
+  if (allowedRows && !allowedRows.includes(Math.floor(slot / 3)) && !anyPos && !process.env.DT_ANY_POS)
     throw new Error(`hero ${meta.slug}: a ${cls} can't stand in the ${['front', 'middle', 'back'][Math.floor(slot / 3)]} row (pos ${slot}; placement rules, docs/mechanics-notes.md)`);
   const out = { id: meta.id, pos: slot + 1, order: h.order ?? i };
   for (const k of ['star', 'level', 'promotion', 'awake', 'awakeSkills', 'odOff', 'topJob']) if (h[k] !== undefined) out[k] = h[k];
@@ -120,7 +121,7 @@ export function buildSide(side) {
     : side.heroes;
   const server = side.server ?? process.env.DT_SERVER ?? 'global';
   if (!['global', 'tw'].includes(server)) throw new Error(`server must be 'global' or 'tw', got ${server}`);
-  const out = { preset: side.preset ?? 'max', heroes: heroes.map((h, i) => buildHero(h, i, side.heroDefaults, server)) };
+  const out = { preset: side.preset ?? 'max', heroes: heroes.map((h, i) => buildHero(h, i, side.heroDefaults, server, side.anyPos === true)) };
   if (side.power !== undefined) out.power = side.power;
   if (side.level !== undefined) out.level = side.level;
   if (side.systems) out.systems = side.systems;

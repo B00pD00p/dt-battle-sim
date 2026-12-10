@@ -17,6 +17,7 @@
     "heroes": [
      {
       "hero": "artemis",
+      "pos": 6,
       "subclass": "Ranger",
       "level": 83,
       "promotion": 533,
@@ -62,6 +63,7 @@
     "heroes": [
      {
       "hero": "artemis",
+      "pos": 6,
       "subclass": "Ranger",
       "level": 83,
       "promotion": 533,
@@ -107,6 +109,7 @@
     "heroes": [
      {
       "hero": "artemis",
+      "pos": 6,
       "subclass": "Ranger",
       "level": 83,
       "promotion": 533,
@@ -2166,7 +2169,7 @@
       "order": 3
      },
      {
-      "pos": 8,
+      "pos": 5,
       "order": 4,
       "hero": "drake"
      }
@@ -2466,5 +2469,9 @@
    }
   }
  },
- "inert": {}
+ "inert": {
+  "blue-tohka": [
+   "artifact Flame of Olympus"
+  ]
+ }
 }
