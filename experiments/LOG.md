@@ -251,4 +251,4 @@ One line per round: why it was run, what happened, what it taught. A round that 
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
-| Kurumi and Tohka at Red 1 (star 13, Divinity 0) vs Diamond on the global field; Kurumi star x support (weak / current / Venus / Tohka / Venus + Tohka); star-only drills; Tohka's saves and L7 at Red 1 | Red 1 costs a carry its star stats and star-19 talents; premium supports may outweigh that for Kurumi | Pending | |
+| Kurumi and Tohka at Red 1 (star 13, Divinity 0) vs Diamond on the global field; Kurumi star x support (weak / current / Venus / Tohka / Venus + Tohka); star-only drills; Tohka's saves and L7 at Red 1 | Red 1 costs a carry its star stats and star-19 talents; premium supports may outweigh that for Kurumi | Kurumi Red 1: Green -0.39 ±0.07 (Kurumi -35% damage, alive 76% -> 48%); Red 1 + Venus + Arachne + Tohka beats Diamond with Hitomi +0.42 ±0.07 (+0.32 without Tohka); good support halves Red 1's cost. Tohka Red 1: Blue -0.47 ±0.06; L7 cheat death 0.88 -> 0 per battle (saves unchanged) | The star is a bigger lever than any single support swap; for Tohka it is a breakpoint: talent L7 needs Diamond |

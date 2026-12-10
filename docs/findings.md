@@ -640,6 +640,33 @@ Global (round v25 league; forecast units marked): Otherworld (Lupin, out 2026-12
 
 - Lesson: the subclass and Overdrive-order screens of two former meta teams found one lead in 127 variants. For Light and XW carry the setup errors that single changes can reach explain little of the loss; what is left to try is multi-unit changes (XW: Crusader + Artemis together).
 
+## Round v26: Kurumi and Tohka at Red 1 instead of Diamond (2026-12-09, user's PC, 30M, global field of 6; `experiments/v26/`, `results/v26-*.jsonl`)
+
+Red 1 = star 13 with Divinity 0 (Divinity 1 needs Diamond, user); everything else the 30M tier's. 120 battles per team (12 seeds, attack and defense vs the 5 other global teams, mirror left out); Δ = paired change in own HP margin on the same opponents, sides and seeds, ±1 SE. Every row carries env `ba8f4c1aad0b` (the round v25 engine / data / overrides). Green units: Caesar, Lilith, Arachne, Kurumi (Bow), Artemis (Ranger), Chiron, jade wyrm; Blue: Tohka, Xuan Wu, Azure Dragon, Artemis, Scheherazade, Ophelia, nymph wyrm.
+
+**Global Green, Kurumi Diamond vs Red 1, by support** (margin, win %; Kurumi's damage per battle and share; Red 1's cost on the same seeds):
+
+| Support (changes from the global team) | Kurumi Diamond | Kurumi Red 1 | Red 1 costs |
+|---|---|---|---|
+| Weak: Hitomi for Arachne | +0.15, 64% | -0.25, 35% | -0.40 ±0.06 |
+| Current team | +0.34, 78% (Kurumi 141M, 67%) | -0.05, 52% (91M, 52%) | -0.39 ±0.07 |
+| Venus for Chiron | +0.65, 93% | +0.47, 78% (82M, 45%) | -0.18 ±0.06 |
+| Tohka for Lilith | +0.51, 85% | +0.28, 65% | -0.24 ±0.06 |
+| Venus for Chiron + Tohka for Lilith | +0.76, 95% | +0.57, 82% (120M, 45%) | -0.20 ±0.06 |
+
+- **Kurumi at Red 1 costs the current Green -0.39 ±0.07** (78% -> 52% wins). She deals 35% less (141M -> 91M per battle), is alive at the end in 48% of battles instead of 76%, fights run 5 s longer and the enemy deals 18% more. By opponent: Blue Tohka +0.23 -> -0.80, Otherworld -0.16 -> -0.69, Red +0.15 -> -0.07; Dark (+0.55 / +0.58) and XW carry (+0.93 / +0.74) hold.
+- **Red 1 with good support beats Diamond without it:** Red 1 + Venus + Arachne + Tohka -0.57 vs Diamond with Hitomi for Arachne +0.15: **+0.42 ±0.07** (82% vs 64% wins). Without Tohka (Venus + Arachne) still +0.32 ±0.07. Good support also halves what Red 1 costs (-0.18 to -0.24 vs -0.39 / -0.40): the supports keep Kurumi alive (74% at the end with Venus + Tohka at Red 1) and carry more of the damage (Kurumi 45% of the team's).
+- Support parts at Diamond: Venus for Chiron +0.31 ±0.06 (round v19 +0.28 / v22 +0.40: consistent), Tohka for Lilith +0.17 ±0.06 (round v24 +0.24), both +0.42 ±0.05, Hitomi for Arachne -0.19 ±0.07. Tohka adds about +0.10 on top of Venus at either star.
+- Forecast and reach: Tohka isn't out on global until 2026-12-17, and Venus is owned by about a tenth of 30M players (round v19), so the "good" teams are premium / forecast versions.
+
+**Global Blue Tohka, Tohka Diamond vs Red 1:** -0.01 (52% wins) -> -0.48 (20%): **-0.47 ±0.06**, the largest single-unit change measured on a global team. Tohka 112M -> 43M per battle (58% -> 34% of the team's), alive at the end 46% -> 10%, falls at 16 s instead of 24 s; the whole team is alive less (Artemis 51% -> 20%). Dark +0.70 -> +0.40, Green -0.23 -> -0.57, Red +0.04 -> -0.54, XW carry +0.42 -> -0.69, Otherworld -0.99 / -1.00.
+
+**Why Tohka loses so much: talent L7 needs Diamond.** Probe (Tohka in Green's Lilith slot vs Blue Tohka, 8 battles each): saves 2.00 per battle at both stars, but her L7 cheat death 0.88 per battle at Diamond and 0 at Red 1. In Green, Tohka at Red 1 (Kurumi Diamond) is +0.06 ±0.07 over the current team, i.e. no better than Lilith, and -0.12 ±0.06 vs Diamond Tohka there (alive 19% vs 61%, 15M vs 34M damage): round v24 found her Green value is mostly L7, and this agrees.
+
+**Drills, star only** (Kurumi in Green, Tohka in Blue; practice dummy 60 s, 30 seeds; defense 60 s, 12 seeds per attacker): Kurumi Red 1 -41% own damage at every window (15 / 30 / 45 / 60 s: -43 / -44 / -41 / -41%, ±3), team -12 to -26%; Max HP 7.12M -> 6.08M (-15%); survival vs Dark -25 ±12 unit-seconds, vs Red no change. Tohka Red 1 -5 to -23% own damage (±6-15, noisy: her ramp re-rolls), Max HP 6.72M -> 5.68M (-15%); survival vs Red and Green within noise (the dummy and drill attackers rarely bring her to her saves). Kurumi's -41% is more than the -15% HP step suggests; which star-gated part of her kit causes it isn't isolated.
+
+- Lesson: the star is worth more than any single support swap measured on global teams so far, for both carries; for Tohka it is a breakpoint (L7) rather than a stat step. Comparisons of "unit A at Red 1 vs unit B at Diamond" need the star set explicitly, since every tier runs Diamond.
+
 ## Stat priorities (per gear substat line)
 
 - Kurumi (Sharpshooter): Bonus/Physical Damage > Crit > Attack Speed ~ ATK > Break > Haste > Crit Damage. Overdrive Damage, Defense Ignore (she's at the 40% cap) and Accuracy are near worthless.
