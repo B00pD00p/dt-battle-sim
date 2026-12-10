@@ -67,6 +67,11 @@ Each damage action has `other_param` (damage type), `other_param2` (formula id i
 - Damage type ids on hits (`damageTypeId`): 1 physical, 2 magic, 6 true, 7 physical Overdrive (formula 7), 8 magic Overdrive (formula 8). Physical uses Armor (prop 62, personal % 402, ignore 430 / cap 431, immunity 904); magic uses Magic Resist (prop 63, personal % 502, ignore 530 / cap 531, immunity 905). Both subtract the attacker's flat Penetration (prop 64) after the ignore step (formulas 1001 / 1002).
 - Note 8 = guaranteed crit, checked before dodge, so it also can't be dodged (Tohka at 1,000 Spiritual Power). Note 9 = guaranteed dodge (no source in the data).
 - A dodged hit deals 0 but `Attack_After` still fires; `Buff_Add` actions run regardless of hit or miss (Kotori's Ignite lands through dodge).
+- Crowd control can't be dodged or blocked (engine checked 2026-12-10). The hit flag (`fk.Hit`) is read in only three places: the battle record / export events, `BuffCallbackCondition.limit_hit` (set on none of its 5 rows), and parameter D3 of events 7 / 8 / 10 (UniversalCondition 3 `D3%4>=2` hit, 6 miss; no hero passive uses them). Nothing in skill steps or actions checks it, so a dodge or block only changes that hit's damage, and the stun, freeze, silence etc. in the same skill still lands. What does stop control:
+  - Control immunity: buffs with `immune_flag` on control tags (2, 3, 5, 6, 7, 9, 12, 18, 19, 20, 36, 301). Examples: Tohka at 1,000 SP, Drake's secret (cleanse + 4 s immunity when controlled), Mimir's NP on entering grace, and each wyrm.
+  - Cleanses, which remove it afterwards.
+  - Not being targeted: untargetable units (Artemis's Darkmoon) are skipped. Intercepted projectiles (Caesar, Honoka, Tohka's barrier, Pan Junbao; tags 1 / 2) never arrive, so nothing they carry lands.
+- Tenacity shortens control (engine `LifeInfo.ResetDurationByTenacity`): for buffs with `gain_debuff` 8 (the 141 control buffs: tags 2, 5, 301, 12, 7, ...) lasting over 0.3 s, duration x (1 - min(target Tenacity, 0.7)) / (1 - min(caster Tenacity Break, 0.7)), at least 0.3 s. Props 72 / 631 (Tenacity) and 73 / 632 (Tenacity Break). No buff, gear or other table in the data grants either, so in practice it is 0 (it may exist for PvE or future content).
 
 ## Buffs
 
