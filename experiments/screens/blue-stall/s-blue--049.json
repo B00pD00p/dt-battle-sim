@@ -1,0 +1,73 @@
+{
+ "id": "s-blue--049",
+ "base": "blue-tohka",
+ "name": "s-blue--049",
+ "side": {
+  "wyrm": {
+   "id": "nymph_dragon",
+   "spells": [
+    "agility_aura",
+    "drain_aura",
+    "blessed_roar",
+    "efficiency_mastery"
+   ],
+   "artifacts": [
+    "heimdalls_horn",
+    "sages_stone",
+    "sword_of_damocles",
+    "holy_grail",
+    "the_elysian_cup",
+    "vajra",
+    "eye_of_horus",
+    "midass_hand",
+    "necromancers_codex",
+    "sealed_magic_bottle",
+    "orpheus_lyre"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "tohka-yatogami",
+    "pos": 0,
+    "order": 2,
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "np": {
+     "id": "star_crystal_greatsword"
+    }
+   },
+   {
+    "hero": "salome",
+    "pos": 1,
+    "order": 3
+   },
+   {
+    "hero": "catherine",
+    "pos": 4,
+    "order": 4
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_greathammer"
+    },
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 7,
+    "order": 5
+   },
+   {
+    "hero": "erato",
+    "pos": 8,
+    "order": 1
+   }
+  ]
+ }
+}

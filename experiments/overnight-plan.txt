@@ -18,3 +18,10 @@ node sim\league.mjs compare experiments\v27\artifacts --field experiments\v27\fi
 #
 # C. Wyrmspells (11): other Arcane roars / specials, defense-aura hosts and inlays, the gold wyrm.
 node sim\league.mjs compare experiments\v27\wyrm --field experiments\v27\field-green --tier 30m --seeds 24 --out results\v27-wyrm.jsonl > results\v27-wyrm.txt
+#
+# D. The same question as a multi-change screen (testing plan item 2): 96 files, each a random combination of 20
+#    options in 9 groups (experiments\screens\blue-stall.json), vs Green, 10 seeds = 1,940 battles. Every battle informs
+#    every option (SE about 0.04 vs 0.07 for A-C at a fifth of their battles). Comparing its effects with blocks A-C
+#    checks the method on real battles. Report: python analysis\screen_fit.py results\v27-screen.jsonl experiments\screens\blue-stall --pairs 6
+node sim\league.mjs compare experiments\screens\blue-stall --field experiments\v27\field-green --tier 30m --seeds 10 --out results\v27-screen.jsonl > results\v27-screen.txt
+
