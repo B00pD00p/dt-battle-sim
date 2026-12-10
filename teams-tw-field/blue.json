@@ -1,7 +1,7 @@
 {
  "name": "Blue, Tohka for Urd (v23 +0.13) [TW field: blue]",
  "archetype": "blue",
- "notes": "Best variation of blue in the round v25 pool league (blue--tohka-for-urd, from experiments/v23/tohka-tw).",
+ "notes": "Best variation of blue in the round v25 pool league (blue--tohka-for-urd, from experiments/v23/tohka-tw). Placement fix 2026-12-10 (user rule: warriors not in the back row): Tohka 8 -> 5 (middle; Urd, whom she replaced, could stand in back); results before this ran the illegal formation.",
  "side": {
   "wyrm": {
    "id": "nymph_dragon",
@@ -46,7 +46,7 @@
      "weapon": "Last Whisper",
      "accessory": "Eagle Warrior Portrait"
     },
-    "pos": 8,
+    "pos": 5,
     "order": 5
    }
   ],

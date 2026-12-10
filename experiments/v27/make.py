@@ -34,7 +34,7 @@ ADDS = ["anubis_scales", "dagdas_cauldron", "dreamcatcher", "spear_of_longinus",
 # name: (slot replaced, unit, reason)
 UNITS = [(s, u) for s in ("scheherazade", "ophelia") for u in ("spimo", "venus", "erato", "hel", "atanith", "morgana")] + \
         [("xuanwu", u) for u in ("caesar", "salome", "heidren", "pompey")] + \
-        [("azure-dragon", u) for u in ("caesar", "catherine", "lupin", "venus", "arachne")]
+        [("azure-dragon", u) for u in ("catherine", "lupin", "venus", "arachne")]  # Caesar dropped 2026-12-10: guardians stand in front only (Azure Dragon is middle)
 AGILITY_SUBS = ["brutality_aura", "crit_aura", "swiftstorm_aura", "master_damage_boost_aura"]  # the 30M tier's
 
 

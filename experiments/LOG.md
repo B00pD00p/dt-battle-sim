@@ -257,10 +257,16 @@ One line per round: why it was run, what happened, what it taught. A round that 
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
-| Blue Tohka vs global Green only: 21 unit swaps, 154 artifact options, 11 wyrmspell setups, 48 battles each | Sustain, interception, slows or defensive artifacts / wyrmspells stretch the fight past Tohka's ramp and turn the matchup | Pending | |
+| Blue Tohka vs global Green only: 20 unit swaps (Caesar for Azure Dragon dropped: illegal placement), 154 artifact options, 11 wyrmspell setups, 48 battles each | Sustain, interception, slows or defensive artifacts / wyrmspells stretch the fight past Tohka's ramp and turn the matchup | Pending | |
 
 ## 2026-12-10 Round v28 planned: Kotori's Ignite builds (overnight, before v27)
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | Kotori builds in the user's Otherworld (Kotori, Asmodeus, Faust, Spimo, Poseidon / Azure Dragon / Gullveig, Loki; 28 variants), Overdrive order (12), Kotori cross-faction in five global teams (15); 30M, global field, `sim/kotori_probe.mjs` (margin + rebirths, Flame Shrouds, Ignites, shred stacks, Martyr triggers) | Attack speed (Meow-Meow Fist, Attack Speed armor) + Martyr lands more Ignite and shred than the common Guardian + full HP build, and Martyr adds value on every rebirth (user) | Pending. Smoke (8 battles): one rebirth at 8-11 s, final fall 4-5 s later; 10-16 Ignites and 2-3 shred stacks per enemy hero per battle; Martyr 2 triggers | Count the mechanism next to the margin: a build can raise Ignites without moving the fight |
+
+## 2026-12-10 Placement audit
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Static audit of every team file that went into a battle (user: guardians front only, warriors not in back, priests / archers / mages not in front) | Some team files break the game's placement rules, which the engine doesn't enforce | 83 illegal files, almost all warriors in the back row (Drake, Tohka); they include the TW S team (Claude's Reflect with Drake), the TW forecast leader (Blue with Tohka for Urd), TW Otherworld with Drake and the v24 Chiron-slot column. All global field teams and live TW comps are legal | The engine is no check on game rules; placement now enforced in `sim/scenario.mjs`. Rerun the TW field |

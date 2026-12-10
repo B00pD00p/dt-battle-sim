@@ -6,12 +6,13 @@ Blue alive long enough for Tohka to outscale Kurumi?
 
 Every variant changes one thing in `teams-global/blue-tohka.json` and plays only `teams-global/green-kurumi.json`
 (copy in `field-green/`), attacking and defending, 24 seeds = 48 battles; Δ vs the base on the same seeds is about
-±0.07. With 186 variants the best one lands near +0.2 by chance alone, so leaders get a fresh-seed and whole-field
+±0.07. With 185 variants the best one lands near +0.2 by chance alone, so leaders get a fresh-seed and whole-field
 check next round.
 
-- `units/` (21): Spimo, Venus, Erato, Hel, Atanith, Morgana for Scheherazade and for Ophelia; Caesar (projectile
-  interception), Salome (taunt), Heidren, Pompey for Xuan Wu; Caesar, Catherine (Attack Speed down), Lupin (buff
-  dispel), Venus (taunt), Arachne for Azure Dragon. Artemis and Tohka stay.
+- `units/` (20): Spimo, Venus, Erato, Hel, Atanith, Morgana for Scheherazade and for Ophelia; Caesar (projectile
+  interception), Salome (taunt), Heidren, Pompey for Xuan Wu; Catherine (Attack Speed down), Lupin (buff
+  dispel), Venus (taunt), Arachne for Azure Dragon. (Caesar for Azure Dragon was dropped on 2026-12-10: a guardian
+  can only stand in front and Azure Dragon is in the middle row.) Artemis and Tohka stay.
 - `artifacts/` (154): each current artifact dropped (10); each owned 30M artifact added in the 6 free cells; every
   drop x add swap that fits the 8x8 grid. Candidates: Anubis Scales, Dagda's Cauldron, Dreamcatcher, Spear of Longinus,
   Trader's Scepter, Anka Rune, Cupid's Arrow, Zeus's Thunder, Aladdin's Lamp, Golden Fleece, Sun God's Cloak, Orpheus

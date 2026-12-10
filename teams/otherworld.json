@@ -1,6 +1,6 @@
 {
  "name": "Otherworld (TW)",
- "notes": "TW field's one Otherworld team (user, 2026-12-07: Drake and Loki are two close variations of the same team, not two teams). Gaia, Asmodeus, Urd, Spimo, Venus + Drake or Loki (Loki with his TW-only NP) in the back slot: TW league v20 Drake +0.75 / Loki +0.72, round v19 Drake +0.83 / Loki +0.93; head to head the attacker won both ways. The other versions are in experiments/tw-variants/ (Loki, and the older Lupin version 'Otherworld improved') and are tested as variants of this team.",
+ "notes": "TW field's one Otherworld team (user, 2026-12-07: Drake and Loki are two close variations of the same team, not two teams). Gaia, Asmodeus, Urd, Spimo, Venus + Drake or Loki (Loki with his TW-only NP) in the back slot: TW league v20 Drake +0.75 / Loki +0.72, round v19 Drake +0.83 / Loki +0.93; head to head the attacker won both ways. The other versions are in experiments/tw-variants/ (Loki, and the older Lupin version 'Otherworld improved') and are tested as variants of this team. Placement fix 2026-12-10 (user rule: warriors not in the back row): Drake 8 -> 5 (middle); results before this ran the illegal formation.",
  "side": {
   "wyrm": {
    "id": "nethercrypt_dragon",
@@ -38,7 +38,7 @@
     "order": 3
    },
    {
-    "pos": 8,
+    "pos": 5,
     "order": 4,
     "hero": "drake"
    }

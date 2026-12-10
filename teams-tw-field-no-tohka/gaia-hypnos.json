@@ -32,7 +32,7 @@
    },
    {
     "hero": "drake",
-    "pos": 7,
+    "pos": 3,
     "order": 1
    },
    {
@@ -42,10 +42,11 @@
    },
    {
     "hero": "hypnos",
-    "pos": 3,
+    "pos": 7,
     "order": 4
    }
   ],
   "server": "tw"
- }
+ },
+ "notes": "Placement fix 2026-12-10 (user rule: warriors not in the back row): Drake 7 -> 3, Hypnos 3 -> 7, as in the live Blue comp; results before this ran the illegal formation."
 }
