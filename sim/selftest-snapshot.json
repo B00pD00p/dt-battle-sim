@@ -174,7 +174,7 @@
      {
       "hero": "tohka-yatogami",
       "pos": 0,
-      "order": 0,
+      "order": 2,
       "gear": {
        "armor": "Haste",
        "weapon": "Last Whisper",
@@ -210,7 +210,7 @@
      {
       "hero": "artemis",
       "pos": 6,
-      "order": 1,
+      "order": 0,
       "np": {
        "id": "star_crystal_greathammer"
       },
@@ -224,7 +224,7 @@
      {
       "hero": "ophelia",
       "pos": 8,
-      "order": 2,
+      "order": 1,
       "gear": {
        "weapon": "Arcane",
        "accessory": "Arcane"
@@ -233,26 +233,6 @@
     ]
    },
    "stats": {
-    "tohka-yatogami": {
-     "hpMax": 6721921,
-     "atk": 1058910.089,
-     "armor": 468310.377,
-     "mres": 532811.532,
-     "pen": 12932.8,
-     "crit": 692,
-     "critRes": 118,
-     "block": 318,
-     "brk": 410,
-     "dodge": 657,
-     "haste": 138,
-     "asPct": 0,
-     "bonusDmg": 2.09,
-     "physDmg": 81.6,
-     "dmgRed": 1.76,
-     "physImm": 81.6,
-     "ignore": 12,
-     "critDmg": 0
-    },
     "artemis": {
      "hpMax": 7777185,
      "atk": 1021801.03,
@@ -291,6 +271,26 @@
      "dmgRed": 1.76,
      "physImm": 81.6,
      "ignore": 0,
+     "critDmg": 0
+    },
+    "tohka-yatogami": {
+     "hpMax": 6721921,
+     "atk": 1058910.089,
+     "armor": 468310.377,
+     "mres": 532811.532,
+     "pen": 12932.8,
+     "crit": 692,
+     "critRes": 118,
+     "block": 318,
+     "brk": 410,
+     "dodge": 657,
+     "haste": 138,
+     "asPct": 0,
+     "bonusDmg": 2.09,
+     "physDmg": 81.6,
+     "dmgRed": 1.76,
+     "physImm": 81.6,
+     "ignore": 12,
      "critDmg": 0
     },
     "xuanwu": {
@@ -383,17 +383,17 @@
      {
       "hero": "pompey",
       "pos": 1,
-      "order": 4
+      "order": 3
      },
      {
       "hero": "crassus",
       "pos": 3,
-      "order": 2
+      "order": 1
      },
      {
       "hero": "arachne",
       "pos": 4,
-      "order": 1
+      "order": 5
      },
      {
       "hero": "artemis",
@@ -404,12 +404,12 @@
      {
       "hero": "ningrose",
       "pos": 7,
-      "order": 3
+      "order": 2
      },
      {
       "hero": "venus",
       "pos": 8,
-      "order": 5
+      "order": 4
      }
     ]
    },
@@ -429,26 +429,6 @@
      "asPct": 29,
      "bonusDmg": 2.09,
      "physDmg": 95.68,
-     "dmgRed": 1.76,
-     "physImm": 81.6,
-     "ignore": 0,
-     "critDmg": 0
-    },
-    "arachne": {
-     "hpMax": 6952207,
-     "atk": 1052814.597,
-     "armor": 333441.317,
-     "mres": 353649.254,
-     "pen": 12932.8,
-     "crit": 1016,
-     "critRes": 148,
-     "block": 30,
-     "brk": 174,
-     "dodge": 448,
-     "haste": 183,
-     "asPct": 5,
-     "bonusDmg": 12.09,
-     "physDmg": 96.6,
      "dmgRed": 1.76,
      "physImm": 81.6,
      "ignore": 0,
@@ -506,8 +486,8 @@
      "brk": 30,
      "dodge": 712,
      "haste": 106,
-     "asPct": 0,
-     "bonusDmg": 2.09,
+     "asPct": -5,
+     "bonusDmg": -2.91,
      "physDmg": 96.6,
      "dmgRed": 4.26,
      "physImm": 81.6,
@@ -530,6 +510,26 @@
      "bonusDmg": 2.09,
      "physDmg": 81.6,
      "dmgRed": 31.76,
+     "physImm": 81.6,
+     "ignore": 0,
+     "critDmg": 0
+    },
+    "arachne": {
+     "hpMax": 6952207,
+     "atk": 1052814.597,
+     "armor": 333441.317,
+     "mres": 353649.254,
+     "pen": 12932.8,
+     "crit": 1016,
+     "critRes": 148,
+     "block": 30,
+     "brk": 174,
+     "dodge": 448,
+     "haste": 183,
+     "asPct": 5,
+     "bonusDmg": 12.09,
+     "physDmg": 96.6,
+     "dmgRed": 1.76,
      "physImm": 81.6,
      "ignore": 0,
      "critDmg": 0
@@ -819,14 +819,14 @@
      "critDmg": 0
     },
     "asmodeus": {
-     "hpMax": 8653187,
-     "atk": 790852.486,
-     "armor": 466460.279,
-     "mres": 427835.528,
+     "hpMax": 7513448,
+     "atk": 878547.205,
+     "armor": 500767.279,
+     "mres": 458844.26,
      "pen": 12932.8,
      "crit": 692,
-     "critRes": 418,
-     "block": 618,
+     "critRes": 118,
+     "block": 318,
      "brk": 410,
      "dodge": 657,
      "haste": 131,
@@ -1073,6 +1073,196 @@
      "bonusDmg": 2.09,
      "physDmg": 96.6,
      "dmgRed": 104.26,
+     "physImm": 81.6,
+     "ignore": 0,
+     "critDmg": 0
+    }
+   }
+  },
+  "30m/teams-global/xw-carry": {
+   "tier": "30m",
+   "side": {
+    "wyrm": {
+     "id": "heavenglow_dragon",
+     "spells": [
+      "agility_aura",
+      "shield_aura",
+      "holy_shield_roar",
+      "holy_light_shield_bash"
+     ]
+    },
+    "heroes": [
+     {
+      "hero": "xuanwu",
+      "pos": 1,
+      "order": 0,
+      "gear": {
+       "armor": "Crit",
+       "weapon": "Last Whisper",
+       "accessory": "Spirit Turtle Talisman"
+      },
+      "np": {
+       "id": "Star Crystal Bow"
+      }
+     },
+     {
+      "hero": "hero-1301",
+      "pos": 0,
+      "order": 5
+     },
+     {
+      "hero": "azure-dragon",
+      "pos": 2,
+      "order": 3
+     },
+     {
+      "hero": "vivian",
+      "pos": 4,
+      "order": 4
+     },
+     {
+      "hero": "ophelia",
+      "pos": 6,
+      "order": 1
+     },
+     {
+      "hero": "scheherazade",
+      "pos": 8,
+      "order": 2
+     }
+    ],
+    "account": {
+     "subSpells": {
+      "agility_aura": [
+       "brutality_aura",
+       "crit_aura",
+       "swiftstorm_aura",
+       "master_damage_boost_aura"
+      ],
+      "shield_aura": [
+       "master_damage_reduction_aura",
+       "shield_heal_aura"
+      ]
+     }
+    }
+   },
+   "stats": {
+    "xuanwu": {
+     "hpMax": 9676586,
+     "atk": 699784.033,
+     "armor": 674144.139,
+     "mres": 804933.397,
+     "pen": 12932.8,
+     "crit": 1348,
+     "critRes": 406,
+     "block": 803,
+     "brk": 30,
+     "dodge": 592,
+     "haste": 116,
+     "asPct": 0,
+     "bonusDmg": 2.09,
+     "physDmg": 96.6,
+     "dmgRed": 16.76,
+     "physImm": 81.6,
+     "ignore": 12,
+     "critDmg": 0
+    },
+    "ophelia": {
+     "hpMax": 9997289,
+     "atk": 1038820.055,
+     "armor": 414238.576,
+     "mres": 601257.09,
+     "pen": 12932.8,
+     "crit": 1148,
+     "critRes": 488,
+     "block": 318,
+     "brk": 30,
+     "dodge": 592,
+     "haste": 126,
+     "asPct": 0,
+     "bonusDmg": 2.09,
+     "physDmg": 81.6,
+     "dmgRed": 1.76,
+     "physImm": 81.6,
+     "ignore": 0,
+     "critDmg": 0
+    },
+    "scheherazade": {
+     "hpMax": 8243661,
+     "atk": 935337.045,
+     "armor": 456215.493,
+     "mres": 597064.099,
+     "pen": 12932.8,
+     "crit": 1148,
+     "critRes": 438,
+     "block": 318,
+     "brk": 30,
+     "dodge": 592,
+     "haste": 141,
+     "asPct": 0,
+     "bonusDmg": 2.09,
+     "physDmg": 81.6,
+     "dmgRed": 1.76,
+     "physImm": 81.6,
+     "ignore": 0,
+     "critDmg": 0
+    },
+    "azure-dragon": {
+     "hpMax": 11453930,
+     "atk": 681235.846,
+     "armor": 278458.211,
+     "mres": 317203.558,
+     "pen": 12932.8,
+     "crit": 292,
+     "critRes": -282,
+     "block": 318,
+     "brk": 410,
+     "dodge": 657,
+     "haste": 111,
+     "asPct": 0,
+     "bonusDmg": 2.09,
+     "physDmg": 81.6,
+     "dmgRed": 1.76,
+     "physImm": 81.6,
+     "ignore": 0,
+     "critDmg": 0
+    },
+    "vivian": {
+     "hpMax": 7484668,
+     "atk": 1113714.572,
+     "armor": 432083.983,
+     "mres": 592399.567,
+     "pen": 12932.8,
+     "crit": 728,
+     "critRes": 468,
+     "block": 318,
+     "brk": 30,
+     "dodge": 592,
+     "haste": 106,
+     "asPct": -16,
+     "bonusDmg": 2.09,
+     "physDmg": 96.6,
+     "dmgRed": 1.76,
+     "physImm": 81.6,
+     "ignore": 0,
+     "critDmg": 0
+    },
+    "hero-1301": {
+     "hpMax": 6177221,
+     "atk": 429549.962,
+     "armor": 359765.047,
+     "mres": 574044.626,
+     "pen": 12932.8,
+     "crit": 548,
+     "critRes": 406,
+     "block": 383,
+     "brk": 30,
+     "dodge": 592,
+     "haste": 106,
+     "asPct": 0,
+     "bonusDmg": 2.09,
+     "physDmg": 81.6,
+     "dmgRed": 41.76,
      "physImm": 81.6,
      "ignore": 0,
      "critDmg": 0

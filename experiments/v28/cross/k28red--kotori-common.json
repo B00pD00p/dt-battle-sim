@@ -1,0 +1,68 @@
+{
+ "id": "k28red--kotori-common",
+ "base": "red-poseidon",
+ "name": "red-poseidon: Kotori (common build) for salome",
+ "side": {
+  "wyrm": {
+   "id": "blazing_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "surging_roar",
+    "scorching_devastation"
+   ],
+   "artifacts": [
+    "sea_gods_trident",
+    "sun_gods_cloak",
+    "traders_scepter",
+    "eye_of_horus",
+    "the_elysian_cup",
+    "holy_grail",
+    "spear_of_longinus",
+    "anubis_scales",
+    "sages_stone"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "saad",
+    "pos": 0,
+    "order": 3
+   },
+   {
+    "hero": "kotori-itsuka",
+    "pos": 1,
+    "order": 5,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Flamelord's Sword",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "subclass": "Guardian",
+    "np": {
+     "id": "star_crystal_greathammer"
+    }
+   },
+   {
+    "hero": "poseidon",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "aibell",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "hera",
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "morgana",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ }
+}
