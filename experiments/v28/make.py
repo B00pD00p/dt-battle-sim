@@ -85,7 +85,7 @@ def kotori(pos, order, build):
 def ow_team(build, flex="poseidon"):
     """The user's Otherworld. Slots follow ow-global (Kotori in Salome's front-middle slot, Asmodeus 3, Spimo 6) and
     the TW Otherworld (Loki back corner 8); Faust middle (her NP hits the enemy column across), flex back-middle.
-    Azure Dragon (warrior) takes the middle slot and Faust moves back. Overdrive order is a guess (block od)."""
+    Azure Dragon (warrior) takes the middle slot and Faust moves back. Formation, Overdrive order and the common build confirmed by the user (2026-12-10)."""
     s = {"wyrm": copy.deepcopy(OW["wyrm"]), "heroes": [
         kotori(1, 5, build),
         {"hero": "asmodeus", "pos": 3, "order": 2},

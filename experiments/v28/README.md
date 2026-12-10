@@ -23,12 +23,12 @@ battles (40 in `cross/`), so about ±0.10-0.15 is noise; leaders get a fresh-see
   subclasses on the user build (Shield Guard, Standard Bearer, Templar, Lionheart Knight, Avenger); every generic
   relic on the user build (11); Azure Dragon and Gullveig as the flex with both builds.
 - `od/` (12): Overdrive-order screen of the same team on the user build (each unit off / first), 2 seeds. The base
-  order is a guess: Faust, Spimo, Asmodeus, flex, Loki, Kotori.
+  order (confirmed by the user): Faust, Spimo, Asmodeus, flex, Loki, Kotori. The screen is the standing test for a new team.
 - `cross/` (15): Kotori with the common and the user build in the front-line slot of five global teams (Green for
   Caesar, Dark for Pompey, Red for Salome, Blue for Xuan Wu, Otherworld for Salome), next to an exact copy of each team.
   XW carry is left out: its front line is its core.
 
-Formation of the user's team (a guess; tell me the real one): Kotori front-middle (1), Asmodeus 3, Faust middle (4),
+Formation of the user's team (confirmed by the user, 2026-12-10, with the Overdrive order and the reading of "full HP" below): Kotori front-middle (1), Asmodeus 3, Faust middle (4),
 Spimo 6, flex back-middle (7), Loki back corner (8); Azure Dragon takes the middle and Faust moves back. Wyrm,
 wyrmspells and artifacts as the global Otherworld (`teams-global/ow-global.json`).
 
