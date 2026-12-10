@@ -289,3 +289,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | User: only UR wyrmspells take inlays. Checked every team / variant file: XW carry (field, and all of round v25's XW screen), v27's Shield-host variant and the Vitality-host follow-up inlaid into non-UR auras. Six legal XW defense auras (UR host + Master Reduction + a shield aura) vs the global field, 40 battles each, paired with the old setup | The illegal extra inlays flattered XW carry | All legal versions -0.54 to -0.62 vs -0.63 old (+0.01 to +0.09, noise). Field file now Reflect + Master Reduction + Shield Heal. Vitality and Evasive Shield aren't on dtwiki (likely not live) | The engine doesn't enforce game rules on wyrmspells either; `sim/scenario.mjs` now refuses non-UR hosts. Check new auras against dtwiki before testing them |
 
+## 2026-12-10 Xuan Wu's survival, combined; Blue's formation (cloud, follow-up to round v29)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Blue Tohka vs Green (72 battles, 24 on fresh seeds) and the global field (40): artifact loadout, Shield Resistance / Shield Heal inlay, Xuan Wu PDef + Crit Resist lines, stacked; then three formations; then the best formation on the current team | The realistic survival pieces add up; Tohka / Azure Dragon front vs middle (user) changes little | Pieces stack to +0.62 vs Green (+0.15 to +0.21 vs the field). Tohka to slot 4 + Azure Dragon to slot 0 on the current team +1.11 vs Green (98% wins, Kurumi 189M -> 79M), +0.19 vs the field; Tohka to slot 3 does nothing vs Green and -0.32 vs the field | Formation can outweigh every item and build change. The lane matters: Tohka behind the tank in Kurumi's firing lane. Test formations early for every team (warrior / projectile-blocker lanes) |
+

@@ -44,6 +44,8 @@ Tohka (Arcane Duelist, 4 Haste, Last Whisper + Eagle, gold wyrm Radiant + Rallyi
 
 17. **Wyrmspell rules (2026-12-10)**: only UR auras host inlays (enforced in `sim/scenario.mjs`); Master inlays always in; inlay picks follow a team's stat priorities (user). Vitality and Evasive Shield Aura aren't in the live game. XW carry's defense aura is now Reflect + Master Reduction + Shield Heal (the old Shield Aura host was illegal; results unchanged within noise).
 
+18. **Blue Tohka's formation (2026-12-10, findings "Round v29 follow-up")**: Tohka to slot 4 (middle middle), Azure Dragon to slot 0 (front top): +1.11 vs Green (98% wins), +0.19 vs the field, free. Artifact loadout + Shield Resistance inlay +0.61 / +0.21. Not yet promoted to `teams-global/blue-tohka.json` (asks the user); next: fresh seeds, Overdrive order after the swap, a projectile probe for the mechanism.
+
 **How tests reach the user**: he runs batches on his PC with `overnight.cmd`, which runs the self-test and then every line of `experiments/overnight-plan.txt`. A request for tests means: write the next round (`experiments/vN/`, generator script + README), replace the plan with that round's block once the previous round's results are in findings, log it in `experiments/LOG.md`, push a branch off the newest one and open a PR.
 
 ## How the person likes answers
