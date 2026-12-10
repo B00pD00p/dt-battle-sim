@@ -87,7 +87,8 @@
       "6": 8,
       "8": 4,
       "9": "none"
-     }
+     },
+      "eye_of_horus": 18
     },
     "howlkins": {
      "byQuality": {
@@ -193,7 +194,8 @@
       "8": "none",
       "9": "none"
      },
-     "the_elysian_cup": 1
+     "the_elysian_cup": 1,
+      "eye_of_horus": 11
     },
     "howlkins": {
      "byQuality": {
@@ -375,7 +377,8 @@
       "6": 14,
       "8": 8,
       "9": "none"
-     }
+     },
+      "eye_of_horus": 20
     },
     "howlkins": {
      "byQuality": {

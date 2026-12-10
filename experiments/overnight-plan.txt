@@ -5,6 +5,28 @@
 # Pre-run check (sim\selftest.mjs): read its last line ("passed") before trusting the results.
 node sim\selftest.mjs
 #
+# ===== Round v30 (planned 2026-12-10): global Green Kurumi vs the new Blue Tohka formation. 30M.
+# See experiments\v30\README.md (rebuild: python experiments\v30\make.py). 97 variants, 4,656 battles.
+# Opponent: experiments\v30\opp-blue (Tohka slot 4, Azure Dragon slot 0 + artifact loadout + Shield Resistance + lines).
+#
+# A. Formation.
+node sim\league.mjs compare experiments\v30\form --field experiments\v30\opp-blue --tier 30m --seeds 24 --out results\v30-form.jsonl > results\v30-form.txt
+#
+# B. Unit swaps.
+node sim\league.mjs compare experiments\v30\units --field experiments\v30\opp-blue --tier 30m --seeds 24 --out results\v30-units.jsonl > results\v30-units.txt
+#
+# C. Kurumi kit.
+node sim\league.mjs compare experiments\v30\kit --field experiments\v30\opp-blue --tier 30m --seeds 24 --out results\v30-kit.jsonl > results\v30-kit.txt
+#
+# D. Artifacts.
+node sim\league.mjs compare experiments\v30\art --field experiments\v30\opp-blue --tier 30m --seeds 24 --out results\v30-art.jsonl > results\v30-art.txt
+#
+# E. Defense inlay.
+node sim\league.mjs compare experiments\v30\wyrm --field experiments\v30\opp-blue --tier 30m --seeds 24 --out results\v30-wyrm.jsonl > results\v30-wyrm.txt
+#
+# F. Overdrive order.
+node sim\league.mjs compare experiments\v30\od --field experiments\v30\opp-blue --tier 30m --seeds 24 --out results\v30-od.jsonl > results\v30-od.txt
+#
 # ===== Round v28 (planned 2026-12-10): how to build Kotori for Ignite; the user's Otherworld and Kotori cross-faction. 30M.
 # See experiments\v28\README.md (rebuild: python experiments\v28\make.py). (Rounds v27 and v29 are done: results in findings.)
 # About 2,200 battles.

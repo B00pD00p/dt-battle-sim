@@ -295,3 +295,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | Blue Tohka vs Green (72 battles, 24 on fresh seeds) and the global field (40): artifact loadout, Shield Resistance / Shield Heal inlay, Xuan Wu PDef + Crit Resist lines, stacked; then three formations; then the best formation on the current team | The realistic survival pieces add up; Tohka / Azure Dragon front vs middle (user) changes little | Pieces stack to +0.62 vs Green (+0.15 to +0.21 vs the field). Tohka to slot 4 + Azure Dragon to slot 0 on the current team +1.11 vs Green (98% wins, Kurumi 189M -> 79M), +0.19 vs the field; Tohka to slot 3 does nothing vs Green and -0.32 vs the field | Formation can outweigh every item and build change. The lane matters: Tohka behind the tank in Kurumi's firing lane. Test formations early for every team (warrior / projectile-blocker lanes) |
 
+## 2026-12-10 Eye of Horus at 11; round v30 planned: Green vs the new Blue formation
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| User: Eye of Horus runs about 6 levels above other SSR artifacts (30M: 11). It only buffs middle-row heroes (dtwiki, engine). Blue rechecked at 11 (cloud): current / formation / formation + package vs Green and the field. Round v30 planned: 97 one-change Green variants (formation, units, Kurumi's kit, artifacts, inlay, Overdrive order) vs that Blue | The formation result might depend on the Eye of Horus level | Current Blue vs Green -0.26 -> -0.05 at level 11; formation +0.90 (48/48), formation + package +0.79; field +0.32 / +0.39 | The formation holds; Eye of Horus is a mid-row artifact, which my notes had as team-wide |
+

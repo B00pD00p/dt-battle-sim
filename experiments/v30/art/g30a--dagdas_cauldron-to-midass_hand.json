@@ -1,0 +1,64 @@
+{
+ "id": "g30a--dagdas_cauldron-to-midass_hand",
+ "base": "green-kurumi",
+ "name": "Green: midass_hand for dagdas_cauldron",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "invigorating_roar",
+    "wild_advance"
+   ],
+   "artifacts": [
+    "spear_of_longinus",
+    "golden_fleece",
+    "cupids_arrow",
+    "eye_of_horus",
+    "dreamcatcher",
+    "the_elysian_cup",
+    "sages_stone",
+    "vajra",
+    "orpheus_lyre",
+    "midass_hand"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "caesar",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 4
+   },
+   {
+    "hero": "kurumi-tokisaki",
+    "pos": 6,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_bow"
+    }
+   },
+   {
+    "hero": "artemis",
+    "pos": 7,
+    "order": 1,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "chiron",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ }
+}
