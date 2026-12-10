@@ -1,0 +1,87 @@
+{
+ "id": "s30p--011",
+ "base": "ow30-poseidon",
+ "name": "s30p--011",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "reincarnation_roar",
+    "summoning_march"
+   ],
+   "artifacts": [
+    "golden_fleece",
+    "cupids_arrow",
+    "sealed_magic_bottle",
+    "anubis_scales",
+    "zeuss_thunder",
+    "anka_rune",
+    "the_elysian_cup",
+    "holy_grail",
+    "dreamcatcher",
+    "midass_hand",
+    "dagdas_cauldron"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "kotori-itsuka",
+    "pos": 1,
+    "order": 4,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Invincible Meow-Meow Fist",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "subclass": "Avenger",
+    "np": {
+     "id": "star_crystal_greathammer"
+    }
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 0
+   },
+   {
+    "hero": "faust",
+    "pos": 4,
+    "order": -2,
+    "odOff": false,
+    "gear": {
+     "armor": "Crit Damage",
+     "weapon": "Infinite Holy Sword",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "subclass": "Rune Mage"
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "poseidon",
+    "pos": 7,
+    "order": 2,
+    "odOff": false,
+    "gear": {
+     "weapon": "Arcane",
+     "accessory": "Arcane",
+     "armor": "Crit Damage"
+    }
+   },
+   {
+    "hero": "loki",
+    "pos": 8,
+    "order": 3,
+    "gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Dragonblood Seal"
+    }
+   }
+  ]
+ }
+}

@@ -5,17 +5,20 @@
 # Pre-run check (sim\selftest.mjs): read its last line ("passed") before trusting the results.
 node sim\selftest.mjs
 #
-# ===== Round v28 (planned 2026-12-10): how to build Kotori for Ignite; the user's Otherworld and Kotori cross-faction. 30M.
-# See experiments\v28\README.md (rebuild: python experiments\v28\make.py). (Rounds v27 and v29 are done: results in findings.)
-# About 2,200 battles.
-# Report at the end of each .txt (or: node sim\kotori_probe.mjs experiments\v28\ow --field teams-global --out results\v28-ow.jsonl --report).
+# ===== Round v30 (planned 2026-12-10): the user's global Otherworld (Kotori, Asmodeus, Faust, Spimo, Poseidon / Gullveig, Loki)
+# against the optimized global field (experiments\v30\field). 30M. See experiments\v30\README.md (rebuild: python experiments\v30\make.py).
+# Rounds v27 and v29 are in findings. Round v28's blocks A and C (Kotori builds, Overdrive order) are superseded by this round
+# (new defaults: Kotori on the user's build, Asmodeus's Overdrive first, Faust's and Poseidon's off, Poseidon's NP not on global).
+# About 6,000 battles (A 5,808, B 192), then round v28's cross-faction block (600) if there's time.
 #
-# A. Kotori builds in the user's Otherworld (28 variants x 48 battles): common vs user build and the steps between, subclasses, relics, flex.
-node sim\kotori_probe.mjs experiments\v28\ow --field teams-global --tier 30m --seeds 4 --out results\v28-ow.jsonl > results\v28-ow.txt
+# A. Multi-change screens: 120 random combinations each (artifacts, wyrmspells, Overdrive order, Loki / Faust / flex gear,
+#    Kotori subclass and relic) x 24 battles. Read with: python analysis\screen_fit.py results\v30-screen-poseidon.jsonl experiments\v30\screen-poseidon --pairs 10
+node sim\league.mjs compare experiments\v30\screen-poseidon --field experiments\v30\field --tier 30m --seeds 2 --out results\v30-screen-poseidon.jsonl > results\v30-screen-poseidon.txt
+node sim\league.mjs compare experiments\v30\screen-gullveig --field experiments\v30\field --tier 30m --seeds 2 --out results\v30-screen-gullveig.jsonl > results\v30-screen-gullveig.txt
 #
-# B. Kotori cross-faction: common / user build in the front line of five global teams (15 variants x 40 battles).
+# B. Anchor: both default teams vs the optimized field, 8 seeds (96 battles each): standing, Poseidon vs Gullveig, matchup table.
+node sim\league.mjs compare experiments\v30\base --field experiments\v30\field --tier 30m --seeds 8 --out results\v30-base.jsonl > results\v30-base.txt
+#
+# ===== Round v28, block B only (planned 2026-12-10): Kotori cross-faction, common / user build in the front line of five
+# global teams (15 variants x 40 battles). See experiments\v28\README.md.
 node sim\kotori_probe.mjs experiments\v28\cross --field teams-global --tier 30m --seeds 4 --out results\v28-cross.jsonl > results\v28-cross.txt
-#
-# C. Overdrive order of the user's Otherworld (12 variants x 24 battles).
-node sim\kotori_probe.mjs experiments\v28\od --field teams-global --tier 30m --seeds 2 --out results\v28-od.jsonl > results\v28-od.txt
-#

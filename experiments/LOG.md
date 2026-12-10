@@ -295,3 +295,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | Blue Tohka vs Green (72 battles, 24 on fresh seeds) and the global field (40): artifact loadout, Shield Resistance / Shield Heal inlay, Xuan Wu PDef + Crit Resist lines, stacked; then three formations; then the best formation on the current team | The realistic survival pieces add up; Tohka / Azure Dragon front vs middle (user) changes little | Pieces stack to +0.62 vs Green (+0.15 to +0.21 vs the field). Tohka to slot 4 + Azure Dragon to slot 0 on the current team +1.11 vs Green (98% wins, Kurumi 189M -> 79M), +0.19 vs the field; Tohka to slot 3 does nothing vs Green and -0.32 vs the field | Formation can outweigh every item and build change. The lane matters: Tohka behind the tank in Kurumi's firing lane. Test formations early for every team (warrior / projectile-blocker lanes) |
 
+
+## 2026-12-10 Round v30 planned: the user's global Otherworld vs the optimized global field (overnight)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| The user's Otherworld (Kotori front; Asmodeus, Faust middle; Spimo, Poseidon or Gullveig, Loki back; Asmodeus's Overdrive first, Faust's and Poseidon's off; Poseidon's NP now off on global) vs the best measured version of each global team (`experiments/v30/field/`). Two multi-change screens (120 random combinations each: defense aura and inlays, roar, special, three artifact slots, Overdrive order, Loki / Faust / flex gear, Faust subclass, Kotori subclass and relic; 24 battles each, 5,808 battles) + both defaults at 8 seeds (192) | Gear and wyrm options are small and roughly independent on a fixed lineup, so the screen can rank them in one night; Crit Damage gear suits Loki and Faust (crit carries), and Sea God's Trident is wasted without red units | Queued | |
