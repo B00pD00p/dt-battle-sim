@@ -73,7 +73,7 @@ Static check of every team file that went into a battle (`python3 -I analysis/pl
 
 - No current field team, no live TW comp and no result in use is affected. The TW tier list (Claude's Reflect with Drake first) and the forecast stand as measured; their warrior-in-back files were still moved to legal slots (Drake 3 / Hypnos 7; Tohka 5; Drake 5), so later rounds run legal formations.
 - Possible gaps: the v18 screen's Blue Azure Dragon slot (middle) may have held guardians, and its Green Hitomi slot may have held mages or archers if Hitomi stood in front.
-- Lesson: the engine is no check on game rules. Placement is now enforced in `sim/scenario.mjs`, so the self-test's team-file build fails on an illegal formation before a batch starts.
+- Lesson: the engine is no check on game rules. Placement is now enforced in `sim/scenario.mjs` (any battle with an illegal formation refuses to build), and `sim/selftest.mjs` checks every team file in the folders the overnight plan runs, so an illegal variant stops the batch before it starts. Rule for all future formations (user): legality must be met (CLAUDE.md).
 
 ## Key finding: site entry is at 120 ms, so every opening cast starts at 160 ms (2026-12-08, real engine)
 

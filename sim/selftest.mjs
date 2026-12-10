@@ -129,6 +129,43 @@ function lintTeams() {
 }
 
 lintTeams();
+
+// Placement (user, 2026-12-10): every team file in a folder that experiments/overnight-plan.txt runs must follow the
+// game's formation rules, so an illegal variant fails here instead of stopping a batch mid-night. Placement only; the
+// other lint rules stay limited to the field folders above.
+function placementInPlan() {
+  const plan = path.join(REPO, 'experiments', 'overnight-plan.txt');
+  if (!fs.existsSync(plan)) return;
+  const dirs = new Set();
+  for (const line of fs.readFileSync(plan, 'utf8').split(/\r?\n/)) {
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+    for (const tok of line.split(/\s+/)) {
+      const p = path.join(REPO, tok.replace(/\\/g, '/'));
+      if (!tok.startsWith('-') && fs.existsSync(p) && fs.statSync(p).isDirectory()) dirs.add(p);
+    }
+  }
+  if (!dirs.size) return;
+  section(`placement in the plan's folders (${[...dirs].map(rel).join(', ')})`);
+  const ROWS = ['front', 'middle', 'back'];
+  const ALLOWED = { guardian: [0], warrior: [0, 1], assassin: [0, 1, 2], priest: [1, 2], archer: [1, 2], mage: [1, 2] };
+  const CLS = { 1: 'guardian', 2: 'priest', 3: 'assassin', 4: 'warrior', 5: 'archer', 6: 'mage' };
+  let n = 0, bad = 0;
+  for (const dir of dirs) {
+    let teams;
+    try { teams = loadTeams(dir); } catch (e) { say('FAIL', `${rel(dir)}: ${e.message}`); continue; }
+    for (const t of teams) {
+      n++;
+      (t.side?.heroes || []).forEach((h, i) => {
+        let meta;
+        try { meta = lookup('hero', h.hero ?? h.id); } catch { return; }
+        const cls = meta.cls ?? CLS[meta.post], pos = h.pos ?? i, row = Math.floor(pos / 3);
+        if (ALLOWED[cls] && !ALLOWED[cls].includes(row)) { bad++; say('FAIL', `${rel(t.file)}: ${meta.slug} (${cls}) in the ${ROWS[row]} row (pos ${pos})`); }
+      });
+    }
+  }
+  if (!bad) say('ok', `${n} team files in the plan's folders follow the placement rules`);
+}
+placementInPlan();
 if (staticOnly) finish();
 
 // ---------- engine checks ----------
