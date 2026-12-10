@@ -5,25 +5,8 @@
 # Pre-run check (sim\selftest.mjs): read its last line ("passed") before trusting the results.
 node sim\selftest.mjs
 #
-# ===== Round v29 (planned 2026-12-10): Xuan Wu's survival in global Blue Tohka, her own build only. 30M, vs Green.
-# See experiments\v29\README.md (rebuild: python experiments\v29\make.py). Small: 80 variants, 3,840 battles.
-# Subclasses (she stays on Guardian; the rest for comparison), gear sets, substat lines, defense-aura sub-slot inlays.
-# Report: python experiments\v29\xw_report.py results\v29-sub.jsonl results\v29-gear.jsonl results\v29-lines.jsonl results\v29-inlay.jsonl
-#
-# A. The other 10 guardian subclasses.
-node sim\league.mjs compare experiments\v29\sub --field experiments\v29\field-green --tier 30m --seeds 24 --out results\v29-sub.jsonl > results\v29-sub.txt
-#
-# B. Gear: armor, weapon, accessory, 2-piece weapon + accessory sets, the 11 other generic relics (36).
-node sim\league.mjs compare experiments\v29\gear --field experiments\v29\field-green --tier 30m --seeds 24 --out results\v29-gear.jsonl > results\v29-gear.txt
-#
-# C. Substat lines on her: 6 / 12 of HP, PDef, MDef, Crit Resist, Block; two mixes (12).
-node sim\league.mjs compare experiments\v29\lines --field experiments\v29\field-green --tier 30m --seeds 24 --out results\v29-lines.jsonl > results\v29-lines.txt
-#
-# D. The defense aura's second sub-slot: every other defense aura instead of Drain, or empty (22; team-wide).
-node sim\league.mjs compare experiments\v29\inlay --field experiments\v29\field-green --tier 30m --seeds 24 --out results\v29-inlay.jsonl > results\v29-inlay.txt
-#
 # ===== Round v28 (planned 2026-12-10): how to build Kotori for Ignite; the user's Otherworld and Kotori cross-faction. 30M.
-# See experiments\v28\README.md (rebuild: python experiments\v28\make.py). Runs after round v29.
+# See experiments\v28\README.md (rebuild: python experiments\v28\make.py). (Rounds v27 and v29 are done: results in findings.)
 # About 2,200 battles.
 # Report at the end of each .txt (or: node sim\kotori_probe.mjs experiments\v28\ow --field teams-global --out results\v28-ow.jsonl --report).
 #
@@ -36,13 +19,3 @@ node sim\kotori_probe.mjs experiments\v28\cross --field teams-global --tier 30m 
 # C. Overdrive order of the user's Otherworld (12 variants x 24 battles).
 node sim\kotori_probe.mjs experiments\v28\od --field teams-global --tier 30m --seeds 2 --out results\v28-od.jsonl > results\v28-od.txt
 #
-# ===== Round v27, block D (not run yet; blocks A-C are done, results in findings "Round v27").
-# The Blue-vs-Green stall question as a multi-change screen; compare its fitted effects with blocks A-C to check the method.
-# Uses experiments\v27\field-green.
-#
-# D. The same question as a multi-change screen (testing plan item 2): 96 files, each a random combination of 20
-#    options in 9 groups (experiments\screens\blue-stall.json), vs Green, 10 seeds = 1,940 battles. Every battle informs
-#    every option (SE about 0.04 vs 0.07 for A-C at a fifth of their battles). Comparing its effects with blocks A-C
-#    checks the method on real battles. Report: python analysis\screen_fit.py results\v27-screen.jsonl experiments\screens\blue-stall --pairs 6
-node sim\league.mjs compare experiments\screens\blue-stall --field experiments\v27\field-green --tier 30m --seeds 10 --out results\v27-screen.jsonl > results\v27-screen.txt
-
