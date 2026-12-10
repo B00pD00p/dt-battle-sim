@@ -50,7 +50,7 @@ Salome replaced Galahad on 2026-12-07 (Galahad is TW-only). Aibell deals about 4
 
 ### Blue Tohka (base -0.11: Tohka, Xuan Wu, Azure Dragon, Artemis Ranger, Scheherazade, Ophelia; nymph wyrm)
 
-Artemis is load-bearing (-0.49 to -0.68 without her [v19]). Loses every fight to Otherworld. Azure Dragon's slot isn't soft (all 17 swaps worse [v18]). No global option has lifted it: light dragon, priest, tank and Catherine swaps all equal or worse [v20]. Galahad for Xuan Wu (+0.18) is TW-only.
+Artemis is load-bearing (-0.49 to -0.68 without her [v19]). Loses every fight to Otherworld. Azure Dragon's slot isn't soft (all 17 swaps worse [v18]). No global option has lifted it: light dragon, priest, tank and Catherine swaps all equal or worse [v20]. Galahad for Xuan Wu (+0.18) is TW-only. Against Green Kurumi only [v27]: a healer for Ophelia turns the matchup (Venus +0.84, Hel +0.77, Erato +0.46; Hel for Scheherazade +0.61), and Golden Fleece, Solomon's Ring or Dreamcatcher in the artifacts help (about +0.25 each); not yet checked against the rest of the field.
 
 ### Dark (global, base -0.73: Pompey, Crassus, Arachne, Artemis, Ningrose, Venus)
 

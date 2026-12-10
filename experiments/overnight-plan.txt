@@ -23,8 +23,8 @@ node sim\league.mjs compare experiments\v29\lines --field experiments\v29\field-
 node sim\league.mjs compare experiments\v29\inlay --field experiments\v29\field-green --tier 30m --seeds 24 --out results\v29-inlay.jsonl > results\v29-inlay.txt
 #
 # ===== Round v28 (planned 2026-12-10): how to build Kotori for Ignite; the user's Otherworld and Kotori cross-faction. 30M.
-# See experiments\v28\README.md (rebuild: python experiments\v28\make.py). Runs after round v29 and before round v27 because it is small:
-# about 2,200 battles. Round v27 below is still waiting for its results and resumes after it.
+# See experiments\v28\README.md (rebuild: python experiments\v28\make.py). Runs after round v29.
+# About 2,200 battles.
 # Report at the end of each .txt (or: node sim\kotori_probe.mjs experiments\v28\ow --field teams-global --out results\v28-ow.jsonl --report).
 #
 # A. Kotori builds in the user's Otherworld (28 variants x 48 battles): common vs user build and the steps between, subclasses, relics, flex.
@@ -36,20 +36,9 @@ node sim\kotori_probe.mjs experiments\v28\cross --field teams-global --tier 30m 
 # C. Overdrive order of the user's Otherworld (12 variants x 24 battles).
 node sim\kotori_probe.mjs experiments\v28\od --field teams-global --tier 30m --seeds 2 --out results\v28-od.jsonl > results\v28-od.txt
 #
-# ===== Round v27 (planned 2026-12-10): can global Blue Tohka stall Green Kurumi until Tohka outscales her? 30M.
-# See experiments\v27\README.md (rebuild: python experiments\v27\make.py). (Round v26 is done: results in findings.)
-# Every variant changes one thing in Blue Tohka and plays only global Green, both sides, 24 seeds = 48 battles each.
-# About 9,050 battles in all. Report: python experiments\v23\tohka_report.py results\v27-<block>.jsonl
-#
-#
-# A. Unit swaps (20): sustain, projectile interception, taunt, slow and dispel candidates in the four non-core slots.
-node sim\league.mjs compare experiments\v27\units --field experiments\v27\field-green --tier 30m --seeds 24 --out results\v27-units.jsonl > results\v27-units.txt
-#
-# B. Artifacts (154): each current one dropped, each owned 30M artifact added, every drop x add swap that fits the grid.
-node sim\league.mjs compare experiments\v27\artifacts --field experiments\v27\field-green --tier 30m --seeds 24 --out results\v27-artifacts.jsonl > results\v27-artifacts.txt
-#
-# C. Wyrmspells (11): other Arcane roars / specials, defense-aura hosts and inlays, the gold wyrm.
-node sim\league.mjs compare experiments\v27\wyrm --field experiments\v27\field-green --tier 30m --seeds 24 --out results\v27-wyrm.jsonl > results\v27-wyrm.txt
+# ===== Round v27, block D (not run yet; blocks A-C are done, results in findings "Round v27").
+# The Blue-vs-Green stall question as a multi-change screen; compare its fitted effects with blocks A-C to check the method.
+# Uses experiments\v27\field-green.
 #
 # D. The same question as a multi-change screen (testing plan item 2): 96 files, each a random combination of 20
 #    options in 9 groups (experiments\screens\blue-stall.json), vs Green, 10 seeds = 1,940 battles. Every battle informs
