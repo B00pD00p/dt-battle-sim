@@ -60,7 +60,7 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 
 Static check of every team file that went into a battle (`python3 -I analysis/placement_audit.py`): the committed files, plus the variant folders regenerated from their scripts (v9, v11-substats, v23, v24, v26, v27; the v21 / v22 swap specs emulated). Not audited: variants generated at run time on the PC (the v18 screens, `league.mjs impact` runs). The results files are on the PC and weren't read, so deaths weren't checked.
 
-**What counts (user, 2026-12-10):** a result is invalid if a priest, archer or mage stood in front (and died there), or a guardian stood outside the front row. A warrior in the back row (78 files: Drake and Tohka in Claude's Reflect, TW Blue, TW Otherworld, the v23 / v24 / v25 Tohka drop-ins) likely doesn't change much, since warriors close the distance anyway; those results stand. The engine moves units by its own logic; no warrior-specific charge was checked.
+**What counts (user, 2026-12-10):** a result is invalid if a priest, archer or mage stood in front (and died there), or a guardian stood outside the front row. A warrior in the back row (61 files: Drake and Tohka in Claude's Reflect, TW Blue, TW Otherworld, the v23 / v24 / v25 Tohka drop-ins) likely doesn't change much, since warriors close the distance anyway; those results stand. The engine moves units by its own logic; no warrior-specific charge was checked.
 
 | Result | Illegal unit | Status |
 |---|---|---|
