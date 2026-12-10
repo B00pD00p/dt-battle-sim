@@ -8,3 +8,6 @@ the first sub-slot): Reflect + Drain (base), Reflect + Vitality, Vitality + Refl
     python3 -I experiments/v29/xw_report.py results/v29-vit-green.jsonl results/v29-vit-field.jsonl
 
 Results: findings "Round v29" (Vitality as the host or as an inlay).
+
+Correction (2026-12-10): only UR wyrmspells can host inlays and Vitality has no UR version, so the two Vitality-host
+files are illegal (`sim/scenario.mjs` now refuses them; `DT_ANY_INLAY=1` re-runs them). Vitality isn't in the live game.

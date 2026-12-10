@@ -42,6 +42,8 @@ Tohka (Arcane Duelist, 4 Haste, Last Whisper + Eagle, gold wyrm Radiant + Rallyi
 
 16. **Round v29 (2026-12-10, `experiments/v29/`, results in findings "Round v29")**: Xuan Wu's own build in Blue Tohka vs Green (subclasses, gear, substat lines, defense-aura inlays; 3,840 battles). Her survival is worth about +0.02 margin per second; Guardian stays; PDef lines beat HP lines on her; Vitality Aura in the second defense sub-slot instead of Drain +0.29 (its +9% Max HP is prop 320, a separate multiplier). Tools: `experiments/v29/xw_report.py` (a unit's time on the field, paired vs base), `xw_stats.mjs` (start stats at 160 ms).
 
+17. **Wyrmspell rules (2026-12-10)**: only UR auras host inlays (enforced in `sim/scenario.mjs`); Master inlays always in; inlay picks follow a team's stat priorities (user). Vitality and Evasive Shield Aura aren't in the live game. XW carry's defense aura is now Reflect + Master Reduction + Shield Heal (the old Shield Aura host was illegal; results unchanged within noise).
+
 **How tests reach the user**: he runs batches on his PC with `overnight.cmd`, which runs the self-test and then every line of `experiments/overnight-plan.txt`. A request for tests means: write the next round (`experiments/vN/`, generator script + README), replace the plan with that round's block once the previous round's results are in findings, log it in `experiments/LOG.md`, push a branch off the newest one and open a PR.
 
 ## How the person likes answers

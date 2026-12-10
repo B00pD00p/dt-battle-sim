@@ -44,3 +44,6 @@ Report (Xuan Wu's time on the field and survival next to the margin, paired agai
 place of Drain was -0.08 vs the base's -0.26 (48 battles). Block D repeats it next to every other inlay.
 
 Rebuild: `python3 -I experiments/v29/make.py`.
+
+Correction (2026-12-10): Vitality Aura and Evasive Shield Aura aren't in the live game (not on dtwiki), and Shield Drain
+(dtwiki's Shield Absorb) is TW-only, so those three inlay results don't apply to global Blue.

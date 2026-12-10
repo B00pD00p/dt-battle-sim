@@ -362,7 +362,10 @@ export function applyAccount(player, account) {
   // (their MythMagic.ChildSkill). { "agility_aura": ["brutality_aura", ...] } -> SlotMagicList on that spell.
   if (account.subSpells && player.MagicsList) {
     for (const [host, subs] of Object.entries(account.subSpells)) {
-      const hid = lookup('spell', host).id;
+      const hmeta = lookup('spell', host), hid = hmeta.id;
+      // Only UR wyrmspells (quality 8+) have sub-slots (user, 2026-12-10); the engine doesn't check. DT_ANY_INLAY=1 skips.
+      if (!(hmeta.qualities || []).some(q => q >= 8) && !process.env.DT_ANY_INLAY)
+        throw new Error(`wyrmspell ${host} has no UR version, so it can't hold inlays (only UR wyrmspells take sub-slots)`);
       const m = player.MagicsList.find(x => x.Tid === hid);
       if (!m) throw new Error(`account has no wyrmspell ${host}`);
       const ids = subs.map(x => lookup('spell', x).id);

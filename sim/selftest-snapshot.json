@@ -1089,7 +1089,7 @@
      "id": "heavenglow_dragon",
      "spells": [
       "agility_aura",
-      "shield_aura",
+      "reflect_aura",
       "holy_shield_roar",
       "holy_light_shield_bash"
      ]
@@ -1142,7 +1142,7 @@
        "swiftstorm_aura",
        "master_damage_boost_aura"
       ],
-      "shield_aura": [
+      "reflect_aura": [
        "master_damage_reduction_aura",
        "shield_heal_aura"
       ]

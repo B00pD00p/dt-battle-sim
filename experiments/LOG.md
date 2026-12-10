@@ -283,3 +283,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | Blue Tohka's defense aura: Reflect host + Vitality inlay vs Vitality host + Reflect or Drain inlay (Master Reduction in the other sub-slot); vs Green 48 battles each (same seeds as v29), vs the global field 40 each | Vitality as host (+30% Max HP instead of +9%) should beat the inlay, if Reflect's 22% matters less than HP | Vs Green all three +0.28 to +0.29 over the base; vs the field none beats Reflect + Drain (base +0.10, +0.11 / +0.09 / +0.01). Vitality versions gain vs Green and Dark, lose vs Red and XW carry (8 battles a cell) | Host vs inlay makes no difference; the extra HP is offset by the Reflect given up. Vitality is a Green-matchup choice so far, not a general upgrade |
 
+## 2026-12-10 Inlays need a UR host; XW carry's defense aura (cloud)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| User: only UR wyrmspells take inlays. Checked every team / variant file: XW carry (field, and all of round v25's XW screen), v27's Shield-host variant and the Vitality-host follow-up inlaid into non-UR auras. Six legal XW defense auras (UR host + Master Reduction + a shield aura) vs the global field, 40 battles each, paired with the old setup | The illegal extra inlays flattered XW carry | All legal versions -0.54 to -0.62 vs -0.63 old (+0.01 to +0.09, noise). Field file now Reflect + Master Reduction + Shield Heal. Vitality and Evasive Shield aren't on dtwiki (likely not live) | The engine doesn't enforce game rules on wyrmspells either; `sim/scenario.mjs` now refuses non-UR hosts. Check new auras against dtwiki before testing them |
+
