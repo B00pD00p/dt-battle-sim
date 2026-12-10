@@ -58,20 +58,21 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 
 ## Placement audit (2026-12-10): results that ran an illegal formation
 
-Static check of every team file that went into a battle (`python3 -I analysis/placement_audit.py`): the committed files, plus the variant folders regenerated from their scripts (v9, v11-substats, v23, v24, v26, v27; the v21 / v22 swap specs emulated). Not audited: variants that were generated on the PC and need the site data or older team files to regenerate (v18 screens, v19 / v20 / v25 generators, `league.mjs impact` runs). The results files themselves are on the PC and weren't read. 45 committed and 38 regenerated files are illegal; every global field team, every `teams-tw-meta/` live composition and the current TW field except two (below) are legal. Almost every violation is a warrior in the back row.
+Static check of every team file that went into a battle (`python3 -I analysis/placement_audit.py`): the committed files, plus the variant folders regenerated from their scripts (v9, v11-substats, v23, v24, v26, v27; the v21 / v22 swap specs emulated). Not audited: variants generated at run time on the PC (the v18 screens, `league.mjs impact` runs). The results files are on the PC and weren't read, so deaths weren't checked.
+
+**What counts (user, 2026-12-10):** a result is invalid if a priest, archer or mage stood in front (and died there), or a guardian stood outside the front row. A warrior in the back row (78 files: Drake and Tohka in Claude's Reflect, TW Blue, TW Otherworld, the v23 / v24 / v25 Tohka drop-ins) likely doesn't change much, since warriors close the distance anyway; those results stand. The engine moves units by its own logic; no warrior-specific charge was checked.
 
 | Result | Illegal unit | Status |
 |---|---|---|
-| **Claude's Reflect with Drake** (v22 +0.31, v25 pool +0.41, current-meta S tier +0.80, forecast +0.60; `teams-tw-field/gaia-hypnos.json` and `-no-tohka`) | Drake back-middle (pos 7) | Invalid. Fixed to Drake 3 / Hypnos 7 (the live Blue comp's pattern); needs a rerun |
-| **Blue with Tohka for Urd** (v23 +0.13, v25 pool +0.26, forecast +0.66; `teams-tw-field/blue.json`) | Tohka back-bottom (pos 8, Urd's slot) | Invalid. Fixed to Tohka at 5; needs a rerun |
-| TW Otherworld with Drake (`teams/otherworld.json`; v7 Drake screen in Otherworld, v19 / v20 TW leagues: Otherworld Drake +0.75, v22 Loki for Drake +0.25 measured against it, v9 D'Artagnan and v11 substat runs on it, v25 pool `otherworld--field` / Tohka for Asmodeus) | Drake back (pos 7 / 8) | Invalid. Fixed to Drake at 5. The current TW Otherworld (Loki at 8, a mage) is legal |
-| v7 / v9 Claude's Reflect confirms with a warrior in Ningrose's slot (Drake, Hercules, Azure Dragon, Saad) | warrior at pos 7 | Invalid |
-| v23 Tohka drop-ins into back-row slots (about 14 of 38 global and 9 of 23 TW variants, regenerated from today's fields); in the v25 pool: Tohka for Venus (Gaia-Hypnos), Hera (Green), Poseidon (Light) | Tohka back | Invalid. Legal and standing: Tohka for Arachne (Dark), Caesar (Green), Vivian (Light), and in global Green's Lilith and Arachne slots |
-| v24 Tohka in global Green, Chiron-slot column (confirmation, ablation, support builds) | Tohka at pos 8 | Invalid. The Arachne-slot column (pos 4) is legal, so the "utility, not damage" conclusion stands on that slot; v26 (Lilith slot, pos 3) is legal |
-| Old screens: v4 / v5 Red (Kotori, Salome in middle / back slots; Lupin, Zeus for Saad in front), v7 Mimir for Saad, v7 grace team (Caesar middle), v8 Kotori in Otherworld (middle), v20 Catherine for Saad (front) | various | Invalid; none of these is in use |
-| v27 Caesar for Azure Dragon (planned) | Caesar middle | Dropped before the run |
+| v4 / v5 Red screens: Lupin or Zeus for Saad / Galahad (front); Kotori or Salome for Aibell, Hera, Morgana, Poseidon (middle / back) | squishy in front / guardian out of front | Invalid; the v5 "Red is near its best" conclusion doesn't rest on them |
+| v7 Mimir in Red's Saad slot (front, both relics) | archer in front | Invalid; her Hera-slot result and the other hosts stand |
+| v20 Catherine for Saad in Red (front, +0.10) | mage in front | Invalid; her other slots stand |
+| v4 / v8 Kotori in Otherworld (Asmodeus / Lupin slot, middle / back) | guardian out of front | Invalid; the Kotori build test's Red (Galahad slot) and Dark Gaia (Gaia slot) hosts are legal, so "below average in every slot" rests on those two |
+| v7 grace team (Caesar middle) | guardian out of front | Invalid (that team was dropped) |
+| v27 Caesar for Azure Dragon (planned) | guardian in the middle | Dropped before the run |
 
-- What it changes: the TW tier list's S team and both forecast leaders are illegal versions, so the TW top spot is open until the rerun. Matches among legal teams stand as measured, but every TW team's margin includes its games against the illegal Claude's Reflect / Blue. The legal Claude's Reflect (Ningrose at 7, an archer) and the live Gaia-Hypnos comp (Drake front-bottom) are untouched.
+- No current field team, no live TW comp and no result in use is affected. The TW tier list (Claude's Reflect with Drake first) and the forecast stand as measured; their warrior-in-back files were still moved to legal slots (Drake 3 / Hypnos 7; Tohka 5; Drake 5), so later rounds run legal formations.
+- Possible gaps: the v18 screen's Blue Azure Dragon slot (middle) may have held guardians, and its Green Hitomi slot may have held mages or archers if Hitomi stood in front.
 - Lesson: the engine is no check on game rules. Placement is now enforced in `sim/scenario.mjs`, so the self-test's team-file build fails on an illegal formation before a batch starts.
 
 ## Key finding: site entry is at 120 ms, so every opening cast starts at 160 ms (2026-12-08, real engine)
