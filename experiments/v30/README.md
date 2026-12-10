@@ -34,3 +34,8 @@ the leaders get confirmed one at a time and stacked. Excluded (user): Venus, Hel
 `python3 -I experiments/v29/xw_report.py results/v30-<block>.jsonl --hero 5611` (Kurumi's time on the field) or
 `python3 -I experiments/v23/tohka_report.py results/v30-<block>.jsonl`. Next: stack the leaders and check them against
 the global field.
+
+**Results so far (2026-12-10, findings "Round v30, partial"):** blocks G, A, B, C done; D 74%; E, F not run. Ares for Arachne
++1.05 (to +0.26), Caesar to slot 2 +0.96, Ares for Lilith +0.63; kit and artifacts nothing. **Stack check** (`stack/`,
+cloud, `python3 -I experiments/v30/stack/make.py`, same 24 seeds, `results/v30-stack.jsonl`): Ares + Spimo for Chiron +1.28
+(to +0.50, 85% wins), Ares + Atanith +1.22; Ares and Caesar's move overlap (together +0.70).

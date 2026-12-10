@@ -307,3 +307,10 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | The user's Otherworld (Kotori front; Asmodeus, Faust middle; Spimo, Poseidon or Gullveig, Loki back; Asmodeus's Overdrive first, Faust's and Poseidon's off; Poseidon's NP now off on global) vs the best measured version of each global team (`experiments/v31/field/`). Two multi-change screens (120 random combinations each: defense aura and inlays, roar, special, three artifact slots, Overdrive order, Loki / Faust / flex gear, Faust subclass, Kotori subclass and relic; 24 battles each, 5,808 battles) + both defaults at 8 seeds (192) | Gear and wyrm options are small and roughly independent on a fixed lineup, so the screen can rank them in one night; Crit Damage gear suits Loki and Faust (crit carries), and Sea God's Trident is wasted without red units | Queued | |
+
+## 2026-12-10 Round v30 results so far (user's PC, blocks G, A-C, D partly) and a stack check (cloud)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Global Green Kurumi vs the new Blue Tohka (formation swap + package), 48 battles per variant: screen (96 combos), formation, units, Kurumi's kit, artifacts (74%); then 10 stacks of the leaders in the cloud on the same seeds | Green needs several changes at once to beat the new Blue | Base -0.79 (8% wins). Ares for Arachne +1.05, Caesar to slot 2 +0.96, Ares for Lilith +0.63; kit and artifacts within ±0.14. Stacks: Ares + Spimo +1.28 (to +0.50, 85% wins), Ares + Atanith +1.22; Ares + Caesar 2 only +0.70 | One unit (Ares) does most of it; Spimo only helps next to him (screen interaction, confirmed). Two big single changes can be the same effect (both give Kurumi ~15 s more): stack before believing the sum. The screen found the big lever and its pair, not the small effects (correlation 0.19 without Ares) |
+
