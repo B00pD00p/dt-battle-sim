@@ -1,0 +1,52 @@
+{
+ "base": "teams-global/green-kurumi.json",
+ "prefix": "g30s",
+ "variants": 96,
+ "seed": 30,
+ "tier": "30m",
+ "_about": "Round v30 block G (user, 2026-12-10: combinations needed for this kind of question). Global Green vs the new Blue Tohka (experiments/v30/opp-blue), every file a balanced random combination of one level per group (base or one option). Plausible, mostly independent options only (round v27 block D lesson). Formation options don't touch units that another group swaps out.",
+ "groups": {
+  "formation": [
+   {"name": "kurumi-5", "hero": {"kurumi-tokisaki": {"pos": 5}}},
+   {"name": "kurumi-7", "hero": {"kurumi-tokisaki": {"pos": 7}, "artemis": {"pos": 6}}},
+   {"name": "artemis-5", "hero": {"artemis": {"pos": 5}}}
+  ],
+  "arachne-slot": [
+   {"name": "ares", "swap": ["arachne", "ares"]},
+   {"name": "thor", "swap": ["arachne", "thor"]},
+   {"name": "vermilion-bird", "swap": ["arachne", "vermilion-bird"]}
+  ],
+  "chiron-slot": [
+   {"name": "ophelia", "swap": ["chiron", "ophelia"]},
+   {"name": "atanith", "swap": ["chiron", "atanith"]},
+   {"name": "spimo", "swap": ["chiron", "spimo"]}
+  ],
+  "caesar-slot": [
+   {"name": "salome", "swap": ["caesar", "salome"]},
+   {"name": "heidren", "swap": ["caesar", "heidren"]}
+  ],
+  "kurumi-relic": [
+   {"name": "greathammer", "hero": {"kurumi-tokisaki": {"np": {"id": "star_crystal_greathammer"}}}},
+   {"name": "greatsword", "hero": {"kurumi-tokisaki": {"np": {"id": "star_crystal_greatsword"}}}}
+  ],
+  "kurumi-lines": [
+   {"name": "atk6", "hero": {"kurumi-tokisaki": {"lines": {"atk": 6}}}},
+   {"name": "critdmg6", "hero": {"kurumi-tokisaki": {"lines": {"critdmg": 6}}}}
+  ],
+  "orpheus-slot": [
+   {"name": "solomons-ring", "artifacts": {"drop": ["orpheus_lyre"], "add": ["solomons_ring"]}},
+   {"name": "sealed-bottle", "artifacts": {"drop": ["orpheus_lyre"], "add": ["sealed_magic_bottle"]}},
+   {"name": "anka-rune", "artifacts": {"drop": ["orpheus_lyre"], "add": ["anka_rune"]}}
+  ],
+  "spear-slot": [
+   {"name": "midas-hand", "artifacts": {"drop": ["spear_of_longinus"], "add": ["midass_hand"]}},
+   {"name": "necromancers-codex", "artifacts": {"drop": ["spear_of_longinus"], "add": ["necromancers_codex"]}},
+   {"name": "heimdalls-horn", "artifacts": {"drop": ["spear_of_longinus"], "add": ["heimdalls_horn"]}}
+  ],
+  "defense-inlay": [
+   {"name": "shield-resistance", "account": {"subSpells": {"agility_aura": ["brutality_aura", "crit_aura", "swiftstorm_aura", "master_damage_boost_aura"], "reflect_aura": ["master_damage_reduction_aura", "shield_resistance_aura"]}}},
+   {"name": "shield-heal", "account": {"subSpells": {"agility_aura": ["brutality_aura", "crit_aura", "swiftstorm_aura", "master_damage_boost_aura"], "reflect_aura": ["master_damage_reduction_aura", "shield_heal_aura"]}}},
+   {"name": "crit-resist", "account": {"subSpells": {"agility_aura": ["brutality_aura", "crit_aura", "swiftstorm_aura", "master_damage_boost_aura"], "reflect_aura": ["master_damage_reduction_aura", "crit_resist_aura"]}}}
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "g30s--085",
+ "base": "green-kurumi",
+ "name": "g30s--085",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "invigorating_roar",
+    "wild_advance"
+   ],
+   "artifacts": [
+    "dagdas_cauldron",
+    "golden_fleece",
+    "cupids_arrow",
+    "eye_of_horus",
+    "dreamcatcher",
+    "the_elysian_cup",
+    "sages_stone",
+    "vajra",
+    "sealed_magic_bottle",
+    "necromancers_codex"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "salome",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "vermilion-bird",
+    "pos": 4,
+    "order": 4
+   },
+   {
+    "hero": "kurumi-tokisaki",
+    "pos": 6,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_greathammer"
+    }
+   },
+   {
+    "hero": "artemis",
+    "pos": 7,
+    "order": 1,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "ophelia",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ }
+}
