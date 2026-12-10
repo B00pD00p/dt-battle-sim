@@ -1,6 +1,6 @@
 # Where things stand (handoff for new chats)
 
-Last updated 2026-12-09 (round v26 results). **Work from the newest branch, not `main` or `headless-sim`**: rounds stack as a chain of open PRs (newest now `v26-red1`, PR #10, on `v23-honoka-tohka`, PR #9); pick the branch with the latest commit. Read `CLAUDE.md`, then `docs/mechanics-notes.md` (verified mechanics) and `docs/findings.md` (results and standing assumptions). This file is the short version plus the open threads.
+Last updated 2026-12-09 (round v26 results). **Work from the newest branch, not `main` or `headless-sim`**: rounds stack as a chain of open PRs ; list the open PRs and branches and pick the one with the latest commit (a branch name written here goes stale with the next round). Read `CLAUDE.md`, then `docs/mechanics-notes.md` (verified mechanics) and `docs/findings.md` (results and standing assumptions). This file is the short version plus the open threads.
 
 ## What exists
 
