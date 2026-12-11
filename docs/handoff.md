@@ -9,7 +9,9 @@ Last updated 2026-12-10 (chain merged into `main`; results in git; findings spli
 - **Team energy model** (`model/team_energy.py`): team Overdrive energy, regen, wyrm start energy, priority-order AI, High Priest / Executor, Blessed Boon, Tohka's talent. Produces Overdrive schedules that feed the damage model.
 - **Runs** (`model/runs/r3`-`r16`): each script reproduces one set of findings. `r15` (full teams, energy-limited) and `r16` (Spiritual Power ramp) are the current baseline.
 - **Results** (`results/`): every run's report and rows (`.jsonl.gz`) since 2026-12-10; `tools/pack_results.py` adds new ones.
-- **Headless simulator** (`sim/`, see `sim/README.md`): runs the website's own battle engine in Node. Scenario files describe both teams (heroes, slots, Overdrive order, subclasses, gear sets, NP rank, wyrm, wyrmspells, artifact levels, wyrmspell quality, howlkins, account systems). `sim/run.mjs` runs scenarios and variants over m## Open threads (2026-12-10)
+- **Headless simulator** (`sim/`, see `sim/README.md`): runs the website's own battle engine in Node. Scenario files describe both teams (heroes, slots, Overdrive order, subclasses, gear sets, NP rank, wyrm, wyrmspells, artifact levels, wyrmspell quality, howlkins, account systems). `sim/run.mjs` runs scenarios and variants over many seeds; `sim/sweep.mjs` changes one setting at a time and ranks settings by impact. About 8 s of CPU per 120 s battle (this cloud machine has 2 cores, so roughly 25 minutes per 220 battles).
+
+## Open threads (2026-12-10)
 
 1. **Global Blue's new formation** (Tohka slot 4, Azure Dragon slot 0; findings-archive "Round v29 follow-up"): +1.11 vs Green, +0.19 vs the field. Confirm on fresh seeds and screen its Overdrive order, then promote into `teams-global/blue-tohka.json` (ask the user). A projectile-per-lane probe would show why it works.
 2. **Green against the new Blue** (findings-archive "Round v30"): the global-legal route is Caesar to slot 2 + Atanith for Chiron (+1.19). Fresh seeds and the rest of the field still to run; Ares needs a rerun without his NP (not on global).
@@ -19,8 +21,6 @@ Last updated 2026-12-10 (chain merged into `main`; results in git; findings spli
 6. **Account realism**: the 80M tier's guesses (star chart step 1, one 8x8 artifact page, Divinity 4) need the user's check; runestones and the power score aren't modelled.
 7. **Assumptions to check in game**: Kurumi's D6 marker lasts 4 s in the data; Lord's Overdrive bonus is 100x smaller than described; whether all of Tohka's Enhanced Basic Attacks deal damage; Lilith's talent L7 has no Echo-of-Pain check in the data; whether Faust's NP strike hits the dragon (candidate fix in `overrides/candidate-overrides.json`).
 8. **The user's PC copy** (`Documents\dt-battle-sim`) is not a git clone. Sessions place new files there through the device bridge, as a sync archive (`vNN-sync.tgz`) with a backup of what they replace (`pre-vNN-backup.tgz`). `overnight.cmd` reads the plan once at start, so a plan placed during a run needs a restart.
-
-e first +0.35 alone, doesn't stack). Stacks in `experiments/v30/stack/`, `stack2/` (cloud). Next: fresh seeds and the global field for the two routes, then Overdrive order for the chosen Green.
 
 **How tests reach the user**: he runs batches on his PC with `overnight.cmd`, which runs the self-test and then every line of `experiments/overnight-plan.txt`. A request for tests means: write the next round (`experiments/vN/`, generator script + README), replace the plan with that round's block once the previous round's results are in findings, log it in `experiments/LOG.md`, push a branch off `main`, open a PR to `main` and merge it once the results are in findings.
 
