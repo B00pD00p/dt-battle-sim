@@ -1,4 +1,4 @@
-"""Who carries each team: per-unit damage and healing share from a league results file.
+"""Who carries each team: per-unit damage and healing share from a league or compare results file.
 
 Usage: python3 -I analysis/team_units.py RESULTS.jsonl [TEAM ...]
 
@@ -26,10 +26,19 @@ def hero_names():
         return {}
 
 
+def sides(r):
+    """(attacker, defender) of a row: league rows name them in meta; compare rows (league.mjs compare) carry
+    meta.team / meta.opp and 'TEAM ATT opp' or 'TEAM DEF opp' as the name."""
+    m = r['meta']
+    if 'attacker' in m:
+        return m['attacker'], m['defender']
+    return (m['team'], m['opp']) if r['name'].split()[1] == 'ATT' else (m['opp'], m['team'])
+
+
 def team_units(rows, team, names):
     acc = defaultdict(lambda: [0.0, 0.0, 0, 0])  # dmg, heal, survived, battles
     for r in rows:
-        a, d = r['meta']['attacker'], r['meta']['defender']
+        a, d = sides(r)
         if team not in (a, d):
             continue
         mine = 'left' if a == team else 'right'
@@ -50,7 +59,7 @@ def main(argv):
         print(__doc__)
         return 2
     rows = read_rows([argv[0]])
-    teams = argv[1:] or sorted({r['meta']['attacker'] for r in rows})
+    teams = argv[1:] or sorted({r['meta'].get('team') or r['meta']['attacker'] for r in rows})
     names = hero_names()
     for t in teams:
         units = team_units(rows, t, names)

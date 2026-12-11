@@ -7,7 +7,7 @@ Instead of one battle set per change, every team file gets one level from every 
 options), so every battle informs every change. Levels are balanced: within a group each level appears equally often,
 and the groups are shuffled independently, so the effects can be separated by regression. Options in one group are
 mutually exclusive (one slot, one wyrmspell position); different groups are combined freely. Artifact loadouts that
-don't fit the tier's grid are repaired by swapping that group's level with another file's.
+don't fit the tier's grid, and swaps that would break the placement rules, are repaired by swapping that group's level with another file's.
 
 Spec:
 { "base": "teams-global/blue-tohka.json", "prefix": "s28", "variants": 96, "seed": 1, "tier": "30m",
@@ -25,6 +25,7 @@ import copy, json, os, random, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gridfit import fits  # noqa: E402
+from placement_audit import ALLOWED, CLASSES  # noqa: E402
 
 
 def apply(side, opt):
@@ -58,8 +59,14 @@ def build(base, groups, levels):
         if lv is not None:
             apply(s, groups[g][lv])
     heroes = [h['hero'] for h in s['heroes']]
-    ok = len(heroes) == len(set(heroes)) and fits(s['wyrm'].get('artifacts', []))
+    ok = len(heroes) == len(set(heroes)) and fits(s['wyrm'].get('artifacts', [])) and legal(s)
     return s, ok
+
+
+def legal(side):
+    """Placement rules (user, 2026-12-10): a swap keeps the slot, so the new unit's class must fit its row."""
+    return all(CLASSES.get(h['hero']) is None or h.get('pos', i) // 3 in ALLOWED[CLASSES[h['hero']]]
+               for i, h in enumerate(side['heroes']))
 
 
 def main(spec_path, out):
@@ -73,6 +80,10 @@ def main(spec_path, out):
         rng.shuffle(col)
         cols[g] = col
     rows = [{g: cols[g][i] for g in groups} for i in range(n)]
+    for g, opts in groups.items():  # an option that is illegal on its own can't be repaired by reshuffling
+        for k, o in enumerate(opts):
+            if not legal(build(base, groups, {g: k})[0]):
+                sys.exit(f'option {g}={o["name"]} breaks the placement rules (a swap keeps the slot): drop it or move the unit in a "hero" op')
     # repair illegal rows (artifacts over the grid, a hero twice) by swapping one group's level with another row
     for _ in range(20000):
         bad = [i for i, r in enumerate(rows) if not build(base, groups, r)[1]]

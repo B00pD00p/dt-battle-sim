@@ -21,5 +21,5 @@ A HAR file also contains your cookies and session tokens. `build_local.py --har`
 
 ## Snapshot used for the notes
 
-- Simulator data and engine captured 2026-11-28 (engine chunk `97801.3b587569870f27ce.js`).
+- Simulator data and engine captured 2026-11-28 (engine chunk `97801.3b587569870f27ce.js`). Rechecked 2026-12-10 in a browser: same engine chunk, `core.json.gz` 1,221,998 bytes and `Copy.0.json.gz` 25,928 bytes, both last modified 2026-11-27, so the site hasn't redeployed.
 - dtwiki checked 2026-12-05. Known differences: `overrides/live-overrides.json`.

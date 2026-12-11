@@ -761,3 +761,35 @@ Effective HP per max line (averaged weighted by damage taken / HP):
 - League rerun with the calibrated tier (oath promotions 0, Oath Values, Artemis on Ranger; 2 seeds, 84 battles, 2 time-outs, fights 35 s on average; `results/league-30m-cal.jsonl`): Claude's Reflect +0.92 (100% attack / 100% hold), improved Otherworld +0.59, Dark Gaia +0.27, Blue Tohka -0.26, Red -0.37, Green Kurumi -0.57, Light Zeus -0.59. Same order as before except Green and Red trading places; every team moved by 0.20 or less, about one standard error at 24 battles per team. 11 of 84 battles changed winner. The two pairings that swung: Claude's Reflect vs improved Otherworld +0.16 -> +0.86 and Blue Tohka vs Green Kurumi -0.21 -> +0.53 (4 battles each, not confirmed).
 - Not counted: HP also scales heals and shields that are a % of Max HP, and loses value against %-of-current-HP damage (capped by ATK). In-battle Crit B buffs and Crit Resist B debuffs move crit chances but not the per-line step.
 
+## Round v31 results: the user's global Otherworld vs the optimized global field (2026-12-10, user's PC)
+
+Run on the PC the night of 2026-12-09/10; complete (screens 2,904 battles each, anchor 192). Rows: `results/v31-*.jsonl.gz`. Field: `experiments/v31/field/` (best measured version of each global team).
+
+| Team | Units (wyrm) | Margin (96) | Win % | Carry (damage share) | Difference maker | Best / worst matchup |
+|---|---|---|---|---|---|---|
+| User's Otherworld, Poseidon | Kotori (Martyr, HP armor, Meow-Meow Fist, Greathammer), Asmodeus, Faust, Spimo, Poseidon, Loki (nethercrypt) | -0.50 | 24 | Loki 34% (Spimo 20%, Faust 18%) | no unit swap measured; the largest measured lever is Summoning March (-0.27 if replaced); judgment: Loki | Dark +0.31, XW -0.06 / field Otherworld -0.99, Green -0.82, Blue -0.76 |
+| User's Otherworld, Gullveig | same with Gullveig for Poseidon | -0.64 | 18 | Loki 38% (Faust 16%, Spimo 15%) | as above | Dark +0.28 / field Otherworld -0.98, Blue -0.89, Green -0.89, XW -0.66 |
+
+- Poseidon is the better flex (+0.13, almost all of it against XW carry: -0.06 vs -0.66). Gullveig deals 2% of the team's damage.
+- The field's own Otherworld (Salome, Asmodeus, Urd, Spimo, Venus, Loki) beats the user's version almost every time (-0.98): the units that differ, Kotori / Faust / Poseidon for Salome / Urd / Venus, cost far more than any build change. Round v28 had the user's team at -0.38 against the plain global field; against the optimized field it is -0.50.
+- **Screens** (`analysis/screen_fit.py ... --pairs 8`; ±0.02-0.05 per option). Settled (both screens, |t| > 2.5 where marked):
+  - keep Summoning March: Graveyard Guardian -0.275 / -0.273 (t -14 / -16);
+  - keep the Reflect Aura host: Drain host -0.13 / -0.06, Physical Resistance or Magic Block hosts -0.04 to -0.17;
+  - Kotori's Overdrive first -0.11 / -0.07 (t -3.4 / -2.6); Loki's first -0.06 / -0.05;
+  - Cupid's Arrow stays (Orpheus -0.02 / -0.03, Codex -0.04 / -0.03).
+- Small leads (+0.03 to +0.09, each the best of about 50 options, so inflated): Kotori on Guardian +0.091 / +0.035; Faust on Attack Speed armor +0.018 / +0.087 or Haste +0.028 / +0.046; Loki on Crit Damage armor +0.034 / +0.038 (the user's question: same in both screens, small), Attack armor +0.027 / +0.046; Dreamcatcher for Sea God's Trident +0.044 / +0.010; Spimo's Overdrive first +0.041 / +0.001; Faust on Elementalist +0.048 / -0.030 and Loki on Last Whisper + Seal -0.024 / +0.053 flip sign between screens (noise). Round v32 confirms them one at a time.
+- Interaction terms that came out significant all involve an option that is bad alone (the Drain hosts, Kotori first, Graveyard Guardian), so none changes a pick.
+
+## Round v28 block B results: Kotori cross-faction in five global teams (2026-12-10, user's PC)
+
+`sim/kotori_probe.mjs`, 40 battles per variant vs `teams-global/`, Δ against an exact copy of each team on the same battles (±0.10-0.15 is noise). Common = Guardian, HP armor, Flamelord's Sword, Turtle Talisman, Greathammer; default = the user's build (HP armor, Meow-Meow Fist, Turtle Talisman, Martyr, Greathammer). Rows: `results/v28-cross.jsonl.gz`.
+
+| Host (Kotori replaces) | Base | Common | User's build |
+|---|---|---|---|
+| Red (Salome) | -0.39 | +0.22 | **+0.28** (43% wins vs 20%) |
+| Blue (Xuan Wu) | +0.16 | -0.01 | +0.01 |
+| Green (Caesar) | +0.51 | -0.05 | -0.03 |
+| Dark (Pompey) | -0.35 | -0.09 | -0.21 |
+| Otherworld (Salome) | +0.58 | -0.16 | -0.25 |
+
+- Kotori is a real upgrade only for Red (Salome's slot), where the user's build beats the common one; she is neutral in Blue and Green and costs Dark and Otherworld. She applies 22-39 Ignites per battle and reaches 3-5 shred stacks per enemy hero, far below the 50-stack cap, so most of her diamond talent's value goes unused at these fight lengths (27-51 s). Lead for Red; confirm on fresh seeds before promoting.
