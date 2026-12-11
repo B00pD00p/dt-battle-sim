@@ -339,3 +339,10 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | v31's Poseidon-screen leaders together, then Lupin for Poseidon / Loki / Faust, 48 battles each; base, optimized and Lupin-for-Poseidon again on fresh seeds 4-7 | The leaders stack to about the screen's sum; Lupin (forecast) could replace the weakest damage dealer | Optimized -0.36 (+0.09 ±0.06 over base); Lupin for Poseidon -0.19, 44% wins, +0.19 ±0.09 over optimized on fresh seeds; Lupin for Loki -0.09, for Faust +0.02 | Screen leaders together kept less than half their summed estimate (winner's curse). The flex slot is the team's weak spot: Poseidon deals 4% of the damage |
+
+## 2026-12-10 Round v34 planned: TW units for the user's Otherworld; Green Kurumi vs Dark in the user's account
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v34 A: one-unit swaps of 8 TW units (Galahad, Drake, Hercules, D'Artagnan, Erato, Zeus, Catherine, Hera) and 3 global yardsticks (Salome, Urd, Venus) into each of the Lupin Otherworld's six slots, vs the global and the TW field (61 teams, 3,172 battles) | The flex and the support slots (Faust, the flex, Kotori) are where a TW unit helps; Loki and Spimo are hard to replace | Queued | |
+| v34 B: the user's account plans: Blue / Dark / Otherworld vs Green Kurumi (Pompey tank, no Caesar) / Blue / Otherworld with Artemis in Green or in Blue (11 teams, 1,672 battles) | Green Kurumi beats the user's Dark now, but Dark with Gaia and Hypnos catches up; Artemis is worth more in Green than in Blue | Queued | |
