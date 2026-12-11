@@ -1,0 +1,428 @@
+{
+ "tier": "30m",
+ "team": "experiments/v16/green-base.json",
+ "variants": [
+  {
+   "name": "add-wings_of_icarus",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "wings_of_icarus"
+    ]
+   }
+  },
+  {
+   "name": "add-orpheus_lyre",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "add-solomons_ring",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "solomons_ring"
+    ]
+   }
+  },
+  {
+   "name": "add-sages_stone",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone"
+    ]
+   }
+  },
+  {
+   "name": "add-sealed_magic_bottle",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sealed_magic_bottle"
+    ]
+   }
+  },
+  {
+   "name": "add-aladdins_lamp",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "aladdins_lamp"
+    ]
+   }
+  },
+  {
+   "name": "add-sun_gods_cloak",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sun_gods_cloak"
+    ]
+   }
+  },
+  {
+   "name": "add-heimdalls_horn",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "heimdalls_horn"
+    ]
+   }
+  },
+  {
+   "name": "add-zeuss_thunder",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "zeuss_thunder"
+    ]
+   }
+  },
+  {
+   "name": "add-vajra",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "add-anka_rune",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "anka_rune"
+    ]
+   }
+  },
+  {
+   "name": "add-midass_hand",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "midass_hand"
+    ]
+   }
+  },
+  {
+   "name": "add-sea_gods_trident",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sea_gods_trident"
+    ]
+   }
+  },
+  {
+   "name": "add-holy_grail",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "holy_grail"
+    ]
+   }
+  },
+  {
+   "name": "add-flame_of_olympus",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "flame_of_olympus"
+    ]
+   }
+  },
+  {
+   "name": "add-anubis_scales",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "anubis_scales"
+    ]
+   }
+  },
+  {
+   "name": "add-necromancers_codex",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "necromancers_codex"
+    ]
+   }
+  },
+  {
+   "name": "add-traders_scepter",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "traders_scepter"
+    ]
+   }
+  },
+  {
+   "name": "add-sword_of_damocles",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sword_of_damocles"
+    ]
+   }
+  },
+  {
+   "name": "drop-sisyphus_monolith",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup"
+    ]
+   }
+  },
+  {
+   "name": "drop-spear_of_longinus",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup"
+    ]
+   }
+  },
+  {
+   "name": "drop-dagdas_cauldron",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup"
+    ]
+   }
+  },
+  {
+   "name": "drop-golden_fleece",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup"
+    ]
+   }
+  },
+  {
+   "name": "drop-cupids_arrow",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup"
+    ]
+   }
+  },
+  {
+   "name": "drop-eye_of_horus",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "dreamcatcher",
+     "the_elysian_cup"
+    ]
+   }
+  },
+  {
+   "name": "drop-dreamcatcher",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "the_elysian_cup"
+    ]
+   }
+  },
+  {
+   "name": "drop-the_elysian_cup",
+   "set": {
+    "wyrm.artifacts": [
+     "sisyphus_monolith",
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher"
+    ]
+   }
+  }
+ ],
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "opponent": "teams-global/red-poseidon.json"
+}

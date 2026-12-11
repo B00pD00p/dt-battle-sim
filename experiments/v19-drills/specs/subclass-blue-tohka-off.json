@@ -1,0 +1,139 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "teams-global/blue-tohka.json",
+ "variants": [
+  {
+   "name": "tohka-yatogami-vanguard",
+   "purpose": "swap",
+   "set": {
+    "tohka-yatogami.subclass": 40301
+   }
+  },
+  {
+   "name": "tohka-yatogami-berserker",
+   "purpose": "swap",
+   "set": {
+    "tohka-yatogami.subclass": 40303
+   }
+  },
+  {
+   "name": "tohka-yatogami-lord",
+   "purpose": "swap",
+   "set": {
+    "tohka-yatogami.subclass": 40304
+   }
+  },
+  {
+   "name": "xuanwu-vanguard-warrior",
+   "purpose": "swap",
+   "set": {
+    "xuanwu.subclass": 10301
+   }
+  },
+  {
+   "name": "xuanwu-templar",
+   "purpose": "swap",
+   "set": {
+    "xuanwu.subclass": 10302
+   }
+  },
+  {
+   "name": "xuanwu-lionheart-knight",
+   "purpose": "swap",
+   "set": {
+    "xuanwu.subclass": 10303
+   }
+  },
+  {
+   "name": "xuanwu-avenger",
+   "purpose": "swap",
+   "set": {
+    "xuanwu.subclass": 10305
+   }
+  },
+  {
+   "name": "azure-dragon-berserker",
+   "purpose": "swap",
+   "set": {
+    "azure-dragon.subclass": 40303
+   }
+  },
+  {
+   "name": "azure-dragon-lord",
+   "purpose": "swap",
+   "set": {
+    "azure-dragon.subclass": 40304
+   }
+  },
+  {
+   "name": "azure-dragon-sword-master",
+   "purpose": "swap",
+   "set": {
+    "azure-dragon.subclass": 40305
+   }
+  },
+  {
+   "name": "scheherazade-bishop",
+   "purpose": "swap",
+   "set": {
+    "scheherazade.subclass": 20302
+   }
+  },
+  {
+   "name": "scheherazade-executor",
+   "purpose": "swap",
+   "set": {
+    "scheherazade.subclass": 20303
+   }
+  },
+  {
+   "name": "scheherazade-divine-officer",
+   "purpose": "swap",
+   "set": {
+    "scheherazade.subclass": 20304
+   }
+  },
+  {
+   "name": "scheherazade-inquisitor",
+   "purpose": "swap",
+   "set": {
+    "scheherazade.subclass": 20305
+   }
+  },
+  {
+   "name": "ophelia-high-priest",
+   "purpose": "swap",
+   "set": {
+    "ophelia.subclass": 20301
+   }
+  },
+  {
+   "name": "ophelia-bishop",
+   "purpose": "swap",
+   "set": {
+    "ophelia.subclass": 20302
+   }
+  },
+  {
+   "name": "ophelia-divine-officer",
+   "purpose": "swap",
+   "set": {
+    "ophelia.subclass": 20304
+   }
+  },
+  {
+   "name": "ophelia-inquisitor",
+   "purpose": "swap",
+   "set": {
+    "ophelia.subclass": 20305
+   }
+  }
+ ]
+}

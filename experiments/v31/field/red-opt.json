@@ -1,0 +1,59 @@
+{
+ "id": "red-opt",
+ "base": "red-poseidon",
+ "name": "Red: Drain Aura host (round v22 lead)",
+ "side": {
+  "wyrm": {
+   "id": "blazing_dragon",
+   "spells": [
+    "agility_aura",
+    "drain_aura",
+    "surging_roar",
+    "scorching_devastation"
+   ],
+   "artifacts": [
+    "sea_gods_trident",
+    "sun_gods_cloak",
+    "traders_scepter",
+    "eye_of_horus",
+    "the_elysian_cup",
+    "holy_grail",
+    "spear_of_longinus",
+    "anubis_scales",
+    "sages_stone"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "saad",
+    "pos": 0,
+    "order": 3
+   },
+   {
+    "hero": "salome",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "poseidon",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "aibell",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "hera",
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "morgana",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ }
+}

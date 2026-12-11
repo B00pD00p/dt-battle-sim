@@ -1,0 +1,555 @@
+{
+ "base": "experiments/v31/base/ow31-gullveig.json",
+ "prefix": "s31g",
+ "variants": 120,
+ "seed": 31,
+ "tier": "30m",
+ "_about": "Round v31: the user's Otherworld with gullveig, multi-change screen (make.py).",
+ "groups": {
+  "defense-aura": [
+   {
+    "name": "reflect+shield-res",
+    "account": {
+     "subSpells": {
+      "agility_aura": [
+       "brutality_aura",
+       "crit_aura",
+       "swiftstorm_aura",
+       "master_damage_boost_aura"
+      ],
+      "reflect_aura": [
+       "master_damage_reduction_aura",
+       "shield_resistance_aura"
+      ]
+     }
+    }
+   },
+   {
+    "name": "reflect+shield-heal",
+    "account": {
+     "subSpells": {
+      "agility_aura": [
+       "brutality_aura",
+       "crit_aura",
+       "swiftstorm_aura",
+       "master_damage_boost_aura"
+      ],
+      "reflect_aura": [
+       "master_damage_reduction_aura",
+       "shield_heal_aura"
+      ]
+     }
+    }
+   },
+   {
+    "name": "drain-host",
+    "spells": {
+     "1": "drain_aura"
+    }
+   },
+   {
+    "name": "physres-host+drain",
+    "spells": {
+     "1": "physical_resistance_aura"
+    },
+    "account": {
+     "subSpells": {
+      "agility_aura": [
+       "brutality_aura",
+       "crit_aura",
+       "swiftstorm_aura",
+       "master_damage_boost_aura"
+      ],
+      "physical_resistance_aura": [
+       "master_damage_reduction_aura",
+       "drain_aura"
+      ]
+     }
+    }
+   },
+   {
+    "name": "magicblock-host+drain",
+    "spells": {
+     "1": "magic_block_aura"
+    },
+    "account": {
+     "subSpells": {
+      "agility_aura": [
+       "brutality_aura",
+       "crit_aura",
+       "swiftstorm_aura",
+       "master_damage_boost_aura"
+      ],
+      "magic_block_aura": [
+       "master_damage_reduction_aura",
+       "drain_aura"
+      ]
+     }
+    }
+   },
+   {
+    "name": "physres-host+shield-res",
+    "spells": {
+     "1": "physical_resistance_aura"
+    },
+    "account": {
+     "subSpells": {
+      "agility_aura": [
+       "brutality_aura",
+       "crit_aura",
+       "swiftstorm_aura",
+       "master_damage_boost_aura"
+      ],
+      "physical_resistance_aura": [
+       "master_damage_reduction_aura",
+       "shield_resistance_aura"
+      ]
+     }
+    }
+   }
+  ],
+  "roar": [
+   {
+    "name": "reincarnation-roar",
+    "spells": {
+     "2": "reincarnation_roar"
+    }
+   }
+  ],
+  "special": [
+   {
+    "name": "graveyard-guardian",
+    "spells": {
+     "3": "graveyard_guardian"
+    }
+   }
+  ],
+  "trident-slot": [
+   {
+    "name": "trident>dreamcatcher",
+    "artifacts": {
+     "drop": [
+      "sea_gods_trident"
+     ],
+     "add": [
+      "dreamcatcher"
+     ]
+    }
+   },
+   {
+    "name": "trident>solomon+sages",
+    "artifacts": {
+     "drop": [
+      "sea_gods_trident"
+     ],
+     "add": [
+      "solomons_ring",
+      "sages_stone"
+     ]
+    }
+   }
+  ],
+  "spear-slot": [
+   {
+    "name": "spear>midas+dagda",
+    "artifacts": {
+     "drop": [
+      "spear_of_longinus"
+     ],
+     "add": [
+      "midass_hand",
+      "dagdas_cauldron"
+     ]
+    }
+   }
+  ],
+  "cupid-slot": [
+   {
+    "name": "cupid>orpheus",
+    "artifacts": {
+     "drop": [
+      "cupids_arrow"
+     ],
+     "add": [
+      "orpheus_lyre"
+     ]
+    }
+   },
+   {
+    "name": "cupid>codex",
+    "artifacts": {
+     "drop": [
+      "cupids_arrow"
+     ],
+     "add": [
+      "necromancers_codex"
+     ]
+    }
+   }
+  ],
+  "od-order": [
+   {
+    "name": "spimo-first",
+    "hero": {
+     "spimo": {
+      "order": -1
+     }
+    }
+   },
+   {
+    "name": "loki-first",
+    "hero": {
+     "loki": {
+      "order": -1
+     }
+    }
+   },
+   {
+    "name": "kotori-first",
+    "hero": {
+     "kotori-itsuka": {
+      "order": -1
+     }
+    }
+   },
+   {
+    "name": "asmo-last",
+    "hero": {
+     "asmodeus": {
+      "order": 9
+     }
+    }
+   }
+  ],
+  "faust-od": [
+   {
+    "name": "faust-od-first",
+    "hero": {
+     "faust": {
+      "odOff": false,
+      "order": -2
+     }
+    }
+   },
+   {
+    "name": "faust-od-last",
+    "hero": {
+     "faust": {
+      "odOff": false,
+      "order": 10
+     }
+    }
+   }
+  ],
+  "loki-armor": [
+   {
+    "name": "loki-crit-damage",
+    "hero": {
+     "loki": {
+      "gear": {
+       "armor": "Crit Damage"
+      }
+     }
+    }
+   },
+   {
+    "name": "loki-crit",
+    "hero": {
+     "loki": {
+      "gear": {
+       "armor": "Crit"
+      }
+     }
+    }
+   },
+   {
+    "name": "loki-attack",
+    "hero": {
+     "loki": {
+      "gear": {
+       "armor": "Attack"
+      }
+     }
+    }
+   }
+  ],
+  "loki-wa": [
+   {
+    "name": "loki-touch+eagle",
+    "hero": {
+     "loki": {
+      "gear": {
+       "weapon": "Touch of the Undying Flame",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "loki-holysword+eagle",
+    "hero": {
+     "loki": {
+      "gear": {
+       "weapon": "Infinite Holy Sword",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "loki-lastwhisper+seal",
+    "hero": {
+     "loki": {
+      "gear": {
+       "weapon": "Last Whisper",
+       "accessory": "Dragonblood Seal"
+      }
+     }
+    }
+   }
+  ],
+  "faust-armor": [
+   {
+    "name": "faust-crit-damage",
+    "hero": {
+     "faust": {
+      "gear": {
+       "armor": "Crit Damage"
+      }
+     }
+    }
+   },
+   {
+    "name": "faust-crit",
+    "hero": {
+     "faust": {
+      "gear": {
+       "armor": "Crit"
+      }
+     }
+    }
+   },
+   {
+    "name": "faust-haste",
+    "hero": {
+     "faust": {
+      "gear": {
+       "armor": "Haste"
+      }
+     }
+    }
+   },
+   {
+    "name": "faust-attack-speed",
+    "hero": {
+     "faust": {
+      "gear": {
+       "armor": "Attack Speed"
+      }
+     }
+    }
+   }
+  ],
+  "faust-wa": [
+   {
+    "name": "faust-lastwhisper+eagle",
+    "hero": {
+     "faust": {
+      "gear": {
+       "weapon": "Last Whisper",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "faust-touch+eagle",
+    "hero": {
+     "faust": {
+      "gear": {
+       "weapon": "Touch of the Undying Flame",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "faust-holysword+eagle",
+    "hero": {
+     "faust": {
+      "gear": {
+       "weapon": "Infinite Holy Sword",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "faust-arcane",
+    "hero": {
+     "faust": {
+      "gear": {
+       "weapon": "Arcane",
+       "accessory": "Arcane"
+      }
+     }
+    }
+   },
+   {
+    "name": "faust-lastwhisper+seal",
+    "hero": {
+     "faust": {
+      "gear": {
+       "weapon": "Last Whisper",
+       "accessory": "Dragonblood Seal"
+      }
+     }
+    }
+   }
+  ],
+  "faust-sub": [
+   {
+    "name": "faust-elementalist",
+    "hero": {
+     "faust": {
+      "subclass": "Elementalist"
+     }
+    }
+   },
+   {
+    "name": "faust-rune-mage",
+    "hero": {
+     "faust": {
+      "subclass": "Rune Mage"
+     }
+    }
+   },
+   {
+    "name": "faust-arcane-master",
+    "hero": {
+     "faust": {
+      "subclass": "Arcane Master"
+     }
+    }
+   }
+  ],
+  "kotori-sub": [
+   {
+    "name": "kotori-guardian",
+    "hero": {
+     "kotori-itsuka": {
+      "subclass": "Guardian"
+     }
+    }
+   },
+   {
+    "name": "kotori-templar",
+    "hero": {
+     "kotori-itsuka": {
+      "subclass": "Templar"
+     }
+    }
+   },
+   {
+    "name": "kotori-shield guard",
+    "hero": {
+     "kotori-itsuka": {
+      "subclass": "Shield Guard"
+     }
+    }
+   },
+   {
+    "name": "kotori-standard bearer",
+    "hero": {
+     "kotori-itsuka": {
+      "subclass": "Standard Bearer"
+     }
+    }
+   },
+   {
+    "name": "kotori-lionheart knight",
+    "hero": {
+     "kotori-itsuka": {
+      "subclass": "Lionheart Knight"
+     }
+    }
+   },
+   {
+    "name": "kotori-avenger",
+    "hero": {
+     "kotori-itsuka": {
+      "subclass": "Avenger"
+     }
+    }
+   }
+  ],
+  "kotori-relic": [
+   {
+    "name": "kotori-greatshield",
+    "hero": {
+     "kotori-itsuka": {
+      "np": {
+       "id": "elven_greatshield"
+      }
+     }
+    }
+   }
+  ],
+  "gullveig-od": [
+   {
+    "name": "gullveig-od-off",
+    "hero": {
+     "gullveig": {
+      "odOff": true
+     }
+    }
+   }
+  ],
+  "gullveig-wa": [
+   {
+    "name": "gullveig-lastwhisper+eagle",
+    "hero": {
+     "gullveig": {
+      "gear": {
+       "weapon": "Last Whisper",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "gullveig-touch+eagle",
+    "hero": {
+     "gullveig": {
+      "gear": {
+       "weapon": "Touch of the Undying Flame",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   }
+  ],
+  "gullveig-armor": [
+   {
+    "name": "gullveig-crit-damage",
+    "hero": {
+     "gullveig": {
+      "gear": {
+       "armor": "Crit Damage"
+      }
+     }
+    }
+   },
+   {
+    "name": "gullveig-attack",
+    "hero": {
+     "gullveig": {
+      "gear": {
+       "armor": "Attack"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

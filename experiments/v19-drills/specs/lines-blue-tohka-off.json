@@ -1,0 +1,63 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "teams-global/blue-tohka.json",
+ "variants": [
+  {
+   "name": "azure-dragon-atk6",
+   "purpose": "choice",
+   "unit": "azure-dragon",
+   "set": {
+    "azure-dragon.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "azure-dragon-as6",
+   "purpose": "choice",
+   "unit": "azure-dragon",
+   "set": {
+    "azure-dragon.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "azure-dragon-crit6",
+   "purpose": "choice",
+   "unit": "azure-dragon",
+   "set": {
+    "azure-dragon.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "azure-dragon-critdmg6",
+   "purpose": "choice",
+   "unit": "azure-dragon",
+   "set": {
+    "azure-dragon.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "azure-dragon-haste6",
+   "purpose": "choice",
+   "unit": "azure-dragon",
+   "set": {
+    "azure-dragon.lines": {
+     "haste": 6
+    }
+   }
+  }
+ ]
+}

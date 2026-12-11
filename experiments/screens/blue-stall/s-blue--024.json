@@ -1,0 +1,85 @@
+{
+ "id": "s-blue--024",
+ "base": "blue-tohka",
+ "name": "s-blue--024",
+ "side": {
+  "wyrm": {
+   "id": "nymph_dragon",
+   "spells": [
+    "agility_aura",
+    "drain_aura",
+    "aether_roar",
+    "arcane_frenzy"
+   ],
+   "artifacts": [
+    "heimdalls_horn",
+    "sages_stone",
+    "sword_of_damocles",
+    "holy_grail",
+    "the_elysian_cup",
+    "flame_of_olympus",
+    "vajra",
+    "eye_of_horus",
+    "midass_hand",
+    "necromancers_codex",
+    "solomons_ring"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "tohka-yatogami",
+    "pos": 0,
+    "order": 2,
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "np": {
+     "id": "star_crystal_greatsword"
+    }
+   },
+   {
+    "hero": "xuanwu",
+    "pos": 1,
+    "order": 3,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Flamelord's Sword",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "np": {
+     "id": "dwarven_warhammer"
+    }
+   },
+   {
+    "hero": "lupin",
+    "pos": 4,
+    "order": 4
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_greathammer"
+    },
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 7,
+    "order": 5
+   },
+   {
+    "hero": "ophelia",
+    "pos": 8,
+    "order": 1,
+    "gear": {
+     "weapon": "Arcane",
+     "accessory": "Arcane"
+    }
+   }
+  ]
+ }
+}

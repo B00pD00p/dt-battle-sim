@@ -1,0 +1,208 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  3,
+  5,
+  8,
+  10,
+  15,
+  20,
+  30
+ ],
+ "team": "experiments/v20/new/otherworld-faust.json",
+ "variants": [
+  {
+   "name": "sub-elementalist",
+   "set": {
+    "faust.subclass": 60301
+   }
+  },
+  {
+   "name": "sub-grand-archmage",
+   "set": {
+    "faust.subclass": 60303
+   }
+  },
+  {
+   "name": "sub-rune-mage",
+   "set": {
+    "faust.subclass": 60304
+   }
+  },
+  {
+   "name": "sub-potion-master",
+   "set": {
+    "faust.subclass": 60305
+   }
+  },
+  {
+   "name": "sub-t2-arcane-master",
+   "set": {
+    "faust.subclass": 60204
+   }
+  },
+  {
+   "name": "sub-t2-magister",
+   "set": {
+    "faust.subclass": 60203
+   }
+  },
+  {
+   "name": "armor-crit",
+   "set": {
+    "faust.gear": {
+     "armor": "Crit"
+    }
+   }
+  },
+  {
+   "name": "armor-critdmg",
+   "set": {
+    "faust.gear": {
+     "armor": "Crit Damage"
+    }
+   }
+  },
+  {
+   "name": "armor-crit+critdmg",
+   "set": {
+    "faust.gear": {
+     "armor": [
+      "Crit",
+      "Crit Damage"
+     ]
+    }
+   }
+  },
+  {
+   "name": "armor-as",
+   "set": {
+    "faust.gear": {
+     "armor": "Attack Speed"
+    }
+   }
+  },
+  {
+   "name": "armor-haste",
+   "set": {
+    "faust.gear": {
+     "armor": "Haste"
+    }
+   }
+  },
+  {
+   "name": "wa-chaos",
+   "set": {
+    "faust.gear": {
+     "weapon": "Chaos",
+     "accessory": "Chaos"
+    }
+   }
+  },
+  {
+   "name": "wa-impact+judgment",
+   "set": {
+    "faust.gear": {
+     "weapon": "Ship Slayer",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "wa-bloodthirst+judgment",
+   "set": {
+    "faust.gear": {
+     "weapon": "Bloodseeker Sword",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "wa-penetration+judgment",
+   "set": {
+    "faust.gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "wa-magic+judgment",
+   "set": {
+    "faust.gear": {
+     "weapon": "Touch of the Undying Flame",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "wa-endless+judgment",
+   "set": {
+    "faust.gear": {
+     "weapon": "Infinite Holy Sword",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "wa-impact+energyacc",
+   "set": {
+    "faust.gear": {
+     "weapon": "Ship Slayer",
+     "accessory": "Mana's Tear"
+    }
+   }
+  },
+  {
+   "name": "wa-energyw+judgment",
+   "set": {
+    "faust.gear": {
+     "weapon": "Mana's Tide",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "lines-atk6",
+   "set": {
+    "faust.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "lines-crit6",
+   "set": {
+    "faust.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "lines-critdmg6",
+   "set": {
+    "faust.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "lines-haste6",
+   "set": {
+    "faust.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "lines-as6",
+   "set": {
+    "faust.lines": {
+     "as": 6
+    }
+   }
+  }
+ ]
+}

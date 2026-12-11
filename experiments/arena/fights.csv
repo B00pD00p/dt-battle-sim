@@ -1,0 +1,2 @@
+id,date,server,mode,result,length_s,my_team_file,my_units,my_wyrm,opp_units,opp_wyrm,my_power,opp_power,my_damage,opp_damage,notes
+f001,2026-12-10,global,attack,win,41,teams-global/green-kurumi.json,,,tohka-yatogami@0 xuanwu@1 azure-dragon@4 artemis@6 scheherazade@7 ophelia@8,nymph_dragon,30.1M,29.4M,kurumi-tokisaki:62 artemis:14,tohka-yatogami:55,EXAMPLE ROW: replace with real fights

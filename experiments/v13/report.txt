@@ -1,0 +1,8 @@
+scheherazade-od-first    n48 +0.17±0.12 Δ+0.13 wins 30/48 timeouts 1  dark-glob +0.71 (11/12)  green-kur +0.90 (12/12)  ow-global -0.98 (0/12)  red-posei +0.05 (7/12)
+artemis-sharpshooter     n48 +0.15±0.12 Δ+0.11 wins 31/48 timeouts 0  dark-glob +0.74 (12/12)  green-kur +0.81 (11/12)  ow-global -0.95 (0/12)  red-posei +0.02 (8/12)
+arcane-frenzy            n48 +0.14±0.11 Δ+0.10 wins 31/48 timeouts 0  dark-glob +0.69 (12/12)  green-kur +0.76 (11/12)  ow-global -1.00 (0/12)  red-posei +0.10 (8/12)
+azure-od-off             n48 +0.10±0.12 Δ+0.06 wins 27/48 timeouts 0  dark-glob +0.65 (10/12)  green-kur +0.61 (10/12)  ow-global -0.96 (0/12)  red-posei +0.09 (7/12)
+tohka-champion           n48 +0.10±0.11 Δ+0.05 wins 29/48 timeouts 0  dark-glob +0.61 (11/12)  green-kur +0.41 (8/12)  ow-global -1.00 (0/12)  red-posei +0.36 (10/12)
+azure-champion           n48 +0.08±0.11 Δ+0.04 wins 28/48 timeouts 0  dark-glob +0.61 (10/12)  green-kur +0.55 (10/12)  ow-global -0.97 (0/12)  red-posei +0.13 (8/12)
+base                     n48 +0.04±0.11 Δ+0.00 wins 27/48 timeouts 0  dark-glob +0.43 (9/12)  green-kur +0.56 (9/12)  ow-global -0.99 (0/12)  red-posei +0.17 (9/12)
+xuanwu-meow-meow         n48 -0.03±0.11 Δ-0.07 wins 25/48 timeouts 1  dark-glob +0.43 (9/12)  green-kur +0.24 (7/12)  ow-global -0.99 (0/12)  red-posei +0.21 (9/12)

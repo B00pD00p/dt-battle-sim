@@ -1,0 +1,69 @@
+{
+ "id": "k28o--common-martyr",
+ "base": "ow-kotori",
+ "name": "User's Otherworld, Kotori common-martyr",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ],
+   "artifacts": [
+    "golden_fleece",
+    "cupids_arrow",
+    "sealed_magic_bottle",
+    "anubis_scales",
+    "zeuss_thunder",
+    "anka_rune",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "holy_grail",
+    "spear_of_longinus"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "kotori-itsuka",
+    "pos": 1,
+    "order": 5,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Flamelord's Sword",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "subclass": "Martyr",
+    "np": {
+     "id": "star_crystal_greathammer"
+    }
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "faust",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "poseidon",
+    "pos": 7,
+    "order": 3
+   },
+   {
+    "hero": "loki",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ }
+}

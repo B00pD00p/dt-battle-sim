@@ -1,0 +1,53 @@
+{
+ "name": "TW green--kurumi-global",
+ "archetype": "green",
+ "notes": "Live TW composition read out by the user (2026-12-08): The global Green's best tested version (Caesar, Lilith, Arachne, Kurumi, Artemis Ranger, Chiron), in TW. Wyrm, wyrmspells and artifacts from teams/green-kurumi.json.",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "invigorating_roar",
+    "wild_advance"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "kurumi-tokisaki",
+    "pos": 6,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_bow"
+    }
+   },
+   {
+    "hero": "artemis",
+    "pos": 7,
+    "order": 1,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "lilith",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "chiron",
+    "pos": 8,
+    "order": 3
+   },
+   {
+    "hero": "caesar",
+    "pos": 1,
+    "order": 4
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ }
+}

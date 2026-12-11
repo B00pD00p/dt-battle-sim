@@ -1,0 +1,52 @@
+{
+ "id": "gaia-hypnos--claude-drake",
+ "name": "Claude's Reflect, Drake for Ningrose (v22 +0.31) [TW field without Tohka]",
+ "archetype": "gaia-hypnos",
+ "from": "teams/claude-dark-reflect.json",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "urd",
+    "pos": 4,
+    "order": 2
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "drake",
+    "pos": 3,
+    "order": 1
+   },
+   {
+    "hero": "spimo",
+    "pos": 8,
+    "order": 3
+   },
+   {
+    "hero": "hypnos",
+    "pos": 7,
+    "order": 4
+   }
+  ],
+  "server": "tw"
+ },
+ "notes": "Placement fix 2026-12-10 (user rule: warriors not in the back row): Drake 7 -> 3, Hypnos 3 -> 7, as in the live Blue comp; results before this ran the illegal formation."
+}

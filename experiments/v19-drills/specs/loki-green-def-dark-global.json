@@ -1,0 +1,58 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "teams-global/green-kurumi.json",
+ "opponent": "teams-global/dark-global.json",
+ "variants": [
+  {
+   "name": "arachne-loki",
+   "purpose": "swap",
+   "set": {
+    "arachne.gear": "__delete__",
+    "arachne.subclass": "__delete__",
+    "arachne.np": "__delete__",
+    "arachne.lines": "__delete__",
+    "arachne.hero": "loki"
+   }
+  },
+  {
+   "name": "arachne-loki-twNP",
+   "purpose": "swap",
+   "set": {
+    "arachne.gear": "__delete__",
+    "arachne.subclass": "__delete__",
+    "arachne.np": "__delete__",
+    "arachne.lines": "__delete__",
+    "arachne.hero": "loki",
+    "server": "tw"
+   }
+  },
+  {
+   "name": "chiron-loki",
+   "purpose": "swap",
+   "set": {
+    "chiron.gear": "__delete__",
+    "chiron.subclass": "__delete__",
+    "chiron.np": "__delete__",
+    "chiron.lines": "__delete__",
+    "chiron.hero": "loki"
+   }
+  },
+  {
+   "name": "chiron-loki-twNP",
+   "purpose": "swap",
+   "set": {
+    "chiron.gear": "__delete__",
+    "chiron.subclass": "__delete__",
+    "chiron.np": "__delete__",
+    "chiron.lines": "__delete__",
+    "chiron.hero": "loki",
+    "server": "tw"
+   }
+  }
+ ]
+}

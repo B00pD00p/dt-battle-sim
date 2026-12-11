@@ -1,0 +1,22 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 60,
+ "windows": [
+  15,
+  30,
+  45,
+  60
+ ],
+ "team": "teams-global/green-kurumi.json",
+ "variants": [
+  {
+   "name": "red1",
+   "purpose": "swap",
+   "set": {
+    "kurumi-tokisaki.star": 13,
+    "kurumi-tokisaki.awake": 0
+   }
+  }
+ ]
+}

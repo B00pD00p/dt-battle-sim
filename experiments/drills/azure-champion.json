@@ -1,0 +1,2 @@
+{ "tier": "30m", "mode": "offense", "seconds": 30, "team": "experiments/v11/blue-v2.json",
+  "variants": [ { "name": "azure-champion", "set": { "azure-dragon.subclass": "Champion" } } ] }

@@ -1,0 +1,19 @@
+{
+ "_about": "Rough acquisition cost of a team, in SSR+ copies (user, 2026-12-07: an EX unit costs several times an SSR+; a few strong units such as Gaia, Hypnos and Artemis end up best on every team, so for three-team play, teams that work on a smaller budget and with fewer contested meta units are worth finding). Rarity from the data's hero quality (5 SSR, 6 SSR+, 7 SSR EX, as dtwiki labels them). A unit's own Noble Phantasm, when the team uses it, costs extra (Vault / store purchase). Per-unit overrides for limited or collab units. All numbers are adjustable guesses: change them here and every report follows.",
+ "rarity": {
+  "4": 0.1,
+  "5": 0.25,
+  "6": 1,
+  "7": 4
+ },
+ "ownNp": 1,
+ "override": {},
+ "overrideNotes": "e.g. \"kurumi-tokisaki\": 2 for a limited collab unit. None set yet.",
+ "ownership": {
+  "venus": 0.1,
+  "artemis": 1,
+  "gaia": 1,
+  "hypnos": 1
+ },
+ "ownershipNotes": "Share of 30M players who own the unit (user, 2026-12-07: Venus about a tenth). Teams that need a rare unit are tested in two versions: the accessible one (e.g. Chiron) as the default, the premium one as a variant. Add units here as the user gives numbers. Exceptions the user named (2026-12-07): Artemis, Gaia and Hypnos are EX units so strong that nearly everyone at 30M has them (ownership 1). Venus in Otherworld is a whale trend; the accessible Otherworld has no Venus."
+}

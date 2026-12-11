@@ -1,0 +1,47 @@
+{
+ "name": "wild-loki",
+ "notes": "Round v20 candidate: hideoutgacha Wild Spirit PvP team 3 (Athena without her TW-only NP). Site default builds; wyrm and spells: our standard set for the faction.",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "invigorating_roar",
+    "wild_advance"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "athena",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "jing",
+    "pos": 3,
+    "order": 3
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "loki",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "spimo",
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ }
+}

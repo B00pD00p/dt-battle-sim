@@ -1,0 +1,51 @@
+{
+ "name": "Mimir Grace v2 (Mimir back, Flask)",
+ "notes": "Claude's proposal (2026-12-06) built around Mimir's {grace} kit: Caesar's Servant's Rally gives {morale} and a shield to allies in a straight line behind him (Mimir at pos 4, Scheherazade at 7), Gabriell gives {morale} to self + 2 Sanctum allies at start, Apollo gives {fervor} to the 2 nearest allies, Scheherazade 15% {morale}+{fervor}. Mimir's damage scales with her shield value, so Caesar's shields add damage. Ophelia second healer.",
+ "side": {
+  "wyrm": {
+   "id": "heavenglow_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "rallying_roar",
+    "radiant_smite"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "caesar",
+    "pos": 1,
+    "order": 3
+   },
+   {
+    "hero": "apollo",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "gabriell",
+    "pos": 4,
+    "order": 1
+   },
+   {
+    "hero": "ophelia",
+    "pos": 6,
+    "order": 4
+   },
+   {
+    "hero": "mimir",
+    "pos": 7,
+    "order": 0,
+    "np": {
+     "id": "flask_of_the_well_of_wisdom"
+    }
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 8,
+    "order": 5
+   }
+  ]
+ },
+ "pool": {}
+}

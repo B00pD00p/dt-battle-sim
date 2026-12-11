@@ -1,0 +1,56 @@
+{
+ "id": "blue--tohka-for-urd",
+ "name": "Blue, Tohka for Urd (v23 +0.13)",
+ "archetype": "blue",
+ "from": "experiments/v23/tohka-tw",
+ "side": {
+  "wyrm": {
+   "id": "nymph_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "aether_roar",
+    "efficiency_mastery"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "artemis",
+    "pos": 4,
+    "order": 0,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 1
+   },
+   {
+    "hero": "drake",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "hypnos",
+    "pos": 6,
+    "order": 3
+   },
+   {
+    "hero": "honoka",
+    "pos": 7,
+    "order": 4
+   },
+   {
+    "hero": "tohka-yatogami",
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "pos": 8,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ }
+}

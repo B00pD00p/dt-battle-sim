@@ -1,0 +1,213 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "teams-global/dark-global.json",
+ "variants": [
+  {
+   "name": "ningrose-atk6",
+   "purpose": "choice",
+   "unit": "ningrose",
+   "set": {
+    "ningrose.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "ningrose-as6",
+   "purpose": "choice",
+   "unit": "ningrose",
+   "set": {
+    "ningrose.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "ningrose-crit6",
+   "purpose": "choice",
+   "unit": "ningrose",
+   "set": {
+    "ningrose.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "ningrose-critdmg6",
+   "purpose": "choice",
+   "unit": "ningrose",
+   "set": {
+    "ningrose.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "ningrose-haste6",
+   "purpose": "choice",
+   "unit": "ningrose",
+   "set": {
+    "ningrose.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "artemis-atk6",
+   "purpose": "choice",
+   "unit": "artemis",
+   "set": {
+    "artemis.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "artemis-as6",
+   "purpose": "choice",
+   "unit": "artemis",
+   "set": {
+    "artemis.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "artemis-crit6",
+   "purpose": "choice",
+   "unit": "artemis",
+   "set": {
+    "artemis.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "artemis-critdmg6",
+   "purpose": "choice",
+   "unit": "artemis",
+   "set": {
+    "artemis.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "artemis-haste6",
+   "purpose": "choice",
+   "unit": "artemis",
+   "set": {
+    "artemis.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "arachne-atk6",
+   "purpose": "choice",
+   "unit": "arachne",
+   "set": {
+    "arachne.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "arachne-as6",
+   "purpose": "choice",
+   "unit": "arachne",
+   "set": {
+    "arachne.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "arachne-crit6",
+   "purpose": "choice",
+   "unit": "arachne",
+   "set": {
+    "arachne.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "arachne-critdmg6",
+   "purpose": "choice",
+   "unit": "arachne",
+   "set": {
+    "arachne.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "arachne-haste6",
+   "purpose": "choice",
+   "unit": "arachne",
+   "set": {
+    "arachne.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "crassus-atk6",
+   "purpose": "choice",
+   "unit": "crassus",
+   "set": {
+    "crassus.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "crassus-as6",
+   "purpose": "choice",
+   "unit": "crassus",
+   "set": {
+    "crassus.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "crassus-crit6",
+   "purpose": "choice",
+   "unit": "crassus",
+   "set": {
+    "crassus.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "crassus-critdmg6",
+   "purpose": "choice",
+   "unit": "crassus",
+   "set": {
+    "crassus.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "crassus-haste6",
+   "purpose": "choice",
+   "unit": "crassus",
+   "set": {
+    "crassus.lines": {
+     "haste": 6
+    }
+   }
+  }
+ ]
+}

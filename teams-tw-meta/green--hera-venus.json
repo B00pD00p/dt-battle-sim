@@ -1,0 +1,49 @@
+{
+ "name": "TW green--hera-venus",
+ "archetype": "green",
+ "notes": "Live TW composition read out by the user (2026-12-08): Green: back Arachne, Hera, Venus; mid Lilith; front Caesar, Hercules. Wyrm, wyrmspells and artifacts from teams/green-kurumi.json.",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "invigorating_roar",
+    "wild_advance"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "lilith",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "hercules",
+    "pos": 0,
+    "order": 1
+   },
+   {
+    "hero": "caesar",
+    "pos": 1,
+    "order": 2
+   },
+   {
+    "hero": "arachne",
+    "pos": 6,
+    "order": 3
+   },
+   {
+    "hero": "hera",
+    "pos": 7,
+    "order": 4
+   },
+   {
+    "hero": "venus",
+    "pos": 8,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ }
+}

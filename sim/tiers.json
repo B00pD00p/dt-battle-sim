@@ -1,0 +1,457 @@
+{
+ "_about": [
+  "Account tiers for equal-power tests: a scenario's \"tier\" applies one of these to both teams.",
+  "Rarity keys are the data's quality numbers. Artifacts (Treasure): 2 N/common, 3 R, 4 SR, 5 SSR, 6 SSR+, 8 UR (Mjolnir, Elysian Cup), 9 UR+ (Eternal Spear). Howlkins (Demon): 3-4 common/SR, 5 SSR, 6 SSR+, 8-9 UR; star caps 7 (q3/4/8) or 13 (q5/6/9), effect level 11.",
+  "Howlkins (corrected 2026-12-06): in the arena (copy 10 -> CopyType 6, Type 1) a howlkin adds its FightAttr and its effect, effect = (a + b x Level) x DemonStar.EffectUp(star) x EffectLevel (engine demonEffect). The in-game '+N' is the howlkin's Level, not EffectLevel. EffectLevel is a separate 0-11 counter (DemonEffect.MissionNum has 11 steps); the user's Karakasa Spirit (SR, star 7, +6) shows Archer Break 144 and his Artemis has 174 Break = 30 + (50 + 5 x 6) x 1.8 x 1, so EffectLevel = 1 on real accounts as far as checked. Before this fix the tiers set effect = '+N' (6-11), multiplying every howlkin effect 6-11x, and left SSR / SSR+ / UR levels at 10. star / level / effect may be lists (assigned in turn); unowned drops that share of a rarity. Level caps at 10 (data and live game, user-checked). The max tier keeps the simulator's max preset (EffectLevel 11).",
+  "heroes: star (13 = Red 1, 19 = Diamond), promotion (grade I-V: 1-100, 101-250, 251-450, 451-700; 'IV 220' = 670), topJob (-1 = not unlocked), awake = Divinity, npAwake = Divinity for heroes with their own Noble Phantasm.",
+  "oaths: page level of the six class pages and six faction pages (relations system).",
+  "grid: artifact grid pages. subSpells: wyrmspells held in Agility Aura's 4 sub-slots (reduced effect), crit-leaning (user, 2026-12-06).",
+  "30m: from the user (2026-12-06). 55m: extrapolated by Claude from 30m and the user's 51-53M TW screenshots (units at grade IV 220). max: the simulator's max preset (Divinity 6, everything maxed; its howlkins cause stalemates).",
+  "30m update (user, 2026-12-06): heroes all Diamond (star 19); Divinity 1, 3 with a Noble Phantasm; relics rank 1 with 4 stars; wyrm Red 4 (star 16); wyrmspells UR; Class Destinies max; codex 30%; artifact parts at their artifact's level. Runestones (multiply the four artifact attributes to about 1200) and the Dragon Crown are not modeled yet (crown at max). 55m extrapolated the same way.",
+  "stellar (user, 2026-12-06): 'stellar power' level 47 with about 17,000 ATK / HP / PDef / MDef at 30M matches the wyrm title system: title 47 (5,568 ATK) + title attribute level 477 (11,415 ATK) = 16,983 ATK and PDef / MDef; HP comes out at 169,825 (the data's HP track is 10x). 55m: title 56, level 560 (guess). The Dragon Crown (crown system) is a different thing and stays at max.",
+  "Dragon Crown = in-game 'magical star chart' (user): about 25% ATK and 25% HP from the core and from the faction tier at 30M, i.e. maxed; kept at max in every tier.",
+  "Master auras (user, 2026-12-06): Master Damage Boost / Reduction Aura (quality 9) can only be inlaid (sub-slot of the same type), never equipped. Every tier: Master Damage Boost in an Agility Aura sub-slot (replacing Critical Aura; the other three Breach inlays may be rotated per team), and the defense aura (Reflect or Drain) holds Master Damage Reduction plus the other of Reflect / Drain (30M has 2 Refuge sub-slots open; Claude's choice for the second). starChart = step of the Master inheritance tracks (wyrmspell relations 201 / 202): an inlaid Master aura gives +27.5 Bonus Damage / Damage Reduction at step 1 (30M and 55M, user) up to +72.5 at step 37 (max). These tracks also give ATK% / HP% (about +15% HP from step 1 to 37 at 30M); before 2026-12-06 every tier ran them at step 37.",
+  "55m howlkins (corrected 2026-12-06, user accepted): SR +9 star 7, SSR 9 stars +9, SSR+ 5 stars +9, UR 4 stars +10, EffectLevel 1.",
+  "oaths.promote (user, 2026-12-06): oath promotions are an extreme late-game sink for spare units; most players have little or no progress, so 30m and 55m set them to 0. Before this the tiers gave class pages promotion 30 and faction pages 40 (about +25-45K flat ATK and +31-57% ATK per page).",
+  "oaths.classValue / factionValue = Oath Value per page (user's screens, 2026-12-06: Archer class page Oath Value 7,515 = sum of its 5 heroes' oath ratings, grade A+, +40% ATK / HP; the 'Rating 16.8K' on the oath tree is power, not Oath Value). 30m class pages 7,515 (+40%), 55m 8,500 (+45%, guess). Faction pages keep the preset's 10,000 (+50%) until checked.",
+  "oaths.factionValue (user screen 2026-12-06): Arcane Wisdom faction page Oath Level 61 (+110%), Oath Value 8,109, grade A+, +40% ATK / HP; page ATK 4,054 + 4,459 = 0.5 x 8,109 x 2.10. 30m faction pages 8,100, 55m 8,500 (guess).",
+  "max (site preset, howlkin EffectLevel 11) and max-hk1 time out or stall in most matchups: paused (user, 2026-12-08); 80m replaces them as the top tier."
+ ],
+ "tiers": {
+  "max": {
+   "grid": {
+    "pages": [
+     [
+      8,
+      8
+     ],
+     [
+      6,
+      6
+     ]
+    ]
+   },
+   "account": {
+    "artifacts": {
+     "default": 20
+    },
+    "spellQuality": {
+     "default": 8
+    },
+    "subSpells": {
+     "agility_aura": [
+      "brutality_aura",
+      "crit_aura",
+      "swiftstorm_aura",
+      "master_damage_boost_aura"
+     ],
+     "reflect_aura": [
+      "master_damage_reduction_aura",
+      "drain_aura"
+     ],
+     "drain_aura": [
+      "master_damage_reduction_aura",
+      "reflect_aura"
+     ]
+    }
+   }
+  },
+  "55m": {
+   "grid": {
+    "pages": [
+     [
+      8,
+      8
+     ]
+    ]
+   },
+   "heroes": {
+    "star": 19,
+    "promotion": 670,
+    "topJob": -1,
+    "awake": 3,
+    "npAwake": 3,
+    "np": {
+     "rank": 1,
+     "star": 5
+    }
+   },
+   "account": {
+    "artifacts": {
+     "default": 0,
+     "byQuality": {
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 12,
+      "6": 8,
+      "8": 4,
+      "9": "none"
+     },
+      "eye_of_horus": 18
+    },
+    "howlkins": {
+     "byQuality": {
+      "3": {
+       "star": 7,
+       "level": 9,
+       "effect": 1
+      },
+      "4": {
+       "star": 7,
+       "level": 9,
+       "effect": 1
+      },
+      "5": {
+       "star": 9,
+       "level": 9,
+       "effect": 1
+      },
+      "6": {
+       "star": 5,
+       "level": 9,
+       "effect": 1
+      },
+      "8": {
+       "star": 4,
+       "level": 10,
+       "effect": 1
+      },
+      "9": {
+       "star": 4,
+       "level": 10,
+       "effect": 1
+      }
+     }
+    },
+    "oaths": {
+     "classLevel": 45,
+     "factionLevel": 80,
+     "promote": 0,
+     "classValue": 8500,
+     "factionValue": 8500
+    },
+    "spellQuality": {
+     "default": 8
+    },
+    "subSpells": {
+     "agility_aura": [
+      "brutality_aura",
+      "crit_aura",
+      "swiftstorm_aura",
+      "master_damage_boost_aura"
+     ],
+     "reflect_aura": [
+      "master_damage_reduction_aura",
+      "drain_aura"
+     ],
+     "drain_aura": [
+      "master_damage_reduction_aura",
+      "reflect_aura"
+     ]
+    },
+    "artifactParts": "match",
+    "codex": 0.6,
+    "stellar": {
+     "title": 56,
+     "attrLevel": 560
+    },
+    "starChart": 1
+   },
+   "wyrm": {
+    "star": 17
+   }
+  },
+  "30m": {
+   "grid": {
+    "pages": [
+     [
+      8,
+      8
+     ]
+    ]
+   },
+   "heroes": {
+    "star": 19,
+    "promotion": 550,
+    "topJob": -1,
+    "awake": 1,
+    "npAwake": 3,
+    "np": {
+     "rank": 1,
+     "star": 4
+    }
+   },
+   "account": {
+    "artifacts": {
+     "default": 0,
+     "byQuality": {
+      "2": 20,
+      "3": 17,
+      "4": 17,
+      "5": 5,
+      "6": 2,
+      "8": "none",
+      "9": "none"
+     },
+     "the_elysian_cup": 1,
+      "eye_of_horus": 11
+    },
+    "howlkins": {
+     "byQuality": {
+      "3": {
+       "star": 7,
+       "level": 6,
+       "effect": 1
+      },
+      "4": {
+       "star": 7,
+       "level": 6,
+       "effect": 1
+      },
+      "5": {
+       "star": 5,
+       "level": 6,
+       "effect": 1
+      },
+      "6": {
+       "star": 2,
+       "level": [
+        6,
+        9
+       ],
+       "effect": 1,
+       "unowned": 0.2
+      },
+      "8": {
+       "star": 2,
+       "level": 9,
+       "effect": 1
+      },
+      "9": {
+       "star": 2,
+       "level": 9,
+       "effect": 1
+      }
+     }
+    },
+    "oaths": {
+     "classLevel": 28,
+     "factionLevel": 60,
+     "promote": 0,
+     "classValue": 7515,
+     "factionValue": 8100
+    },
+    "spellQuality": {
+     "default": 8
+    },
+    "subSpells": {
+     "agility_aura": [
+      "brutality_aura",
+      "crit_aura",
+      "swiftstorm_aura",
+      "master_damage_boost_aura"
+     ],
+     "reflect_aura": [
+      "master_damage_reduction_aura",
+      "drain_aura"
+     ],
+     "drain_aura": [
+      "master_damage_reduction_aura",
+      "reflect_aura"
+     ]
+    },
+    "artifactParts": "match",
+    "codex": 0.3,
+    "stellar": {
+     "title": 47,
+     "attrLevel": 477
+    },
+    "starChart": 1
+   },
+   "wyrm": {
+    "star": 16
+   }
+  },
+  "max-hk1": {
+   "grid": {
+    "pages": [
+     [
+      8,
+      8
+     ],
+     [
+      6,
+      6
+     ]
+    ]
+   },
+   "account": {
+    "artifacts": {
+     "default": 20
+    },
+    "spellQuality": {
+     "default": 8
+    },
+    "subSpells": {
+     "agility_aura": [
+      "brutality_aura",
+      "crit_aura",
+      "swiftstorm_aura",
+      "master_damage_boost_aura"
+     ],
+     "reflect_aura": [
+      "master_damage_reduction_aura",
+      "drain_aura"
+     ],
+     "drain_aura": [
+      "master_damage_reduction_aura",
+      "reflect_aura"
+     ]
+    },
+    "howlkins": {
+     "byQuality": {
+      "3": {
+       "star": 7,
+       "level": 10,
+       "effect": 1
+      },
+      "4": {
+       "star": 7,
+       "level": 10,
+       "effect": 1
+      },
+      "5": {
+       "star": 13,
+       "level": 10,
+       "effect": 1
+      },
+      "6": {
+       "star": 13,
+       "level": 10,
+       "effect": 1
+      },
+      "8": {
+       "star": 7,
+       "level": 10,
+       "effect": 1
+      },
+      "9": {
+       "star": 13,
+       "level": 10,
+       "effect": 1
+      }
+     }
+    }
+   },
+   "_about": "Max account with howlkins at their real-account multiplier (level 10, top star, EffectLevel 1, see mechanics-notes). The plain \"max\" tier is the site preset, whose howlkin EffectLevel 11 multiplies every howlkin effect by 11 (stalemates). Added 2026-12-08 for the tier comparison."
+  },
+  "80m": {
+   "grid": {
+    "pages": [
+     [
+      8,
+      8
+     ]
+    ]
+   },
+   "heroes": {
+    "star": 19,
+    "promotion": 700,
+    "topJob": -1,
+    "awake": 4,
+    "npAwake": 4,
+    "np": {
+     "rank": 1,
+     "star": 6
+    }
+   },
+   "account": {
+    "artifacts": {
+     "default": 0,
+     "byQuality": {
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 18,
+      "6": 14,
+      "8": 8,
+      "9": "none"
+     },
+      "eye_of_horus": 20
+    },
+    "howlkins": {
+     "byQuality": {
+      "3": {
+       "star": 7,
+       "level": 10,
+       "effect": 1
+      },
+      "4": {
+       "star": 7,
+       "level": 10,
+       "effect": 1
+      },
+      "5": {
+       "star": 13,
+       "level": 10,
+       "effect": 1
+      },
+      "6": {
+       "star": 9,
+       "level": 10,
+       "effect": 1
+      },
+      "8": {
+       "star": 6,
+       "level": 10,
+       "effect": 1
+      },
+      "9": {
+       "star": 6,
+       "level": 10,
+       "effect": 1
+      }
+     }
+    },
+    "oaths": {
+     "classLevel": 62,
+     "factionLevel": 100,
+     "promote": 0,
+     "classValue": 9500,
+     "factionValue": 9500
+    },
+    "spellQuality": {
+     "default": 8
+    },
+    "subSpells": {
+     "agility_aura": [
+      "brutality_aura",
+      "crit_aura",
+      "swiftstorm_aura",
+      "master_damage_boost_aura"
+     ],
+     "reflect_aura": [
+      "master_damage_reduction_aura",
+      "drain_aura"
+     ],
+     "drain_aura": [
+      "master_damage_reduction_aura",
+      "reflect_aura"
+     ]
+    },
+    "artifactParts": "match",
+    "codex": 0.9,
+    "stellar": {
+     "title": 64,
+     "attrLevel": 640
+    },
+    "starChart": 1
+   },
+   "wyrm": {
+    "star": 18
+   },
+   "_about": "80m (Claude, 2026-12-08, extrapolated: user asked for an 80M tier while max is paused for time-outs). Each setting continues the 30m -> 55m step and stops at the data's cap: promotion 700 (grade IV top); Divinity 4 (npAwake 4); NP rank 1 (standing rule) star 6; artifacts R/SR/common 20, SSR 18, SSR+ 14, UR 8, UR+ none; howlkins level 10 (cap), stars q3/4 7, SSR 13, SSR+ 9, UR q8 6 / q9 6, EffectLevel 1; oaths class 62 / faction 100, Oath Value 9,500 each; codex 90%; stellar title 64 / level 640 (data max); wyrm star 18 (Red 6). Guesses to check with the user: starChart kept at step 1, grid kept at one 8x8 page, Divinity 4."
+  }
+ }
+}

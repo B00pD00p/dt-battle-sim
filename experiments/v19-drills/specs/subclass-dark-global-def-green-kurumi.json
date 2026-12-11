@@ -1,0 +1,152 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "teams-global/dark-global.json",
+ "opponent": "teams-global/green-kurumi.json",
+ "variants": [
+  {
+   "name": "pompey-vanguard-warrior",
+   "purpose": "swap",
+   "set": {
+    "pompey.subclass": 10301
+   }
+  },
+  {
+   "name": "pompey-lionheart-knight",
+   "purpose": "swap",
+   "set": {
+    "pompey.subclass": 10303
+   }
+  },
+  {
+   "name": "pompey-guardian",
+   "purpose": "swap",
+   "set": {
+    "pompey.subclass": 10304
+   }
+  },
+  {
+   "name": "pompey-avenger",
+   "purpose": "swap",
+   "set": {
+    "pompey.subclass": 10305
+   }
+  },
+  {
+   "name": "crassus-elementalist",
+   "purpose": "swap",
+   "set": {
+    "crassus.subclass": 60301
+   }
+  },
+  {
+   "name": "crassus-astrologer",
+   "purpose": "swap",
+   "set": {
+    "crassus.subclass": 60302
+   }
+  },
+  {
+   "name": "crassus-grand-archmage",
+   "purpose": "swap",
+   "set": {
+    "crassus.subclass": 60303
+   }
+  },
+  {
+   "name": "crassus-rune-mage",
+   "purpose": "swap",
+   "set": {
+    "crassus.subclass": 60304
+   }
+  },
+  {
+   "name": "arachne-elementalist",
+   "purpose": "swap",
+   "set": {
+    "arachne.subclass": 60301
+   }
+  },
+  {
+   "name": "arachne-grand-archmage",
+   "purpose": "swap",
+   "set": {
+    "arachne.subclass": 60303
+   }
+  },
+  {
+   "name": "arachne-rune-mage",
+   "purpose": "swap",
+   "set": {
+    "arachne.subclass": 60304
+   }
+  },
+  {
+   "name": "arachne-potion-master",
+   "purpose": "swap",
+   "set": {
+    "arachne.subclass": 60305
+   }
+  },
+  {
+   "name": "ningrose-bloodhunter",
+   "purpose": "swap",
+   "set": {
+    "ningrose.subclass": 50301
+   }
+  },
+  {
+   "name": "ningrose-bounty-hunter",
+   "purpose": "swap",
+   "set": {
+    "ningrose.subclass": 50302
+   }
+  },
+  {
+   "name": "ningrose-light-ranger",
+   "purpose": "swap",
+   "set": {
+    "ningrose.subclass": 50303
+   }
+  },
+  {
+   "name": "ningrose-sniper",
+   "purpose": "swap",
+   "set": {
+    "ningrose.subclass": 50305
+   }
+  },
+  {
+   "name": "venus-bishop",
+   "purpose": "swap",
+   "set": {
+    "venus.subclass": 20302
+   }
+  },
+  {
+   "name": "venus-executor",
+   "purpose": "swap",
+   "set": {
+    "venus.subclass": 20303
+   }
+  },
+  {
+   "name": "venus-divine-officer",
+   "purpose": "swap",
+   "set": {
+    "venus.subclass": 20304
+   }
+  },
+  {
+   "name": "venus-inquisitor",
+   "purpose": "swap",
+   "set": {
+    "venus.subclass": 20305
+   }
+  }
+ ]
+}

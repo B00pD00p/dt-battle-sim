@@ -1,0 +1,36 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "teams-global/ow-global.json",
+ "variants": [
+  {
+   "name": "lupin-loki",
+   "purpose": "swap",
+   "set": {
+    "lupin.gear": "__delete__",
+    "lupin.subclass": "__delete__",
+    "lupin.np": "__delete__",
+    "lupin.lines": "__delete__",
+    "lupin.hero": "loki"
+   }
+  },
+  {
+   "name": "lupin-loki-twNP",
+   "purpose": "swap",
+   "set": {
+    "lupin.gear": "__delete__",
+    "lupin.subclass": "__delete__",
+    "lupin.np": "__delete__",
+    "lupin.lines": "__delete__",
+    "lupin.hero": "loki",
+    "server": "tw"
+   }
+  }
+ ]
+}

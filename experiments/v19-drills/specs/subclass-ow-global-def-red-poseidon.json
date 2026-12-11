@@ -1,0 +1,173 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "teams-global/ow-global.json",
+ "opponent": "teams-global/red-poseidon.json",
+ "variants": [
+  {
+   "name": "salome-vanguard-warrior",
+   "purpose": "swap",
+   "set": {
+    "salome.subclass": 10301
+   }
+  },
+  {
+   "name": "salome-lionheart-knight",
+   "purpose": "swap",
+   "set": {
+    "salome.subclass": 10303
+   }
+  },
+  {
+   "name": "salome-guardian",
+   "purpose": "swap",
+   "set": {
+    "salome.subclass": 10304
+   }
+  },
+  {
+   "name": "salome-avenger",
+   "purpose": "swap",
+   "set": {
+    "salome.subclass": 10305
+   }
+  },
+  {
+   "name": "asmodeus-vanguard",
+   "purpose": "swap",
+   "set": {
+    "asmodeus.subclass": 40301
+   }
+  },
+  {
+   "name": "asmodeus-berserker",
+   "purpose": "swap",
+   "set": {
+    "asmodeus.subclass": 40303
+   }
+  },
+  {
+   "name": "asmodeus-lord",
+   "purpose": "swap",
+   "set": {
+    "asmodeus.subclass": 40304
+   }
+  },
+  {
+   "name": "urd-masked-thief",
+   "purpose": "swap",
+   "set": {
+    "urd.subclass": 30301
+   }
+  },
+  {
+   "name": "urd-executioner",
+   "purpose": "swap",
+   "set": {
+    "urd.subclass": 30303
+   }
+  },
+  {
+   "name": "urd-shadow-dancer",
+   "purpose": "swap",
+   "set": {
+    "urd.subclass": 30304
+   }
+  },
+  {
+   "name": "urd-outlaw",
+   "purpose": "swap",
+   "set": {
+    "urd.subclass": 30305
+   }
+  },
+  {
+   "name": "spimo-high-priest",
+   "purpose": "swap",
+   "set": {
+    "spimo.subclass": 20301
+   }
+  },
+  {
+   "name": "spimo-bishop",
+   "purpose": "swap",
+   "set": {
+    "spimo.subclass": 20302
+   }
+  },
+  {
+   "name": "spimo-divine-officer",
+   "purpose": "swap",
+   "set": {
+    "spimo.subclass": 20304
+   }
+  },
+  {
+   "name": "spimo-inquisitor",
+   "purpose": "swap",
+   "set": {
+    "spimo.subclass": 20305
+   }
+  },
+  {
+   "name": "venus-bishop",
+   "purpose": "swap",
+   "set": {
+    "venus.subclass": 20302
+   }
+  },
+  {
+   "name": "venus-executor",
+   "purpose": "swap",
+   "set": {
+    "venus.subclass": 20303
+   }
+  },
+  {
+   "name": "venus-divine-officer",
+   "purpose": "swap",
+   "set": {
+    "venus.subclass": 20304
+   }
+  },
+  {
+   "name": "venus-inquisitor",
+   "purpose": "swap",
+   "set": {
+    "venus.subclass": 20305
+   }
+  },
+  {
+   "name": "lupin-bloodhunter",
+   "purpose": "swap",
+   "set": {
+    "lupin.subclass": 50301
+   }
+  },
+  {
+   "name": "lupin-bounty-hunter",
+   "purpose": "swap",
+   "set": {
+    "lupin.subclass": 50302
+   }
+  },
+  {
+   "name": "lupin-light-ranger",
+   "purpose": "swap",
+   "set": {
+    "lupin.subclass": 50303
+   }
+  },
+  {
+   "name": "lupin-sniper",
+   "purpose": "swap",
+   "set": {
+    "lupin.subclass": 50305
+   }
+  }
+ ]
+}

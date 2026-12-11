@@ -1,0 +1,47 @@
+{
+ "name": "illusion-ningrose",
+ "notes": "Round v20 candidate: hideoutgacha Illusion Veil PvP team 7. Site default builds; wyrm and spells: our standard set for the faction.",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "punishing_roar",
+    "ultimate_punishment"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "caesar",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 3,
+    "order": 4
+   },
+   {
+    "hero": "ningrose",
+    "pos": 4,
+    "order": 2
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "vermilion-bird",
+    "pos": 7,
+    "order": 1
+   },
+   {
+    "hero": "ophelia",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ }
+}

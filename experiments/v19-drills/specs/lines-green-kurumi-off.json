@@ -1,0 +1,113 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "teams-global/green-kurumi.json",
+ "variants": [
+  {
+   "name": "lilith-atk6",
+   "purpose": "choice",
+   "unit": "lilith",
+   "set": {
+    "lilith.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "lilith-as6",
+   "purpose": "choice",
+   "unit": "lilith",
+   "set": {
+    "lilith.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "lilith-crit6",
+   "purpose": "choice",
+   "unit": "lilith",
+   "set": {
+    "lilith.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "lilith-critdmg6",
+   "purpose": "choice",
+   "unit": "lilith",
+   "set": {
+    "lilith.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "lilith-haste6",
+   "purpose": "choice",
+   "unit": "lilith",
+   "set": {
+    "lilith.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "arachne-atk6",
+   "purpose": "choice",
+   "unit": "arachne",
+   "set": {
+    "arachne.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "arachne-as6",
+   "purpose": "choice",
+   "unit": "arachne",
+   "set": {
+    "arachne.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "arachne-crit6",
+   "purpose": "choice",
+   "unit": "arachne",
+   "set": {
+    "arachne.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "arachne-critdmg6",
+   "purpose": "choice",
+   "unit": "arachne",
+   "set": {
+    "arachne.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "arachne-haste6",
+   "purpose": "choice",
+   "unit": "arachne",
+   "set": {
+    "arachne.lines": {
+     "haste": 6
+    }
+   }
+  }
+ ]
+}

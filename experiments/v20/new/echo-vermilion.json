@@ -1,0 +1,47 @@
+{
+ "name": "echo-vermilion",
+ "notes": "Round v20 candidate: hideoutgacha Elemental Echo PvP team 3. Site default builds; wyrm and spells: our standard set for the faction.",
+ "side": {
+  "wyrm": {
+   "id": "blazing_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "surging_roar",
+    "scorching_devastation"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "salome",
+    "pos": 1,
+    "order": 4
+   },
+   {
+    "hero": "thor",
+    "pos": 3,
+    "order": 3
+   },
+   {
+    "hero": "poseidon",
+    "pos": 4,
+    "order": 5
+   },
+   {
+    "hero": "zagrus",
+    "pos": 5,
+    "order": 2
+   },
+   {
+    "hero": "vermilion-bird",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "morgana",
+    "pos": 8,
+    "order": 1
+   }
+  ]
+ }
+}

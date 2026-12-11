@@ -1,0 +1,59 @@
+{
+ "name": "light-zeus: non-NP units on dwarven_codex",
+ "notes": "Vivian possesses the unit directly behind her (Zeus at +3 = the same column, one row back). Zeus on Last Whisper + Eagle Warrior Portrait, first in Overdrive order (big Overdrive hits). Poseidon gives the early Overdrive (alternatives: Hitomi, Talos). Tank alternatives: Athena, Caesar. Defense aura: Drain (best of empty / Reflect / Drain, 2026-12-06).",
+ "side": {
+  "wyrm": {
+   "id": "heavenglow_dragon",
+   "spells": [
+    "agility_aura",
+    "drain_aura",
+    "rallying_roar",
+    "radiant_smite"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "xuanwu",
+    "pos": 1,
+    "order": 3,
+    "np": {
+     "id": "dwarven_codex"
+    }
+   },
+   {
+    "hero": "poseidon",
+    "pos": 3,
+    "order": 1
+   },
+   {
+    "hero": "vivian",
+    "pos": 4,
+    "order": 2
+   },
+   {
+    "hero": "ophelia",
+    "pos": 6,
+    "order": 4
+   },
+   {
+    "hero": "zeus",
+    "pos": 7,
+    "order": 0,
+    "gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "np": {
+     "id": "dwarven_codex"
+    }
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 8,
+    "order": 5
+   }
+  ]
+ },
+ "id": "light-zeus--relic-dwarven_codex",
+ "base": "light-zeus"
+}

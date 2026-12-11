@@ -1,0 +1,71 @@
+{
+ "id": "g-xw--sub-vivian-fanatic",
+ "base": "g-xw",
+ "name": "vivian on Fanatic",
+ "side": {
+  "wyrm": {
+   "id": "heavenglow_dragon",
+   "spells": [
+    "agility_aura",
+    "shield_aura",
+    "holy_shield_roar",
+    "holy_light_shield_bash"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "xuanwu",
+    "pos": 1,
+    "order": 0,
+    "gear": {
+     "armor": "Crit",
+     "weapon": "Last Whisper",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "np": {
+     "id": "Star Crystal Bow"
+    }
+   },
+   {
+    "hero": "hero-1301",
+    "pos": 0,
+    "order": 5
+   },
+   {
+    "hero": "azure-dragon",
+    "pos": 2,
+    "order": 3
+   },
+   {
+    "hero": "vivian",
+    "pos": 4,
+    "order": 4,
+    "subclass": 20204
+   },
+   {
+    "hero": "ophelia",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 8,
+    "order": 2
+   }
+  ],
+  "account": {
+   "subSpells": {
+    "agility_aura": [
+     "brutality_aura",
+     "crit_aura",
+     "swiftstorm_aura",
+     "master_damage_boost_aura"
+    ],
+    "shield_aura": [
+     "master_damage_reduction_aura",
+     "shield_heal_aura"
+    ]
+   }
+  }
+ }
+}

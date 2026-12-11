@@ -1,0 +1,49 @@
+{
+ "name": "TW otherworld--hel-dartagnan",
+ "archetype": "otherworld",
+ "notes": "Live TW composition read out by the user (2026-12-08): Otherworld: back Hel, Aibell; mid D'Artagnan, Drake; front Urd, Heidrun. Wyrm, wyrmspells and artifacts from teams/otherworld.json.",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "urd",
+    "pos": 0,
+    "order": 0
+   },
+   {
+    "hero": "drake",
+    "pos": 4,
+    "order": 1
+   },
+   {
+    "hero": "heidren",
+    "pos": 1,
+    "order": 2
+   },
+   {
+    "hero": "dartagnan",
+    "pos": 3,
+    "order": 3
+   },
+   {
+    "hero": "hel",
+    "pos": 6,
+    "order": 4
+   },
+   {
+    "hero": "aibell",
+    "pos": 7,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ }
+}

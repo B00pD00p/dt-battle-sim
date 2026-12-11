@@ -1,0 +1,47 @@
+{
+ "name": "sanctum-mimir",
+ "notes": "Round v20 candidate: hideoutgacha Sanctum Glory PvP team 6. Site default builds; wyrm and spells: our standard set for the faction.",
+ "side": {
+  "wyrm": {
+   "id": "heavenglow_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "rallying_roar",
+    "radiant_smite"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "caesar",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "hitomi",
+    "pos": 3,
+    "order": 4
+   },
+   {
+    "hero": "vivian",
+    "pos": 4,
+    "order": 1
+   },
+   {
+    "hero": "mimir",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "hel",
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "ophelia",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ }
+}

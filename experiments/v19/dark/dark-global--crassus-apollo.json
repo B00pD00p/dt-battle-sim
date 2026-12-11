@@ -1,0 +1,60 @@
+{
+ "name": "Dark (global) / crassus-apollo",
+ "notes": "Round v19 variant of teams-global/dark-global.json: crassus -> apollo",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "punishing_roar",
+    "ultimate_punishment"
+   ],
+   "artifacts": [
+    "heimdalls_horn",
+    "solomons_ring",
+    "necromancers_codex",
+    "spear_of_longinus",
+    "midass_hand",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "holy_grail",
+    "eye_of_horus",
+    "orpheus_lyre"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "pompey",
+    "pos": 1,
+    "order": 4
+   },
+   {
+    "pos": 3,
+    "order": 2,
+    "hero": "apollo"
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 1
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "ningrose",
+    "pos": 7,
+    "order": 3
+   },
+   {
+    "hero": "venus",
+    "pos": 8,
+    "order": 5
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "name": "Blue Tohka v2 (user build 2026-12-06)",
+ "notes": "User's build: Tohka Star Crystal Greatsword; Xuan Wu HP armor + Invincible Meow-Meow Fist + Spirit Turtle Talisman + Dwarven Warhammer; Artemis Star Crystal Greathammer; Azure Dragon HP armor + Arcane set; Ophelia Arcane set instead of Energy (Mana's Tide). Artifacts: Holy Grail (both priests back row), Vajra, Sage's Stone, rest of the 30M default loadout (Vajra replaces Necromancer's Codex, same 2x2 footprint). Updated: Xuan Wu on Flamelord's Sword, Artemis on Ranger (user, 2026-12-06).",
+ "side": {
+  "wyrm": {
+   "id": "nymph_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "aether_roar",
+    "efficiency_mastery"
+   ],
+   "artifacts": [
+    "heimdalls_horn",
+    "sages_stone",
+    "sword_of_damocles",
+    "holy_grail",
+    "the_elysian_cup",
+    "flame_of_olympus",
+    "vajra",
+    "eye_of_horus"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "tohka-yatogami",
+    "pos": 0,
+    "order": 0,
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "np": {
+     "id": "star_crystal_greatsword"
+    }
+   },
+   {
+    "hero": "xuanwu",
+    "pos": 1,
+    "order": 3,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Flamelord's Sword",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "np": {
+     "id": "dwarven_warhammer"
+    }
+   },
+   {
+    "hero": "azure-dragon",
+    "pos": 4,
+    "order": 4,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Arcane",
+     "accessory": "Arcane"
+    }
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 1,
+    "np": {
+     "id": "star_crystal_greathammer"
+    },
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 7,
+    "order": 5
+   },
+   {
+    "hero": "ophelia",
+    "pos": 8,
+    "order": 2,
+    "gear": {
+     "weapon": "Arcane",
+     "accessory": "Arcane"
+    }
+   }
+  ]
+ }
+}

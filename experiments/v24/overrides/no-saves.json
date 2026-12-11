@@ -1,0 +1,14 @@
+{
+ "_about": "Round v24 ablation (experiments/v24/make.py). Applies to both sides.",
+ "overrides": [
+  {
+   "what": "Ablation: Tohka's barrier no longer saves dying units (1.5 s undying, twice per battle); her talent L7 needs two saves, so it never arms either",
+   "table": "PSkill",
+   "id": 46145002,
+   "field": "conditions",
+   "old": "",
+   "new": "56111002",
+   "source": "round v24 test, not a game fix: gated on condition 56111002 (S.Buff_N_56111201>=1, a Kurumi-only buff), which is never true for Tohka"
+  }
+ ]
+}

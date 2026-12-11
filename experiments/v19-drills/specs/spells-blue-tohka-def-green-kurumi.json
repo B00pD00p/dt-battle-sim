@@ -1,0 +1,48 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "teams-global/blue-tohka.json",
+ "opponent": "teams-global/green-kurumi.json",
+ "variants": [
+  {
+   "name": "roar-arcane_roar",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "arcane_roar",
+     "efficiency_mastery"
+    ]
+   }
+  },
+  {
+   "name": "ult-arcane_blessing",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "aether_roar",
+     "arcane_blessing"
+    ]
+   }
+  },
+  {
+   "name": "both-arcane_roar+arcane_blessing",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "arcane_roar",
+     "arcane_blessing"
+    ]
+   }
+  }
+ ]
+}

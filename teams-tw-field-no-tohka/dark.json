@@ -1,0 +1,51 @@
+{
+ "id": "dark--field",
+ "name": "dark (current field) [TW field without Tohka]",
+ "archetype": "dark",
+ "from": "teams-tw-field/dark.json",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "punishing_roar",
+    "ultimate_punishment"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 5
+   },
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 1
+   },
+   {
+    "hero": "hypnos",
+    "pos": 8,
+    "order": 2
+   },
+   {
+    "hero": "lilith",
+    "pos": 3,
+    "order": 3
+   },
+   {
+    "hero": "honoka",
+    "pos": 7,
+    "order": 4
+   }
+  ],
+  "server": "tw"
+ }
+}

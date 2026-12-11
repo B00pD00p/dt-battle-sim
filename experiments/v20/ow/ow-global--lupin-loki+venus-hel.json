@@ -1,0 +1,59 @@
+{
+ "name": "Otherworld improved (global) / lupin-loki+venus-hel",
+ "notes": "Round v20 variant of teams-global/ow-global.json: lupin -> loki, venus -> hel",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ],
+   "artifacts": [
+    "golden_fleece",
+    "cupids_arrow",
+    "sealed_magic_bottle",
+    "anubis_scales",
+    "zeuss_thunder",
+    "anka_rune",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "holy_grail",
+    "spear_of_longinus"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "salome",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "urd",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "pos": 7,
+    "order": 3,
+    "hero": "hel"
+   },
+   {
+    "pos": 8,
+    "order": 4,
+    "hero": "loki"
+   }
+  ]
+ }
+}

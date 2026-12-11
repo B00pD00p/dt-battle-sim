@@ -1,0 +1,49 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "teams-global/green-kurumi.json",
+ "variants": [
+  {
+   "name": "roar-furious_roar",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "furious_roar",
+     "wild_advance"
+    ]
+   }
+  },
+  {
+   "name": "ult-furious_flurry",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "invigorating_roar",
+     "furious_flurry"
+    ]
+   }
+  },
+  {
+   "name": "both-furious_roar+furious_flurry",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "furious_roar",
+     "furious_flurry"
+    ]
+   }
+  }
+ ]
+}

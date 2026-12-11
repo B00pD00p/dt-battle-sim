@@ -1,0 +1,22 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 60,
+ "windows": [
+  15,
+  30,
+  45,
+  60
+ ],
+ "team": "teams-global/blue-tohka.json",
+ "variants": [
+  {
+   "name": "red1",
+   "purpose": "swap",
+   "set": {
+    "tohka-yatogami.star": 13,
+    "tohka-yatogami.awake": 0
+   }
+  }
+ ]
+}

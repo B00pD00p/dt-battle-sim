@@ -1,0 +1,58 @@
+{
+ "name": "otherworld-improved: non-NP units on dwarven_axe",
+ "notes": "Best of the 2026-12-06 tests (docs/findings.md): Reflect Aura in the defense-aura slot, Gaia tank, Urd in Loki's slot, Lupin in Faust's slot. Re-checked after the 30M tier update (Diamond heroes): Urd + Lupin +0.87, Urd + Ningrose +0.74. Venus is essential.",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 5,
+    "np": {
+     "id": "dwarven_axe"
+    }
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "urd",
+    "pos": 4,
+    "order": 0,
+    "np": {
+     "id": "dwarven_axe"
+    }
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "venus",
+    "pos": 7,
+    "order": 3
+   },
+   {
+    "hero": "lupin",
+    "pos": 8,
+    "order": 4,
+    "np": {
+     "id": "dwarven_axe"
+    }
+   }
+  ]
+ },
+ "id": "otherworld-improved--relic-dwarven_axe",
+ "base": "otherworld-improved"
+}

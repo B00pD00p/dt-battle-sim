@@ -1,0 +1,49 @@
+{
+ "name": "TW otherworld--quetzal",
+ "archetype": "otherworld",
+ "notes": "Live TW composition read out by the user (2026-12-08): Otherworld: back Aibell, Spimo, Quetzal; mid D'Artagnan, Asmodeus; front Salome. Wyrm, wyrmspells and artifacts from teams/otherworld.json.",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "spimo",
+    "pos": 7,
+    "order": 0
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 4,
+    "order": 1
+   },
+   {
+    "hero": "salome",
+    "pos": 1,
+    "order": 2
+   },
+   {
+    "hero": "dartagnan",
+    "pos": 3,
+    "order": 3
+   },
+   {
+    "hero": "aibell",
+    "pos": 6,
+    "order": 4
+   },
+   {
+    "hero": "quetzal",
+    "pos": 8,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ }
+}

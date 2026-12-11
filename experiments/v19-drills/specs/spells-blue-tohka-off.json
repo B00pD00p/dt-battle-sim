@@ -1,0 +1,49 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "teams-global/blue-tohka.json",
+ "variants": [
+  {
+   "name": "roar-arcane_roar",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "arcane_roar",
+     "efficiency_mastery"
+    ]
+   }
+  },
+  {
+   "name": "ult-arcane_blessing",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "aether_roar",
+     "arcane_blessing"
+    ]
+   }
+  },
+  {
+   "name": "both-arcane_roar+arcane_blessing",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "arcane_roar",
+     "arcane_blessing"
+    ]
+   }
+  }
+ ]
+}

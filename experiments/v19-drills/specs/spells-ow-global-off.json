@@ -1,0 +1,49 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "teams-global/ow-global.json",
+ "variants": [
+  {
+   "name": "roar-reincarnation_roar",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "reincarnation_roar",
+     "summoning_march"
+    ]
+   }
+  },
+  {
+   "name": "ult-graveyard_guardian",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "soulguard_roar",
+     "graveyard_guardian"
+    ]
+   }
+  },
+  {
+   "name": "both-reincarnation_roar+graveyard_guardian",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "reincarnation_roar",
+     "graveyard_guardian"
+    ]
+   }
+  }
+ ]
+}

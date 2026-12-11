@@ -1,0 +1,15 @@
+{
+  "_about": "Unconfirmed fixes: places where the live game's text (dtwiki) says more than the site's data does, but nobody has checked in game yet. Opt in with DT_OVERRIDES=overrides/live-overrides.json,overrides/candidate-overrides.json. Same format as live-overrides.json.",
+  "overrides": [
+    {
+      "what": "Faust's Bottled Homunculus may target the enemy wyrm (user: from the middle column it typically hits the dragon at start)",
+      "table": "UniversalSelectTarget",
+      "id": 660393101,
+      "field": "filter",
+      "old": 24,
+      "new": 14,
+      "source": "user report 2026-12-08. Data: the NP's column box (select 660393101, farthest first) uses filter 24 (enemies, entity type 1 = heroes only), so the wyrm can never be picked; Ningrose's NP uses the same box with filter 14 (enemies, any entity type) and does pick wyrms. This swaps in filter 14."
+    }
+  ],
+  "_reverted": "Sanctuary + Healing Down / Heal Block removed 2026-12-07 (user: has seen Ophelia healing-debuffed while in Sanctuary, so the data's list is likely right; the wiki text was a loose description)."
+}

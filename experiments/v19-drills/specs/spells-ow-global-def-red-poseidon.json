@@ -1,0 +1,48 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "teams-global/ow-global.json",
+ "opponent": "teams-global/red-poseidon.json",
+ "variants": [
+  {
+   "name": "roar-reincarnation_roar",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "reincarnation_roar",
+     "summoning_march"
+    ]
+   }
+  },
+  {
+   "name": "ult-graveyard_guardian",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "soulguard_roar",
+     "graveyard_guardian"
+    ]
+   }
+  },
+  {
+   "name": "both-reincarnation_roar+graveyard_guardian",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "reincarnation_roar",
+     "graveyard_guardian"
+    ]
+   }
+  }
+ ]
+}

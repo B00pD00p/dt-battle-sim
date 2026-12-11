@@ -1,0 +1,36 @@
+{
+  "base": {
+    "name": "baseline",
+    "left": {
+      "preset": "max",
+      "wyrm": { "id": "heavenglow_dragon", "spells": ["agility_aura", 0, "rallying_roar", "radiant_smite"] },
+      "account": { "artifacts": { "default": 20 }, "spellQuality": { "default": 8 } },
+      "heroes": [
+        { "hero": "xuanwu", "pos": 0, "order": 2 },
+        { "hero": "tohka-yatogami", "pos": 3, "order": 0, "subclass": "Arcane Duelist",
+          "gear": { "armor": "Haste", "weapon": "Last Whisper", "accessory": "Eagle Warrior Portrait" } },
+        { "hero": "artemis", "pos": 6, "order": 1, "gear": { "armor": "Haste", "weapon": "Arcane", "accessory": "Arcane" } },
+        { "hero": "scheherazade", "pos": 7, "order": 5, "subclass": "High Priest" },
+        { "hero": "hercules", "pos": 1, "order": 3 },
+        { "hero": "ophelia", "pos": 8, "order": 4 }
+      ]
+    },
+    "right": {
+      "preset": "max",
+      "wyrm": { "id": "jade_dragon", "spells": ["agility_aura", 0, 0, "wild_advance"] },
+      "account": { "artifacts": { "default": 20 }, "spellQuality": { "default": 8 } },
+      "heroes": [
+        { "hero": "pompey", "pos": 0, "order": 4 },
+        { "hero": "azure-dragon", "pos": 1, "order": 5 },
+        { "hero": "lilith", "pos": 3, "order": 2 },
+        { "hero": "kurumi-tokisaki", "pos": 6, "order": 0, "subclass": "Sharpshooter" },
+        { "hero": "artemis", "pos": 7, "order": 1 },
+        { "hero": "chiron", "pos": 8, "order": 3 }
+      ]
+    }
+  },
+  "variants": [
+    { "name": "left artifacts lv 10", "set": { "left.account.artifacts.default": 10 } },
+    { "name": "left no howlkins", "set": { "left.account.howlkins": "none" } }
+  ]
+}

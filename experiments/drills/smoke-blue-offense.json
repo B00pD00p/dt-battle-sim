@@ -1,0 +1,4 @@
+{ "tier": "30m", "mode": "offense", "seconds": 30, "team": "experiments/v11/blue-v2.json",
+  "account": { "howlkins": "none" },
+  "variants": [ { "name": "xuanwu-requiem", "set": { "xuanwu.gear.weapon": "Requiem" } },
+                { "name": "tohka-bow", "set": { "tohka-yatogami.np": { "id": "star_crystal_bow" } } } ] }

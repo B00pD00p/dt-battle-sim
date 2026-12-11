@@ -1,0 +1,249 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "experiments/v17/drills/red-poseidon-artbase.json",
+ "opponent": "experiments/v16/green-global-best.json",
+ "variants": [
+  {
+   "name": "add-orpheus_lyre",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "traders_scepter",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "flame_of_olympus",
+     "anubis_scales",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "add-sealed_magic_bottle",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "traders_scepter",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "flame_of_olympus",
+     "anubis_scales",
+     "sealed_magic_bottle"
+    ]
+   }
+  },
+  {
+   "name": "add-cupids_arrow",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "traders_scepter",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "flame_of_olympus",
+     "anubis_scales",
+     "cupids_arrow"
+    ]
+   }
+  },
+  {
+   "name": "add-vajra",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "traders_scepter",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "flame_of_olympus",
+     "anubis_scales",
+     "vajra"
+    ]
+   }
+  },
+  {
+   "name": "add-anka_rune",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "traders_scepter",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "flame_of_olympus",
+     "anubis_scales",
+     "anka_rune"
+    ]
+   }
+  },
+  {
+   "name": "add-necromancers_codex",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "traders_scepter",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "flame_of_olympus",
+     "anubis_scales",
+     "necromancers_codex"
+    ]
+   }
+  },
+  {
+   "name": "drop-sea_gods_trident",
+   "set": {
+    "wyrm.artifacts": [
+     "sun_gods_cloak",
+     "traders_scepter",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "flame_of_olympus",
+     "anubis_scales"
+    ]
+   }
+  },
+  {
+   "name": "drop-sun_gods_cloak",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "traders_scepter",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "flame_of_olympus",
+     "anubis_scales"
+    ]
+   }
+  },
+  {
+   "name": "drop-traders_scepter",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "flame_of_olympus",
+     "anubis_scales"
+    ]
+   }
+  },
+  {
+   "name": "drop-eye_of_horus",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "traders_scepter",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "flame_of_olympus",
+     "anubis_scales"
+    ]
+   }
+  },
+  {
+   "name": "drop-the_elysian_cup",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "traders_scepter",
+     "eye_of_horus",
+     "holy_grail",
+     "spear_of_longinus",
+     "flame_of_olympus",
+     "anubis_scales"
+    ]
+   }
+  },
+  {
+   "name": "drop-holy_grail",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "traders_scepter",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "spear_of_longinus",
+     "flame_of_olympus",
+     "anubis_scales"
+    ]
+   }
+  },
+  {
+   "name": "drop-spear_of_longinus",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "traders_scepter",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "holy_grail",
+     "flame_of_olympus",
+     "anubis_scales"
+    ]
+   }
+  },
+  {
+   "name": "drop-flame_of_olympus",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "traders_scepter",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "anubis_scales"
+    ]
+   }
+  },
+  {
+   "name": "drop-anubis_scales",
+   "set": {
+    "wyrm.artifacts": [
+     "sea_gods_trident",
+     "sun_gods_cloak",
+     "traders_scepter",
+     "eye_of_horus",
+     "the_elysian_cup",
+     "holy_grail",
+     "spear_of_longinus",
+     "flame_of_olympus"
+    ]
+   }
+  }
+ ]
+}

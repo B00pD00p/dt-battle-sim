@@ -1,0 +1,16 @@
+{
+  "_about": "Artifact footprint on the wyrm's artifact grid (columns x rows) and availability, from dtwiki.org/data/enUS/artifacts.json (2026-12-06). The battle data has no shapes; placement is UI-only. Sisyphus Monolith's size wasn't readable there and is assumed 2x2 like Wings of Icarus. Golden Apple is marked is_global: false.",
+  "grid": { "pages": [[8, 8], [6, 6]] },
+  "sizes": {
+    "Eternal Spear": [3, 4], "Mjolnir": [4, 4], "The Elysian Cup": [2, 2],
+    "Anubis Scales": [3, 2], "Dagda's Cauldron": [3, 2], "Dreamcatcher": [3, 4], "Flame of Olympus": [3, 2],
+    "Golden Apple": [3, 2], "Holy Grail": [3, 2], "Necromancer's Codex": [2, 2], "Sea God's Trident": [3, 4],
+    "Spear of Longinus": [3, 4], "Sword of Damocles": [3, 4], "Trader's Scepter": [3, 2],
+    "Anka Rune": [2, 2], "Cupid's Arrow": [2, 2], "Eye of Horus": [2, 2], "Midas's Hand": [3, 2],
+    "Heimdall's Horn": [3, 2], "Vajra": [2, 2], "Zeus's Thunder": [3, 2],
+    "Aladdin's Lamp": [3, 2], "Golden Fleece": [3, 2], "Sun God's Cloak": [2, 2],
+    "Orpheus Lyre": [2, 2], "Sage's Stone": [3, 2], "Sealed Magic Bottle": [2, 2], "Solomon's Ring": [3, 2],
+    "Sisyphus Monolith": [2, 2], "Wings of Icarus": [2, 2]
+  },
+  "notGlobal": ["Golden Apple"]
+}

@@ -1,0 +1,18 @@
+{
+ "base": "teams-global/blue-tohka.json",
+ "prefix": "s-blue",
+ "variants": 96,
+ "seed": 1,
+ "_about": "Example / pilot for the multi-change screen (testing plan item 2): the round v27 stall candidates for Blue Tohka vs Green, combined. Groups are mutually independent; options inside a group are exclusive.",
+ "groups": {
+  "scheherazade-slot": [{"name": "spimo", "swap": ["scheherazade", "spimo"]}, {"name": "venus", "swap": ["scheherazade", "venus"]}, {"name": "hel", "swap": ["scheherazade", "hel"]}],
+  "ophelia-slot": [{"name": "erato", "swap": ["ophelia", "erato"]}, {"name": "atanith", "swap": ["ophelia", "atanith"]}],
+  "xuanwu-slot": [{"name": "caesar", "swap": ["xuanwu", "caesar"]}, {"name": "salome", "swap": ["xuanwu", "salome"]}],
+  "azure-slot": [{"name": "catherine", "swap": ["azure-dragon", "catherine"]}, {"name": "lupin", "swap": ["azure-dragon", "lupin"]}],
+  "flame-slot": [{"name": "sealed-bottle", "artifacts": {"drop": ["flame_of_olympus"], "add": ["sealed_magic_bottle"]}}, {"name": "cupids-arrow", "artifacts": {"drop": ["flame_of_olympus"], "add": ["cupids_arrow"]}}, {"name": "golden-fleece", "artifacts": {"drop": ["flame_of_olympus"], "add": ["golden_fleece"]}}],
+  "free-cells": [{"name": "orpheus", "artifacts": {"add": ["orpheus_lyre"]}}, {"name": "solomon", "artifacts": {"add": ["solomons_ring"]}}],
+  "roar": [{"name": "blessed", "spells": {"2": "blessed_roar"}}, {"name": "arcane", "spells": {"2": "arcane_roar"}}],
+  "special": [{"name": "arcane-blessing", "spells": {"3": "arcane_blessing"}}, {"name": "arcane-frenzy", "spells": {"3": "arcane_frenzy"}}],
+  "defense-aura": [{"name": "drain-host", "spells": {"1": "drain_aura"}}]
+ }
+}

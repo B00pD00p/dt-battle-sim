@@ -1,0 +1,152 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "windows": [
+  60
+ ],
+ "team": "teams-global/green-kurumi.json",
+ "opponent": "teams-global/dark-global.json",
+ "variants": [
+  {
+   "name": "caesar-vanguard-warrior",
+   "purpose": "swap",
+   "set": {
+    "caesar.subclass": 10301
+   }
+  },
+  {
+   "name": "caesar-lionheart-knight",
+   "purpose": "swap",
+   "set": {
+    "caesar.subclass": 10303
+   }
+  },
+  {
+   "name": "caesar-guardian",
+   "purpose": "swap",
+   "set": {
+    "caesar.subclass": 10304
+   }
+  },
+  {
+   "name": "caesar-avenger",
+   "purpose": "swap",
+   "set": {
+    "caesar.subclass": 10305
+   }
+  },
+  {
+   "name": "lilith-masked-thief",
+   "purpose": "swap",
+   "set": {
+    "lilith.subclass": 30301
+   }
+  },
+  {
+   "name": "lilith-executioner",
+   "purpose": "swap",
+   "set": {
+    "lilith.subclass": 30303
+   }
+  },
+  {
+   "name": "lilith-shadow-dancer",
+   "purpose": "swap",
+   "set": {
+    "lilith.subclass": 30304
+   }
+  },
+  {
+   "name": "lilith-outlaw",
+   "purpose": "swap",
+   "set": {
+    "lilith.subclass": 30305
+   }
+  },
+  {
+   "name": "arachne-elementalist",
+   "purpose": "swap",
+   "set": {
+    "arachne.subclass": 60301
+   }
+  },
+  {
+   "name": "arachne-grand-archmage",
+   "purpose": "swap",
+   "set": {
+    "arachne.subclass": 60303
+   }
+  },
+  {
+   "name": "arachne-rune-mage",
+   "purpose": "swap",
+   "set": {
+    "arachne.subclass": 60304
+   }
+  },
+  {
+   "name": "arachne-potion-master",
+   "purpose": "swap",
+   "set": {
+    "arachne.subclass": 60305
+   }
+  },
+  {
+   "name": "kurumi-tokisaki-bloodhunter",
+   "purpose": "swap",
+   "set": {
+    "kurumi-tokisaki.subclass": 50301
+   }
+  },
+  {
+   "name": "kurumi-tokisaki-bounty-hunter",
+   "purpose": "swap",
+   "set": {
+    "kurumi-tokisaki.subclass": 50302
+   }
+  },
+  {
+   "name": "kurumi-tokisaki-light-ranger",
+   "purpose": "swap",
+   "set": {
+    "kurumi-tokisaki.subclass": 50303
+   }
+  },
+  {
+   "name": "kurumi-tokisaki-sniper",
+   "purpose": "swap",
+   "set": {
+    "kurumi-tokisaki.subclass": 50305
+   }
+  },
+  {
+   "name": "chiron-high-priest",
+   "purpose": "swap",
+   "set": {
+    "chiron.subclass": 20301
+   }
+  },
+  {
+   "name": "chiron-bishop",
+   "purpose": "swap",
+   "set": {
+    "chiron.subclass": 20302
+   }
+  },
+  {
+   "name": "chiron-divine-officer",
+   "purpose": "swap",
+   "set": {
+    "chiron.subclass": 20304
+   }
+  },
+  {
+   "name": "chiron-inquisitor",
+   "purpose": "swap",
+   "set": {
+    "chiron.subclass": 20305
+   }
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "name": "Blue Tohka (global) / azure-dragon-catherine",
+ "notes": "Round v20 variant of teams-global/blue-tohka.json: azure-dragon -> catherine",
+ "side": {
+  "wyrm": {
+   "id": "nymph_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "aether_roar",
+    "efficiency_mastery"
+   ],
+   "artifacts": [
+    "heimdalls_horn",
+    "sages_stone",
+    "sword_of_damocles",
+    "holy_grail",
+    "the_elysian_cup",
+    "flame_of_olympus",
+    "vajra",
+    "eye_of_horus",
+    "midass_hand",
+    "necromancers_codex"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "tohka-yatogami",
+    "pos": 0,
+    "order": 0,
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "np": {
+     "id": "star_crystal_greatsword"
+    }
+   },
+   {
+    "hero": "xuanwu",
+    "pos": 1,
+    "order": 3,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Flamelord's Sword",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "np": {
+     "id": "dwarven_warhammer"
+    }
+   },
+   {
+    "pos": 4,
+    "order": 4,
+    "hero": "catherine"
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 1,
+    "np": {
+     "id": "star_crystal_greathammer"
+    },
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 7,
+    "order": 5
+   },
+   {
+    "hero": "ophelia",
+    "pos": 8,
+    "order": 2,
+    "gear": {
+     "weapon": "Arcane",
+     "accessory": "Arcane"
+    }
+   }
+  ]
+ }
+}

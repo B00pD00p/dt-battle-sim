@@ -1,0 +1,51 @@
+{
+ "id": "red-poseidon--hera-mimir-flask-of-the-well-of-wisdom",
+ "base": "red-poseidon",
+ "name": "hera -> mimir + flask_of_the_well_of_wisdom",
+ "side": {
+  "wyrm": {
+   "id": "blazing_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "surging_roar",
+    "scorching_devastation"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "saad",
+    "pos": 0,
+    "order": 3
+   },
+   {
+    "hero": "galahad",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "poseidon",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "aibell",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "mimir",
+    "np": {
+     "id": "flask_of_the_well_of_wisdom"
+    },
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "morgana",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ }
+}

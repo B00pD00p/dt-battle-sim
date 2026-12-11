@@ -1,0 +1,52 @@
+{
+ "name": "TW green--kurumi-for-arachne [TW field: green]",
+ "archetype": "green",
+ "notes": "Best variation of green in the round v22 pool league (green--kurumi-for-arachne, from teams-tw-meta\\green--kurumi-for-arachne.json).",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "invigorating_roar",
+    "wild_advance"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "kurumi-tokisaki",
+    "pos": 7,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_bow"
+    }
+   },
+   {
+    "hero": "lilith",
+    "pos": 4,
+    "order": 1
+   },
+   {
+    "hero": "hercules",
+    "pos": 0,
+    "order": 2
+   },
+   {
+    "hero": "caesar",
+    "pos": 1,
+    "order": 3
+   },
+   {
+    "hero": "hera",
+    "pos": 6,
+    "order": 4
+   },
+   {
+    "hero": "venus",
+    "pos": 8,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ }
+}

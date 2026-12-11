@@ -1,0 +1,29 @@
+{
+ "_about": "Round v21: teammates that line enemies up for Kurumi's piercing Zayins (user, 2026-12-07). A Zayin is a straight-line projectile that hits every enemy within 0.55 of its path, so pulls, taunts that make enemies converge on one unit, and knockbacks along the firing axis can add hits. Host: global Green Kurumi (Caesar, Lilith, Arachne, Kurumi, Artemis, Chiron). Swaps keep the slot's pos and Overdrive order. [\"swappos\", a, b] exchanges two units' positions (not their Overdrive order). Measured with sim/pierce_probe.mjs: margin vs the global field plus hits per Zayin.",
+ "host": "teams-global/green-kurumi.json",
+ "variants": {
+  "saad":            [["swap", "arachne", "saad"]],
+  "vermilion-bird":  [["swap", "arachne", "vermilion-bird"]],
+  "rin":             [["swap", "arachne", "rin"]],
+  "pan-junbao":      [["swap", "arachne", "pan-junbao"]],
+  "tamamo":          [["swap", "arachne", "tamamo"]],
+  "poseidon":        [["swap", "arachne", "poseidon"]],
+  "crassus":         [["swap", "arachne", "crassus"]],
+  "azure-dragon":    [["swap", "arachne", "azure-dragon"]],
+  "thor":            [["swap", "arachne", "thor"]],
+  "ares":            [["swap", "arachne", "ares"]],
+  "athena":          [["swap", "caesar", "athena"]],
+  "salome":          [["swap", "caesar", "salome"]],
+  "pompey":          [["swap", "caesar", "pompey"]],
+  "galahad":         [["swap", "caesar", "galahad"]],
+  "xuanwu":          [["swap", "caesar", "xuanwu"]],
+  "venus":           [["swap", "chiron", "venus"]],
+  "hel":             [["swap", "chiron", "hel"]],
+  "athena+saad":     [["swap", "caesar", "athena"], ["swap", "arachne", "saad"]],
+  "athena+vermilion-bird": [["swap", "caesar", "athena"], ["swap", "arachne", "vermilion-bird"]],
+  "venus+saad":      [["swap", "chiron", "venus"], ["swap", "arachne", "saad"]],
+  "kurumi-back-middle": [["swappos", "kurumi-tokisaki", "artemis"]],
+  "kurumi-back-bottom": [["swappos", "kurumi-tokisaki", "chiron"]],
+  "kurumi-mid-middle":  [["swappos", "kurumi-tokisaki", "arachne"]]
+ }
+}

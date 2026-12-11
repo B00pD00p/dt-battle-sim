@@ -1,0 +1,48 @@
+{
+ "id": "claude-confirm--ningrose-hades",
+ "base": "claude-confirm",
+ "name": "ningrose -> hades",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "urd",
+    "pos": 4,
+    "order": 2
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "hades",
+    "pos": 7,
+    "order": 1
+   },
+   {
+    "hero": "spimo",
+    "pos": 8,
+    "order": 3
+   },
+   {
+    "hero": "hypnos",
+    "pos": 3,
+    "order": 4
+   }
+  ]
+ }
+}

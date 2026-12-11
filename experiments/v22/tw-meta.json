@@ -1,0 +1,268 @@
+{
+ "_about": "Live TW team compositions read out by the user (2026-12-08), posted before the DoA collab (no Kurumi, Kotori or Tohka). Each is a variation of an archetype; the archetype's existing TW team supplies the wyrm, wyrmspells and artifacts. Slots: 0-2 front, 3-5 middle, 6-8 back (top / middle / bottom in each column). Back and middle units are placed in the order the user listed them; one tank goes front-middle (slot 1), warriors go front top / bottom (user: the tank wants front-middle); Vivian sits directly in front of Zeus (same row, slot = Zeus - 3). Overdrive order: units' order in the archetype's existing team first, new units after, in listing order. Unconfirmed guesses are marked 'guess'.",
+ "archetypes": {
+  "dark": {
+   "wyrmFrom": "teams/dark-gaia.json"
+  },
+  "light": {
+   "wyrmFrom": "teams/light-zeus.json"
+  },
+  "otherworld": {
+   "wyrmFrom": "teams/otherworld.json"
+  },
+  "gaia-hypnos": {
+   "wyrmFrom": "teams/claude-dark-reflect.json"
+  },
+  "red": {
+   "wyrmFrom": "teams/red-poseidon.json"
+  },
+  "blue": {
+   "wyrmFrom": "teams/blue-tohka.json"
+  },
+  "green": {
+   "wyrmFrom": "teams/green-kurumi.json"
+  }
+ },
+ "teams": {
+  "dark--lilith": {
+   "arch": "dark",
+   "user": "Dark: Honoka, Hypnos, Lilith, Arachne, Artemis, Gaia (no positions given; listed twice by the user)",
+   "slots": {
+    "gaia": 1,
+    "lilith": 3,
+    "arachne": 4,
+    "artemis": 6,
+    "honoka": 7,
+    "hypnos": 8
+   }
+  },
+  "dark--crassus": {
+   "arch": "dark",
+   "user": "Dark: the same with Crassus in the back instead of Lilith (confirmed by the user 2026-12-08: Artemis moves to the middle row to make room)",
+   "slots": {
+    "gaia": 1,
+    "artemis": 3,
+    "arachne": 4,
+    "crassus": 6,
+    "honoka": 7,
+    "hypnos": 8
+   }
+  },
+  "light--xuanwu-galahad": {
+   "arch": "light",
+   "user": "Light: back Poseidon, Ophelia, Zeus; mid Vivian (on Zeus); front Xuan Wu, Galahad",
+   "slots": {
+    "galahad": 0,
+    "xuanwu": 1,
+    "vivian": 5,
+    "poseidon": 6,
+    "ophelia": 7,
+    "zeus": 8
+   }
+  },
+  "light--azure": {
+   "arch": "light",
+   "user": "Light: back Lupin, Zeus, Ophelia; mid Poseidon, Vivian (on Zeus); front Azure Dragon",
+   "slots": {
+    "azure-dragon": 1,
+    "poseidon": 3,
+    "vivian": 4,
+    "lupin": 6,
+    "zeus": 7,
+    "ophelia": 8
+   }
+  },
+  "light--hitomi": {
+   "arch": "light",
+   "user": "Light: back Scheherazade, Zeus, Urd; mid Vivian (on Zeus); front Hitomi, Xuan Wu",
+   "slots": {
+    "hitomi": 0,
+    "xuanwu": 1,
+    "vivian": 4,
+    "scheherazade": 6,
+    "zeus": 7,
+    "urd": 8
+   }
+  },
+  "light--athena-venus": {
+   "arch": "light",
+   "user": "Light: the same team with an Athena tank and Venus included (confirmed by the user 2026-12-08: the first Light team with Athena for Xuan Wu and Venus for Galahad, Venus in the middle row)",
+   "slots": {
+    "athena": 1,
+    "venus": 3,
+    "vivian": 5,
+    "poseidon": 6,
+    "ophelia": 7,
+    "zeus": 8
+   }
+  },
+  "otherworld--hel-dartagnan": {
+   "arch": "otherworld",
+   "user": "Otherworld: back Hel, Aibell; mid D'Artagnan, Drake; front Urd, Heidrun",
+   "slots": {
+    "urd": 0,
+    "heidren": 1,
+    "dartagnan": 3,
+    "drake": 4,
+    "hel": 6,
+    "aibell": 7
+   }
+  },
+  "otherworld--loki-faust": {
+   "arch": "otherworld",
+   "user": "Otherworld: back Urd, Spimo, Loki; mid Asmodeus, Faust; front Heidrun",
+   "slots": {
+    "heidren": 1,
+    "asmodeus": 3,
+    "faust": 4,
+    "urd": 6,
+    "spimo": 7,
+    "loki": 8
+   }
+  },
+  "otherworld--hera-loki": {
+   "arch": "otherworld",
+   "user": "Otherworld: back Spimo, Hera, Loki; mid Aibell, Faust; front Caesar",
+   "slots": {
+    "caesar": 1,
+    "aibell": 3,
+    "faust": 4,
+    "spimo": 6,
+    "hera": 7,
+    "loki": 8
+   }
+  },
+  "otherworld--quetzal": {
+   "arch": "otherworld",
+   "user": "Otherworld: back Aibell, Spimo, Quetzal; mid D'Artagnan, Asmodeus; front Salome",
+   "slots": {
+    "salome": 1,
+    "dartagnan": 3,
+    "asmodeus": 4,
+    "aibell": 6,
+    "spimo": 7,
+    "quetzal": 8
+   }
+  },
+  "gaia-hypnos--venus-drake": {
+   "arch": "gaia-hypnos",
+   "user": "Otherworld: back Hypnos, Venus, Artemis; front Azure Dragon, Gaia, Drake (user: looks a lot like Claude's Reflect)",
+   "slots": {
+    "azure-dragon": 0,
+    "gaia": 1,
+    "drake": 2,
+    "hypnos": 6,
+    "venus": 7,
+    "artemis": 8
+   }
+  },
+  "red--venus-lupin": {
+   "arch": "red",
+   "user": "Red: back Venus, Hera, Aibell; mid Lupin; front Galahad, Salome",
+   "slots": {
+    "salome": 0,
+    "galahad": 1,
+    "lupin": 4,
+    "venus": 6,
+    "hera": 7,
+    "aibell": 8
+   }
+  },
+  "red--morgana-lupin": {
+   "arch": "red",
+   "user": "Red: back Aibell, Hera, Lupin; mid Morgana, Poseidon; front Galahad",
+   "slots": {
+    "galahad": 1,
+    "morgana": 3,
+    "poseidon": 4,
+    "aibell": 6,
+    "hera": 7,
+    "lupin": 8
+   }
+  },
+  "red--zeus-saad": {
+   "arch": "red",
+   "user": "Red: back Aibell, Zeus, Hera; mid Saad, Poseidon; front Galahad",
+   "slots": {
+    "galahad": 1,
+    "saad": 3,
+    "poseidon": 4,
+    "aibell": 6,
+    "zeus": 7,
+    "hera": 8
+   }
+  },
+  "blue--hercules": {
+   "arch": "blue",
+   "user": "Blue: back Hypnos, Honoka; mid Artemis, Drake; front Gaia, Hercules",
+   "slots": {
+    "hercules": 0,
+    "gaia": 1,
+    "artemis": 3,
+    "drake": 4,
+    "hypnos": 6,
+    "honoka": 7
+   }
+  },
+  "blue--urd": {
+   "arch": "blue",
+   "user": "Blue: back Hypnos, Honoka, Urd; mid Drake, Artemis; front Gaia",
+   "slots": {
+    "gaia": 1,
+    "drake": 3,
+    "artemis": 4,
+    "hypnos": 6,
+    "honoka": 7,
+    "urd": 8
+   }
+  },
+  "green--hera-venus": {
+   "arch": "green",
+   "user": "Green: back Arachne, Hera, Venus; mid Lilith; front Caesar, Hercules",
+   "slots": {
+    "hercules": 0,
+    "caesar": 1,
+    "lilith": 4,
+    "arachne": 6,
+    "hera": 7,
+    "venus": 8
+   }
+  },
+  "green--kurumi-for-hera": {
+   "arch": "green",
+   "user": "TW Green with Kurumi (post-DoA option, Claude): the user's Green with Kurumi in Hera's back-middle slot",
+   "slots": {
+    "hercules": 0,
+    "caesar": 1,
+    "lilith": 4,
+    "arachne": 6,
+    "kurumi-tokisaki": 7,
+    "venus": 8
+   }
+  },
+  "green--kurumi-for-arachne": {
+   "arch": "green",
+   "user": "TW Green with Kurumi (post-DoA option, Claude): Kurumi for Arachne, placed back-middle (Hera moves to Arachne's slot)",
+   "slots": {
+    "hercules": 0,
+    "caesar": 1,
+    "lilith": 4,
+    "hera": 6,
+    "kurumi-tokisaki": 7,
+    "venus": 8
+   }
+  },
+  "green--kurumi-global": {
+   "arch": "green",
+   "user": "The global Green's best tested version (Caesar, Lilith, Arachne, Kurumi, Artemis Ranger, Chiron), in TW",
+   "slots": {
+    "caesar": 1,
+    "lilith": 3,
+    "arachne": 4,
+    "kurumi-tokisaki": 6,
+    "artemis": 7,
+    "chiron": 8
+   }
+  }
+ }
+}

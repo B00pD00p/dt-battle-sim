@@ -1,0 +1,58 @@
+{
+ "name": "dark-gaia: Kotori (new-build) for gaia",
+ "notes": "Gaia tank (alternative: Pompey), Hypnos priest, Artemis, Arachne, plus two of Ningrose / Crassus / Lilith. Wyrmspells: the black wyrm's defaults. Defense aura: Reflect (current field, 2026-12-06).",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "punishing_roar",
+    "ultimate_punishment"
+   ]
+  },
+  "heroes": [
+   {
+    "pos": 1,
+    "order": 4,
+    "hero": "kotori-itsuka",
+    "gear": {
+     "armor": "Attack Speed",
+     "weapon": "Invincible Meow-Meow Fist",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "subclass": "martyr",
+    "np": {
+     "id": "star_crystal_greathammer"
+    }
+   },
+   {
+    "hero": "crassus",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 1
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "ningrose",
+    "pos": 7,
+    "order": 3
+   },
+   {
+    "hero": "hypnos",
+    "pos": 8,
+    "order": 5
+   }
+  ]
+ },
+ "id": "dark--kotori-new-build",
+ "base": "dark-gaia"
+}

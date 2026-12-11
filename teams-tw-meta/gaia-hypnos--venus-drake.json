@@ -1,0 +1,50 @@
+{
+ "name": "TW gaia-hypnos--venus-drake",
+ "archetype": "gaia-hypnos",
+ "notes": "Live TW composition read out by the user (2026-12-08): Otherworld: back Hypnos, Venus, Artemis; front Azure Dragon, Gaia, Drake (user: looks a lot like Claude's Reflect). Wyrm, wyrmspells and artifacts from teams/claude-dark-reflect.json.",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "artemis",
+    "pos": 8,
+    "order": 0,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "hypnos",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 2
+   },
+   {
+    "hero": "azure-dragon",
+    "pos": 0,
+    "order": 3
+   },
+   {
+    "hero": "drake",
+    "pos": 2,
+    "order": 4
+   },
+   {
+    "hero": "venus",
+    "pos": 7,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ }
+}

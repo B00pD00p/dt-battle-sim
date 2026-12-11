@@ -1,0 +1,14 @@
+{
+ "_about": "Round v24 ablation (experiments/v24/make.py). Applies to both sides.",
+ "overrides": [
+  {
+   "what": "Ablation: Tohka's talent L7 (6 s undying on her own fatal hit after two saves, free Overdrive) off; the ally saves stay",
+   "table": "PSkill",
+   "id": 46141008,
+   "field": "conditions",
+   "old": "46141008",
+   "new": "56111002",
+   "source": "round v24 test, not a game fix: gated on condition 56111002 (S.Buff_N_56111201>=1, a Kurumi-only buff), which is never true for Tohka"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "name": "otherworld-hades",
+ "notes": "Round v20 candidate: hideoutgacha Otherworld Return PvP team 2. Site default builds; wyrm and spells: our standard set for the faction.",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "anubis",
+    "pos": 1,
+    "order": 4
+   },
+   {
+    "hero": "hades",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "azure-dragon",
+    "pos": 5,
+    "order": 5
+   },
+   {
+    "hero": "loki",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "spimo",
+    "pos": 7,
+    "order": 3
+   }
+  ]
+ }
+}

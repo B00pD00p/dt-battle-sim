@@ -1,0 +1,49 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "team": "teams-global/dark-global.json",
+ "variants": [
+  {
+   "name": "roar-dominating_roar",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "dominating_roar",
+     "ultimate_punishment"
+    ]
+   }
+  },
+  {
+   "name": "ult-costly_bane",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "punishing_roar",
+     "costly_bane"
+    ]
+   }
+  },
+  {
+   "name": "both-dominating_roar+costly_bane",
+   "purpose": "swap",
+   "set": {
+    "wyrm.spells": [
+     "agility_aura",
+     "reflect_aura",
+     "dominating_roar",
+     "costly_bane"
+    ]
+   }
+  }
+ ]
+}

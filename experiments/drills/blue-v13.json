@@ -1,0 +1,5 @@
+{ "tier": "30m", "mode": "offense", "seconds": 30, "team": "experiments/v11/blue-v2.json",
+  "variants": [ { "name": "artemis-sharpshooter", "set": { "artemis.subclass": "__delete__" } },
+                { "name": "scheherazade-od-first", "set": { "scheherazade.order": -1 } },
+                { "name": "arcane-frenzy", "set": { "wyrm.spells": ["agility_aura", "reflect_aura", "aether_roar", "arcane_frenzy"] } },
+                { "name": "azure-champion", "set": { "azure-dragon.subclass": "Champion" } } ] }

@@ -1,0 +1,39 @@
+== atk%_overdrive: loki_ssr_ex 5950, himiko_ssr_plus 5570, hercules_ssr_ex 4640, arachne_ssr_plus 2880, ai_bei_er_ssr_plus 2560, xuanwu_ssr_plus 2380, kasumi_ssr_plus 2160, siegrid_ssr_plus 2095, zeus_ssr_ex 2070, wu_er_de_ssr_ex 2045, hermes_ssr_ex 1980, ningrose_ssr_plus 1680
+== atk%_ultimate: prometheus_ssr_ex 6600, arachne_ssr_plus 5855, himiko_ssr_plus 3540, siegrid_ssr_plus 2200, crassus_ssr_plus 2130, marie_rose_ssr_plus 1920, artemis_ssr_ex 1850, loki_ssr_ex 1385, hermes_ssr_ex 1300, kasumi_ssr_plus 1280, pinocchio_ssr_plus 1280, tohka_yatogami_ssr_plus 1280
+== atk%_special: vermilion_bird_ssr_plus 2000, de_lei_ke_ssr_plus 1760, pinocchio_ssr_plus 1730, siegrid_ssr_plus 1380, zagreus_ssr_plus 1200, rin_ssr_plus 1165, hitomi_ssr_plus 1120, artemis_ssr_ex 1110, hercules_ssr_ex 1080, wu_er_de_ssr_ex 1070, ningrose_ssr_plus 1010, loki_ssr_ex 970
+== atk%_secret: vermilion_bird_ssr_plus 2240, hermes_ssr_ex 1860, hitomi_ssr_plus 1070, loki_ssr_ex 1055, sade_ssr_plus 896, thor_ssr_ex 600, arthur_ssr_plus 450, ares_ssr_ex 440, ningrose_ssr_plus 400, artemis_ssr_ex 370, zeus_ssr_ex 350, poseidon_ssr_ex 215
+== atk%_talent: yekaterina_ssr_plus 150
+== max_hp%: marie_rose_ssr_plus 800.0, hela_ssr_ex 640.0, gaia_ssr_ex 300.0, spimo_ssr_plus 240.0, galahad_ssr_plus 160.0, hypnos_ssr_ex 160.0, ares_ssr_ex 136.0, athena_ssr_ex 100.0, poseidon_ssr_ex 100.0, vermilion_bird_ssr_plus 100.0, prometheus_ssr_ex 75.0, kotori_itsuka_ssr_plus 70.0
+== max_def%: hitomi_ssr_plus 1070.0, tamamo_no_mae_ssr_plus 116.0, hermes_ssr_ex 40.0, de_lei_ke_ssr_plus 40.0, loki_ssr_ex 40.0, himiko_ssr_plus 30.0, jing_ssr_plus 30.0, gabriele_ssr_plus 30.0, marie_rose_ssr_plus 20.0, white_tiger_ssr_plus 19.0, kasumi_ssr_plus 16.0
+== max_shield%: mimir_ssr_plus 172.0, xuanwu_ssr_plus 150.0, azure_dragon_ssr_plus 100.0
+== utility (keyword hits):
+  gaia_ssr_ex                  dispel1 cc2 cc_immune1 od_gain2 team_buff1 dmg_reduction2 summon2
+  hypnos_ssr_ex                cc1 cc_immune1 od_gain4 team_buff2 dmg_reduction1 summon1 enemy_maxhp1 stat_steal1
+  wu_er_de_ssr_ex              dispel5 cc1 cc_immune2 dmg_reduction3 true_dmg2
+  pinocchio_ssr_plus           dispel1 cc_immune2 od_gain4 dmg_reduction1 summon2 enemy_maxhp1 stat_steal1
+  crassus_ssr_plus             dispel2 cc2 od_gain3 summon3 stat_steal1
+  arsene_robin_ssr_plus        dispel1 cc1 team_buff1 summon1 true_dmg3 enemy_maxhp3
+  kurumi_tokisaki_ssr_plus     od_gain2 dmg_reduction1 summon1 true_dmg1 enemy_maxhp1 stat_steal2 debuff_enemy2
+  heidrun_ssr_plus             dispel4 dmg_reduction2 summon4 stat_steal1
+  xuanwu_ssr_plus              cc5 cc_immune1 team_buff2 dmg_reduction2 debuff_enemy1
+  venus_ssr_ex                 cc3 od_gain1 team_buff1 dmg_reduction1 enemy_maxhp1 debuff_enemy2
+  de_lei_ke_ssr_plus           dispel2 cc_immune1 od_gain1 team_buff1 summon12 debuff_enemy1
+  marie_rose_ssr_plus          cc1 cc_immune1 od_gain3 true_dmg1 enemy_maxhp2 stat_steal1
+  ares_ssr_ex                  cc3 od_gain6 invuln1 stat_steal1
+  hercules_ssr_ex              cc1 cc_immune1 summon1 true_dmg2 stat_steal1 debuff_enemy2
+  asmodeus_ssr_plus            cc1 team_buff3 summon11 debuff_enemy1
+  tohka_yatogami_ssr_plus      od_gain2 invuln2 summon2 true_dmg1 debuff_enemy1
+  ai_bei_er_ssr_plus           dispel2 invuln1 dmg_reduction2 debuff_enemy3
+  quetzal_ssr_plus             dispel1 od_gain4 team_buff1 dmg_reduction2
+  lilith_ssr_plus              cc1 od_gain2 stat_steal3 debuff_enemy1
+  rin_ssr_plus                 cc1 od_gain1 summon10 debuff_enemy2
+  siegrid_ssr_plus             od_gain2 invuln1 summon1 true_dmg1 enemy_maxhp2
+  himiko_ssr_plus              cc11 summon2 true_dmg1 stat_steal1
+  vermilion_bird_ssr_plus      cc1 cc_immune1 od_gain6 invuln1 dmg_reduction1
+  galahad_ssr_plus             cc5 dmg_reduction1 true_dmg1 enemy_maxhp1
+  caligula_ssr_plus            dispel1 team_buff1 dmg_reduction2 summon2
+  spimo_ssr_plus               team_buff2 summon10 debuff_enemy1
+  arthur_ssr_plus              cc1 od_gain4 dmg_reduction1 stat_steal1
+  artemis_ssr_ex               cc1 od_gain3 team_buff1 debuff_enemy1
+  poseidon_ssr_ex              cc1 od_gain6 summon1 enemy_maxhp1
+  arachne_ssr_plus             cc_immune1 od_gain2 true_dmg2 stat_steal1
