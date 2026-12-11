@@ -793,3 +793,18 @@ Run on the PC the night of 2026-12-09/10; complete (screens 2,904 battles each, 
 | Otherworld (Salome) | +0.58 | -0.16 | -0.25 |
 
 - Kotori is a real upgrade only for Red (Salome's slot), where the user's build beats the common one; she is neutral in Blue and Green and costs Dark and Otherworld. She applies 22-39 Ignites per battle and reaches 3-5 shred stacks per enemy hero, far below the 50-stack cap, so most of her diamond talent's value goes unused at these fight lengths (27-51 s). Lead for Red; confirm on fresh seeds before promoting.
+
+## Round v33 (cloud check): the user's optimized global Otherworld, and Lupin in it (2026-12-10)
+
+`experiments/v33/`, against the v31 field (Ares without his NP) at 30M; paired differences on the same battles. Rows: `results/v33-lupin.jsonl.gz`.
+
+| Team (Poseidon version) | Units | Margin, seeds 0-7 (96) | Wins | Fresh seeds 4-7 vs base | Carry |
+|---|---|---|---|---|---|
+| Base | Kotori (Martyr), Asmodeus, Faust (Astrologer), Spimo, Poseidon, Loki; nethercrypt, Sea God's Trident | -0.45 | 27% | | Loki 34% |
+| Optimized | Kotori on Guardian, Faust on Elementalist, Dreamcatcher for the Trident, Spimo's Overdrive first | -0.36 | 32% | +0.09 ±0.09 | Loki 33% |
+| Optimized + **Lupin for Poseidon** | Kotori, Asmodeus, Faust, Spimo, Lupin, Loki | **-0.19** | **44%** | +0.28 ±0.10 (+0.19 ±0.09 over optimized) | Loki 27%, Lupin 13% |
+
+- The screen's four leaders together are worth about +0.09 (±0.06 over 96 battles), less than half of what the screen's estimates summed to (+0.22): the expected winner's curse.
+- Lupin for Poseidon is the change: +0.16 ±0.10 over the optimized team on seeds 0-3 and +0.19 ±0.09 on fresh seeds 4-7 (+0.17 ±0.07 over all 96). It helps in every matchup but Green: Blue -0.52 -> -0.38, Dark +0.58 -> +0.71, Red -0.54 -> -0.33, XW +0.24 -> +0.64, field Otherworld -0.99 -> -0.89, Green -0.94 -> -0.88 (base -0.75). Poseidon dealt 4% of the team's damage; Lupin deals 13%. Why (judgment, not measured here): his talent opener dispels the enemy's start-of-battle buffs at 320 ms and gives allies +20% ATK / AS for 8 s (mechanics-notes).
+- Lupin for Loki: -0.09 ±0.10 vs optimized (Loki stays the carry); Lupin for Faust: +0.02 ±0.09 (no change). Seeds 0-3 only.
+- Even the Lupin version loses to Blue, Green, Red and the field's Otherworld; it wins against Dark and XW carry.
