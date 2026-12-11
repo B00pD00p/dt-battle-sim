@@ -1,6 +1,6 @@
 # Where things stand (handoff for new chats)
 
-Last updated 2026-12-10 (round v31 planned; round v30 planned; placement audit; round v27 and testing-plan tools before it). **Work from the newest branch, not `main` or `headless-sim`**: rounds stack as a chain of open PRs; list the open PRs and branches and pick the one with the latest commit (a branch name written here goes stale with the next round). Read `CLAUDE.md`, then `docs/mechanics-notes.md` (verified mechanics) and `docs/findings.md` (results and standing assumptions). This file is the short version plus the open threads.
+Last updated 2026-12-10 (round v31 planned; round v30 planned; placement audit; round v27 and testing-plan tools before it). **Work from `main`** (since 2026-12-10 the round chain is merged and every round branches off `main`; see CLAUDE.md). Read `CLAUDE.md`, then `docs/mechanics-notes.md` (verified mechanics) and `docs/findings.md` (results and standing assumptions). This file is the short version plus the open threads.
 
 ## What exists
 
@@ -52,7 +52,7 @@ Tohka (Arcane Duelist, 4 Haste, Last Whisper + Eagle, gold wyrm Radiant + Rallyi
 
 21. **Round v30 (2026-12-10, findings "Round v30")**: global Green vs the new Blue, base -0.79. Two routes: Caesar to the empty front-bottom slot + Erato for Chiron **+1.38 (to +0.59, 90% wins)**, or Ares for Arachne + Spimo for Chiron +1.28 (85%); the two big changes overlap, and the healer only helps on top of one. Kurumi's kit, artifacts, inlay and Overdrive order: nothing (Lilith's Overdrive first +0.35 alone, doesn't stack). Stacks in `experiments/v30/stack/`, `stack2/` (cloud). Next: fresh seeds and the global field for the two routes, then Overdrive order for the chosen Green.
 
-**How tests reach the user**: he runs batches on his PC with `overnight.cmd`, which runs the self-test and then every line of `experiments/overnight-plan.txt`. A request for tests means: write the next round (`experiments/vN/`, generator script + README), replace the plan with that round's block once the previous round's results are in findings, log it in `experiments/LOG.md`, push a branch off the newest one and open a PR.
+**How tests reach the user**: he runs batches on his PC with `overnight.cmd`, which runs the self-test and then every line of `experiments/overnight-plan.txt`. A request for tests means: write the next round (`experiments/vN/`, generator script + README), replace the plan with that round's block once the previous round's results are in findings, log it in `experiments/LOG.md`, push a branch off `main`, open a PR to `main` and merge it once the results are in findings.
 
 ## How the person likes answers
 
