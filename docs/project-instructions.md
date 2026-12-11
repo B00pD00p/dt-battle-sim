@@ -19,7 +19,7 @@ Answering
 
 Tests
 - I run battle tests on my PC with overnight.cmd (self-test, then experiments/overnight-plan.txt). The results land in my PC's results\ folder: read them from my connected folder if this chat is linked to my computer, otherwise ask me to attach them, then commit them to the repo with tools/pack_results.py (CLAUDE.md). My PC copy isn't a git clone: bring new files to it as a sync archive with a backup (docs/handoff.md).
-- When I ask for tests: make them the next round after the last one in experiments/LOG.md (experiments/vN/ with a generator script and README), put that round's block in overnight-plan.txt (replacing the previous round's block once its results are in findings), log it in LOG.md, then push a new branch off main and open a PR to main.
+- When I ask for tests: make them the next round after the last one in experiments/LOG.md (experiments/vN/ with a generator script and README), put that round's block in overnight-plan.txt (replacing the previous round's block once its results are in findings), log it in LOG.md, then push a new branch off main and open a PR to main. Tell me the expected duration of everything you add to the plan.
 - "Global" = the teams-global/ field, "TW" = teams-tw-field/, both at 30M unless I say otherwise.
 
 Keeping things current

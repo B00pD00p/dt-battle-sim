@@ -7,7 +7,11 @@ rem   overnight.cmd background   a quarter of the cores (at least 1), so you can
 rem   set DT_WORKERS=3 before running it to pick the number yourself.
 cd /d "%~dp0"
 if /i "%~1"=="background" if not defined DT_WORKERS set /a DT_WORKERS=%NUMBER_OF_PROCESSORS% / 4
-if defined DT_WORKERS if %DT_WORKERS% LSS 1 set DT_WORKERS=1
+rem DT_WORKERS is compared only when it is set: cmd fills in variables before it evaluates "if defined", so an
+rem unset one on the same line is a syntax error that closes the window at once (2026-12-10).
+if not defined DT_WORKERS goto workers_ok
+if %DT_WORKERS% LSS 1 set DT_WORKERS=1
+:workers_ok
 if defined DT_WORKERS (echo Battle workers: %DT_WORKERS% of %NUMBER_OF_PROCESSORS% cores.) else (echo Battle workers: all cores but two. Run "overnight.cmd background" to keep the PC usable.)
 where node >nul 2>nul || (echo Node.js is not installed. Install the LTS version from https://nodejs.org and run this again. & pause & exit /b 1)
 if not exist results mkdir results
