@@ -1,0 +1,42 @@
+1/2402/2403/2404/2405/2406/2407/2408/2409/24010/24011/24012/24013/24014/24015/24016/24017/24018/24019/24020/24021/24022/24023/24024/24025/24026/24027/24028/24029/24030/24031/24032/24033/24034/24035/24036/24037/24038/24039/24040/24041/24042/24043/24044/24045/24046/24047/24048/24049/24050/24051/24052/24053/24054/24055/24056/24057/24058/24059/24060/24061/24062/24063/24064/24065/24066/24067/24068/24069/24070/24071/24072/24073/24074/24075/24076/24077/24078/24079/24080/24081/24082/24083/24084/24085/24086/24087/24088/24089/24090/24091/24092/24093/24094/24095/24096/24097/24098/24099/240100/240101/240102/240103/240104/240105/240106/240107/240108/240109/240110/240111/240112/240113/240114/240115/240116/240117/240118/240119/240120/240121/240122/240123/240124/240125/240126/240127/240128/240129/240130/240131/240132/240133/240134/240135/240136/240137/240138/240139/240140/240141/240142/240143/240144/240145/240146/240147/240148/240149/240150/240151/240152/240153/240154/240155/240156/240157/240158/240159/240160/240161/240162/240163/240164/240165/240166/240167/240168/240169/240170/240171/240172/240173/240174/240175/240176/240177/240178/240179/240180/240181/240182/240183/240184/240185/240186/240187/240188/240189/240190/240191/240192/240193/240194/240195/240196/240197/240198/240199/240200/240201/240202/240203/240204/240205/240206/240207/240208/240209/240210/240211/240212/240213/240214/240215/240216/240217/240218/240219/240220/240221/240222/240223/240224/240225/240226/240227/240228/240229/240230/240231/240232/240233/240234/240235/240236/240237/240238/240239/240240/240
+240 battles. Per battle: Kotori damage (M) and share of her team's; alive = still standing at the end;
+reb = Regeneration Forms, shr = Flame Shrouds (1 at the start + 1 per rebirth), ign = Ignites she applied,
+shred = her diamond shred stacks per enemy hero (cap 50), mart = Martyr triggers. d* = change vs the base on the same battles.
+team                                             n margin   se  win%   sec  Kot M shr% alive  reb  shr   ign shred mart | dMargin   dIgn dShred
+k28red--base                                    80  -0.30  0.07   31    33    0.0    0   100  0.0  0.0     0   0.0  0.0 
+k28red--kotori-common                           80  -0.22  0.06   36    40   11.9    8    34  1.5  2.5    30   4.0  0.0 |   +0.08    +30   +4.0
+k28red--kotori-default                          80  -0.21  0.06   40    44   13.8    9    35  1.7  2.7    35   5.0  2.2 |   +0.09    +35   +5.0
+
+=== red ===
+version                      blue-tohka  dark-global green-kurumi    ow-global     xw-carry   all (se)   win%  sec
+base                              -0.42        +0.36        -0.51        -0.67        -0.42   -0.33 (0.05)   28    34
+kotori-common                     -0.35        +0.39        -0.55        -0.53        +0.03   -0.20 (0.05)   35    41
+kotori-default                    -0.08        +0.26        -0.68        -0.24        -0.17   -0.18 (0.05)   41    47
+  kotori-common: delta +0.13 +-0.06; attacking +0.07, defending +0.19; battles won / lost vs base 21 / 12
+  kotori-default: delta +0.15 +-0.07; attacking +0.16, defending +0.15; battles won / lost vs base 31 / 15
+-- base: enemy deals 168M, heals 147M, loses 2.6 units per battle; own damage 140M
+     aibell              55.0%    76.9M dealt    23.8M taken  alive  19%  falls at  19.8s
+     hera                18.7%    26.1M dealt    28.4M taken  alive   5%  falls at  14.0s
+     saad                12.4%    17.4M dealt    18.1M taken  alive   9%  falls at  16.3s
+     poseidon             5.5%     7.7M dealt    29.1M taken  alive   1%  falls at  13.4s
+     wyrm                 3.6%     5.1M dealt    19.8M taken  alive  24%  falls at  22.4s
+     salome               3.4%     4.8M dealt    35.1M taken  alive  27%  falls at  23.0s
+     morgana              1.4%     2.0M dealt    18.9M taken  alive  25%  falls at  21.2s
+-- kotori-common: enemy deals 227M, heals 168M, loses 3.2 units per battle; own damage 158M
+     aibell              47.1%    74.3M dealt    24.9M taken  alive  25%  falls at  23.3s
+     hera                18.0%    28.5M dealt    33.9M taken  alive   9%  falls at  14.5s
+     saad                17.3%    27.3M dealt    21.0M taken  alive  18%  falls at  18.0s
+     kotori-itsuka        7.2%    11.4M dealt    79.8M taken  alive  33%  falls at  28.9s
+     poseidon             5.3%     8.4M dealt    31.3M taken  alive   2%  falls at  13.7s
+     wyrm                 3.3%     5.2M dealt    19.1M taken  alive  25%  falls at  21.9s
+     morgana              1.8%     2.8M dealt    24.2M taken  alive  28%  falls at  24.4s
+     Kotori: rebirths 1.5, Ignites 28, shred 3.9 (max 13.8), Martyr 0.0
+-- kotori-default: enemy deals 229M, heals 164M, loses 3.5 units per battle; own damage 163M
+     aibell              49.3%    80.4M dealt    21.2M taken  alive  25%  falls at  20.8s
+     saad                16.8%    27.3M dealt    20.8M taken  alive  14%  falls at  17.3s
+     hera                14.1%    23.0M dealt    27.9M taken  alive   9%  falls at  12.6s
+     kotori-itsuka        8.8%    14.4M dealt    90.4M taken  alive  36%  falls at  28.2s
+     poseidon             6.2%    10.2M dealt    35.2M taken  alive   7%  falls at  13.6s
+     wyrm                 3.2%     5.2M dealt    18.7M taken  alive  32%  falls at  20.8s
+     morgana              1.6%     2.6M dealt    21.2M taken  alive  33%  falls at  24.2s
+     Kotori: rebirths 1.8, Ignites 36, shred 5.0 (max 16.0), Martyr 2.4

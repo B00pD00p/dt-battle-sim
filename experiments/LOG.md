@@ -328,6 +328,12 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | v28 block B: Kotori in the front slot of five global teams (40 battles per variant) | Kotori is a cheap tank that fits any front line | Red (for Salome) +0.28 with the user's build; Blue / Green within noise; Dark -0.21, Otherworld -0.25 | She helps the team with the weakest tank only. Shred reaches 3-5 stacks per enemy, far below the 50 cap |
 | v32 planned: v31's leaders one change at a time on the v31 base, 8 seeds (18 files, about 1,730 battles), written by the new `analysis/screen_confirm.py` | The screen's leaders hold up at about half their screen size (winner's curse) | Queued | |
 
+## 2026-12-10 Round v28 block B in detail; Kotori in Red on fresh seeds (cloud)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Per-unit and per-opponent breakdown of v28 block B (`experiments/v28/cross_report.py`); Red base / common / user's build on fresh seeds 4-11 (240 battles; cloud reproduced the PC's seed 0 exactly) | Kotori's +0.28 in Red holds on fresh seeds | +0.09 ±0.08 fresh (+0.15 ±0.07 over 12 seeds); the first seeds' defense-only gain was chance. She soaks 90M vs Salome's 35M and stretches fights 13 s, Red's damage +16% | Winner's curse again: a +0.28 lead out of 10 variants fell to a third. Her shred stays at ~5 of 50 stacks in every host |
+
 ## 2026-12-10 Round v33 (cloud): the user's optimized Otherworld and Lupin
 
 | Round | Hypothesis | Result | Learned |
