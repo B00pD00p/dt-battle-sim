@@ -6,16 +6,4 @@
 # Durations: each block states its expected run time at the PC's measured pace (about 96 battles a minute in round v31,
 # docs/handoff.md); the user is told the duration of every addition.
 #
-# ===== Round v34 (planned 2026-12-10): TW units for the user's Otherworld (one-swap screen), and Green Kurumi in place
-# of Dark in the user's three-team account. 30M. See experiments\v34\README.md (rebuild: python experiments\v34\make.py).
-# About 4,850 battles, about 50 minutes on the PC; runs before round v32.
-node sim\league.mjs compare experiments\v34\accounts --field experiments\v31\field --tier 30m --seeds 8 --out results\v34-acct-global.jsonl > results\v34-acct-global.txt
-node sim\league.mjs compare experiments\v34\accounts --field teams-tw-field --tier 30m --seeds 4 --out results\v34-acct-tw.jsonl > results\v34-acct-tw.txt
-node sim\league.mjs compare experiments\v34\ow-swaps --field experiments\v31\field --tier 30m --seeds 2 --out results\v34-ow-global.jsonl > results\v34-ow-global.txt
-node sim\league.mjs compare experiments\v34\ow-swaps --field teams-tw-field --tier 30m --seeds 2 --out results\v34-ow-tw.jsonl > results\v34-ow-tw.txt
-
-# ===== Round v32 (planned 2026-12-10): confirm round v31's screen leaders for the user's global Otherworld, one change at a
-# time on the v31 base, against the optimized global field (experiments\v31\field). 30M. See experiments\v32\README.md
-# (rebuild: python experiments\v32\make.py). About 1,730 battles (18 files x 96), about 18 minutes on the PC. Rounds v31 and v28 (cross) are done.
-node sim\league.mjs compare experiments\v32\confirm-poseidon --field experiments\v31\field --tier 30m --seeds 8 --out results\v32-confirm-poseidon.jsonl > results\v32-confirm-poseidon.txt
-node sim\league.mjs compare experiments\v32\confirm-gullveig --field experiments\v31\field --tier 30m --seeds 8 --out results\v32-confirm-gullveig.jsonl > results\v32-confirm-gullveig.txt
+# (no round queued: rounds v32 and v34 finished 2026-12-11; results in docs/findings-archive.md)
