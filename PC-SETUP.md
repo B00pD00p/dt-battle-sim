@@ -9,6 +9,8 @@ The simulator runs the hideoutgacha battle engine under Node.js. On Windows it c
    Before the plan it runs a self-test (about 3 minutes, report in `results\selftest.txt`) and stops if anything
    fails, so a broken setup or an out-of-date copy of the project doesn't cost a night. If it fails after an intended
    change, run `node sim\selftest.mjs --update`; `set DT_SKIP_SELFTEST=1` skips it.
+   To keep using the PC while it runs, start it from a terminal as `overnight.cmd background` (a quarter of the
+   cores); a plain double-click uses all cores but two.
 3. Keep the PC plugged in and set it not to sleep while it runs (Settings > System > Power).
 
 Single runs, from a terminal in this folder:
@@ -17,5 +19,5 @@ Single runs, from a terminal in this folder:
     node sim\league.mjs impact teams\light-zeus.json --tier max --seeds 4 [--defense]
     node sim\league.mjs impact teams\light-zeus.json --report     (print the report of what has run so far)
 
-Workers default to all cores but two, limited by free memory (about 0.4 GB each), and run at low priority so the PC stays usable; `--workers N` overrides, `set DT_NORMAL_PRIORITY=1` turns low priority off.
+Workers default to all cores but two, limited by free memory (about 0.4 GB each), and run at low priority so the PC stays usable; `--workers N` overrides, `set DT_WORKERS=N` sets the default for every command, `set DT_NORMAL_PRIORITY=1` turns low priority off.
 `local\site\` holds the site's engine and data files; they stay on this PC and are not part of the repo.

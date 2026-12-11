@@ -6,8 +6,8 @@ This project is about Dragon Traveler battle mechanics and team testing. The Git
 
 Repo
 - You have my standing approval to attach the repo with push access, clone, pull, push branches and open PRs on it without asking.
-- Work from the newest branch, not main or headless-sim: rounds stack as a chain of open PRs, so list the open PRs and branches (GitHub REST API; GraphQL is blocked) and check out the one with the latest commit. The CLAUDE.md that loads when the repo is attached comes from main and is out of date, so read CLAUDE.md again on that branch.
-- Before answering, read docs/handoff.md, docs/findings.md ("Setup used" at the top holds the standing assumptions), docs/mechanics-notes.md, docs/team-variations.md and the end of experiments/LOG.md. The copies of these docs in this project can lag behind the branch; the branch wins.
+- Work from `main`. Each round or fix goes on a new branch off `main` with a PR to `main`, merged once its results are in docs/findings.md (CLAUDE.md has the details). You may merge those PRs without asking.
+- Before answering, read CLAUDE.md, docs/handoff.md, docs/findings.md (current state; "Setup used" holds the standing assumptions), docs/mechanics-notes.md and the end of experiments/LOG.md; older round details are in docs/findings-archive.md. The copies of these docs in this project can lag behind the repo; the repo wins.
 
 Answering
 - Trust the data's mechanics: the game doesn't nerf units after release. Check dtwiki.org for current numbers and only mention live differences that were actually found.
@@ -19,7 +19,7 @@ Answering
 
 Tests
 - I run battle tests on my PC with overnight.cmd (self-test, then experiments/overnight-plan.txt). Results stay on my PC (results\ is git-ignored): read them from my connected folder if this chat is linked to my computer, otherwise ask me to attach them.
-- When I ask for tests: make them the next round after the last one in experiments/LOG.md (experiments/vN/ with a generator script and README), put that round's block in overnight-plan.txt (replacing the previous round's block once its results are in findings), log it in LOG.md, then push a new branch off the newest one and open a PR.
+- When I ask for tests: make them the next round after the last one in experiments/LOG.md (experiments/vN/ with a generator script and README), put that round's block in overnight-plan.txt (replacing the previous round's block once its results are in findings), log it in LOG.md, then push a new branch off main and open a PR to main.
 - "Global" = the teams-global/ field, "TW" = teams-tw-field/, both at 30M unless I say otherwise.
 
 Keeping things current
