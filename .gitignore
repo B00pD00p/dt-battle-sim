@@ -6,4 +6,5 @@ core.json
 engine*.js
 __pycache__/
 *.pyc
-results/
+# Raw result rows stay local; git keeps a gzip copy of each plus the reports (tools/pack_results.py)
+results/**/*.jsonl

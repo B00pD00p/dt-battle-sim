@@ -1,0 +1,16 @@
+== base (12 seeds, window 60 s)
+  9:8502       alive 43.9s  heal 152.9M  ODs 2.8
+  6:5611       alive 40.0s  heal 14.5M  ODs 1.8
+  7:5702       alive 54.2s  heal 17.0M  ODs 4.3
+  3:3608       alive 7.0s  heal 0.0M  ODs 0.0
+  8:2503       alive 22.0s  heal 30.2M  ODs 0.4
+  4:6610       alive 44.1s  heal 3.7M  ODs 4.4
+  1:1605       alive 21.7s  heal 1.6M  ODs 0.0
+== red1 (12 seeds, window 60 s)
+  9:8502       alive 40.0s (-3.9s ±4.9)  heal 107.5M (-45.4M ±28.6)  ODs 2.0 (-0.8 ±0.5)
+  6:5611       alive 28.7s (-11.4s ±4.8)  heal 9.5M (-5.0M ±1.7)  ODs 1.4 (-0.3 ±0.3)
+  7:5702       alive 42.8s (-11.4s ±3.8)  heal 13.9M (-3.2M ±1.3)  ODs 3.3 (-1.0 ±0.4)
+  3:3608       alive 7.0s (-0.0s ±0.1)  heal 0.0M (+0.0M ±0.0)  ODs 0.0 (+0.0 ±0.0)
+  8:2503       alive 23.6s (+1.7s ±3.7)  heal 34.2M (+4.0M ±7.6)  ODs 0.4 (+0.0 ±0.3)
+  4:6610       alive 37.2s (-6.9s ±5.7)  heal 3.6M (-0.2M ±0.2)  ODs 3.3 (-1.2 ±0.9)
+  1:1605       alive 25.0s (+3.4s ±5.6)  heal 3.2M (+1.6M ±1.0)  ODs 0.1 (+0.1 ±0.1)

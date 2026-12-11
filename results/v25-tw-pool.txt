@@ -1,0 +1,408 @@
+┌─────────┬────────────────────────────────────────────────────┬────────────────────────────────────────────────────┬───┬──────────────┬─────────────┬───────────┬───────┐
+│ (index) │ attacker                                           │ defender                                           │ n │ attack win % │ time-outs % │ HP margin │ avg s │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────────────────┼───┼──────────────┼─────────────┼───────────┼───────┤
+│ 0       │ 'blue (current field)'                             │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 25           │ 0           │ -0.464    │ 43    │
+│ 1       │ 'blue (current field)'                             │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 25           │ 0           │ -0.234    │ 64    │
+│ 2       │ 'blue (current field)'                             │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 50           │ 0           │ 0.081     │ 61    │
+│ 3       │ 'blue (current field)'                             │ 'dark (current field)'                             │ 4 │ 50           │ 0           │ 0.041     │ 80    │
+│ 4       │ 'blue (current field)'                             │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 50           │ 0           │ 0.12      │ 69    │
+│ 5       │ 'blue (current field)'                             │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 0            │ 0           │ -0.772    │ 72    │
+│ 6       │ 'blue (current field)'                             │ 'gaia-hypnos (current field)'                      │ 4 │ 50           │ 25          │ 0.293     │ 74    │
+│ 7       │ 'blue (current field)'                             │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 50           │ 25          │ 0.405     │ 93    │
+│ 8       │ 'blue (current field)'                             │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 0            │ 0           │ -0.959    │ 62    │
+│ 9       │ 'blue (current field)'                             │ 'green (current field)'                            │ 4 │ 100          │ 0           │ 0.959     │ 30    │
+│ 10      │ 'blue (current field)'                             │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 100          │ 0           │ 0.811     │ 45    │
+│ 11      │ 'blue (current field)'                             │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 100          │ 0           │ 0.779     │ 54    │
+│ 12      │ 'blue (current field)'                             │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 1         │ 24    │
+│ 13      │ 'blue (current field)'                             │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 1         │ 27    │
+│ 14      │ 'blue (current field)'                             │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 75           │ 0           │ 0.507     │ 34    │
+│ 15      │ 'blue (current field)'                             │ 'otherworld (current field)'                       │ 4 │ 75           │ 0           │ 0.469     │ 79    │
+│ 16      │ 'blue (current field)'                             │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 75           │ 0           │ 0.386     │ 70    │
+│ 17      │ 'blue (current field)'                             │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 75           │ 0           │ 0.394     │ 57    │
+│ 18      │ 'blue (current field)'                             │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.844     │ 21    │
+│ 19      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'blue (current field)'                             │ 4 │ 100          │ 0           │ 0.73      │ 60    │
+│ 20      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 25           │ 25          │ -0.471    │ 79    │
+│ 21      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 75           │ 0           │ 0.506     │ 46    │
+│ 22      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'dark (current field)'                             │ 4 │ 100          │ 0           │ 1         │ 69    │
+│ 23      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 75           │ 0           │ 0.296     │ 76    │
+│ 24      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 25           │ 0           │ -0.5      │ 54    │
+│ 25      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'gaia-hypnos (current field)'                      │ 4 │ 75           │ 25          │ 0.545     │ 78    │
+│ 26      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 25           │ 0           │ -0.445    │ 97    │
+│ 27      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 25           │ 25          │ -0.178    │ 76    │
+│ 28      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'green (current field)'                            │ 4 │ 100          │ 0           │ 0.873     │ 34    │
+│ 29      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 75           │ 0           │ 0.485     │ 51    │
+│ 30      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 100          │ 0           │ 0.931     │ 25    │
+│ 31      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 1         │ 23    │
+│ 32      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 0.864     │ 26    │
+│ 33      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 100          │ 0           │ 0.838     │ 35    │
+│ 34      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'otherworld (current field)'                       │ 4 │ 100          │ 0           │ 0.891     │ 48    │
+│ 35      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 75           │ 0           │ 0.464     │ 49    │
+│ 36      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 25           │ 0           │ -0.145    │ 58    │
+│ 37      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.779     │ 19    │
+│ 38      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'blue (current field)'                             │ 4 │ 50           │ 0           │ -0.053    │ 52    │
+│ 39      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 0            │ 0           │ -0.924    │ 55    │
+│ 40      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 75           │ 0           │ 0.247     │ 61    │
+│ 41      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'dark (current field)'                             │ 4 │ 75           │ 25          │ 0.557     │ 94    │
+│ 42      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 50           │ 0           │ -0.049    │ 79    │
+│ 43      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 50           │ 0           │ 0.002     │ 69    │
+│ 44      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'gaia-hypnos (current field)'                      │ 4 │ 50           │ 0           │ 0.043     │ 75    │
+│ 45      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 50           │ 0           │ -0.035    │ 70    │
+│ 46      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 75           │ 0           │ 0.498     │ 87    │
+│ 47      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'green (current field)'                            │ 4 │ 75           │ 0           │ 0.679     │ 52    │
+│ 48      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 100          │ 0           │ 0.874     │ 37    │
+│ 49      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 100          │ 0           │ 0.984     │ 34    │
+│ 50      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 0.997     │ 24    │
+│ 51      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 0.969     │ 37    │
+│ 52      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 100          │ 0           │ 0.793     │ 37    │
+│ 53      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'otherworld (current field)'                       │ 4 │ 100          │ 0           │ 0.929     │ 54    │
+│ 54      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 100          │ 0           │ 1         │ 50    │
+│ 55      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 75           │ 0           │ 0.445     │ 60    │
+│ 56      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.975     │ 20    │
+│ 57      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'blue (current field)'                             │ 4 │ 50           │ 25          │ 0.181     │ 69    │
+│ 58      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 0            │ 25          │ -0.667    │ 72    │
+│ 59      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 50           │ 25          │ -0.048    │ 70    │
+│ 60      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'dark (current field)'                             │ 4 │ 100          │ 0           │ 0.961     │ 55    │
+│ 61      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 100          │ 0           │ 0.953     │ 52    │
+│ 62      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 25           │ 0           │ -0.486    │ 68    │
+│ 63      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'gaia-hypnos (current field)'                      │ 4 │ 75           │ 0           │ 0.413     │ 74    │
+│ 64      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 25           │ 25          │ -0.036    │ 83    │
+│ 65      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 75           │ 25          │ 0.645     │ 78    │
+│ 66      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'green (current field)'                            │ 4 │ 75           │ 25          │ 0.604     │ 55    │
+│ 67      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 100          │ 0           │ 0.623     │ 45    │
+│ 68      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 100          │ 0           │ 0.718     │ 44    │
+│ 69      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 1         │ 24    │
+│ 70      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 1         │ 26    │
+│ 71      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 100          │ 0           │ 1         │ 26    │
+│ 72      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'otherworld (current field)'                       │ 4 │ 50           │ 25          │ 0.255     │ 72    │
+│ 73      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 0            │ 0           │ -0.638    │ 51    │
+│ 74      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 75           │ 0           │ 0.307     │ 64    │
+│ 75      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.864     │ 21    │
+│ 76      │ 'dark (current field)'                             │ 'blue (current field)'                             │ 4 │ 75           │ 0           │ 0.537     │ 78    │
+│ 77      │ 'dark (current field)'                             │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 25           │ 25          │ -0.336    │ 71    │
+│ 78      │ 'dark (current field)'                             │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 0            │ 25          │ -0.927    │ 80    │
+│ 79      │ 'dark (current field)'                             │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 0            │ 0           │ -0.912    │ 53    │
+│ 80      │ 'dark (current field)'                             │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 0            │ 50          │ -0.536    │ 108   │
+│ 81      │ 'dark (current field)'                             │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 0            │ 0           │ -0.961    │ 53    │
+│ 82      │ 'dark (current field)'                             │ 'gaia-hypnos (current field)'                      │ 4 │ 0            │ 0           │ -0.999    │ 71    │
+│ 83      │ 'dark (current field)'                             │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 0            │ 0           │ -0.941    │ 74    │
+│ 84      │ 'dark (current field)'                             │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 25           │ 0           │ -0.377    │ 76    │
+│ 85      │ 'dark (current field)'                             │ 'green (current field)'                            │ 4 │ 100          │ 0           │ 1         │ 42    │
+│ 86      │ 'dark (current field)'                             │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 100          │ 0           │ 0.846     │ 51    │
+│ 87      │ 'dark (current field)'                             │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 50           │ 25          │ 0.335     │ 69    │
+│ 88      │ 'dark (current field)'                             │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 1         │ 35    │
+│ 89      │ 'dark (current field)'                             │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 0.893     │ 47    │
+│ 90      │ 'dark (current field)'                             │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 75           │ 0           │ 0.196     │ 67    │
+│ 91      │ 'dark (current field)'                             │ 'otherworld (current field)'                       │ 4 │ 25           │ 25          │ -0.341    │ 85    │
+│ 92      │ 'dark (current field)'                             │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 0            │ 50          │ -0.099    │ 92    │
+│ 93      │ 'dark (current field)'                             │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 0            │ 50          │ -0.005    │ 96    │
+│ 94      │ 'dark (current field)'                             │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.932     │ 19    │
+│ 95      │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'blue (current field)'                             │ 4 │ 50           │ 0           │ -0.087    │ 76    │
+│ 96      │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 25           │ 25          │ -0.152    │ 76    │
+│ 97      │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 25           │ 0           │ -0.463    │ 70    │
+│ 98      │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 0            │ 25          │ -0.881    │ 74    │
+│ 99      │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'dark (current field)'                             │ 4 │ 50           │ 0           │ 0.069     │ 95    │
+│ 100     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 0            │ 0           │ -0.895    │ 77    │
+│ 101     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'gaia-hypnos (current field)'                      │ 4 │ 0            │ 50          │ -0.489    │ 99    │
+│ 102     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 0            │ 0           │ -0.938    │ 71    │
+│ 103     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 50           │ 25          │ 0.101     │ 90    │
+│ 104     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'green (current field)'                            │ 4 │ 100          │ 0           │ 1         │ 51    │
+│ 105     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 100          │ 0           │ 0.964     │ 44    │
+│ 106     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 100          │ 0           │ 0.967     │ 48    │
+│ 107     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 0.946     │ 35    │
+│ 108     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 0.781     │ 47    │
+│ 109     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 100          │ 0           │ 0.773     │ 57    │
+│ 110     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'otherworld (current field)'                       │ 4 │ 75           │ 25          │ 0.967     │ 79    │
+│ 111     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 75           │ 0           │ 0.588     │ 66    │
+│ 112     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 50           │ 0           │ 0.095     │ 74    │
+│ 113     │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.932     │ 24    │
+│ 114     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'blue (current field)'                             │ 4 │ 75           │ 0           │ 0.346     │ 71    │
+│ 115     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 25           │ 25          │ -0.47     │ 86    │
+│ 116     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 50           │ 0           │ -0.132    │ 95    │
+│ 117     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 100          │ 0           │ 0.711     │ 69    │
+│ 118     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'dark (current field)'                             │ 4 │ 100          │ 0           │ 0.877     │ 68    │
+│ 119     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 75           │ 25          │ 0.511     │ 88    │
+│ 120     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'gaia-hypnos (current field)'                      │ 4 │ 100          │ 0           │ 0.927     │ 67    │
+│ 121     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 50           │ 0           │ -0.072    │ 94    │
+│ 122     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 75           │ 25          │ 0.606     │ 100   │
+│ 123     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'green (current field)'                            │ 4 │ 100          │ 0           │ 0.814     │ 37    │
+│ 124     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 50           │ 0           │ 0.095     │ 56    │
+│ 125     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 100          │ 0           │ 0.787     │ 33    │
+│ 126     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 0.998     │ 21    │
+│ 127     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 0.929     │ 21    │
+│ 128     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 100          │ 0           │ 0.981     │ 30    │
+│ 129     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'otherworld (current field)'                       │ 4 │ 100          │ 0           │ 0.927     │ 47    │
+│ 130     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 100          │ 0           │ 0.914     │ 62    │
+│ 131     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 75           │ 0           │ 0.463     │ 66    │
+│ 132     │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.87      │ 19    │
+│ 133     │ 'gaia-hypnos (current field)'                      │ 'blue (current field)'                             │ 4 │ 75           │ 25          │ 0.598     │ 87    │
+│ 134     │ 'gaia-hypnos (current field)'                      │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 0            │ 50          │ -0.5      │ 87    │
+│ 135     │ 'gaia-hypnos (current field)'                      │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 50           │ 50          │ 0.459     │ 100   │
+│ 136     │ 'gaia-hypnos (current field)'                      │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 50           │ 0           │ -0.012    │ 90    │
+│ 137     │ 'gaia-hypnos (current field)'                      │ 'dark (current field)'                             │ 4 │ 100          │ 0           │ 1         │ 78    │
+│ 138     │ 'gaia-hypnos (current field)'                      │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 100          │ 0           │ 0.996     │ 79    │
+│ 139     │ 'gaia-hypnos (current field)'                      │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 0            │ 25          │ -0.667    │ 71    │
+│ 140     │ 'gaia-hypnos (current field)'                      │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 25           │ 0           │ -0.484    │ 103   │
+│ 141     │ 'gaia-hypnos (current field)'                      │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 0            │ 50          │ -0.312    │ 108   │
+│ 142     │ 'gaia-hypnos (current field)'                      │ 'green (current field)'                            │ 4 │ 75           │ 0           │ 0.497     │ 60    │
+│ 143     │ 'gaia-hypnos (current field)'                      │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 50           │ 0           │ 0.05      │ 55    │
+│ 144     │ 'gaia-hypnos (current field)'                      │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 50           │ 25          │ 0.255     │ 87    │
+│ 145     │ 'gaia-hypnos (current field)'                      │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 0.99      │ 33    │
+│ 146     │ 'gaia-hypnos (current field)'                      │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 75           │ 0           │ 0.454     │ 43    │
+│ 147     │ 'gaia-hypnos (current field)'                      │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 100          │ 0           │ 0.949     │ 41    │
+│ 148     │ 'gaia-hypnos (current field)'                      │ 'otherworld (current field)'                       │ 4 │ 0            │ 75          │ -0.149    │ 112   │
+│ 149     │ 'gaia-hypnos (current field)'                      │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 0            │ 0           │ -0.986    │ 74    │
+│ 150     │ 'gaia-hypnos (current field)'                      │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 0            │ 50          │ -0.485    │ 99    │
+│ 151     │ 'gaia-hypnos (current field)'                      │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.944     │ 21    │
+│ 152     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'blue (current field)'                             │ 4 │ 100          │ 0           │ 0.959     │ 65    │
+│ 153     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 25           │ 25          │ -0.318    │ 83    │
+│ 154     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 75           │ 0           │ 0.412     │ 74    │
+│ 155     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 25           │ 0           │ -0.536    │ 77    │
+│ 156     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'dark (current field)'                             │ 4 │ 100          │ 0           │ 0.98      │ 60    │
+│ 157     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 100          │ 0           │ 0.944     │ 86    │
+│ 158     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 0            │ 25          │ -0.578    │ 100   │
+│ 159     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'gaia-hypnos (current field)'                      │ 4 │ 0            │ 25          │ -0.794    │ 103   │
+│ 160     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 0            │ 75          │ -0.428    │ 115   │
+│ 161     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'green (current field)'                            │ 4 │ 100          │ 0           │ 0.921     │ 54    │
+│ 162     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 75           │ 0           │ 0.406     │ 58    │
+│ 163     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 100          │ 0           │ 0.801     │ 60    │
+│ 164     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 0.917     │ 37    │
+│ 165     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 0.833     │ 49    │
+│ 166     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 100          │ 0           │ 0.951     │ 38    │
+│ 167     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'otherworld (current field)'                       │ 4 │ 25           │ 75          │ 0.271     │ 111   │
+│ 168     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 25           │ 0           │ -0.442    │ 82    │
+│ 169     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 50           │ 50          │ 0.469     │ 111   │
+│ 170     │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.963     │ 24    │
+│ 171     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'blue (current field)'                             │ 4 │ 100          │ 0           │ 0.965     │ 83    │
+│ 172     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 50           │ 0           │ -0.076    │ 95    │
+│ 173     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 75           │ 0           │ 0.499     │ 88    │
+│ 174     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 50           │ 0           │ -0.036    │ 59    │
+│ 175     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'dark (current field)'                             │ 4 │ 75           │ 0           │ 0.434     │ 100   │
+│ 176     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 25           │ 50          │ -0.356    │ 101   │
+│ 177     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 0            │ 0           │ -0.964    │ 49    │
+│ 178     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'gaia-hypnos (current field)'                      │ 4 │ 50           │ 25          │ 0.11      │ 97    │
+│ 179     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 0            │ 75          │ 0.004     │ 116   │
+│ 180     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'green (current field)'                            │ 4 │ 75           │ 0           │ 0.471     │ 71    │
+│ 181     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 75           │ 0           │ 0.414     │ 58    │
+│ 182     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 50           │ 50          │ 0.674     │ 88    │
+│ 183     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 0.992     │ 30    │
+│ 184     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 0.965     │ 40    │
+│ 185     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 100          │ 0           │ 1         │ 40    │
+│ 186     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'otherworld (current field)'                       │ 4 │ 50           │ 50          │ 0.444     │ 103   │
+│ 187     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 0            │ 0           │ -0.896    │ 58    │
+│ 188     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 25           │ 25          │ -0.097    │ 96    │
+│ 189     │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.897     │ 24    │
+│ 190     │ 'green (current field)'                            │ 'blue (current field)'                             │ 4 │ 0            │ 0           │ -0.85     │ 38    │
+│ 191     │ 'green (current field)'                            │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 0            │ 0           │ -0.819    │ 38    │
+│ 192     │ 'green (current field)'                            │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 0            │ 0           │ -0.979    │ 36    │
+│ 193     │ 'green (current field)'                            │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 0            │ 0           │ -0.74     │ 44    │
+│ 194     │ 'green (current field)'                            │ 'dark (current field)'                             │ 4 │ 0            │ 0           │ -0.897    │ 45    │
+│ 195     │ 'green (current field)'                            │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 0            │ 0           │ -0.944    │ 40    │
+│ 196     │ 'green (current field)'                            │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 25           │ 0           │ -0.426    │ 63    │
+│ 197     │ 'green (current field)'                            │ 'gaia-hypnos (current field)'                      │ 4 │ 25           │ 25          │ -0.201    │ 72    │
+│ 198     │ 'green (current field)'                            │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 25           │ 0           │ -0.538    │ 62    │
+│ 199     │ 'green (current field)'                            │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 25           │ 0           │ -0.633    │ 67    │
+│ 200     │ 'green (current field)'                            │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 100          │ 0           │ 0.346     │ 30    │
+│ 201     │ 'green (current field)'                            │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 75           │ 0           │ 0.083     │ 43    │
+│ 202     │ 'green (current field)'                            │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 0.382     │ 24    │
+│ 203     │ 'green (current field)'                            │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 75           │ 0           │ 0.306     │ 44    │
+│ 204     │ 'green (current field)'                            │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 50           │ 0           │ -0.263    │ 35    │
+│ 205     │ 'green (current field)'                            │ 'otherworld (current field)'                       │ 4 │ 0            │ 0           │ -0.796    │ 36    │
+│ 206     │ 'green (current field)'                            │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 0            │ 0           │ -0.798    │ 35    │
+│ 207     │ 'green (current field)'                            │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 0            │ 0           │ -0.873    │ 41    │
+│ 208     │ 'green (current field)'                            │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.578     │ 18    │
+│ 209     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'blue (current field)'                             │ 4 │ 25           │ 0           │ -0.399    │ 49    │
+│ 210     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 50           │ 25          │ 0.069     │ 76    │
+│ 211     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 0            │ 0           │ -0.983    │ 35    │
+│ 212     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 50           │ 0           │ -0.012    │ 68    │
+│ 213     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'dark (current field)'                             │ 4 │ 0            │ 0           │ -0.929    │ 42    │
+│ 214     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 0            │ 0           │ -0.901    │ 46    │
+│ 215     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 25           │ 0           │ -0.469    │ 51    │
+│ 216     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'gaia-hypnos (current field)'                      │ 4 │ 50           │ 0           │ -0.12     │ 65    │
+│ 217     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 75           │ 0           │ 0.387     │ 67    │
+│ 218     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 25           │ 0           │ -0.487    │ 52    │
+│ 219     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'green (current field)'                            │ 4 │ 100          │ 0           │ 0.548     │ 32    │
+│ 220     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 50           │ 0           │ 0.034     │ 36    │
+│ 221     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 0.465     │ 25    │
+│ 222     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 75           │ 0           │ 0.301     │ 43    │
+│ 223     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 75           │ 0           │ 0.323     │ 29    │
+│ 224     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'otherworld (current field)'                       │ 4 │ 25           │ 25          │ -0.071    │ 66    │
+│ 225     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 0            │ 0           │ -0.778    │ 41    │
+│ 226     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 25           │ 50          │ 0.36      │ 89    │
+│ 227     │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.656     │ 14    │
+│ 228     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'blue (current field)'                             │ 4 │ 0            │ 0           │ -0.928    │ 32    │
+│ 229     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 0            │ 0           │ -0.705    │ 43    │
+│ 230     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 0            │ 0           │ -0.667    │ 47    │
+│ 231     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 0            │ 0           │ -0.7      │ 29    │
+│ 232     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'dark (current field)'                             │ 4 │ 25           │ 0           │ -0.419    │ 54    │
+│ 233     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 0            │ 0           │ -0.855    │ 39    │
+│ 234     │ 'Green, Tohka for Hera (v23 +0.15)'                │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 0            │ 0           │ -0.991    │ 28    │
+│ 235     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'gaia-hypnos (current field)'                      │ 4 │ 0            │ 50          │ -0.287    │ 88    │
+│ 236     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 25           │ 0           │ -0.471    │ 54    │
+│ 237     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 25           │ 25          │ -0.114    │ 83    │
+│ 238     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'green (current field)'                            │ 4 │ 25           │ 0           │ -0.145    │ 54    │
+│ 239     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 25           │ 0           │ -0.162    │ 32    │
+│ 240     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'light (current field)'                            │ 4 │ 50           │ 0           │ -0.142    │ 36    │
+│ 241     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 0.313     │ 41    │
+│ 242     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 50           │ 0           │ 0.003     │ 44    │
+│ 243     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'otherworld (current field)'                       │ 4 │ 25           │ 25          │ -0.214    │ 71    │
+│ 244     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 25           │ 0           │ -0.346    │ 40    │
+│ 245     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 50           │ 0           │ 0.27      │ 62    │
+│ 246     │ 'Green, Tohka for Hera (v23 +0.15)'                │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.559     │ 25    │
+│ 247     │ 'light (current field)'                            │ 'blue (current field)'                             │ 4 │ 0            │ 0           │ -1        │ 24    │
+│ 248     │ 'light (current field)'                            │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 0            │ 0           │ -1        │ 21    │
+│ 249     │ 'light (current field)'                            │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 0            │ 0           │ -1        │ 26    │
+│ 250     │ 'light (current field)'                            │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 0            │ 0           │ -0.999    │ 20    │
+│ 251     │ 'light (current field)'                            │ 'dark (current field)'                             │ 4 │ 0            │ 0           │ -1        │ 35    │
+│ 252     │ 'light (current field)'                            │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 0            │ 0           │ -0.941    │ 34    │
+│ 253     │ 'light (current field)'                            │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 0            │ 0           │ -0.993    │ 21    │
+│ 254     │ 'light (current field)'                            │ 'gaia-hypnos (current field)'                      │ 4 │ 0            │ 0           │ -0.957    │ 32    │
+│ 255     │ 'light (current field)'                            │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 0            │ 0           │ -0.985    │ 33    │
+│ 256     │ 'light (current field)'                            │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 0            │ 0           │ -0.983    │ 28    │
+│ 257     │ 'light (current field)'                            │ 'green (current field)'                            │ 4 │ 25           │ 0           │ -0.238    │ 32    │
+│ 258     │ 'light (current field)'                            │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 0            │ 0           │ -0.477    │ 24    │
+│ 259     │ 'light (current field)'                            │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 0            │ 0           │ -0.364    │ 31    │
+│ 260     │ 'light (current field)'                            │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 75           │ 0           │ 0.304     │ 32    │
+│ 261     │ 'light (current field)'                            │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 75           │ 0           │ 0.15      │ 31    │
+│ 262     │ 'light (current field)'                            │ 'otherworld (current field)'                       │ 4 │ 0            │ 0           │ -0.944    │ 28    │
+│ 263     │ 'light (current field)'                            │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 0            │ 0           │ -0.853    │ 34    │
+│ 264     │ 'light (current field)'                            │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 0            │ 0           │ -0.818    │ 30    │
+│ 265     │ 'light (current field)'                            │ 'red (current field)'                              │ 4 │ 75           │ 0           │ 0.223     │ 23    │
+│ 266     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'blue (current field)'                             │ 4 │ 0            │ 0           │ -0.874    │ 28    │
+│ 267     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 0            │ 0           │ -1        │ 25    │
+│ 268     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 0            │ 0           │ -1        │ 28    │
+│ 269     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 0            │ 0           │ -0.953    │ 27    │
+│ 270     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'dark (current field)'                             │ 4 │ 0            │ 0           │ -0.895    │ 42    │
+│ 271     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 0            │ 0           │ -1        │ 35    │
+│ 272     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 25           │ 0           │ -0.29     │ 38    │
+│ 273     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'gaia-hypnos (current field)'                      │ 4 │ 100          │ 0           │ 1         │ 82    │
+│ 274     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 0            │ 0           │ -0.886    │ 37    │
+│ 275     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 0            │ 0           │ -0.898    │ 45    │
+│ 276     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'green (current field)'                            │ 4 │ 50           │ 0           │ 0.03      │ 33    │
+│ 277     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 50           │ 0           │ -0.296    │ 36    │
+│ 278     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 75           │ 0           │ 0.596     │ 37    │
+│ 279     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'light (current field)'                            │ 4 │ 75           │ 0           │ 0.291     │ 24    │
+│ 280     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 100          │ 0           │ 0.818     │ 35    │
+│ 281     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'otherworld (current field)'                       │ 4 │ 0            │ 0           │ -0.908    │ 24    │
+│ 282     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 0            │ 0           │ -0.861    │ 32    │
+│ 283     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 0            │ 0           │ -0.958    │ 28    │
+│ 284     │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 'red (current field)'                              │ 4 │ 75           │ 0           │ 0.206     │ 20    │
+│ 285     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'blue (current field)'                             │ 4 │ 25           │ 0           │ -0.464    │ 37    │
+│ 286     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 0            │ 0           │ -0.943    │ 29    │
+│ 287     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 0            │ 0           │ -0.918    │ 38    │
+│ 288     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 0            │ 0           │ -1        │ 26    │
+│ 289     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'dark (current field)'                             │ 4 │ 0            │ 0           │ -0.966    │ 44    │
+│ 290     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 0            │ 0           │ -0.886    │ 50    │
+│ 291     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 0            │ 0           │ -0.98     │ 32    │
+│ 292     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'gaia-hypnos (current field)'                      │ 4 │ 0            │ 0           │ -0.975    │ 43    │
+│ 293     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 0            │ 0           │ -0.94     │ 39    │
+│ 294     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 0            │ 0           │ -0.965    │ 39    │
+│ 295     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'green (current field)'                            │ 4 │ 50           │ 0           │ 0.042     │ 39    │
+│ 296     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 50           │ 0           │ -0.064    │ 36    │
+│ 297     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 50           │ 0           │ -0.059    │ 44    │
+│ 298     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'light (current field)'                            │ 4 │ 25           │ 0           │ -0.472    │ 36    │
+│ 299     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 25           │ 0           │ -0.555    │ 38    │
+│ 300     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'otherworld (current field)'                       │ 4 │ 0            │ 0           │ -0.783    │ 43    │
+│ 301     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 0            │ 0           │ -0.906    │ 36    │
+│ 302     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 50           │ 0           │ 0.099     │ 56    │
+│ 303     │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.492     │ 18    │
+│ 304     │ 'otherworld (current field)'                       │ 'blue (current field)'                             │ 4 │ 25           │ 0           │ -0.545    │ 54    │
+│ 305     │ 'otherworld (current field)'                       │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 25           │ 0           │ -0.52     │ 85    │
+│ 306     │ 'otherworld (current field)'                       │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 75           │ 0           │ 0.273     │ 70    │
+│ 307     │ 'otherworld (current field)'                       │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 25           │ 0           │ -0.504    │ 60    │
+│ 308     │ 'otherworld (current field)'                       │ 'dark (current field)'                             │ 4 │ 50           │ 25          │ 0.019     │ 79    │
+│ 309     │ 'otherworld (current field)'                       │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 25           │ 0           │ -0.5      │ 65    │
+│ 310     │ 'otherworld (current field)'                       │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 0            │ 0           │ -0.927    │ 68    │
+│ 311     │ 'otherworld (current field)'                       │ 'gaia-hypnos (current field)'                      │ 4 │ 25           │ 50          │ 0.096     │ 108   │
+│ 312     │ 'otherworld (current field)'                       │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 50           │ 50          │ 0.129     │ 108   │
+│ 313     │ 'otherworld (current field)'                       │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 50           │ 25          │ 0.269     │ 103   │
+│ 314     │ 'otherworld (current field)'                       │ 'green (current field)'                            │ 4 │ 100          │ 0           │ 0.672     │ 58    │
+│ 315     │ 'otherworld (current field)'                       │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 75           │ 0           │ 0.364     │ 41    │
+│ 316     │ 'otherworld (current field)'                       │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 75           │ 0           │ 0.436     │ 56    │
+│ 317     │ 'otherworld (current field)'                       │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 0.938     │ 28    │
+│ 318     │ 'otherworld (current field)'                       │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 0.894     │ 32    │
+│ 319     │ 'otherworld (current field)'                       │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 75           │ 0           │ 0.477     │ 40    │
+│ 320     │ 'otherworld (current field)'                       │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 100          │ 0           │ 0.822     │ 59    │
+│ 321     │ 'otherworld (current field)'                       │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 25           │ 0           │ -0.376    │ 65    │
+│ 322     │ 'otherworld (current field)'                       │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.807     │ 21    │
+│ 323     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'blue (current field)'                             │ 4 │ 25           │ 0           │ -0.555    │ 45    │
+│ 324     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 50           │ 0           │ -0.201    │ 68    │
+│ 325     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 0            │ 25          │ -0.929    │ 66    │
+│ 326     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 0            │ 0           │ -0.649    │ 68    │
+│ 327     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'dark (current field)'                             │ 4 │ 75           │ 0           │ 0.386     │ 79    │
+│ 328     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 50           │ 0           │ -0.056    │ 63    │
+│ 329     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 0            │ 0           │ -0.748    │ 76    │
+│ 330     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'gaia-hypnos (current field)'                      │ 4 │ 75           │ 25          │ 0.778     │ 85    │
+│ 331     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 100          │ 0           │ 0.859     │ 85    │
+│ 332     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 100          │ 0           │ 0.984     │ 63    │
+│ 333     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'green (current field)'                            │ 4 │ 100          │ 0           │ 0.92      │ 37    │
+│ 334     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 75           │ 0           │ 0.616     │ 49    │
+│ 335     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 100          │ 0           │ 0.858     │ 39    │
+│ 336     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 0.983     │ 28    │
+│ 337     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 0.906     │ 32    │
+│ 338     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 100          │ 0           │ 0.999     │ 34    │
+│ 339     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'otherworld (current field)'                       │ 4 │ 75           │ 0           │ 0.307     │ 62    │
+│ 340     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 0            │ 0           │ -0.843    │ 55    │
+│ 341     │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.904     │ 17    │
+│ 342     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'blue (current field)'                             │ 4 │ 75           │ 0           │ 0.292     │ 56    │
+│ 343     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 50           │ 0           │ 0.017     │ 58    │
+│ 344     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 25           │ 25          │ -0.559    │ 81    │
+│ 345     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 50           │ 0           │ -0.01     │ 58    │
+│ 346     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'dark (current field)'                             │ 4 │ 75           │ 0           │ 0.475     │ 64    │
+│ 347     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 0            │ 0           │ -1        │ 65    │
+│ 348     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 75           │ 0           │ 0.37      │ 54    │
+│ 349     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'gaia-hypnos (current field)'                      │ 4 │ 75           │ 25          │ 0.516     │ 78    │
+│ 350     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 75           │ 25          │ 0.394     │ 88    │
+│ 351     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 100          │ 0           │ 0.994     │ 59    │
+│ 352     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'green (current field)'                            │ 4 │ 100          │ 0           │ 0.855     │ 35    │
+│ 353     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 50           │ 0           │ -0.031    │ 57    │
+│ 354     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 75           │ 25          │ 0.49      │ 58    │
+│ 355     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'light (current field)'                            │ 4 │ 100          │ 0           │ 0.834     │ 28    │
+│ 356     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 100          │ 0           │ 0.946     │ 32    │
+│ 357     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 100          │ 0           │ 0.917     │ 30    │
+│ 358     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'otherworld (current field)'                       │ 4 │ 50           │ 50          │ 0.583     │ 87    │
+│ 359     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 75           │ 0           │ 0.497     │ 51    │
+│ 360     │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 'red (current field)'                              │ 4 │ 100          │ 0           │ 0.799     │ 19    │
+│ 361     │ 'red (current field)'                              │ 'blue (current field)'                             │ 4 │ 0            │ 0           │ -0.811    │ 18    │
+│ 362     │ 'red (current field)'                              │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 4 │ 0            │ 0           │ -0.802    │ 19    │
+│ 363     │ 'red (current field)'                              │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 4 │ 0            │ 0           │ -0.931    │ 21    │
+│ 364     │ 'red (current field)'                              │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 4 │ 0            │ 0           │ -0.73     │ 24    │
+│ 365     │ 'red (current field)'                              │ 'dark (current field)'                             │ 4 │ 0            │ 0           │ -0.895    │ 26    │
+│ 366     │ 'red (current field)'                              │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 4 │ 0            │ 0           │ -0.857    │ 28    │
+│ 367     │ 'red (current field)'                              │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 4 │ 0            │ 0           │ -0.847    │ 18    │
+│ 368     │ 'red (current field)'                              │ 'gaia-hypnos (current field)'                      │ 4 │ 0            │ 0           │ -0.996    │ 26    │
+│ 369     │ 'red (current field)'                              │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 4 │ 0            │ 0           │ -0.92     │ 24    │
+│ 370     │ 'red (current field)'                              │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 4 │ 0            │ 0           │ -0.986    │ 22    │
+│ 371     │ 'red (current field)'                              │ 'green (current field)'                            │ 4 │ 0            │ 0           │ -0.348    │ 20    │
+│ 372     │ 'red (current field)'                              │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 4 │ 0            │ 0           │ -0.667    │ 17    │
+│ 373     │ 'red (current field)'                              │ 'Green, Tohka for Hera (v23 +0.15)'                │ 4 │ 0            │ 0           │ -0.333    │ 27    │
+│ 374     │ 'red (current field)'                              │ 'light (current field)'                            │ 4 │ 0            │ 25          │ -0.426    │ 43    │
+│ 375     │ 'red (current field)'                              │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 4 │ 25           │ 0           │ -0.321    │ 20    │
+│ 376     │ 'red (current field)'                              │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 4 │ 0            │ 25          │ -0.456    │ 44    │
+│ 377     │ 'red (current field)'                              │ 'otherworld (current field)'                       │ 4 │ 0            │ 0           │ -0.907    │ 21    │
+│ 378     │ 'red (current field)'                              │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 4 │ 0            │ 0           │ -0.918    │ 17    │
+│ 379     │ 'red (current field)'                              │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 4 │ 0            │ 0           │ -0.735    │ 22    │
+└─────────┴────────────────────────────────────────────────────┴────────────────────────────────────────────────────┴───┴──────────────┴─────────────┴───────────┴───────┘
+┌─────────┬────────────────────────────────────────────────────┬──────────────┬────────────────┬───────────────┐
+│ (index) │ team                                               │ attack win % │ defense hold % │ avg HP margin │
+├─────────┼────────────────────────────────────────────────────┼──────────────┼────────────────┼───────────────┤
+│ 0       │ "Claude's Reflect, Drake for Ningrose (v22 +0.31)" │ 83           │ 87             │ 0.611         │
+│ 1       │ 'Blue, Spimo for Honoka (v23 +0.20)'               │ 74           │ 82             │ 0.481         │
+│ 2       │ 'Blue, Tohka for Urd (v23 +0.13)'                  │ 75           │ 75             │ 0.461         │
+│ 3       │ 'Blue, Venus for Honoka (v23 +0.12)'               │ 68           │ 71             │ 0.389         │
+│ 4       │ 'Gaia-Hypnos, Tohka for Azure Dragon (v23 +0.10)'  │ 63           │ 70             │ 0.322         │
+│ 5       │ 'Otherworld, Tohka for Asmodeus (v23 +0.14)'       │ 71           │ 68             │ 0.258         │
+│ 6       │ 'Otherworld, Loki for Drake (v22 +0.25)'           │ 64           │ 66             │ 0.247         │
+│ 7       │ 'Dark, Tohka for Arachne (v23 +0.13)'              │ 58           │ 66             │ 0.246         │
+│ 8       │ 'Gaia-Hypnos, Tohka for Venus (v23 +0.10)'         │ 58           │ 66             │ 0.228         │
+│ 9       │ 'blue (current field)'                             │ 63           │ 55             │ 0.2           │
+│ 10      │ 'gaia-hypnos (current field)'                      │ 50           │ 61             │ 0.123         │
+│ 11      │ 'otherworld (current field)'                       │ 58           │ 59             │ 0.05          │
+│ 12      │ 'dark (current field)'                             │ 41           │ 49             │ -0.039        │
+│ 13      │ 'Green, Tohka for Caesar (v23 +0.25)'              │ 45           │ 34             │ -0.189        │
+│ 14      │ 'Green, Tohka for Hera (v23 +0.15)'                │ 28           │ 29             │ -0.394        │
+│ 15      │ 'green (current field)'                            │ 32           │ 24             │ -0.479        │
+│ 16      │ 'Light, Tohka for Poseidon (v23 +0.26)'            │ 29           │ 13             │ -0.517        │
+│ 17      │ 'Light, Tohka for Vivian (v23 +0.31)'              │ 20           │ 17             │ -0.584        │
+│ 18      │ 'light (current field)'                            │ 13           │ 13             │ -0.673        │
+│ 19      │ 'red (current field)'                              │ 1            │ 3              │ -0.74         │
+└─────────┴────────────────────────────────────────────────────┴──────────────┴────────────────┴───────────────┘

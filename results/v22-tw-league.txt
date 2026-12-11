@@ -1,0 +1,849 @@
+┌─────────┬────────────────────────────────┬────────────────────────────────┬───┬──────────────┬─────────────┬───────────┬───────┐
+│ (index) │ attacker                       │ defender                       │ n │ attack win % │ time-outs % │ HP margin │ avg s │
+├─────────┼────────────────────────────────┼────────────────────────────────┼───┼──────────────┼─────────────┼───────────┼───────┤
+│ 0       │ 'TW blue--hercules'            │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.719    │ 70    │
+│ 1       │ 'TW blue--hercules'            │ 'TW dark--crassus'             │ 2 │ 100          │ 0           │ 1         │ 58    │
+│ 2       │ 'TW blue--hercules'            │ 'TW dark--lilith'              │ 2 │ 50           │ 0           │ -0.287    │ 107   │
+│ 3       │ 'TW blue--hercules'            │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.914    │ 60    │
+│ 4       │ 'TW blue--hercules'            │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 1         │ 29    │
+│ 5       │ 'TW blue--hercules'            │ 'TW green--kurumi-for-arachne' │ 2 │ 100          │ 0           │ 0.749     │ 47    │
+│ 6       │ 'TW blue--hercules'            │ 'TW green--kurumi-for-hera'    │ 2 │ 100          │ 0           │ 0.82      │ 43    │
+│ 7       │ 'TW blue--hercules'            │ 'TW green--kurumi-global'      │ 2 │ 100          │ 0           │ 0.908     │ 36    │
+│ 8       │ 'TW blue--hercules'            │ 'TW light--athena-venus'       │ 2 │ 50           │ 0           │ 0.125     │ 37    │
+│ 9       │ 'TW blue--hercules'            │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 0.91      │ 19    │
+│ 10      │ 'TW blue--hercules'            │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.983     │ 23    │
+│ 11      │ 'TW blue--hercules'            │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 1         │ 22    │
+│ 12      │ 'TW blue--hercules'            │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.836     │ 17    │
+│ 13      │ 'TW blue--hercules'            │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.991     │ 23    │
+│ 14      │ 'TW blue--hercules'            │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.839     │ 29    │
+│ 15      │ 'TW blue--hercules'            │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.905     │ 18    │
+│ 16      │ 'TW blue--hercules'            │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 1         │ 24    │
+│ 17      │ 'TW blue--hercules'            │ 'Dark Gaia'                    │ 2 │ 100          │ 0           │ 1         │ 69    │
+│ 18      │ 'TW blue--hercules'            │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.855    │ 75    │
+│ 19      │ 'TW blue--hercules'            │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.993     │ 36    │
+│ 20      │ 'TW blue--hercules'            │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.989     │ 15    │
+│ 21      │ 'TW blue--hercules'            │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.916    │ 76    │
+│ 22      │ 'TW blue--hercules'            │ 'Otherworld (improved)'        │ 2 │ 50           │ 0           │ -0.029    │ 77    │
+│ 23      │ 'TW blue--hercules'            │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.815    │ 64    │
+│ 24      │ 'TW blue--hercules'            │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.881     │ 20    │
+│ 25      │ 'TW blue--hercules'            │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.888     │ 20    │
+│ 26      │ 'TW blue--hercules'            │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 1         │ 23    │
+│ 27      │ 'TW blue--hercules'            │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.816     │ 17    │
+│ 28      │ 'TW blue--urd'                 │ 'TW blue--hercules'            │ 2 │ 50           │ 0           │ 0.09      │ 64    │
+│ 29      │ 'TW blue--urd'                 │ 'TW dark--crassus'             │ 2 │ 100          │ 0           │ 1         │ 40    │
+│ 30      │ 'TW blue--urd'                 │ 'TW dark--lilith'              │ 2 │ 100          │ 0           │ 1         │ 100   │
+│ 31      │ 'TW blue--urd'                 │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 50           │ 0           │ 0.253     │ 92    │
+│ 32      │ 'TW blue--urd'                 │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.989     │ 33    │
+│ 33      │ 'TW blue--urd'                 │ 'TW green--kurumi-for-arachne' │ 2 │ 100          │ 0           │ 1         │ 31    │
+│ 34      │ 'TW blue--urd'                 │ 'TW green--kurumi-for-hera'    │ 2 │ 100          │ 0           │ 0.849     │ 25    │
+│ 35      │ 'TW blue--urd'                 │ 'TW green--kurumi-global'      │ 2 │ 100          │ 0           │ 0.894     │ 38    │
+│ 36      │ 'TW blue--urd'                 │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 1         │ 22    │
+│ 37      │ 'TW blue--urd'                 │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 1         │ 17    │
+│ 38      │ 'TW blue--urd'                 │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 1         │ 11    │
+│ 39      │ 'TW blue--urd'                 │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 1         │ 17    │
+│ 40      │ 'TW blue--urd'                 │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 1         │ 18    │
+│ 41      │ 'TW blue--urd'                 │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 1         │ 20    │
+│ 42      │ 'TW blue--urd'                 │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.844     │ 26    │
+│ 43      │ 'TW blue--urd'                 │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.962     │ 18    │
+│ 44      │ 'TW blue--urd'                 │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 1         │ 24    │
+│ 45      │ 'TW blue--urd'                 │ 'Dark Gaia'                    │ 2 │ 100          │ 0           │ 0.926     │ 64    │
+│ 46      │ 'TW blue--urd'                 │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.976    │ 82    │
+│ 47      │ 'TW blue--urd'                 │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.857     │ 28    │
+│ 48      │ 'TW blue--urd'                 │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 1         │ 14    │
+│ 49      │ 'TW blue--urd'                 │ 'Otherworld Loki (TW)'         │ 2 │ 100          │ 0           │ 0.926     │ 43    │
+│ 50      │ 'TW blue--urd'                 │ 'Otherworld (improved)'        │ 2 │ 100          │ 0           │ 0.852     │ 62    │
+│ 51      │ 'TW blue--urd'                 │ 'Otherworld (TW)'              │ 2 │ 100          │ 0           │ 0.852     │ 65    │
+│ 52      │ 'TW blue--urd'                 │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.817     │ 29    │
+│ 53      │ 'TW blue--urd'                 │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.777     │ 27    │
+│ 54      │ 'TW blue--urd'                 │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.926     │ 18    │
+│ 55      │ 'TW blue--urd'                 │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.94      │ 16    │
+│ 56      │ 'TW dark--crassus'             │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -1        │ 73    │
+│ 57      │ 'TW dark--crassus'             │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -1        │ 64    │
+│ 58      │ 'TW dark--crassus'             │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -0.928    │ 103   │
+│ 59      │ 'TW dark--crassus'             │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -1        │ 50    │
+│ 60      │ 'TW dark--crassus'             │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.857     │ 64    │
+│ 61      │ 'TW dark--crassus'             │ 'TW green--kurumi-for-arachne' │ 2 │ 50           │ 0           │ 0.326     │ 73    │
+│ 62      │ 'TW dark--crassus'             │ 'TW green--kurumi-for-hera'    │ 2 │ 100          │ 0           │ 0.703     │ 72    │
+│ 63      │ 'TW dark--crassus'             │ 'TW green--kurumi-global'      │ 2 │ 100          │ 0           │ 0.896     │ 37    │
+│ 64      │ 'TW dark--crassus'             │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 1         │ 44    │
+│ 65      │ 'TW dark--crassus'             │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 1         │ 21    │
+│ 66      │ 'TW dark--crassus'             │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.996     │ 21    │
+│ 67      │ 'TW dark--crassus'             │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 1         │ 19    │
+│ 68      │ 'TW dark--crassus'             │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 1         │ 25    │
+│ 69      │ 'TW dark--crassus'             │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 1         │ 42    │
+│ 70      │ 'TW dark--crassus'             │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 1         │ 36    │
+│ 71      │ 'TW dark--crassus'             │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 1         │ 25    │
+│ 72      │ 'TW dark--crassus'             │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 1         │ 40    │
+│ 73      │ 'TW dark--crassus'             │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -0.712    │ 75    │
+│ 74      │ 'TW dark--crassus'             │ "Claude's Reflect (OW wyrm)"   │ 2 │ 50           │ 0           │ -0.019    │ 85    │
+│ 75      │ 'TW dark--crassus'             │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.932     │ 34    │
+│ 76      │ 'TW dark--crassus'             │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 1         │ 21    │
+│ 77      │ 'TW dark--crassus'             │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 50          │ -0.052    │ 86    │
+│ 78      │ 'TW dark--crassus'             │ 'Otherworld (improved)'        │ 2 │ 50           │ 50          │ 0.118     │ 116   │
+│ 79      │ 'TW dark--crassus'             │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.987    │ 55    │
+│ 80      │ 'TW dark--crassus'             │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.586     │ 25    │
+│ 81      │ 'TW dark--crassus'             │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.972     │ 26    │
+│ 82      │ 'TW dark--crassus'             │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.926     │ 44    │
+│ 83      │ 'TW dark--crassus'             │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.983     │ 20    │
+│ 84      │ 'TW dark--lilith'              │ 'TW blue--hercules'            │ 2 │ 50           │ 0           │ 0.005     │ 77    │
+│ 85      │ 'TW dark--lilith'              │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.931    │ 72    │
+│ 86      │ 'TW dark--lilith'              │ 'TW dark--crassus'             │ 2 │ 50           │ 50          │ 0.928     │ 101   │
+│ 87      │ 'TW dark--lilith'              │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -1        │ 76    │
+│ 88      │ 'TW dark--lilith'              │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 1         │ 58    │
+│ 89      │ 'TW dark--lilith'              │ 'TW green--kurumi-for-arachne' │ 2 │ 50           │ 0           │ 0.016     │ 68    │
+│ 90      │ 'TW dark--lilith'              │ 'TW green--kurumi-for-hera'    │ 2 │ 50           │ 0           │ -0        │ 57    │
+│ 91      │ 'TW dark--lilith'              │ 'TW green--kurumi-global'      │ 2 │ 100          │ 0           │ 1         │ 39    │
+│ 92      │ 'TW dark--lilith'              │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 1         │ 35    │
+│ 93      │ 'TW dark--lilith'              │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 1         │ 20    │
+│ 94      │ 'TW dark--lilith'              │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 1         │ 24    │
+│ 95      │ 'TW dark--lilith'              │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 1         │ 21    │
+│ 96      │ 'TW dark--lilith'              │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.855     │ 28    │
+│ 97      │ 'TW dark--lilith'              │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 1         │ 45    │
+│ 98      │ 'TW dark--lilith'              │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.899     │ 33    │
+│ 99      │ 'TW dark--lilith'              │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 1         │ 22    │
+│ 100     │ 'TW dark--lilith'              │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 0.918     │ 35    │
+│ 101     │ 'TW dark--lilith'              │ 'Dark Gaia'                    │ 2 │ 100          │ 0           │ 1         │ 77    │
+│ 102     │ 'TW dark--lilith'              │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.786    │ 71    │
+│ 103     │ 'TW dark--lilith'              │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.999     │ 35    │
+│ 104     │ 'TW dark--lilith'              │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 1         │ 21    │
+│ 105     │ 'TW dark--lilith'              │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.859    │ 89    │
+│ 106     │ 'TW dark--lilith'              │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.957    │ 90    │
+│ 107     │ 'TW dark--lilith'              │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.997    │ 62    │
+│ 108     │ 'TW dark--lilith'              │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.996     │ 24    │
+│ 109     │ 'TW dark--lilith'              │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.837     │ 20    │
+│ 110     │ 'TW dark--lilith'              │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.975     │ 45    │
+│ 111     │ 'TW dark--lilith'              │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.98      │ 21    │
+│ 112     │ 'TW gaia-hypnos--venus-drake'  │ 'TW blue--hercules'            │ 2 │ 50           │ 0           │ -0.066    │ 86    │
+│ 113     │ 'TW gaia-hypnos--venus-drake'  │ 'TW blue--urd'                 │ 2 │ 100          │ 0           │ 0.661     │ 105   │
+│ 114     │ 'TW gaia-hypnos--venus-drake'  │ 'TW dark--crassus'             │ 2 │ 100          │ 0           │ 1         │ 58    │
+│ 115     │ 'TW gaia-hypnos--venus-drake'  │ 'TW dark--lilith'              │ 2 │ 100          │ 0           │ 0.941     │ 69    │
+│ 116     │ 'TW gaia-hypnos--venus-drake'  │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 1         │ 48    │
+│ 117     │ 'TW gaia-hypnos--venus-drake'  │ 'TW green--kurumi-for-arachne' │ 2 │ 50           │ 0           │ 0.171     │ 73    │
+│ 118     │ 'TW gaia-hypnos--venus-drake'  │ 'TW green--kurumi-for-hera'    │ 2 │ 50           │ 50          │ 0.512     │ 91    │
+│ 119     │ 'TW gaia-hypnos--venus-drake'  │ 'TW green--kurumi-global'      │ 2 │ 100          │ 0           │ 1         │ 47    │
+│ 120     │ 'TW gaia-hypnos--venus-drake'  │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 1         │ 36    │
+│ 121     │ 'TW gaia-hypnos--venus-drake'  │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 1         │ 22    │
+│ 122     │ 'TW gaia-hypnos--venus-drake'  │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.956     │ 24    │
+│ 123     │ 'TW gaia-hypnos--venus-drake'  │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 1         │ 25    │
+│ 124     │ 'TW gaia-hypnos--venus-drake'  │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 1         │ 30    │
+│ 125     │ 'TW gaia-hypnos--venus-drake'  │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.847     │ 47    │
+│ 126     │ 'TW gaia-hypnos--venus-drake'  │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 1         │ 38    │
+│ 127     │ 'TW gaia-hypnos--venus-drake'  │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 1         │ 21    │
+│ 128     │ 'TW gaia-hypnos--venus-drake'  │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 1         │ 32    │
+│ 129     │ 'TW gaia-hypnos--venus-drake'  │ 'Dark Gaia'                    │ 2 │ 100          │ 0           │ 1         │ 59    │
+│ 130     │ 'TW gaia-hypnos--venus-drake'  │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 50          │ -0.891    │ 101   │
+│ 131     │ 'TW gaia-hypnos--venus-drake'  │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.938     │ 42    │
+│ 132     │ 'TW gaia-hypnos--venus-drake'  │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.977     │ 20    │
+│ 133     │ 'TW gaia-hypnos--venus-drake'  │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.991    │ 69    │
+│ 134     │ 'TW gaia-hypnos--venus-drake'  │ 'Otherworld (improved)'        │ 2 │ 0            │ 100         │ -0.315    │ 120   │
+│ 135     │ 'TW gaia-hypnos--venus-drake'  │ 'Otherworld (TW)'              │ 2 │ 0            │ 50          │ -0.602    │ 104   │
+│ 136     │ 'TW gaia-hypnos--venus-drake'  │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.944     │ 32    │
+│ 137     │ 'TW gaia-hypnos--venus-drake'  │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.904     │ 26    │
+│ 138     │ 'TW gaia-hypnos--venus-drake'  │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 1         │ 35    │
+│ 139     │ 'TW gaia-hypnos--venus-drake'  │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 1         │ 19    │
+│ 140     │ 'TW green--hera-venus'         │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -1        │ 41    │
+│ 141     │ 'TW green--hera-venus'         │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.97     │ 30    │
+│ 142     │ 'TW green--hera-venus'         │ 'TW dark--crassus'             │ 2 │ 50           │ 0           │ -0.251    │ 87    │
+│ 143     │ 'TW green--hera-venus'         │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -0.931    │ 70    │
+│ 144     │ 'TW green--hera-venus'         │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -1        │ 50    │
+│ 145     │ 'TW green--hera-venus'         │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.74     │ 55    │
+│ 146     │ 'TW green--hera-venus'         │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.771    │ 61    │
+│ 147     │ 'TW green--hera-venus'         │ 'TW green--kurumi-global'      │ 2 │ 50           │ 0           │ -0.336    │ 76    │
+│ 148     │ 'TW green--hera-venus'         │ 'TW light--athena-venus'       │ 2 │ 0            │ 0           │ -0.997    │ 36    │
+│ 149     │ 'TW green--hera-venus'         │ 'TW light--azure'              │ 2 │ 0            │ 0           │ -0.903    │ 32    │
+│ 150     │ 'TW green--hera-venus'         │ 'TW light--hitomi'             │ 2 │ 0            │ 0           │ -1        │ 39    │
+│ 151     │ 'TW green--hera-venus'         │ 'TW light--xuanwu-galahad'     │ 2 │ 0            │ 0           │ -0.835    │ 36    │
+│ 152     │ 'TW green--hera-venus'         │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.699     │ 32    │
+│ 153     │ 'TW green--hera-venus'         │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.826     │ 53    │
+│ 154     │ 'TW green--hera-venus'         │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.486     │ 53    │
+│ 155     │ 'TW green--hera-venus'         │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.98      │ 48    │
+│ 156     │ 'TW green--hera-venus'         │ 'Blue Tohka'                   │ 2 │ 50           │ 0           │ -0.214    │ 56    │
+│ 157     │ 'TW green--hera-venus'         │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -0.635    │ 87    │
+│ 158     │ 'TW green--hera-venus'         │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.956    │ 34    │
+│ 159     │ 'TW green--hera-venus'         │ 'Green Kurumi'                 │ 2 │ 50           │ 0           │ 0.183     │ 45    │
+│ 160     │ 'TW green--hera-venus'         │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.774     │ 27    │
+│ 161     │ 'TW green--hera-venus'         │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -1        │ 24    │
+│ 162     │ 'TW green--hera-venus'         │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.998    │ 32    │
+│ 163     │ 'TW green--hera-venus'         │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.997    │ 28    │
+│ 164     │ 'TW green--hera-venus'         │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.281     │ 52    │
+│ 165     │ 'TW green--hera-venus'         │ 'TW red--morgana-lupin'        │ 2 │ 0            │ 0           │ -0.758    │ 26    │
+│ 166     │ 'TW green--hera-venus'         │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.589     │ 57    │
+│ 167     │ 'TW green--hera-venus'         │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.958     │ 28    │
+│ 168     │ 'TW green--kurumi-for-arachne' │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -0.907    │ 36    │
+│ 169     │ 'TW green--kurumi-for-arachne' │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.926    │ 37    │
+│ 170     │ 'TW green--kurumi-for-arachne' │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -0.782    │ 53    │
+│ 171     │ 'TW green--kurumi-for-arachne' │ 'TW dark--lilith'              │ 2 │ 50           │ 0           │ -0.117    │ 89    │
+│ 172     │ 'TW green--kurumi-for-arachne' │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.847    │ 80    │
+│ 173     │ 'TW green--kurumi-for-arachne' │ 'TW green--hera-venus'         │ 2 │ 50           │ 0           │ 0.02      │ 35    │
+│ 174     │ 'TW green--kurumi-for-arachne' │ 'TW green--kurumi-for-hera'    │ 2 │ 100          │ 0           │ 0.607     │ 30    │
+│ 175     │ 'TW green--kurumi-for-arachne' │ 'TW green--kurumi-global'      │ 2 │ 100          │ 0           │ 0.754     │ 28    │
+│ 176     │ 'TW green--kurumi-for-arachne' │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 0.466     │ 33    │
+│ 177     │ 'TW green--kurumi-for-arachne' │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 0.443     │ 19    │
+│ 178     │ 'TW green--kurumi-for-arachne' │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.624     │ 20    │
+│ 179     │ 'TW green--kurumi-for-arachne' │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 0.548     │ 22    │
+│ 180     │ 'TW green--kurumi-for-arachne' │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.86      │ 12    │
+│ 181     │ 'TW green--kurumi-for-arachne' │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.839     │ 27    │
+│ 182     │ 'TW green--kurumi-for-arachne' │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.928     │ 27    │
+│ 183     │ 'TW green--kurumi-for-arachne' │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.835     │ 16    │
+│ 184     │ 'TW green--kurumi-for-arachne' │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 0.779     │ 35    │
+│ 185     │ 'TW green--kurumi-for-arachne' │ 'Dark Gaia'                    │ 2 │ 100          │ 0           │ 0.822     │ 59    │
+│ 186     │ 'TW green--kurumi-for-arachne' │ "Claude's Reflect (OW wyrm)"   │ 2 │ 100          │ 0           │ 0.451     │ 72    │
+│ 187     │ 'TW green--kurumi-for-arachne' │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.603     │ 28    │
+│ 188     │ 'TW green--kurumi-for-arachne' │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.855     │ 17    │
+│ 189     │ 'TW green--kurumi-for-arachne' │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.813    │ 43    │
+│ 190     │ 'TW green--kurumi-for-arachne' │ 'Otherworld (improved)'        │ 2 │ 50           │ 0           │ 0.121     │ 50    │
+│ 191     │ 'TW green--kurumi-for-arachne' │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.49     │ 81    │
+│ 192     │ 'TW green--kurumi-for-arachne' │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.382     │ 16    │
+│ 193     │ 'TW green--kurumi-for-arachne' │ 'TW red--morgana-lupin'        │ 2 │ 50           │ 0           │ 0.018     │ 25    │
+│ 194     │ 'TW green--kurumi-for-arachne' │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.522     │ 17    │
+│ 195     │ 'TW green--kurumi-for-arachne' │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.88      │ 13    │
+│ 196     │ 'TW green--kurumi-for-hera'    │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -0.679    │ 53    │
+│ 197     │ 'TW green--kurumi-for-hera'    │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -1        │ 29    │
+│ 198     │ 'TW green--kurumi-for-hera'    │ 'TW dark--crassus'             │ 2 │ 50           │ 0           │ -0.073    │ 52    │
+│ 199     │ 'TW green--kurumi-for-hera'    │ 'TW dark--lilith'              │ 2 │ 100          │ 0           │ 0.595     │ 63    │
+│ 200     │ 'TW green--kurumi-for-hera'    │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.914    │ 49    │
+│ 201     │ 'TW green--kurumi-for-hera'    │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.996     │ 52    │
+│ 202     │ 'TW green--kurumi-for-hera'    │ 'TW green--kurumi-for-arachne' │ 2 │ 50           │ 0           │ -0.283    │ 47    │
+│ 203     │ 'TW green--kurumi-for-hera'    │ 'TW green--kurumi-global'      │ 2 │ 100          │ 0           │ 0.72      │ 28    │
+│ 204     │ 'TW green--kurumi-for-hera'    │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 0.314     │ 46    │
+│ 205     │ 'TW green--kurumi-for-hera'    │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 0.417     │ 28    │
+│ 206     │ 'TW green--kurumi-for-hera'    │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.548     │ 27    │
+│ 207     │ 'TW green--kurumi-for-hera'    │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 1         │ 19    │
+│ 208     │ 'TW green--kurumi-for-hera'    │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.628     │ 15    │
+│ 209     │ 'TW green--kurumi-for-hera'    │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.787     │ 31    │
+│ 210     │ 'TW green--kurumi-for-hera'    │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.749     │ 26    │
+│ 211     │ 'TW green--kurumi-for-hera'    │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.743     │ 17    │
+│ 212     │ 'TW green--kurumi-for-hera'    │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 0.696     │ 29    │
+│ 213     │ 'TW green--kurumi-for-hera'    │ 'Dark Gaia'                    │ 2 │ 100          │ 0           │ 0.923     │ 41    │
+│ 214     │ 'TW green--kurumi-for-hera'    │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.792    │ 54    │
+│ 215     │ 'TW green--kurumi-for-hera'    │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.97      │ 29    │
+│ 216     │ 'TW green--kurumi-for-hera'    │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.713     │ 23    │
+│ 217     │ 'TW green--kurumi-for-hera'    │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.965    │ 30    │
+│ 218     │ 'TW green--kurumi-for-hera'    │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.917    │ 59    │
+│ 219     │ 'TW green--kurumi-for-hera'    │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.925    │ 34    │
+│ 220     │ 'TW green--kurumi-for-hera'    │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.835     │ 19    │
+│ 221     │ 'TW green--kurumi-for-hera'    │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.558     │ 31    │
+│ 222     │ 'TW green--kurumi-for-hera'    │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.691     │ 20    │
+│ 223     │ 'TW green--kurumi-for-hera'    │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.754     │ 20    │
+│ 224     │ 'TW green--kurumi-global'      │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -1        │ 37    │
+│ 225     │ 'TW green--kurumi-global'      │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.917    │ 31    │
+│ 226     │ 'TW green--kurumi-global'      │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -0.932    │ 39    │
+│ 227     │ 'TW green--kurumi-global'      │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -1        │ 37    │
+│ 228     │ 'TW green--kurumi-global'      │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.934    │ 39    │
+│ 229     │ 'TW green--kurumi-global'      │ 'TW green--hera-venus'         │ 2 │ 0            │ 0           │ -0.45     │ 74    │
+│ 230     │ 'TW green--kurumi-global'      │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.525    │ 26    │
+│ 231     │ 'TW green--kurumi-global'      │ 'TW green--kurumi-for-hera'    │ 2 │ 50           │ 0           │ -0.063    │ 40    │
+│ 232     │ 'TW green--kurumi-global'      │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 0.518     │ 31    │
+│ 233     │ 'TW green--kurumi-global'      │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 0.976     │ 21    │
+│ 234     │ 'TW green--kurumi-global'      │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.971     │ 18    │
+│ 235     │ 'TW green--kurumi-global'      │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 0.917     │ 24    │
+│ 236     │ 'TW green--kurumi-global'      │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.769     │ 19    │
+│ 237     │ 'TW green--kurumi-global'      │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.459     │ 32    │
+│ 238     │ 'TW green--kurumi-global'      │ 'TW otherworld--loki-faust'    │ 2 │ 50           │ 0           │ 0.038     │ 22    │
+│ 239     │ 'TW green--kurumi-global'      │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.958     │ 27    │
+│ 240     │ 'TW green--kurumi-global'      │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 0.658     │ 28    │
+│ 241     │ 'TW green--kurumi-global'      │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -0.596    │ 27    │
+│ 242     │ 'TW green--kurumi-global'      │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.77     │ 25    │
+│ 243     │ 'TW green--kurumi-global'      │ 'Green Kurumi'                 │ 2 │ 50           │ 0           │ -0.012    │ 34    │
+│ 244     │ 'TW green--kurumi-global'      │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.951     │ 20    │
+│ 245     │ 'TW green--kurumi-global'      │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.9      │ 41    │
+│ 246     │ 'TW green--kurumi-global'      │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.87     │ 44    │
+│ 247     │ 'TW green--kurumi-global'      │ 'Otherworld (TW)'              │ 2 │ 50           │ 0           │ -0.048    │ 73    │
+│ 248     │ 'TW green--kurumi-global'      │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.354     │ 21    │
+│ 249     │ 'TW green--kurumi-global'      │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.266     │ 20    │
+│ 250     │ 'TW green--kurumi-global'      │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.651     │ 32    │
+│ 251     │ 'TW green--kurumi-global'      │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.643     │ 16    │
+│ 252     │ 'TW light--athena-venus'       │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -1        │ 25    │
+│ 253     │ 'TW light--athena-venus'       │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -1        │ 20    │
+│ 254     │ 'TW light--athena-venus'       │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -0.776    │ 42    │
+│ 255     │ 'TW light--athena-venus'       │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -1        │ 38    │
+│ 256     │ 'TW light--athena-venus'       │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.98     │ 33    │
+│ 257     │ 'TW light--athena-venus'       │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.995     │ 41    │
+│ 258     │ 'TW light--athena-venus'       │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 50          │ -0.05     │ 75    │
+│ 259     │ 'TW light--athena-venus'       │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.13     │ 36    │
+│ 260     │ 'TW light--athena-venus'       │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.71     │ 27    │
+│ 261     │ 'TW light--athena-venus'       │ 'TW light--azure'              │ 2 │ 0            │ 0           │ -0.83     │ 16    │
+│ 262     │ 'TW light--athena-venus'       │ 'TW light--hitomi'             │ 2 │ 50           │ 0           │ -0.159    │ 31    │
+│ 263     │ 'TW light--athena-venus'       │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 0.851     │ 18    │
+│ 264     │ 'TW light--athena-venus'       │ 'TW otherworld--hel-dartagnan' │ 2 │ 0            │ 0           │ -0.274    │ 35    │
+│ 265     │ 'TW light--athena-venus'       │ 'TW otherworld--hera-loki'     │ 2 │ 50           │ 0           │ 0.153     │ 36    │
+│ 266     │ 'TW light--athena-venus'       │ 'TW otherworld--loki-faust'    │ 2 │ 0            │ 0           │ -0.925    │ 25    │
+│ 267     │ 'TW light--athena-venus'       │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.891     │ 33    │
+│ 268     │ 'TW light--athena-venus'       │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 0.744     │ 28    │
+│ 269     │ 'TW light--athena-venus'       │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -0.936    │ 45    │
+│ 270     │ 'TW light--athena-venus'       │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.931    │ 24    │
+│ 271     │ 'TW light--athena-venus'       │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.569     │ 23    │
+│ 272     │ 'TW light--athena-venus'       │ 'Light Zeus'                   │ 2 │ 50           │ 0           │ 0.153     │ 20    │
+│ 273     │ 'TW light--athena-venus'       │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.773    │ 38    │
+│ 274     │ 'TW light--athena-venus'       │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.906    │ 27    │
+│ 275     │ 'TW light--athena-venus'       │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.942    │ 31    │
+│ 276     │ 'TW light--athena-venus'       │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.791     │ 17    │
+│ 277     │ 'TW light--athena-venus'       │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.561     │ 22    │
+│ 278     │ 'TW light--athena-venus'       │ 'TW red--venus-lupin'          │ 2 │ 0            │ 0           │ -0.197    │ 29    │
+│ 279     │ 'TW light--athena-venus'       │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.799     │ 17    │
+│ 280     │ 'TW light--azure'              │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -0.82     │ 17    │
+│ 281     │ 'TW light--azure'              │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -1        │ 15    │
+│ 282     │ 'TW light--azure'              │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -0.894    │ 20    │
+│ 283     │ 'TW light--azure'              │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -1        │ 22    │
+│ 284     │ 'TW light--azure'              │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.975    │ 25    │
+│ 285     │ 'TW light--azure'              │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.786     │ 42    │
+│ 286     │ 'TW light--azure'              │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.544    │ 17    │
+│ 287     │ 'TW light--azure'              │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.411    │ 22    │
+│ 288     │ 'TW light--azure'              │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -1        │ 18    │
+│ 289     │ 'TW light--azure'              │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 0.801     │ 17    │
+│ 290     │ 'TW light--azure'              │ 'TW light--hitomi'             │ 2 │ 50           │ 0           │ 0.348     │ 24    │
+│ 291     │ 'TW light--azure'              │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 0.897     │ 12    │
+│ 292     │ 'TW light--azure'              │ 'TW otherworld--hel-dartagnan' │ 2 │ 0            │ 0           │ -0.488    │ 22    │
+│ 293     │ 'TW light--azure'              │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.768     │ 30    │
+│ 294     │ 'TW light--azure'              │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.523     │ 23    │
+│ 295     │ 'TW light--azure'              │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.588     │ 18    │
+│ 296     │ 'TW light--azure'              │ 'Blue Tohka'                   │ 2 │ 50           │ 0           │ 0.327     │ 28    │
+│ 297     │ 'TW light--azure'              │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -0.936    │ 19    │
+│ 298     │ 'TW light--azure'              │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.996    │ 15    │
+│ 299     │ 'TW light--azure'              │ 'Green Kurumi'                 │ 2 │ 0            │ 0           │ -0.372    │ 26    │
+│ 300     │ 'TW light--azure'              │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.943     │ 14    │
+│ 301     │ 'TW light--azure'              │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.98     │ 16    │
+│ 302     │ 'TW light--azure'              │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -1        │ 15    │
+│ 303     │ 'TW light--azure'              │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -1        │ 17    │
+│ 304     │ 'TW light--azure'              │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.567     │ 14    │
+│ 305     │ 'TW light--azure'              │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.243     │ 12    │
+│ 306     │ 'TW light--azure'              │ 'TW red--venus-lupin'          │ 2 │ 50           │ 0           │ 0.194     │ 39    │
+│ 307     │ 'TW light--azure'              │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.847     │ 15    │
+│ 308     │ 'TW light--hitomi'             │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -1        │ 27    │
+│ 309     │ 'TW light--hitomi'             │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -1        │ 19    │
+│ 310     │ 'TW light--hitomi'             │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -1        │ 24    │
+│ 311     │ 'TW light--hitomi'             │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -1        │ 20    │
+│ 312     │ 'TW light--hitomi'             │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.991    │ 30    │
+│ 313     │ 'TW light--hitomi'             │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.999     │ 31    │
+│ 314     │ 'TW light--hitomi'             │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.622    │ 20    │
+│ 315     │ 'TW light--hitomi'             │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.696    │ 23    │
+│ 316     │ 'TW light--hitomi'             │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.966    │ 18    │
+│ 317     │ 'TW light--hitomi'             │ 'TW light--athena-venus'       │ 2 │ 0            │ 0           │ -0.374    │ 32    │
+│ 318     │ 'TW light--hitomi'             │ 'TW light--azure'              │ 2 │ 0            │ 0           │ -0.921    │ 15    │
+│ 319     │ 'TW light--hitomi'             │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 0.942     │ 21    │
+│ 320     │ 'TW light--hitomi'             │ 'TW otherworld--hel-dartagnan' │ 2 │ 0            │ 0           │ -0.984    │ 17    │
+│ 321     │ 'TW light--hitomi'             │ 'TW otherworld--hera-loki'     │ 2 │ 0            │ 0           │ -0.287    │ 20    │
+│ 322     │ 'TW light--hitomi'             │ 'TW otherworld--loki-faust'    │ 2 │ 0            │ 0           │ -0.745    │ 20    │
+│ 323     │ 'TW light--hitomi'             │ 'TW otherworld--quetzal'       │ 2 │ 0            │ 0           │ -0.601    │ 24    │
+│ 324     │ 'TW light--hitomi'             │ 'Blue Tohka'                   │ 2 │ 50           │ 0           │ -0.125    │ 25    │
+│ 325     │ 'TW light--hitomi'             │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -1        │ 17    │
+│ 326     │ 'TW light--hitomi'             │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -1        │ 17    │
+│ 327     │ 'TW light--hitomi'             │ 'Green Kurumi'                 │ 2 │ 0            │ 0           │ -0.293    │ 30    │
+│ 328     │ 'TW light--hitomi'             │ 'Light Zeus'                   │ 2 │ 0            │ 0           │ -0.722    │ 16    │
+│ 329     │ 'TW light--hitomi'             │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.906    │ 21    │
+│ 330     │ 'TW light--hitomi'             │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -1        │ 15    │
+│ 331     │ 'TW light--hitomi'             │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.998    │ 19    │
+│ 332     │ 'TW light--hitomi'             │ 'Red Poseidon'                 │ 2 │ 0            │ 0           │ -0.737    │ 16    │
+│ 333     │ 'TW light--hitomi'             │ 'TW red--morgana-lupin'        │ 2 │ 0            │ 0           │ -0.845    │ 14    │
+│ 334     │ 'TW light--hitomi'             │ 'TW red--venus-lupin'          │ 2 │ 0            │ 0           │ -0.808    │ 21    │
+│ 335     │ 'TW light--hitomi'             │ 'TW red--zeus-saad'            │ 2 │ 50           │ 0           │ -0.255    │ 23    │
+│ 336     │ 'TW light--xuanwu-galahad'     │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -1        │ 22    │
+│ 337     │ 'TW light--xuanwu-galahad'     │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -1        │ 13    │
+│ 338     │ 'TW light--xuanwu-galahad'     │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -1        │ 21    │
+│ 339     │ 'TW light--xuanwu-galahad'     │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -1        │ 23    │
+│ 340     │ 'TW light--xuanwu-galahad'     │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -1        │ 25    │
+│ 341     │ 'TW light--xuanwu-galahad'     │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.879     │ 36    │
+│ 342     │ 'TW light--xuanwu-galahad'     │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.462    │ 17    │
+│ 343     │ 'TW light--xuanwu-galahad'     │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.915    │ 17    │
+│ 344     │ 'TW light--xuanwu-galahad'     │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.926    │ 20    │
+│ 345     │ 'TW light--xuanwu-galahad'     │ 'TW light--athena-venus'       │ 2 │ 0            │ 0           │ -0.677    │ 22    │
+│ 346     │ 'TW light--xuanwu-galahad'     │ 'TW light--azure'              │ 2 │ 0            │ 0           │ -0.861    │ 12    │
+│ 347     │ 'TW light--xuanwu-galahad'     │ 'TW light--hitomi'             │ 2 │ 0            │ 0           │ -0.894    │ 20    │
+│ 348     │ 'TW light--xuanwu-galahad'     │ 'TW otherworld--hel-dartagnan' │ 2 │ 0            │ 0           │ -0.563    │ 20    │
+│ 349     │ 'TW light--xuanwu-galahad'     │ 'TW otherworld--hera-loki'     │ 2 │ 0            │ 0           │ -0.109    │ 43    │
+│ 350     │ 'TW light--xuanwu-galahad'     │ 'TW otherworld--loki-faust'    │ 2 │ 0            │ 0           │ -0.831    │ 19    │
+│ 351     │ 'TW light--xuanwu-galahad'     │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.28      │ 103   │
+│ 352     │ 'TW light--xuanwu-galahad'     │ 'Blue Tohka'                   │ 2 │ 50           │ 0           │ 0.127     │ 39    │
+│ 353     │ 'TW light--xuanwu-galahad'     │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -0.677    │ 41    │
+│ 354     │ 'TW light--xuanwu-galahad'     │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.877    │ 13    │
+│ 355     │ 'TW light--xuanwu-galahad'     │ 'Green Kurumi'                 │ 2 │ 50           │ 0           │ -0.093    │ 23    │
+│ 356     │ 'TW light--xuanwu-galahad'     │ 'Light Zeus'                   │ 2 │ 50           │ 0           │ 0.03      │ 25    │
+│ 357     │ 'TW light--xuanwu-galahad'     │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -1        │ 22    │
+│ 358     │ 'TW light--xuanwu-galahad'     │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.91     │ 17    │
+│ 359     │ 'TW light--xuanwu-galahad'     │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.997    │ 19    │
+│ 360     │ 'TW light--xuanwu-galahad'     │ 'Red Poseidon'                 │ 2 │ 50           │ 50          │ 0.18      │ 69    │
+│ 361     │ 'TW light--xuanwu-galahad'     │ 'TW red--morgana-lupin'        │ 2 │ 0            │ 0           │ -0.45     │ 13    │
+│ 362     │ 'TW light--xuanwu-galahad'     │ 'TW red--venus-lupin'          │ 2 │ 0            │ 0           │ -0.768    │ 16    │
+│ 363     │ 'TW light--xuanwu-galahad'     │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.603     │ 16    │
+│ 364     │ 'TW otherworld--hel-dartagnan' │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -0.868    │ 18    │
+│ 365     │ 'TW otherworld--hel-dartagnan' │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.988    │ 17    │
+│ 366     │ 'TW otherworld--hel-dartagnan' │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -1        │ 23    │
+│ 367     │ 'TW otherworld--hel-dartagnan' │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -1        │ 21    │
+│ 368     │ 'TW otherworld--hel-dartagnan' │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -1        │ 33    │
+│ 369     │ 'TW otherworld--hel-dartagnan' │ 'TW green--hera-venus'         │ 2 │ 0            │ 0           │ -0.76     │ 46    │
+│ 370     │ 'TW otherworld--hel-dartagnan' │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.606    │ 16    │
+│ 371     │ 'TW otherworld--hel-dartagnan' │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.806    │ 15    │
+│ 372     │ 'TW otherworld--hel-dartagnan' │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.552    │ 16    │
+│ 373     │ 'TW otherworld--hel-dartagnan' │ 'TW light--athena-venus'       │ 2 │ 50           │ 0           │ 0.037     │ 27    │
+│ 374     │ 'TW otherworld--hel-dartagnan' │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 0.488     │ 20    │
+│ 375     │ 'TW otherworld--hel-dartagnan' │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.471     │ 21    │
+│ 376     │ 'TW otherworld--hel-dartagnan' │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 0.338     │ 20    │
+│ 377     │ 'TW otherworld--hel-dartagnan' │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.42      │ 30    │
+│ 378     │ 'TW otherworld--hel-dartagnan' │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.663     │ 24    │
+│ 379     │ 'TW otherworld--hel-dartagnan' │ 'TW otherworld--quetzal'       │ 2 │ 50           │ 50          │ 0.079     │ 70    │
+│ 380     │ 'TW otherworld--hel-dartagnan' │ 'Blue Tohka'                   │ 2 │ 50           │ 0           │ 0.018     │ 35    │
+│ 381     │ 'TW otherworld--hel-dartagnan' │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -0.859    │ 24    │
+│ 382     │ 'TW otherworld--hel-dartagnan' │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.987    │ 20    │
+│ 383     │ 'TW otherworld--hel-dartagnan' │ 'Green Kurumi'                 │ 2 │ 0            │ 0           │ -0.471    │ 21    │
+│ 384     │ 'TW otherworld--hel-dartagnan' │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.646     │ 22    │
+│ 385     │ 'TW otherworld--hel-dartagnan' │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.967    │ 25    │
+│ 386     │ 'TW otherworld--hel-dartagnan' │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.979    │ 23    │
+│ 387     │ 'TW otherworld--hel-dartagnan' │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.819    │ 24    │
+│ 388     │ 'TW otherworld--hel-dartagnan' │ 'Red Poseidon'                 │ 2 │ 50           │ 0           │ -0.188    │ 16    │
+│ 389     │ 'TW otherworld--hel-dartagnan' │ 'TW red--morgana-lupin'        │ 2 │ 50           │ 0           │ -0.139    │ 21    │
+│ 390     │ 'TW otherworld--hel-dartagnan' │ 'TW red--venus-lupin'          │ 2 │ 50           │ 0           │ 0.001     │ 24    │
+│ 391     │ 'TW otherworld--hel-dartagnan' │ 'TW red--zeus-saad'            │ 2 │ 0            │ 50          │ -0.314    │ 66    │
+│ 392     │ 'TW otherworld--hera-loki'     │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -1        │ 28    │
+│ 393     │ 'TW otherworld--hera-loki'     │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -1        │ 28    │
+│ 394     │ 'TW otherworld--hera-loki'     │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -1        │ 41    │
+│ 395     │ 'TW otherworld--hera-loki'     │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -0.789    │ 39    │
+│ 396     │ 'TW otherworld--hera-loki'     │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -1        │ 53    │
+│ 397     │ 'TW otherworld--hera-loki'     │ 'TW green--hera-venus'         │ 2 │ 50           │ 0           │ -0.037    │ 33    │
+│ 398     │ 'TW otherworld--hera-loki'     │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.893    │ 33    │
+│ 399     │ 'TW otherworld--hera-loki'     │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.776    │ 30    │
+│ 400     │ 'TW otherworld--hera-loki'     │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.465    │ 37    │
+│ 401     │ 'TW otherworld--hera-loki'     │ 'TW light--athena-venus'       │ 2 │ 0            │ 0           │ -0.946    │ 33    │
+│ 402     │ 'TW otherworld--hera-loki'     │ 'TW light--azure'              │ 2 │ 0            │ 0           │ -0.73     │ 28    │
+│ 403     │ 'TW otherworld--hera-loki'     │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.495     │ 15    │
+│ 404     │ 'TW otherworld--hera-loki'     │ 'TW light--xuanwu-galahad'     │ 2 │ 0            │ 0           │ -0.677    │ 33    │
+│ 405     │ 'TW otherworld--hera-loki'     │ 'TW otherworld--hel-dartagnan' │ 2 │ 50           │ 0           │ -0.145    │ 52    │
+│ 406     │ 'TW otherworld--hera-loki'     │ 'TW otherworld--loki-faust'    │ 2 │ 0            │ 0           │ -0.966    │ 34    │
+│ 407     │ 'TW otherworld--hera-loki'     │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.427     │ 23    │
+│ 408     │ 'TW otherworld--hera-loki'     │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 0.7       │ 25    │
+│ 409     │ 'TW otherworld--hera-loki'     │ 'Dark Gaia'                    │ 2 │ 50           │ 0           │ -0.169    │ 47    │
+│ 410     │ 'TW otherworld--hera-loki'     │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.977    │ 33    │
+│ 411     │ 'TW otherworld--hera-loki'     │ 'Green Kurumi'                 │ 2 │ 0            │ 0           │ -0.509    │ 31    │
+│ 412     │ 'TW otherworld--hera-loki'     │ 'Light Zeus'                   │ 2 │ 0            │ 0           │ -0.57     │ 41    │
+│ 413     │ 'TW otherworld--hera-loki'     │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.989    │ 28    │
+│ 414     │ 'TW otherworld--hera-loki'     │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.992    │ 34    │
+│ 415     │ 'TW otherworld--hera-loki'     │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.969    │ 29    │
+│ 416     │ 'TW otherworld--hera-loki'     │ 'Red Poseidon'                 │ 2 │ 50           │ 0           │ -0.242    │ 35    │
+│ 417     │ 'TW otherworld--hera-loki'     │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.126     │ 25    │
+│ 418     │ 'TW otherworld--hera-loki'     │ 'TW red--venus-lupin'          │ 2 │ 50           │ 0           │ -0.124    │ 36    │
+│ 419     │ 'TW otherworld--hera-loki'     │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.05      │ 31    │
+│ 420     │ 'TW otherworld--loki-faust'    │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -0.976    │ 29    │
+│ 421     │ 'TW otherworld--loki-faust'    │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -1        │ 22    │
+│ 422     │ 'TW otherworld--loki-faust'    │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -0.999    │ 32    │
+│ 423     │ 'TW otherworld--loki-faust'    │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -0.928    │ 40    │
+│ 424     │ 'TW otherworld--loki-faust'    │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.934    │ 38    │
+│ 425     │ 'TW otherworld--loki-faust'    │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.849     │ 43    │
+│ 426     │ 'TW otherworld--loki-faust'    │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.966    │ 26    │
+│ 427     │ 'TW otherworld--loki-faust'    │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.935    │ 31    │
+│ 428     │ 'TW otherworld--loki-faust'    │ 'TW green--kurumi-global'      │ 2 │ 50           │ 0           │ 0.135     │ 33    │
+│ 429     │ 'TW otherworld--loki-faust'    │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 0.728     │ 29    │
+│ 430     │ 'TW otherworld--loki-faust'    │ 'TW light--azure'              │ 2 │ 50           │ 0           │ -0.108    │ 24    │
+│ 431     │ 'TW otherworld--loki-faust'    │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 1         │ 15    │
+│ 432     │ 'TW otherworld--loki-faust'    │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 0.925     │ 17    │
+│ 433     │ 'TW otherworld--loki-faust'    │ 'TW otherworld--hel-dartagnan' │ 2 │ 0            │ 0           │ -0.435    │ 30    │
+│ 434     │ 'TW otherworld--loki-faust'    │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.731     │ 26    │
+│ 435     │ 'TW otherworld--loki-faust'    │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.681     │ 22    │
+│ 436     │ 'TW otherworld--loki-faust'    │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 0.393     │ 37    │
+│ 437     │ 'TW otherworld--loki-faust'    │ 'Dark Gaia'                    │ 2 │ 50           │ 0           │ -0.075    │ 29    │
+│ 438     │ 'TW otherworld--loki-faust'    │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -1        │ 28    │
+│ 439     │ 'TW otherworld--loki-faust'    │ 'Green Kurumi'                 │ 2 │ 50           │ 0           │ -0.254    │ 32    │
+│ 440     │ 'TW otherworld--loki-faust'    │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 1         │ 15    │
+│ 441     │ 'TW otherworld--loki-faust'    │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.812    │ 29    │
+│ 442     │ 'TW otherworld--loki-faust'    │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.87     │ 41    │
+│ 443     │ 'TW otherworld--loki-faust'    │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.669    │ 32    │
+│ 444     │ 'TW otherworld--loki-faust'    │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.817     │ 16    │
+│ 445     │ 'TW otherworld--loki-faust'    │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.108     │ 21    │
+│ 446     │ 'TW otherworld--loki-faust'    │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.198     │ 45    │
+│ 447     │ 'TW otherworld--loki-faust'    │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.631     │ 17    │
+│ 448     │ 'TW otherworld--quetzal'       │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -0.923    │ 21    │
+│ 449     │ 'TW otherworld--quetzal'       │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -1        │ 18    │
+│ 450     │ 'TW otherworld--quetzal'       │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -0.993    │ 22    │
+│ 451     │ 'TW otherworld--quetzal'       │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -1        │ 28    │
+│ 452     │ 'TW otherworld--quetzal'       │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -1        │ 30    │
+│ 453     │ 'TW otherworld--quetzal'       │ 'TW green--hera-venus'         │ 2 │ 0            │ 0           │ -0.695    │ 71    │
+│ 454     │ 'TW otherworld--quetzal'       │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.862    │ 16    │
+│ 455     │ 'TW otherworld--quetzal'       │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.983    │ 26    │
+│ 456     │ 'TW otherworld--quetzal'       │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.745    │ 21    │
+│ 457     │ 'TW otherworld--quetzal'       │ 'TW light--athena-venus'       │ 2 │ 0            │ 0           │ -0.886    │ 35    │
+│ 458     │ 'TW otherworld--quetzal'       │ 'TW light--azure'              │ 2 │ 0            │ 0           │ -0.365    │ 13    │
+│ 459     │ 'TW otherworld--quetzal'       │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.455     │ 22    │
+│ 460     │ 'TW otherworld--quetzal'       │ 'TW light--xuanwu-galahad'     │ 2 │ 50           │ 50          │ 0.035     │ 69    │
+│ 461     │ 'TW otherworld--quetzal'       │ 'TW otherworld--hel-dartagnan' │ 2 │ 0            │ 0           │ -0.488    │ 23    │
+│ 462     │ 'TW otherworld--quetzal'       │ 'TW otherworld--hera-loki'     │ 2 │ 50           │ 0           │ 0.289     │ 32    │
+│ 463     │ 'TW otherworld--quetzal'       │ 'TW otherworld--loki-faust'    │ 2 │ 50           │ 0           │ -0.21     │ 35    │
+│ 464     │ 'TW otherworld--quetzal'       │ 'Blue Tohka'                   │ 2 │ 0            │ 0           │ -0.339    │ 36    │
+│ 465     │ 'TW otherworld--quetzal'       │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -1        │ 24    │
+│ 466     │ 'TW otherworld--quetzal'       │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.981    │ 29    │
+│ 467     │ 'TW otherworld--quetzal'       │ 'Green Kurumi'                 │ 2 │ 0            │ 0           │ -0.846    │ 23    │
+│ 468     │ 'TW otherworld--quetzal'       │ 'Light Zeus'                   │ 2 │ 50           │ 50          │ 0.129     │ 74    │
+│ 469     │ 'TW otherworld--quetzal'       │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.989    │ 20    │
+│ 470     │ 'TW otherworld--quetzal'       │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.965    │ 22    │
+│ 471     │ 'TW otherworld--quetzal'       │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -1        │ 21    │
+│ 472     │ 'TW otherworld--quetzal'       │ 'Red Poseidon'                 │ 2 │ 0            │ 0           │ -0.906    │ 30    │
+│ 473     │ 'TW otherworld--quetzal'       │ 'TW red--morgana-lupin'        │ 2 │ 0            │ 50          │ -0.437    │ 68    │
+│ 474     │ 'TW otherworld--quetzal'       │ 'TW red--venus-lupin'          │ 2 │ 50           │ 0           │ -0.265    │ 28    │
+│ 475     │ 'TW otherworld--quetzal'       │ 'TW red--zeus-saad'            │ 2 │ 0            │ 0           │ -0.245    │ 53    │
+│ 476     │ 'Blue Tohka'                   │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -1        │ 36    │
+│ 477     │ 'Blue Tohka'                   │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.926    │ 27    │
+│ 478     │ 'Blue Tohka'                   │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -1        │ 34    │
+│ 479     │ 'Blue Tohka'                   │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -1        │ 30    │
+│ 480     │ 'Blue Tohka'                   │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.993    │ 32    │
+│ 481     │ 'Blue Tohka'                   │ 'TW green--hera-venus'         │ 2 │ 0            │ 0           │ -0.671    │ 68    │
+│ 482     │ 'Blue Tohka'                   │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.682    │ 45    │
+│ 483     │ 'Blue Tohka'                   │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.676    │ 37    │
+│ 484     │ 'Blue Tohka'                   │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.62     │ 30    │
+│ 485     │ 'Blue Tohka'                   │ 'TW light--athena-venus'       │ 2 │ 0            │ 0           │ -0.423    │ 39    │
+│ 486     │ 'Blue Tohka'                   │ 'TW light--azure'              │ 2 │ 0            │ 0           │ -0.551    │ 25    │
+│ 487     │ 'Blue Tohka'                   │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.949     │ 24    │
+│ 488     │ 'Blue Tohka'                   │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 0.582     │ 27    │
+│ 489     │ 'Blue Tohka'                   │ 'TW otherworld--hel-dartagnan' │ 2 │ 0            │ 0           │ -0.644    │ 35    │
+│ 490     │ 'Blue Tohka'                   │ 'TW otherworld--hera-loki'     │ 2 │ 50           │ 0           │ 0.018     │ 24    │
+│ 491     │ 'Blue Tohka'                   │ 'TW otherworld--loki-faust'    │ 2 │ 0            │ 0           │ -0.662    │ 38    │
+│ 492     │ 'Blue Tohka'                   │ 'TW otherworld--quetzal'       │ 2 │ 0            │ 0           │ -0.837    │ 39    │
+│ 493     │ 'Blue Tohka'                   │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -0.987    │ 25    │
+│ 494     │ 'Blue Tohka'                   │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.997    │ 33    │
+│ 495     │ 'Blue Tohka'                   │ 'Green Kurumi'                 │ 2 │ 0            │ 0           │ -0.573    │ 39    │
+│ 496     │ 'Blue Tohka'                   │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.816     │ 29    │
+│ 497     │ 'Blue Tohka'                   │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.994    │ 26    │
+│ 498     │ 'Blue Tohka'                   │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.996    │ 34    │
+│ 499     │ 'Blue Tohka'                   │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.929    │ 36    │
+│ 500     │ 'Blue Tohka'                   │ 'Red Poseidon'                 │ 2 │ 50           │ 0           │ 0.286     │ 25    │
+│ 501     │ 'Blue Tohka'                   │ 'TW red--morgana-lupin'        │ 2 │ 0            │ 0           │ -0.59     │ 32    │
+│ 502     │ 'Blue Tohka'                   │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.326     │ 41    │
+│ 503     │ 'Blue Tohka'                   │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.427     │ 24    │
+│ 504     │ 'Dark Gaia'                    │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -0.91     │ 44    │
+│ 505     │ 'Dark Gaia'                    │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -1        │ 51    │
+│ 506     │ 'Dark Gaia'                    │ 'TW dark--crassus'             │ 2 │ 0            │ 50          │ -0.551    │ 104   │
+│ 507     │ 'Dark Gaia'                    │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -0.928    │ 93    │
+│ 508     │ 'Dark Gaia'                    │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -1        │ 55    │
+│ 509     │ 'Dark Gaia'                    │ 'TW green--hera-venus'         │ 2 │ 0            │ 50          │ -0.684    │ 104   │
+│ 510     │ 'Dark Gaia'                    │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -1        │ 55    │
+│ 511     │ 'Dark Gaia'                    │ 'TW green--kurumi-for-hera'    │ 2 │ 50           │ 0           │ 0.195     │ 79    │
+│ 512     │ 'Dark Gaia'                    │ 'TW green--kurumi-global'      │ 2 │ 50           │ 0           │ 0.178     │ 47    │
+│ 513     │ 'Dark Gaia'                    │ 'TW light--athena-venus'       │ 2 │ 50           │ 0           │ -0.205    │ 49    │
+│ 514     │ 'Dark Gaia'                    │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 0.955     │ 21    │
+│ 515     │ 'Dark Gaia'                    │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.934     │ 20    │
+│ 516     │ 'Dark Gaia'                    │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 1         │ 19    │
+│ 517     │ 'Dark Gaia'                    │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.936     │ 22    │
+│ 518     │ 'Dark Gaia'                    │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.936     │ 40    │
+│ 519     │ 'Dark Gaia'                    │ 'TW otherworld--loki-faust'    │ 2 │ 50           │ 0           │ 0.009     │ 44    │
+│ 520     │ 'Dark Gaia'                    │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.907     │ 24    │
+│ 521     │ 'Dark Gaia'                    │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 0.986     │ 33    │
+│ 522     │ 'Dark Gaia'                    │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -1        │ 44    │
+│ 523     │ 'Dark Gaia'                    │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.484     │ 46    │
+│ 524     │ 'Dark Gaia'                    │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 1         │ 17    │
+│ 525     │ 'Dark Gaia'                    │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.994    │ 57    │
+│ 526     │ 'Dark Gaia'                    │ 'Otherworld (improved)'        │ 2 │ 0            │ 50          │ -0.21     │ 96    │
+│ 527     │ 'Dark Gaia'                    │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -1        │ 43    │
+│ 528     │ 'Dark Gaia'                    │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.417     │ 25    │
+│ 529     │ 'Dark Gaia'                    │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.639     │ 25    │
+│ 530     │ 'Dark Gaia'                    │ 'TW red--venus-lupin'          │ 2 │ 50           │ 0           │ 0.027     │ 77    │
+│ 531     │ 'Dark Gaia'                    │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.513     │ 19    │
+│ 532     │ "Claude's Reflect (OW wyrm)"   │ 'TW blue--hercules'            │ 2 │ 100          │ 0           │ 0.863     │ 60    │
+│ 533     │ "Claude's Reflect (OW wyrm)"   │ 'TW blue--urd'                 │ 2 │ 100          │ 0           │ 1         │ 67    │
+│ 534     │ "Claude's Reflect (OW wyrm)"   │ 'TW dark--crassus'             │ 2 │ 100          │ 0           │ 0.82      │ 89    │
+│ 535     │ "Claude's Reflect (OW wyrm)"   │ 'TW dark--lilith'              │ 2 │ 50           │ 0           │ -0.012    │ 75    │
+│ 536     │ "Claude's Reflect (OW wyrm)"   │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 100         │ 0.395     │ 120   │
+│ 537     │ "Claude's Reflect (OW wyrm)"   │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.996     │ 42    │
+│ 538     │ "Claude's Reflect (OW wyrm)"   │ 'TW green--kurumi-for-arachne' │ 2 │ 100          │ 0           │ 0.936     │ 43    │
+│ 539     │ "Claude's Reflect (OW wyrm)"   │ 'TW green--kurumi-for-hera'    │ 2 │ 100          │ 0           │ 0.717     │ 67    │
+│ 540     │ "Claude's Reflect (OW wyrm)"   │ 'TW green--kurumi-global'      │ 2 │ 100          │ 0           │ 0.994     │ 25    │
+│ 541     │ "Claude's Reflect (OW wyrm)"   │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 0.843     │ 28    │
+│ 542     │ "Claude's Reflect (OW wyrm)"   │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 0.97      │ 15    │
+│ 543     │ "Claude's Reflect (OW wyrm)"   │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.999     │ 22    │
+│ 544     │ "Claude's Reflect (OW wyrm)"   │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 1         │ 17    │
+│ 545     │ "Claude's Reflect (OW wyrm)"   │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.999     │ 19    │
+│ 546     │ "Claude's Reflect (OW wyrm)"   │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.997     │ 31    │
+│ 547     │ "Claude's Reflect (OW wyrm)"   │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.929     │ 28    │
+│ 548     │ "Claude's Reflect (OW wyrm)"   │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.993     │ 23    │
+│ 549     │ "Claude's Reflect (OW wyrm)"   │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 0.997     │ 28    │
+│ 550     │ "Claude's Reflect (OW wyrm)"   │ 'Dark Gaia'                    │ 2 │ 100          │ 0           │ 1         │ 52    │
+│ 551     │ "Claude's Reflect (OW wyrm)"   │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.867     │ 31    │
+│ 552     │ "Claude's Reflect (OW wyrm)"   │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.992     │ 15    │
+│ 553     │ "Claude's Reflect (OW wyrm)"   │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -1        │ 56    │
+│ 554     │ "Claude's Reflect (OW wyrm)"   │ 'Otherworld (improved)'        │ 2 │ 100          │ 0           │ 0.84      │ 85    │
+│ 555     │ "Claude's Reflect (OW wyrm)"   │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.929    │ 58    │
+│ 556     │ "Claude's Reflect (OW wyrm)"   │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.771     │ 23    │
+│ 557     │ "Claude's Reflect (OW wyrm)"   │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.773     │ 21    │
+│ 558     │ "Claude's Reflect (OW wyrm)"   │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.98      │ 39    │
+│ 559     │ "Claude's Reflect (OW wyrm)"   │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.898     │ 16    │
+│ 560     │ 'Green Kurumi'                 │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -0.998    │ 32    │
+│ 561     │ 'Green Kurumi'                 │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -1        │ 28    │
+│ 562     │ 'Green Kurumi'                 │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -0.926    │ 27    │
+│ 563     │ 'Green Kurumi'                 │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -0.931    │ 34    │
+│ 564     │ 'Green Kurumi'                 │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.982    │ 30    │
+│ 565     │ 'Green Kurumi'                 │ 'TW green--hera-venus'         │ 2 │ 0            │ 50          │ -0.459    │ 90    │
+│ 566     │ 'Green Kurumi'                 │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.409    │ 22    │
+│ 567     │ 'Green Kurumi'                 │ 'TW green--kurumi-for-hera'    │ 2 │ 50           │ 0           │ -0.111    │ 40    │
+│ 568     │ 'Green Kurumi'                 │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.314    │ 34    │
+│ 569     │ 'Green Kurumi'                 │ 'TW light--athena-venus'       │ 2 │ 50           │ 0           │ -0.298    │ 26    │
+│ 570     │ 'Green Kurumi'                 │ 'TW light--azure'              │ 2 │ 50           │ 0           │ -0.236    │ 31    │
+│ 571     │ 'Green Kurumi'                 │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.35      │ 27    │
+│ 572     │ 'Green Kurumi'                 │ 'TW light--xuanwu-galahad'     │ 2 │ 50           │ 0           │ -0.156    │ 21    │
+│ 573     │ 'Green Kurumi'                 │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.41      │ 16    │
+│ 574     │ 'Green Kurumi'                 │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.527     │ 24    │
+│ 575     │ 'Green Kurumi'                 │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.55      │ 24    │
+│ 576     │ 'Green Kurumi'                 │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.913     │ 28    │
+│ 577     │ 'Green Kurumi'                 │ 'Blue Tohka'                   │ 2 │ 0            │ 0           │ -0.898    │ 38    │
+│ 578     │ 'Green Kurumi'                 │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -0.71     │ 27    │
+│ 579     │ 'Green Kurumi'                 │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.966    │ 25    │
+│ 580     │ 'Green Kurumi'                 │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.289     │ 28    │
+│ 581     │ 'Green Kurumi'                 │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.995    │ 29    │
+│ 582     │ 'Green Kurumi'                 │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.996    │ 31    │
+│ 583     │ 'Green Kurumi'                 │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.944    │ 36    │
+│ 584     │ 'Green Kurumi'                 │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.574     │ 25    │
+│ 585     │ 'Green Kurumi'                 │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.008     │ 27    │
+│ 586     │ 'Green Kurumi'                 │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.323     │ 35    │
+│ 587     │ 'Green Kurumi'                 │ 'TW red--zeus-saad'            │ 2 │ 50           │ 50          │ 0.18      │ 70    │
+│ 588     │ 'Light Zeus'                   │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -1        │ 22    │
+│ 589     │ 'Light Zeus'                   │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -1        │ 16    │
+│ 590     │ 'Light Zeus'                   │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -1        │ 22    │
+│ 591     │ 'Light Zeus'                   │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -1        │ 22    │
+│ 592     │ 'Light Zeus'                   │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.964    │ 21    │
+│ 593     │ 'Light Zeus'                   │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.829     │ 37    │
+│ 594     │ 'Light Zeus'                   │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.499    │ 19    │
+│ 595     │ 'Light Zeus'                   │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.779    │ 16    │
+│ 596     │ 'Light Zeus'                   │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.865    │ 24    │
+│ 597     │ 'Light Zeus'                   │ 'TW light--athena-venus'       │ 2 │ 50           │ 0           │ 0.075     │ 20    │
+│ 598     │ 'Light Zeus'                   │ 'TW light--azure'              │ 2 │ 0            │ 0           │ -0.893    │ 10    │
+│ 599     │ 'Light Zeus'                   │ 'TW light--hitomi'             │ 2 │ 0            │ 0           │ -0.153    │ 36    │
+│ 600     │ 'Light Zeus'                   │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 0.875     │ 17    │
+│ 601     │ 'Light Zeus'                   │ 'TW otherworld--hel-dartagnan' │ 2 │ 0            │ 0           │ -0.672    │ 14    │
+│ 602     │ 'Light Zeus'                   │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.933     │ 32    │
+│ 603     │ 'Light Zeus'                   │ 'TW otherworld--loki-faust'    │ 2 │ 0            │ 0           │ -0.361    │ 22    │
+│ 604     │ 'Light Zeus'                   │ 'TW otherworld--quetzal'       │ 2 │ 50           │ 0           │ -0.16     │ 37    │
+│ 605     │ 'Light Zeus'                   │ 'Blue Tohka'                   │ 2 │ 50           │ 0           │ -0.079    │ 31    │
+│ 606     │ 'Light Zeus'                   │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -0.972    │ 17    │
+│ 607     │ 'Light Zeus'                   │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -1        │ 17    │
+│ 608     │ 'Light Zeus'                   │ 'Green Kurumi'                 │ 2 │ 0            │ 0           │ -0.319    │ 19    │
+│ 609     │ 'Light Zeus'                   │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -1        │ 19    │
+│ 610     │ 'Light Zeus'                   │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.998    │ 14    │
+│ 611     │ 'Light Zeus'                   │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -1        │ 15    │
+│ 612     │ 'Light Zeus'                   │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.151     │ 17    │
+│ 613     │ 'Light Zeus'                   │ 'TW red--morgana-lupin'        │ 2 │ 0            │ 50          │ -0.467    │ 67    │
+│ 614     │ 'Light Zeus'                   │ 'TW red--venus-lupin'          │ 2 │ 50           │ 0           │ -0.105    │ 17    │
+│ 615     │ 'Light Zeus'                   │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.622     │ 14    │
+│ 616     │ 'Otherworld Loki (TW)'         │ 'TW blue--hercules'            │ 2 │ 100          │ 0           │ 0.986     │ 51    │
+│ 617     │ 'Otherworld Loki (TW)'         │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.828    │ 62    │
+│ 618     │ 'Otherworld Loki (TW)'         │ 'TW dark--crassus'             │ 2 │ 50           │ 0           │ 0         │ 83    │
+│ 619     │ 'Otherworld Loki (TW)'         │ 'TW dark--lilith'              │ 2 │ 100          │ 0           │ 0.991     │ 59    │
+│ 620     │ 'Otherworld Loki (TW)'         │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 50           │ 50          │ 0.564     │ 98    │
+│ 621     │ 'Otherworld Loki (TW)'         │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.958     │ 28    │
+│ 622     │ 'Otherworld Loki (TW)'         │ 'TW green--kurumi-for-arachne' │ 2 │ 100          │ 0           │ 0.878     │ 39    │
+│ 623     │ 'Otherworld Loki (TW)'         │ 'TW green--kurumi-for-hera'    │ 2 │ 100          │ 0           │ 0.892     │ 46    │
+│ 624     │ 'Otherworld Loki (TW)'         │ 'TW green--kurumi-global'      │ 2 │ 100          │ 0           │ 0.975     │ 34    │
+│ 625     │ 'Otherworld Loki (TW)'         │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 0.686     │ 29    │
+│ 626     │ 'Otherworld Loki (TW)'         │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 0.988     │ 19    │
+│ 627     │ 'Otherworld Loki (TW)'         │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 1         │ 18    │
+│ 628     │ 'Otherworld Loki (TW)'         │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 1         │ 18    │
+│ 629     │ 'Otherworld Loki (TW)'         │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.947     │ 16    │
+│ 630     │ 'Otherworld Loki (TW)'         │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.992     │ 28    │
+│ 631     │ 'Otherworld Loki (TW)'         │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.723     │ 31    │
+│ 632     │ 'Otherworld Loki (TW)'         │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 1         │ 19    │
+│ 633     │ 'Otherworld Loki (TW)'         │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 0.996     │ 28    │
+│ 634     │ 'Otherworld Loki (TW)'         │ 'Dark Gaia'                    │ 2 │ 100          │ 0           │ 0.996     │ 44    │
+│ 635     │ 'Otherworld Loki (TW)'         │ "Claude's Reflect (OW wyrm)"   │ 2 │ 50           │ 0           │ 0.179     │ 92    │
+│ 636     │ 'Otherworld Loki (TW)'         │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.743     │ 37    │
+│ 637     │ 'Otherworld Loki (TW)'         │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 1         │ 20    │
+│ 638     │ 'Otherworld Loki (TW)'         │ 'Otherworld (improved)'        │ 2 │ 100          │ 0           │ 0.905     │ 61    │
+│ 639     │ 'Otherworld Loki (TW)'         │ 'Otherworld (TW)'              │ 2 │ 100          │ 0           │ 0.774     │ 60    │
+│ 640     │ 'Otherworld Loki (TW)'         │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.918     │ 23    │
+│ 641     │ 'Otherworld Loki (TW)'         │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.995     │ 17    │
+│ 642     │ 'Otherworld Loki (TW)'         │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 1         │ 17    │
+│ 643     │ 'Otherworld Loki (TW)'         │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.933     │ 19    │
+│ 644     │ 'Otherworld (improved)'        │ 'TW blue--hercules'            │ 2 │ 50           │ 50          │ 0.504     │ 95    │
+│ 645     │ 'Otherworld (improved)'        │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.853    │ 52    │
+│ 646     │ 'Otherworld (improved)'        │ 'TW dark--crassus'             │ 2 │ 100          │ 0           │ 0.984     │ 67    │
+│ 647     │ 'Otherworld (improved)'        │ 'TW dark--lilith'              │ 2 │ 50           │ 50          │ 0.15      │ 90    │
+│ 648     │ 'Otherworld (improved)'        │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 100         │ 0.355     │ 120   │
+│ 649     │ 'Otherworld (improved)'        │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 1         │ 39    │
+│ 650     │ 'Otherworld (improved)'        │ 'TW green--kurumi-for-arachne' │ 2 │ 100          │ 0           │ 0.895     │ 42    │
+│ 651     │ 'Otherworld (improved)'        │ 'TW green--kurumi-for-hera'    │ 2 │ 100          │ 0           │ 0.902     │ 48    │
+│ 652     │ 'Otherworld (improved)'        │ 'TW green--kurumi-global'      │ 2 │ 50           │ 0           │ 0.098     │ 69    │
+│ 653     │ 'Otherworld (improved)'        │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 1         │ 31    │
+│ 654     │ 'Otherworld (improved)'        │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 1         │ 16    │
+│ 655     │ 'Otherworld (improved)'        │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 1         │ 16    │
+│ 656     │ 'Otherworld (improved)'        │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 0.96      │ 20    │
+│ 657     │ 'Otherworld (improved)'        │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.995     │ 24    │
+│ 658     │ 'Otherworld (improved)'        │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.995     │ 33    │
+│ 659     │ 'Otherworld (improved)'        │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.831     │ 45    │
+│ 660     │ 'Otherworld (improved)'        │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.906     │ 23    │
+│ 661     │ 'Otherworld (improved)'        │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 0.998     │ 28    │
+│ 662     │ 'Otherworld (improved)'        │ 'Dark Gaia'                    │ 2 │ 100          │ 0           │ 1         │ 79    │
+│ 663     │ 'Otherworld (improved)'        │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.877    │ 94    │
+│ 664     │ 'Otherworld (improved)'        │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.982     │ 36    │
+│ 665     │ 'Otherworld (improved)'        │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.99      │ 12    │
+│ 666     │ 'Otherworld (improved)'        │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 50          │ -0.333    │ 84    │
+│ 667     │ 'Otherworld (improved)'        │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.858    │ 65    │
+│ 668     │ 'Otherworld (improved)'        │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.974     │ 23    │
+│ 669     │ 'Otherworld (improved)'        │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.976     │ 17    │
+│ 670     │ 'Otherworld (improved)'        │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.932     │ 21    │
+│ 671     │ 'Otherworld (improved)'        │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.898     │ 15    │
+│ 672     │ 'Otherworld (TW)'              │ 'TW blue--hercules'            │ 2 │ 100          │ 0           │ 0.826     │ 46    │
+│ 673     │ 'Otherworld (TW)'              │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.779    │ 67    │
+│ 674     │ 'Otherworld (TW)'              │ 'TW dark--crassus'             │ 2 │ 100          │ 0           │ 0.993     │ 40    │
+│ 675     │ 'Otherworld (TW)'              │ 'TW dark--lilith'              │ 2 │ 100          │ 0           │ 0.991     │ 61    │
+│ 676     │ 'Otherworld (TW)'              │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 50           │ 50          │ 0.487     │ 109   │
+│ 677     │ 'Otherworld (TW)'              │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.962     │ 25    │
+│ 678     │ 'Otherworld (TW)'              │ 'TW green--kurumi-for-arachne' │ 2 │ 100          │ 0           │ 0.887     │ 38    │
+│ 679     │ 'Otherworld (TW)'              │ 'TW green--kurumi-for-hera'    │ 2 │ 100          │ 0           │ 0.755     │ 43    │
+│ 680     │ 'Otherworld (TW)'              │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.713    │ 84    │
+│ 681     │ 'Otherworld (TW)'              │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 0.908     │ 30    │
+│ 682     │ 'Otherworld (TW)'              │ 'TW light--azure'              │ 2 │ 100          │ 0           │ 0.929     │ 19    │
+│ 683     │ 'Otherworld (TW)'              │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.987     │ 20    │
+│ 684     │ 'Otherworld (TW)'              │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 1         │ 22    │
+│ 685     │ 'Otherworld (TW)'              │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.923     │ 24    │
+│ 686     │ 'Otherworld (TW)'              │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.969     │ 28    │
+│ 687     │ 'Otherworld (TW)'              │ 'TW otherworld--loki-faust'    │ 2 │ 100          │ 0           │ 0.67      │ 60    │
+│ 688     │ 'Otherworld (TW)'              │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.998     │ 19    │
+│ 689     │ 'Otherworld (TW)'              │ 'Blue Tohka'                   │ 2 │ 100          │ 0           │ 0.989     │ 26    │
+│ 690     │ 'Otherworld (TW)'              │ 'Dark Gaia'                    │ 2 │ 100          │ 0           │ 1         │ 41    │
+│ 691     │ 'Otherworld (TW)'              │ "Claude's Reflect (OW wyrm)"   │ 2 │ 100          │ 0           │ 1         │ 47    │
+│ 692     │ 'Otherworld (TW)'              │ 'Green Kurumi'                 │ 2 │ 100          │ 0           │ 0.986     │ 34    │
+│ 693     │ 'Otherworld (TW)'              │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 1         │ 14    │
+│ 694     │ 'Otherworld (TW)'              │ 'Otherworld Loki (TW)'         │ 2 │ 100          │ 0           │ 1         │ 51    │
+│ 695     │ 'Otherworld (TW)'              │ 'Otherworld (improved)'        │ 2 │ 100          │ 0           │ 0.929     │ 58    │
+│ 696     │ 'Otherworld (TW)'              │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.86      │ 15    │
+│ 697     │ 'Otherworld (TW)'              │ 'TW red--morgana-lupin'        │ 2 │ 100          │ 0           │ 0.794     │ 21    │
+│ 698     │ 'Otherworld (TW)'              │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.969     │ 19    │
+│ 699     │ 'Otherworld (TW)'              │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.924     │ 17    │
+│ 700     │ 'Red Poseidon'                 │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -0.924    │ 18    │
+│ 701     │ 'Red Poseidon'                 │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.897    │ 20    │
+│ 702     │ 'Red Poseidon'                 │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -0.861    │ 26    │
+│ 703     │ 'Red Poseidon'                 │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -0.847    │ 23    │
+│ 704     │ 'Red Poseidon'                 │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.952    │ 29    │
+│ 705     │ 'Red Poseidon'                 │ 'TW green--hera-venus'         │ 2 │ 100          │ 0           │ 0.701     │ 25    │
+│ 706     │ 'Red Poseidon'                 │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.832    │ 15    │
+│ 707     │ 'Red Poseidon'                 │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.194    │ 26    │
+│ 708     │ 'Red Poseidon'                 │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.578    │ 19    │
+│ 709     │ 'Red Poseidon'                 │ 'TW light--athena-venus'       │ 2 │ 0            │ 0           │ -0.665    │ 17    │
+│ 710     │ 'Red Poseidon'                 │ 'TW light--azure'              │ 2 │ 0            │ 0           │ -0.382    │ 12    │
+│ 711     │ 'Red Poseidon'                 │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.861     │ 19    │
+│ 712     │ 'Red Poseidon'                 │ 'TW light--xuanwu-galahad'     │ 2 │ 50           │ 0           │ 0.25      │ 14    │
+│ 713     │ 'Red Poseidon'                 │ 'TW otherworld--hel-dartagnan' │ 2 │ 100          │ 0           │ 0.401     │ 17    │
+│ 714     │ 'Red Poseidon'                 │ 'TW otherworld--hera-loki'     │ 2 │ 0            │ 0           │ -0.21     │ 19    │
+│ 715     │ 'Red Poseidon'                 │ 'TW otherworld--loki-faust'    │ 2 │ 0            │ 0           │ -0.305    │ 17    │
+│ 716     │ 'Red Poseidon'                 │ 'TW otherworld--quetzal'       │ 2 │ 0            │ 0           │ -0.031    │ 29    │
+│ 717     │ 'Red Poseidon'                 │ 'Blue Tohka'                   │ 2 │ 0            │ 0           │ -0.362    │ 24    │
+│ 718     │ 'Red Poseidon'                 │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -0.697    │ 23    │
+│ 719     │ 'Red Poseidon'                 │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.59     │ 22    │
+│ 720     │ 'Red Poseidon'                 │ 'Green Kurumi'                 │ 2 │ 50           │ 0           │ -0.121    │ 20    │
+│ 721     │ 'Red Poseidon'                 │ 'Light Zeus'                   │ 2 │ 0            │ 0           │ -0.212    │ 18    │
+│ 722     │ 'Red Poseidon'                 │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -1        │ 16    │
+│ 723     │ 'Red Poseidon'                 │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.651    │ 33    │
+│ 724     │ 'Red Poseidon'                 │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.62     │ 33    │
+│ 725     │ 'Red Poseidon'                 │ 'TW red--morgana-lupin'        │ 2 │ 0            │ 0           │ -0.515    │ 13    │
+│ 726     │ 'Red Poseidon'                 │ 'TW red--venus-lupin'          │ 2 │ 0            │ 0           │ -0.347    │ 15    │
+│ 727     │ 'Red Poseidon'                 │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.067     │ 18    │
+│ 728     │ 'TW red--morgana-lupin'        │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -0.64     │ 23    │
+│ 729     │ 'TW red--morgana-lupin'        │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.926    │ 19    │
+│ 730     │ 'TW red--morgana-lupin'        │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -0.895    │ 26    │
+│ 731     │ 'TW red--morgana-lupin'        │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -0.761    │ 27    │
+│ 732     │ 'TW red--morgana-lupin'        │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.96     │ 27    │
+│ 733     │ 'TW red--morgana-lupin'        │ 'TW green--hera-venus'         │ 2 │ 50           │ 0           │ 0.165     │ 76    │
+│ 734     │ 'TW red--morgana-lupin'        │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.141    │ 17    │
+│ 735     │ 'TW red--morgana-lupin'        │ 'TW green--kurumi-for-hera'    │ 2 │ 50           │ 0           │ 0.099     │ 33    │
+│ 736     │ 'TW red--morgana-lupin'        │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.521    │ 19    │
+│ 737     │ 'TW red--morgana-lupin'        │ 'TW light--athena-venus'       │ 2 │ 0            │ 0           │ -0.521    │ 18    │
+│ 738     │ 'TW red--morgana-lupin'        │ 'TW light--azure'              │ 2 │ 0            │ 0           │ -0.212    │ 15    │
+│ 739     │ 'TW red--morgana-lupin'        │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.844     │ 17    │
+│ 740     │ 'TW red--morgana-lupin'        │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 0.464     │ 17    │
+│ 741     │ 'TW red--morgana-lupin'        │ 'TW otherworld--hel-dartagnan' │ 2 │ 50           │ 0           │ 0.391     │ 17    │
+│ 742     │ 'TW red--morgana-lupin'        │ 'TW otherworld--hera-loki'     │ 2 │ 50           │ 0           │ 0.328     │ 27    │
+│ 743     │ 'TW red--morgana-lupin'        │ 'TW otherworld--loki-faust'    │ 2 │ 50           │ 0           │ -0.074    │ 24    │
+│ 744     │ 'TW red--morgana-lupin'        │ 'TW otherworld--quetzal'       │ 2 │ 100          │ 0           │ 0.804     │ 16    │
+│ 745     │ 'TW red--morgana-lupin'        │ 'Blue Tohka'                   │ 2 │ 0            │ 0           │ -0.44     │ 28    │
+│ 746     │ 'TW red--morgana-lupin'        │ 'Dark Gaia'                    │ 2 │ 100          │ 0           │ 0.769     │ 50    │
+│ 747     │ 'TW red--morgana-lupin'        │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.812    │ 21    │
+│ 748     │ 'TW red--morgana-lupin'        │ 'Green Kurumi'                 │ 2 │ 50           │ 0           │ -0.002    │ 27    │
+│ 749     │ 'TW red--morgana-lupin'        │ 'Light Zeus'                   │ 2 │ 50           │ 0           │ 0.02      │ 16    │
+│ 750     │ 'TW red--morgana-lupin'        │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.975    │ 21    │
+│ 751     │ 'TW red--morgana-lupin'        │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.904    │ 19    │
+│ 752     │ 'TW red--morgana-lupin'        │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.837    │ 20    │
+│ 753     │ 'TW red--morgana-lupin'        │ 'Red Poseidon'                 │ 2 │ 100          │ 0           │ 0.41      │ 14    │
+│ 754     │ 'TW red--morgana-lupin'        │ 'TW red--venus-lupin'          │ 2 │ 100          │ 0           │ 0.659     │ 17    │
+│ 755     │ 'TW red--morgana-lupin'        │ 'TW red--zeus-saad'            │ 2 │ 100          │ 0           │ 0.772     │ 14    │
+│ 756     │ 'TW red--venus-lupin'          │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -0.679    │ 47    │
+│ 757     │ 'TW red--venus-lupin'          │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.909    │ 21    │
+│ 758     │ 'TW red--venus-lupin'          │ 'TW dark--crassus'             │ 2 │ 50           │ 0           │ -0.158    │ 63    │
+│ 759     │ 'TW red--venus-lupin'          │ 'TW dark--lilith'              │ 2 │ 50           │ 0           │ -0.432    │ 49    │
+│ 760     │ 'TW red--venus-lupin'          │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.913    │ 37    │
+│ 761     │ 'TW red--venus-lupin'          │ 'TW green--hera-venus'         │ 2 │ 50           │ 0           │ 0.108     │ 45    │
+│ 762     │ 'TW red--venus-lupin'          │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.563    │ 32    │
+│ 763     │ 'TW red--venus-lupin'          │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.651    │ 21    │
+│ 764     │ 'TW red--venus-lupin'          │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.614    │ 31    │
+│ 765     │ 'TW red--venus-lupin'          │ 'TW light--athena-venus'       │ 2 │ 100          │ 0           │ 0.51      │ 31    │
+│ 766     │ 'TW red--venus-lupin'          │ 'TW light--azure'              │ 2 │ 50           │ 0           │ -0.008    │ 17    │
+│ 767     │ 'TW red--venus-lupin'          │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.759     │ 21    │
+│ 768     │ 'TW red--venus-lupin'          │ 'TW light--xuanwu-galahad'     │ 2 │ 100          │ 0           │ 0.653     │ 17    │
+│ 769     │ 'TW red--venus-lupin'          │ 'TW otherworld--hel-dartagnan' │ 2 │ 0            │ 0           │ -0.163    │ 30    │
+│ 770     │ 'TW red--venus-lupin'          │ 'TW otherworld--hera-loki'     │ 2 │ 100          │ 0           │ 0.621     │ 46    │
+│ 771     │ 'TW red--venus-lupin'          │ 'TW otherworld--loki-faust'    │ 2 │ 50           │ 0           │ -0.029    │ 25    │
+│ 772     │ 'TW red--venus-lupin'          │ 'TW otherworld--quetzal'       │ 2 │ 50           │ 0           │ -0.157    │ 38    │
+│ 773     │ 'TW red--venus-lupin'          │ 'Blue Tohka'                   │ 2 │ 50           │ 0           │ 0.114     │ 30    │
+│ 774     │ 'TW red--venus-lupin'          │ 'Dark Gaia'                    │ 2 │ 100          │ 0           │ 0.792     │ 68    │
+│ 775     │ 'TW red--venus-lupin'          │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.981    │ 37    │
+│ 776     │ 'TW red--venus-lupin'          │ 'Green Kurumi'                 │ 2 │ 50           │ 0           │ -0.239    │ 36    │
+│ 777     │ 'TW red--venus-lupin'          │ 'Light Zeus'                   │ 2 │ 100          │ 0           │ 0.672     │ 14    │
+│ 778     │ 'TW red--venus-lupin'          │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -1        │ 18    │
+│ 779     │ 'TW red--venus-lupin'          │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.977    │ 18    │
+│ 780     │ 'TW red--venus-lupin'          │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.978    │ 21    │
+│ 781     │ 'TW red--venus-lupin'          │ 'Red Poseidon'                 │ 2 │ 50           │ 0           │ 0.128     │ 36    │
+│ 782     │ 'TW red--venus-lupin'          │ 'TW red--morgana-lupin'        │ 2 │ 50           │ 0           │ -0.248    │ 16    │
+│ 783     │ 'TW red--venus-lupin'          │ 'TW red--zeus-saad'            │ 2 │ 50           │ 0           │ 0.057     │ 16    │
+│ 784     │ 'TW red--zeus-saad'            │ 'TW blue--hercules'            │ 2 │ 0            │ 0           │ -0.976    │ 23    │
+│ 785     │ 'TW red--zeus-saad'            │ 'TW blue--urd'                 │ 2 │ 0            │ 0           │ -0.98     │ 20    │
+│ 786     │ 'TW red--zeus-saad'            │ 'TW dark--crassus'             │ 2 │ 0            │ 0           │ -0.98     │ 22    │
+│ 787     │ 'TW red--zeus-saad'            │ 'TW dark--lilith'              │ 2 │ 0            │ 0           │ -1        │ 23    │
+│ 788     │ 'TW red--zeus-saad'            │ 'TW gaia-hypnos--venus-drake'  │ 2 │ 0            │ 0           │ -0.94     │ 23    │
+│ 789     │ 'TW red--zeus-saad'            │ 'TW green--hera-venus'         │ 2 │ 0            │ 0           │ -0.696    │ 19    │
+│ 790     │ 'TW red--zeus-saad'            │ 'TW green--kurumi-for-arachne' │ 2 │ 0            │ 0           │ -0.682    │ 13    │
+│ 791     │ 'TW red--zeus-saad'            │ 'TW green--kurumi-for-hera'    │ 2 │ 0            │ 0           │ -0.38     │ 16    │
+│ 792     │ 'TW red--zeus-saad'            │ 'TW green--kurumi-global'      │ 2 │ 0            │ 0           │ -0.844    │ 21    │
+│ 793     │ 'TW red--zeus-saad'            │ 'TW light--athena-venus'       │ 2 │ 0            │ 0           │ -0.718    │ 15    │
+│ 794     │ 'TW red--zeus-saad'            │ 'TW light--azure'              │ 2 │ 0            │ 0           │ -0.608    │ 14    │
+│ 795     │ 'TW red--zeus-saad'            │ 'TW light--hitomi'             │ 2 │ 100          │ 0           │ 0.332     │ 19    │
+│ 796     │ 'TW red--zeus-saad'            │ 'TW light--xuanwu-galahad'     │ 2 │ 0            │ 0           │ -0.572    │ 16    │
+│ 797     │ 'TW red--zeus-saad'            │ 'TW otherworld--hel-dartagnan' │ 2 │ 0            │ 0           │ -0.18     │ 16    │
+│ 798     │ 'TW red--zeus-saad'            │ 'TW otherworld--hera-loki'     │ 2 │ 0            │ 0           │ -0.265    │ 20    │
+│ 799     │ 'TW red--zeus-saad'            │ 'TW otherworld--loki-faust'    │ 2 │ 0            │ 0           │ -0.386    │ 21    │
+│ 800     │ 'TW red--zeus-saad'            │ 'TW otherworld--quetzal'       │ 2 │ 50           │ 0           │ -0.232    │ 24    │
+│ 801     │ 'TW red--zeus-saad'            │ 'Blue Tohka'                   │ 2 │ 0            │ 0           │ -0.909    │ 29    │
+│ 802     │ 'TW red--zeus-saad'            │ 'Dark Gaia'                    │ 2 │ 0            │ 0           │ -0.465    │ 52    │
+│ 803     │ 'TW red--zeus-saad'            │ "Claude's Reflect (OW wyrm)"   │ 2 │ 0            │ 0           │ -0.871    │ 18    │
+│ 804     │ 'TW red--zeus-saad'            │ 'Green Kurumi'                 │ 2 │ 0            │ 0           │ -0.176    │ 21    │
+│ 805     │ 'TW red--zeus-saad'            │ 'Light Zeus'                   │ 2 │ 50           │ 0           │ -0.226    │ 18    │
+│ 806     │ 'TW red--zeus-saad'            │ 'Otherworld Loki (TW)'         │ 2 │ 0            │ 0           │ -0.967    │ 15    │
+│ 807     │ 'TW red--zeus-saad'            │ 'Otherworld (improved)'        │ 2 │ 0            │ 0           │ -0.955    │ 20    │
+│ 808     │ 'TW red--zeus-saad'            │ 'Otherworld (TW)'              │ 2 │ 0            │ 0           │ -0.916    │ 25    │
+│ 809     │ 'TW red--zeus-saad'            │ 'Red Poseidon'                 │ 2 │ 0            │ 0           │ -0.624    │ 14    │
+│ 810     │ 'TW red--zeus-saad'            │ 'TW red--morgana-lupin'        │ 2 │ 0            │ 0           │ -0.364    │ 14    │
+│ 811     │ 'TW red--zeus-saad'            │ 'TW red--venus-lupin'          │ 2 │ 0            │ 0           │ -0.515    │ 17    │
+└─────────┴────────────────────────────────┴────────────────────────────────┴───┴──────────────┴─────────────┴───────────┴───────┘
+┌─────────┬────────────────────────────────┬──────────────┬────────────────┬───────────────┐
+│ (index) │ team                           │ attack win % │ defense hold % │ avg HP margin │
+├─────────┼────────────────────────────────┼──────────────┼────────────────┼───────────────┤
+│ 0       │ 'TW blue--urd'                 │ 93           │ 93             │ 0.815         │
+│ 1       │ 'Otherworld Loki (TW)'         │ 91           │ 93             │ 0.776         │
+│ 2       │ 'Otherworld (TW)'              │ 91           │ 91             │ 0.766         │
+│ 3       │ "Claude's Reflect (OW wyrm)"   │ 88           │ 89             │ 0.73          │
+│ 4       │ 'TW gaia-hypnos--venus-drake'  │ 80           │ 95             │ 0.681         │
+│ 5       │ 'Otherworld (improved)'        │ 77           │ 80             │ 0.572         │
+│ 6       │ 'TW blue--hercules'            │ 77           │ 82             │ 0.539         │
+│ 7       │ 'TW dark--lilith'              │ 71           │ 73             │ 0.466         │
+│ 8       │ 'TW dark--crassus'             │ 70           │ 70             │ 0.374         │
+│ 9       │ 'TW green--kurumi-for-arachne' │ 71           │ 71             │ 0.232         │
+│ 10      │ 'TW green--kurumi-for-hera'    │ 71           │ 61             │ 0.166         │
+│ 11      │ 'TW green--kurumi-global'      │ 54           │ 61             │ 0.042         │
+│ 12      │ 'Dark Gaia'                    │ 52           │ 54             │ 0.015         │
+│ 13      │ 'TW otherworld--loki-faust'    │ 50           │ 38             │ -0.16         │
+│ 14      │ 'TW light--azure'              │ 41           │ 45             │ -0.162        │
+│ 15      │ 'TW red--morgana-lupin'        │ 38           │ 34             │ -0.17         │
+│ 16      │ 'TW light--athena-venus'       │ 34           │ 41             │ -0.184        │
+│ 17      │ 'Green Kurumi'                 │ 41           │ 41             │ -0.268        │
+│ 18      │ 'TW red--venus-lupin'          │ 41           │ 29             │ -0.269        │
+│ 19      │ 'TW otherworld--hel-dartagnan' │ 32           │ 39             │ -0.335        │
+│ 20      │ 'TW green--hera-venus'         │ 36           │ 32             │ -0.378        │
+│ 21      │ 'Red Poseidon'                 │ 18           │ 20             │ -0.388        │
+│ 22      │ 'Blue Tohka'                   │ 21           │ 30             │ -0.436        │
+│ 23      │ 'Light Zeus'                   │ 25           │ 20             │ -0.5          │
+│ 24      │ 'TW otherworld--hera-loki'     │ 27           │ 21             │ -0.549        │
+│ 25      │ 'TW light--xuanwu-galahad'     │ 18           │ 16             │ -0.57         │
+│ 26      │ 'TW otherworld--quetzal'       │ 13           │ 18             │ -0.59         │
+│ 27      │ 'TW red--zeus-saad'            │ 7            │ 13             │ -0.597        │
+│ 28      │ 'TW light--hitomi'             │ 11           │ 14             │ -0.618        │
+└─────────┴────────────────────────────────┴──────────────┴────────────────┴───────────────┘

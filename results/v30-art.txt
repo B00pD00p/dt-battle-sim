@@ -1,0 +1,39 @@
+┌─────────┬──────────────────────────────────────────────────┬────┬───────────────┬───────┬───────────┬────────────┬────────────┐
+│ (index) │ team                                             │ n  │ own HP margin │ win % │ att win % │ def hold % │ blue-tohka │
+├─────────┼──────────────────────────────────────────────────┼────┼───────────────┼───────┼───────────┼────────────┼────────────┤
+│ 0       │ 'g30a--base'                                     │ 48 │ -0.786        │ 8     │ 17        │ 0          │ -0.79      │
+│ 1       │ 'g30a--dagdas_cauldron-to-anka_rune'             │ 48 │ -0.82         │ 4     │ 4         │ 4          │ -0.82      │
+│ 2       │ 'g30a--dagdas_cauldron-to-heimdalls_horn'        │ 48 │ -0.852        │ 4     │ 8         │ 0          │ -0.85      │
+│ 3       │ 'g30a--dagdas_cauldron-to-midass_hand'           │ 48 │ -0.852        │ 2     │ 0         │ 4          │ -0.85      │
+│ 4       │ 'g30a--dagdas_cauldron-to-necromancers_codex'    │ 48 │ -0.817        │ 6     │ 13        │ 0          │ -0.82      │
+│ 5       │ 'g30a--dagdas_cauldron-to-sealed_magic_bottle'   │ 48 │ -0.879        │ 2     │ 4         │ 0          │ -0.88      │
+│ 6       │ 'g30a--drop-cupids_arrow'                        │ 48 │ -0.877        │ 0     │ 0         │ 0          │ -0.88      │
+│ 7       │ 'g30a--dagdas_cauldron-to-solomons_ring'         │ 48 │ -0.817        │ 4     │ 8         │ 0          │ -0.82      │
+│ 8       │ 'g30a--drop-dagdas_cauldron'                     │ 48 │ -0.852        │ 4     │ 8         │ 0          │ -0.85      │
+│ 9       │ 'g30a--drop-dreamcatcher'                        │ 48 │ -0.923        │ 0     │ 0         │ 0          │ -0.92      │
+│ 10      │ 'g30a--drop-eye_of_horus'                        │ 48 │ -0.849        │ 2     │ 4         │ 0          │ -0.85      │
+│ 11      │ 'g30a--drop-golden_fleece'                       │ 48 │ -0.839        │ 4     │ 4         │ 4          │ -0.84      │
+│ 12      │ 'g30a--drop-orpheus_lyre'                        │ 48 │ -0.787        │ 10    │ 17        │ 4          │ -0.79      │
+│ 13      │ 'g30a--drop-spear_of_longinus'                   │ 48 │ -0.861        │ 2     │ 0         │ 4          │ -0.86      │
+│ 14      │ 'g30a--drop-sages_stone'                         │ 48 │ -0.927        │ 0     │ 0         │ 0          │ -0.93      │
+│ 15      │ 'g30a--drop-the_elysian_cup'                     │ 48 │ -0.793        │ 4     │ 8         │ 0          │ -0.79      │
+│ 16      │ 'g30a--drop-vajra'                               │ 48 │ -0.823        │ 6     │ 13        │ 0          │ -0.82      │
+│ 17      │ 'g30a--orpheus_lyre-to-anka_rune'                │ 48 │ -0.822        │ 6     │ 8         │ 4          │ -0.82      │
+│ 18      │ 'g30a--orpheus_lyre-to-heimdalls_horn'           │ 48 │ -0.79         │ 10    │ 17        │ 4          │ -0.79      │
+│ 19      │ 'g30a--orpheus_lyre-to-midass_hand'              │ 48 │ -0.85         │ 2     │ 4         │ 0          │ -0.85      │
+│ 20      │ 'g30a--orpheus_lyre-to-sealed_magic_bottle'      │ 48 │ -0.901        │ 0     │ 0         │ 0          │ -0.9       │
+│ 21      │ 'g30a--orpheus_lyre-to-necromancers_codex'       │ 48 │ -0.832        │ 6     │ 8         │ 4          │ -0.83      │
+│ 22      │ 'g30a--orpheus_lyre-to-solomons_ring'            │ 48 │ -0.876        │ 0     │ 0         │ 0          │ -0.88      │
+│ 23      │ 'g30a--spear_of_longinus-to-anka_rune'           │ 48 │ -0.865        │ 2     │ 0         │ 4          │ -0.86      │
+│ 24      │ 'g30a--spear_of_longinus-to-heimdalls_horn'      │ 48 │ -0.861        │ 2     │ 0         │ 4          │ -0.86      │
+│ 25      │ 'g30a--spear_of_longinus-to-midass_hand'         │ 48 │ -0.866        │ 2     │ 4         │ 0          │ -0.87      │
+│ 26      │ 'g30a--spear_of_longinus-to-necromancers_codex'  │ 48 │ -0.844        │ 4     │ 4         │ 4          │ -0.84      │
+│ 27      │ 'g30a--spear_of_longinus-to-sealed_magic_bottle' │ 48 │ -0.887        │ 2     │ 0         │ 4          │ -0.89      │
+│ 28      │ 'g30a--spear_of_longinus-to-solomons_ring'       │ 48 │ -0.857        │ 4     │ 4         │ 4          │ -0.86      │
+│ 29      │ 'g30a--vajra-to-anka_rune'                       │ 48 │ -0.771        │ 10    │ 13        │ 8          │ -0.77      │
+│ 30      │ 'g30a--vajra-to-heimdalls_horn'                  │ 48 │ -0.823        │ 6     │ 13        │ 0          │ -0.82      │
+│ 31      │ 'g30a--vajra-to-midass_hand'                     │ 48 │ -0.807        │ 6     │ 13        │ 0          │ -0.81      │
+│ 32      │ 'g30a--vajra-to-necromancers_codex'              │ 48 │ -0.846        │ 4     │ 4         │ 4          │ -0.85      │
+│ 33      │ 'g30a--vajra-to-sealed_magic_bottle'             │ 48 │ -0.873        │ 2     │ 0         │ 4          │ -0.87      │
+│ 34      │ 'g30a--vajra-to-solomons_ring'                   │ 48 │ -0.919        │ 0     │ 0         │ 0          │ -0.92      │
+└─────────┴──────────────────────────────────────────────────┴────┴───────────────┴───────┴───────────┴────────────┴────────────┘

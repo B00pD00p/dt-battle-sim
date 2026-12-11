@@ -1,0 +1,13 @@
+results\v22-g-green.jsonl: 528 battles. hits/Z = enemies hit per Zayin; 2+ / 3+ = share of Zayins hitting at least 2 / 3.
+team                                              n margin   se  win%  Z/btl hits/Z  2+   3+  Kur M | dMargin dHits/Z dKur M
+g-green--base                                    48   0.23  0.08   77   38.6   1.84   44   23   149 
+g-green--ares                                    48   0.35  0.07   77   33.9   1.79   49   21   139 |    0.12   -0.05    -10
+g-green--backbottom                              48   0.45  0.08   85   38.7   1.74   40   19   141 |    0.22   -0.10     -7
+g-green--backmid                                 48   0.42  0.08   83   31.6   2.03   54   27   141 |    0.19    0.19     -8
+g-green--backmid+ares                            48   0.57  0.05   92   31.5   1.99   55   30   151 |    0.34    0.15      2
+g-green--backmid+ares+venus                      48   0.68  0.06   94   26.9   1.93   53   29   126 |    0.44    0.09    -23
+g-green--backmid+azure                           48   0.40  0.07   85   35.2   1.70   45   19   151 |    0.17   -0.15      2
+g-green--backmid+venus                           48   0.58  0.08   88   29.5   1.87   53   24   119 |    0.35    0.03    -29
+g-green--crassus-backcorner6+kurumi-backmid      48   0.25  0.07   73   37.4   1.79   44   23   159 |    0.02   -0.05     10
+g-green--crassus-backcorner8+kurumi-backmid      48   0.22  0.08   71   33.6   1.85   48   25   153 |   -0.01    0.01      4
+g-green--venus                                   48   0.63  0.06   94   26.3   1.66   40   18   100 |    0.40   -0.18    -49

@@ -1,0 +1,24 @@
+== base (8 seeds, window 60 s)
+  9:8505       alive 43.6s  heal 14.9M  ODs 1.8
+  4:3703       alive 30.6s  heal 7.0M  ODs 2.3
+  6:2605       alive 29.3s  heal 134.9M  ODs 1.4
+  3:4608       alive 33.5s  heal 12.1M  ODs 1.5
+  7:2701       alive 33.2s  heal 203.6M  ODs 1.5
+  8:5609       alive 33.8s  heal 10.7M  ODs 1.1
+  1:1606       alive 40.8s  heal 71.1M  ODs 0.9
+== lupin-loki (8 seeds, window 60 s)
+  9:8505       alive 44.4s (+0.8s ±6.1)  heal 14.6M (-0.4M ±2.4)  ODs 1.5 (-0.3 ±0.3)
+  4:3703       alive 27.7s (-2.9s ±7.1)  heal 3.3M (-3.7M ±3.6)  ODs 2.0 (-0.3 ±0.6)
+  6:2605       alive 25.9s (-3.4s ±8.0)  heal 96.0M (-38.9M ±52.1)  ODs 1.1 (-0.3 ±0.4)
+  3:4608       alive 30.9s (-2.7s ±5.6)  heal 12.4M (+0.3M ±2.5)  ODs 1.8 (+0.3 ±0.3)
+  7:2701       alive 22.1s (-11.0s ±6.3)  heal 105.1M (-98.5M ±40.4)  ODs 0.6 (-0.9 ±0.4)
+  8:6702       alive 28.7s  heal 6.8M  ODs 0.6
+  1:1606       alive 41.0s (+0.2s ±6.5)  heal 75.8M (+4.7M ±11.4)  ODs 0.8 (-0.1 ±0.3)
+== lupin-loki-twNP (8 seeds, window 60 s)
+  9:8505       alive 39.1s (-4.5s ±6.9)  heal 16.0M (+1.0M ±3.5)  ODs 1.5 (-0.3 ±0.4)
+  4:3703       alive 23.8s (-6.9s ±6.6)  heal 4.3M (-2.7M ±3.9)  ODs 1.8 (-0.5 ±0.6)
+  6:2605       alive 26.3s (-3.0s ±9.5)  heal 112.3M (-22.6M ±65.9)  ODs 1.3 (-0.1 ±0.5)
+  3:4608       alive 31.0s (-2.5s ±6.2)  heal 11.4M (-0.7M ±3.0)  ODs 2.1 (+0.6 ±0.5)
+  7:2701       alive 25.5s (-7.7s ±7.7)  heal 133.3M (-70.3M ±58.9)  ODs 1.0 (-0.5 ±0.5)
+  8:6702       alive 36.0s  heal 11.7M  ODs 1.5
+  1:1606       alive 35.5s (-5.3s ±7.2)  heal 68.0M (-3.0M ±11.5)  ODs 0.8 (-0.1 ±0.3)

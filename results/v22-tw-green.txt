@@ -1,0 +1,12 @@
+results\v22-tw-green.jsonl: 560 battles. hits/Z = enemies hit per Zayin; 2+ / 3+ = share of Zayins hitting at least 2 / 3.
+team                                              n margin   se  win%  Z/btl hits/Z  2+   3+  Kur M | dMargin dHits/Z dKur M
+tw-green--base                                   56  -0.65  0.06   14   31.7   2.07   60   29   152 
+tw-green--arachne                                56  -0.50  0.08   29   34.2   1.93   57   24   138 |    0.14   -0.14    -14
+tw-green--caesar                                 56  -0.68  0.06   16   30.6   2.08   58   29   141 |   -0.03    0.01    -11
+tw-green--caesar+arachne                         56  -0.34  0.09   36   37.1   2.09   61   27   171 |    0.31    0.02     19
+tw-green--caesar+arachne+backmid                 56  -0.37  0.08   30   34.8   2.48   72   42   190 |    0.27    0.41     38
+tw-green--caesar+arachne+honoka                  56  -0.40  0.08   29   35.1   1.95   56   25   157 |    0.25   -0.12      5
+tw-green--caesar+arachne+venus                   56  -0.03  0.10   52   48.2   1.85   51   22   218 |    0.61   -0.22     66
+tw-green--caesar+arachne+venus+backmid           56   0.06  0.10   55   46.3   2.09   59   32   241 |    0.70    0.02     89
+tw-green--caesar+crassus-backcorner6+kurumi-backmid   56  -0.63  0.06   16   27.8   2.46   73   42   163 |    0.01    0.39     11
+tw-green--caesar+crassus-backcorner8+kurumi-backmid   56  -0.58  0.06   16   31.1   2.29   68   37   171 |    0.07    0.22     19

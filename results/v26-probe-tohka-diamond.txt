@@ -1,0 +1,3 @@
+experiments\v26\kurumi\k26--tohka-diamond.json vs teams-global\blue-tohka.json, 8 battles, overrides: (default)
+  per battle: ally / self saves 2.00, Tohka cheat death 0.88, barrier entries 14.0, hits taken 117; own margin NaN
+  saved: {"tohka-yatogami":9,"caesar":3,"arachne":3,"chiron":1}
