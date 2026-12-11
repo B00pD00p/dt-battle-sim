@@ -4,7 +4,7 @@ Every round and study in full, oldest first after the placement audit. `docs/fin
 
 ## Placement audit (2026-12-10): results that ran an illegal formation
 
-Static check of every team file that went into a battle (`python3 -I analysis/placement_audit.py`): the committed files, plus the variant folders regenerated from their scripts (v9, v11-substats, v23, v24, v26, v27; the v21 / v22 swap specs emulated). Not audited: variants generated at run time on the PC (the v18 screens, `league.mjs impact` runs). The results files are on the PC and weren't read, so deaths weren't checked.
+Static check of every team file that went into a battle (`python3 -I analysis/placement_audit.py`): the committed files, plus the variant folders regenerated from their scripts (v9, v11-substats, v23, v24, v26, v27; the v21 / v22 swap specs emulated). The PC copy was audited too (2,589 team files, including the v18 screen variants as they were generated and run on 2026-12-07): 101 illegal, and every one beyond the table below is a warrior in the back row. Not audited: `league.mjs impact` runs (built in memory). Deaths weren't checked.
 
 **What counts (user, 2026-12-10):** a result is invalid if a priest, archer or mage stood in front (and died there), or a guardian stood outside the front row. A warrior in the back row (61 files: Drake and Tohka in Claude's Reflect, TW Blue, TW Otherworld, the v23 / v24 / v25 Tohka drop-ins) likely doesn't change much, since warriors close the distance anyway; those results stand. The engine moves units by its own logic; no warrior-specific charge was checked.
 
@@ -18,7 +18,7 @@ Static check of every team file that went into a battle (`python3 -I analysis/pl
 | v27 Caesar for Azure Dragon (planned) | guardian in the middle | Dropped before the run |
 
 - No current field team, no live TW comp and no result in use is affected. The TW tier list (Claude's Reflect with Drake first) and the forecast stand as measured; their warrior-in-back files were still moved to legal slots (Drake 3 / Hypnos 7; Tohka 5; Drake 5), so later rounds run legal formations.
-- Possible gaps: the v18 screen's Blue Azure Dragon slot (middle) may have held guardians, and its Green Hitomi slot may have held mages or archers if Hitomi stood in front.
+- The v18 screen is clean: its pools only put guardians into guardian slots (Dark's Pompey) and its other slots (Crassus, a mage; Blue's Azure Dragon and Green's Hitomi, warriors, middle) got no guardians or front-row squishies; the one illegal file is Drake in the back row (`t-ow--lupin-drake`).
 - Lesson: the engine is no check on game rules. Placement is now enforced in `sim/scenario.mjs` (any battle with an illegal formation refuses to build), and `sim/selftest.mjs` checks every team file in the folders the overnight plan runs, so an illegal variant stops the batch before it starts. Rule for all future formations (user): legality must be met (CLAUDE.md).
 
 ## Key finding: site entry is at 120 ms, so every opening cast starts at 160 ms (2026-12-08, real engine)
