@@ -1,0 +1,40 @@
+== base (8 seeds, window 60 s)
+  9:8502       alive 57.2s  heal 155.8M  ODs 4.6
+  6:5611       alive 59.4s  heal 12.6M  ODs 4.0
+  7:5702       alive 52.5s  heal 18.0M  ODs 4.4
+  3:3608       alive 39.3s  heal 63.1M  ODs 8.1
+  8:2503       alive 27.3s  heal 20.0M  ODs 1.1
+  4:6610       alive 48.6s  heal 3.6M  ODs 7.0
+  1:1605       alive 49.4s  heal 1.2M  ODs 0.9
+== arachne-loki (8 seeds, window 60 s)
+  9:8502       alive 53.2s (-4.0s ±3.6)  heal 125.8M (-29.9M ±20.7)  ODs 3.4 (-1.3 ±0.5)
+  6:5611       alive 47.9s (-11.5s ±3.8)  heal 11.6M (-1.0M ±2.0)  ODs 3.1 (-0.9 ±0.3)
+  7:5702       alive 41.8s (-10.7s ±8.2)  heal 12.1M (-5.8M ±3.0)  ODs 3.6 (-0.8 ±0.7)
+  3:3608       alive 33.5s (-5.8s ±13.0)  heal 17.7M (-45.4M ±27.7)  ODs 4.3 (-3.9 ±3.0)
+  8:2503       alive 32.8s (+5.5s ±7.0)  heal 16.4M (-3.6M ±7.7)  ODs 1.0 (-0.1 ±0.5)
+  4:6702       alive 32.5s  heal 11.3M  ODs 0.9
+  1:1605       alive 36.8s (-12.6s ±8.2)  heal 0.6M (-0.6M ±0.6)  ODs 0.6 (-0.3 ±0.6)
+== arachne-loki-twNP (8 seeds, window 60 s)
+  9:8502       alive 56.7s (-0.5s ±3.2)  heal 145.8M (-10.0M ±25.1)  ODs 4.1 (-0.5 ±0.5)
+  6:5611       alive 50.4s (-8.9s ±3.9)  heal 14.3M (+1.6M ±1.9)  ODs 3.3 (-0.8 ±0.3)
+  7:5702       alive 49.6s (-2.9s ±7.7)  heal 15.4M (-2.5M ±2.5)  ODs 4.0 (-0.4 ±0.7)
+  3:3608       alive 36.9s (-2.4s ±13.7)  heal 24.2M (-38.9M ±28.3)  ODs 5.3 (-2.9 ±3.2)
+  8:2503       alive 32.4s (+5.1s ±7.2)  heal 16.7M (-3.3M ±8.5)  ODs 1.6 (+0.5 ±0.7)
+  4:6702       alive 47.4s  heal 12.6M  ODs 1.4
+  1:1605       alive 39.4s (-10.0s ±8.7)  heal 0.3M (-0.9M ±0.5)  ODs 0.0 (-0.9 ±0.4)
+== chiron-loki (8 seeds, window 60 s)
+  9:8502       alive 54.4s (-2.8s ±4.4)  heal 136.8M (-18.9M ±48.2)  ODs 3.8 (-0.9 ±0.6)
+  6:5611       alive 48.2s (-11.1s ±6.2)  heal 12.3M (-0.3M ±2.1)  ODs 2.6 (-1.4 ±0.4)
+  7:5702       alive 50.0s (-2.5s ±8.3)  heal 15.4M (-2.5M ±3.1)  ODs 4.1 (-0.3 ±0.7)
+  3:3608       alive 29.6s (-9.7s ±13.4)  heal 29.1M (-34.0M ±31.5)  ODs 4.4 (-3.8 ±3.5)
+  8:6702       alive 43.1s  heal 10.9M  ODs 2.0
+  4:6610       alive 34.5s (-14.0s ±9.7)  heal 3.6M (-0.0M ±0.0)  ODs 4.3 (-2.8 ±1.9)
+  1:1605       alive 46.1s (-3.3s ±8.9)  heal 1.6M (+0.3M ±1.0)  ODs 0.3 (-0.6 ±0.5)
+== chiron-loki-twNP (8 seeds, window 60 s)
+  9:8502       alive 51.0s (-6.3s ±4.9)  heal 138.3M (-17.5M ±34.4)  ODs 3.5 (-1.1 ±0.6)
+  6:5611       alive 42.2s (-17.1s ±5.4)  heal 10.7M (-1.9M ±1.9)  ODs 2.3 (-1.8 ±0.4)
+  7:5702       alive 42.3s (-10.2s ±9.9)  heal 12.8M (-5.1M ±4.1)  ODs 3.4 (-1.0 ±0.9)
+  3:3608       alive 29.7s (-9.6s ±13.4)  heal 14.9M (-48.2M ±28.2)  ODs 3.4 (-4.8 ±3.1)
+  8:6702       alive 50.0s  heal 13.3M  ODs 3.3
+  4:6610       alive 34.5s (-14.1s ±9.8)  heal 3.6M (-0.0M ±0.0)  ODs 4.1 (-2.9 ±1.8)
+  1:1605       alive 35.1s (-14.3s ±9.8)  heal 0.2M (-1.0M ±0.4)  ODs 0.0 (-0.9 ±0.4)

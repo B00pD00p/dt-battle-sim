@@ -1,0 +1,57 @@
+┌─────────┬───────────────────────────────────────────────────────┬───────────────────────────────────────────────────────┬───┬──────────────┬─────────────┬───────────┬───────┐
+│ (index) │ attacker                                              │ defender                                              │ n │ attack win % │ time-outs % │ HP margin │ avg s │
+├─────────┼───────────────────────────────────────────────────────┼───────────────────────────────────────────────────────┼───┼──────────────┼─────────────┼───────────┼───────┤
+│ 0       │ 'TW blue--urd [TW field: blue]'                       │ 'TW dark--lilith [TW field: dark]'                    │ 4 │ 25           │ 0           │ -0.464    │ 91    │
+│ 1       │ 'TW blue--urd [TW field: blue]'                       │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 4 │ 25           │ 0           │ -0.366    │ 81    │
+│ 2       │ 'TW blue--urd [TW field: blue]'                       │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 4 │ 100          │ 0           │ 0.983     │ 29    │
+│ 3       │ 'TW blue--urd [TW field: blue]'                       │ 'TW light--athena-venus [TW field: light]'            │ 4 │ 100          │ 0           │ 1         │ 21    │
+│ 4       │ 'TW blue--urd [TW field: blue]'                       │ 'Otherworld (TW) [TW field: otherworld]'              │ 4 │ 100          │ 0           │ 0.755     │ 82    │
+│ 5       │ 'TW blue--urd [TW field: blue]'                       │ 'TW red--morgana-lupin [TW field: red]'               │ 4 │ 100          │ 0           │ 0.797     │ 20    │
+│ 6       │ 'TW dark--lilith [TW field: dark]'                    │ 'TW blue--urd [TW field: blue]'                       │ 4 │ 25           │ 25          │ -0.153    │ 107   │
+│ 7       │ 'TW dark--lilith [TW field: dark]'                    │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 4 │ 0            │ 50          │ -0.51     │ 109   │
+│ 8       │ 'TW dark--lilith [TW field: dark]'                    │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 4 │ 100          │ 0           │ 1         │ 41    │
+│ 9       │ 'TW dark--lilith [TW field: dark]'                    │ 'TW light--athena-venus [TW field: light]'            │ 4 │ 100          │ 0           │ 1         │ 32    │
+│ 10      │ 'TW dark--lilith [TW field: dark]'                    │ 'Otherworld (TW) [TW field: otherworld]'              │ 4 │ 50           │ 25          │ 0.421     │ 100   │
+│ 11      │ 'TW dark--lilith [TW field: dark]'                    │ 'TW red--morgana-lupin [TW field: red]'               │ 4 │ 100          │ 0           │ 0.992     │ 20    │
+│ 12      │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 'TW blue--urd [TW field: blue]'                       │ 4 │ 50           │ 25          │ 0.036     │ 83    │
+│ 13      │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 'TW dark--lilith [TW field: dark]'                    │ 4 │ 75           │ 25          │ 0.902     │ 104   │
+│ 14      │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 4 │ 75           │ 25          │ 0.855     │ 73    │
+│ 15      │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 'TW light--athena-venus [TW field: light]'            │ 4 │ 75           │ 0           │ 0.331     │ 74    │
+│ 16      │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 'Otherworld (TW) [TW field: otherworld]'              │ 4 │ 0            │ 50          │ -0.018    │ 113   │
+│ 17      │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 'TW red--morgana-lupin [TW field: red]'               │ 4 │ 100          │ 0           │ 0.96      │ 25    │
+│ 18      │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 'TW blue--urd [TW field: blue]'                       │ 4 │ 0            │ 0           │ -0.917    │ 37    │
+│ 19      │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 'TW dark--lilith [TW field: dark]'                    │ 4 │ 0            │ 0           │ -1        │ 51    │
+│ 20      │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 4 │ 0            │ 0           │ -0.919    │ 53    │
+│ 21      │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 'TW light--athena-venus [TW field: light]'            │ 4 │ 100          │ 0           │ 0.496     │ 26    │
+│ 22      │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 'Otherworld (TW) [TW field: otherworld]'              │ 4 │ 0            │ 0           │ -0.96     │ 38    │
+│ 23      │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 'TW red--morgana-lupin [TW field: red]'               │ 4 │ 100          │ 0           │ 0.386     │ 27    │
+│ 24      │ 'TW light--athena-venus [TW field: light]'            │ 'TW blue--urd [TW field: blue]'                       │ 4 │ 0            │ 0           │ -1        │ 25    │
+│ 25      │ 'TW light--athena-venus [TW field: light]'            │ 'TW dark--lilith [TW field: dark]'                    │ 4 │ 0            │ 0           │ -1        │ 38    │
+│ 26      │ 'TW light--athena-venus [TW field: light]'            │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 4 │ 0            │ 0           │ -0.985    │ 33    │
+│ 27      │ 'TW light--athena-venus [TW field: light]'            │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 4 │ 25           │ 0           │ -0.088    │ 34    │
+│ 28      │ 'TW light--athena-venus [TW field: light]'            │ 'Otherworld (TW) [TW field: otherworld]'              │ 4 │ 0            │ 0           │ -0.852    │ 36    │
+│ 29      │ 'TW light--athena-venus [TW field: light]'            │ 'TW red--morgana-lupin [TW field: red]'               │ 4 │ 100          │ 0           │ 0.507     │ 17    │
+│ 30      │ 'Otherworld (TW) [TW field: otherworld]'              │ 'TW blue--urd [TW field: blue]'                       │ 4 │ 25           │ 0           │ -0.433    │ 47    │
+│ 31      │ 'Otherworld (TW) [TW field: otherworld]'              │ 'TW dark--lilith [TW field: dark]'                    │ 4 │ 0            │ 25          │ -0.885    │ 97    │
+│ 32      │ 'Otherworld (TW) [TW field: otherworld]'              │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 4 │ 0            │ 75          │ 0.024     │ 115   │
+│ 33      │ 'Otherworld (TW) [TW field: otherworld]'              │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 4 │ 75           │ 0           │ 0.499     │ 74    │
+│ 34      │ 'Otherworld (TW) [TW field: otherworld]'              │ 'TW light--athena-venus [TW field: light]'            │ 4 │ 100          │ 0           │ 0.771     │ 37    │
+│ 35      │ 'Otherworld (TW) [TW field: otherworld]'              │ 'TW red--morgana-lupin [TW field: red]'               │ 4 │ 100          │ 0           │ 0.867     │ 20    │
+│ 36      │ 'TW red--morgana-lupin [TW field: red]'               │ 'TW blue--urd [TW field: blue]'                       │ 4 │ 0            │ 0           │ -0.813    │ 25    │
+│ 37      │ 'TW red--morgana-lupin [TW field: red]'               │ 'TW dark--lilith [TW field: dark]'                    │ 4 │ 0            │ 0           │ -0.994    │ 24    │
+│ 38      │ 'TW red--morgana-lupin [TW field: red]'               │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 4 │ 0            │ 0           │ -0.871    │ 22    │
+│ 39      │ 'TW red--morgana-lupin [TW field: red]'               │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 4 │ 0            │ 0           │ -0.416    │ 22    │
+│ 40      │ 'TW red--morgana-lupin [TW field: red]'               │ 'TW light--athena-venus [TW field: light]'            │ 4 │ 0            │ 0           │ -0.613    │ 21    │
+│ 41      │ 'TW red--morgana-lupin [TW field: red]'               │ 'Otherworld (TW) [TW field: otherworld]'              │ 4 │ 0            │ 0           │ -0.901    │ 21    │
+└─────────┴───────────────────────────────────────────────────────┴───────────────────────────────────────────────────────┴───┴──────────────┴─────────────┴───────────┴───────┘
+┌─────────┬───────────────────────────────────────────────────────┬──────────────┬────────────────┬───────────────┐
+│ (index) │ team                                                  │ attack win % │ defense hold % │ avg HP margin │
+├─────────┼───────────────────────────────────────────────────────┼──────────────┼────────────────┼───────────────┤
+│ 0       │ 'TW gaia-hypnos--venus-drake [TW field: gaia-hypnos]' │ 63           │ 96             │ 0.558         │
+│ 1       │ 'TW dark--lilith [TW field: dark]'                    │ 63           │ 83             │ 0.516         │
+│ 2       │ 'TW blue--urd [TW field: blue]'                       │ 75           │ 83             │ 0.499         │
+│ 3       │ 'Otherworld (TW) [TW field: otherworld]'              │ 50           │ 75             │ 0.2           │
+│ 4       │ 'TW green--kurumi-for-arachne [TW field: green]'      │ 33           │ 38             │ -0.479        │
+│ 5       │ 'TW light--athena-venus [TW field: light]'            │ 21           │ 21             │ -0.534        │
+│ 6       │ 'TW red--morgana-lupin [TW field: red]'               │ 0            │ 0              │ -0.76         │
+└─────────┴───────────────────────────────────────────────────────┴──────────────┴────────────────┴───────────────┘

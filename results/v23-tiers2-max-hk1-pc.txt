@@ -1,0 +1,2 @@
+42 matchups on 4 workers
+1/84 battles, 34 s2/84 battles, 39 s3/84 battles, 43 s4/84 battles, 69 s5/84 battles, 75 s
