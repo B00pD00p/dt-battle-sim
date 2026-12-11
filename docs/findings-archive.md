@@ -792,4 +792,18 @@ Run on the PC the night of 2026-12-09/10; complete (screens 2,904 battles each, 
 | Dark (Pompey) | -0.35 | -0.09 | -0.21 |
 | Otherworld (Salome) | +0.58 | -0.16 | -0.25 |
 
-- Kotori is a real upgrade only for Red (Salome's slot), where the user's build beats the common one; she is neutral in Blue and Green and costs Dark and Otherworld. She applies 22-39 Ignites per battle and reaches 3-5 shred stacks per enemy hero, far below the 50-stack cap, so most of her diamond talent's value goes unused at these fight lengths (27-51 s). Lead for Red; confirm on fresh seeds before promoting.
+- Kotori is a real upgrade only for Red (Salome's slot), where the user's build beats the common one; she is neutral in Blue and Green and costs Dark and Otherworld. She applies 22-39 Ignites per battle and reaches 3-5 shred stacks per enemy hero, far below the 50-stack cap, so most of her diamond talent's value goes unused at these fight lengths (27-51 s). Lead for Red; fresh seeds below.
+
+**Detail and fresh seeds** (2026-12-10, `python3 -I experiments/v28/cross_report.py results/v28-cross.jsonl`; fresh seeds 4-11 in the cloud, 80 battles per version, `results/v28-cross-red-fresh.jsonl.gz`; the cloud reproduced the PC's seed-0 Red battles 30 of 30).
+
+| Red version (Saad, Salome or Kotori, Poseidon (no NP), Aibell, Hera, Morgana; blazing) | Seeds 0-3 (PC, 40) | Fresh seeds 4-11 (80) | All 12 seeds (120) | Wins | Fight length |
+|---|---|---|---|---|---|
+| Base (Salome) | -0.39 | -0.30 | -0.33 | 28% | 34 s |
+| Kotori, common build | +0.22 ±0.11 | **+0.08 ±0.07** | +0.13 ±0.06 | 35% | 41 s |
+| Kotori, user's build | +0.28 ±0.12 | **+0.09 ±0.08** | +0.15 ±0.07 | 41% | 47 s |
+
+- **The Red lead shrank to about a third on fresh seeds** (winner's curse, as with Tohka and Catherine): +0.09 ±0.08 for the user's build, not past chance. Over all 12 seeds it is +0.15 ±0.07, about 2 SE. Not a reason to change Red's field file; a small plausible gain at most.
+- On the first seeds the whole gain was on defense (+0.45 defending, +0.11 attacking: longer fights and time-outs favour the defender). On the fresh seeds it was the other way round (+0.18 attacking, -0.01 defending), so that split was chance too.
+- How Kotori changes Red (12 seeds, user's build): she takes 90M per battle where Salome took 35M, is alive at the end in 36% (Salome 30%) and falls at 28 s (23 s); 1.8 rebirths, 36 Ignites, 5.0 shred stacks per enemy hero (max 16), 2.4 Martyr triggers. Red's damage +16% (140M -> 163M), mostly Saad (17M -> 27M) and Aibell (77M -> 80M); the enemy loses 3.5 units per battle instead of 2.6 but also deals more (168M -> 229M, most of it into Kotori's extra lives). Fights run 13 s longer. Damage carry: Aibell, 49-55% of Red's damage either way. By opponent (12 seeds, 24 battles a cell, about ±0.15): Blue -0.42 -> -0.08, Otherworld -0.67 -> -0.24, XW carry -0.42 -> -0.17, Dark +0.36 -> +0.26, Green -0.51 -> -0.68. Best matchup Dark, worst Green.
+- The other hosts (seeds 0-3): Kotori replaces a tank that matters more. In Otherworld (-0.25) she replaces Salome, a taunt tank (likely the loss; not isolated), and its fights stay short (27-29 s, too short for her rebirths: 0.9 per battle). In Dark (-0.21) she soaks 129M yet the team deals less (159M -> 132M) and the enemy heals more. Blue (+0.01) and Green (-0.03) are unchanged; their carries (Tohka 56-60%, Kurumi 60-68%) are unaffected.
+- Answer: Kotori is a neutral-to-small tank swap across the global field. Her diamond shred never gets past about 5 of 50 stacks at 30M fight lengths, in any host.

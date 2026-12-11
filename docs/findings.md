@@ -102,7 +102,7 @@ The short version for new chats. Details, numbers and methods for every round ar
 
 **The user's global Otherworld** (round v31; Kotori, Asmodeus, Faust, Spimo, Poseidon, Loki): -0.50 against the optimized global field (24% wins), -0.64 with Gullveig. It beats Dark and loses to everything else, and loses almost every fight to the field's own Otherworld (Salome / Urd / Venus in place of Kotori / Faust / Poseidon: -0.98). Loki carries (34-38% of the damage). Settled: keep Summoning March, the Reflect host and Cupid's Arrow; Kotori's (and Loki's) Overdrive not first. Small leads (Kotori Guardian, Faust Attack Speed / Haste armor, Loki Crit Damage or Attack armor, Dreamcatcher) are being confirmed in round v32; none is worth more than about +0.09.
 
-**Kotori cross-faction** (round v28 block B): an upgrade only in Red, for Salome (+0.28 with the user's build); neutral in Blue / Green, worse in Dark / Otherworld.
+**Kotori cross-faction** (round v28 block B): no host gains clearly. In Red, for Salome, the user's build was +0.28 on the first seeds but +0.09 ±0.08 on fresh seeds (+0.15 ±0.07 over all 12): a small plausible gain, not a promotion. Neutral in Blue / Green, worse in Dark (-0.21) and Otherworld (-0.25). Her shred stays at about 5 of 50 stacks per enemy at 30M fight lengths.
 
 **Lessons that shape how tests are run:** one-at-a-time screens with fresh-seed confirms are the reliable method (a multi-change screen's leaders go to `analysis/screen_confirm.py`, which writes the one-change confirmation teams); multi-change screens miss interactions for unit swaps (round v27 block D, v30); practice-dummy drills only rank small stat changes or find inert items; formation (lanes) can matter more than any item (round v29, v30).
 

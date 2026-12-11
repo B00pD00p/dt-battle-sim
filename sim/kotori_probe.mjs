@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Kotori's Ignite engine: how often she rebirths, how much Ignite she lands and how far her diamond shred stacks, per
 // team variant, over full battles against a field. Written for round v28 (2026-12-10); same runner as pierce_probe.mjs.
-//   node sim/kotori_probe.mjs <variant dir | team.json> [more...] --field teams-global [--tier 30m] [--seeds 4] --out results/x.jsonl [--workers N] [--report]
+//   node sim/kotori_probe.mjs <variant dir | team.json> [more...] --field teams-global [--tier 30m] [--seeds 4] [--seed-start 0] --out results/x.jsonl [--workers N] [--report]
 //
 // Kit ids (data 2026-11-28, checked 2026-12-10; docs/mechanics-notes.md "Kotori"):
 //   16101203 / 16101211 / 16101213  Regeneration Form (rebirth; talent L1 / L2 / L4+ versions): fatal hit with full
@@ -76,7 +76,7 @@ if (process.env.DT_PROBE_CHILD) {
   process.exit(0);
 }
 
-const tier = opt('--tier', '30m'), seeds = Number(opt('--seeds', 4)), fieldDir = opt('--field', 'teams-global');
+const tier = opt('--tier', '30m'), seeds = Number(opt('--seeds', 4)), seed0 = Number(opt('--seed-start', 0)), fieldDir = opt('--field', 'teams-global');
 const out = opt('--out', null), report = flag('--report');
 const { defaultWorkers } = await import('./run.mjs');
 const { loadTeams } = await import('./league.mjs');
@@ -108,7 +108,7 @@ for (const t of teams) {
   const mine = baseSide.get(t.base) ?? canon(t.side);
   for (const o of field) {
     if (canon(o.side) === mine || o.id === t.base) continue;      // mirror
-    for (let seed = 0; seed < seeds; seed++)
+    for (let seed = seed0; seed < seed0 + seeds; seed++)
       for (const own of ['left', 'right']) {
         const name = `${t.id} ${own === 'left' ? 'ATT' : 'DEF'} ${o.id}`;
         if (done.some(d => d.name === name && d.seed === seed)) continue;
