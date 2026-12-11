@@ -27,6 +27,8 @@ Settled by v31 already (no confirmation needed; t beyond -2.5 in both screens): 
 Guardian -0.27), keep the Reflect Aura host (other hosts -0.04 to -0.17), don't put Kotori's Overdrive first (-0.07 /
 -0.11), and Loki's first is likely worse too (-0.05 / -0.06).
 
+Field note: round v31 ran on the PC before Ares's Noble Phantasm was marked not-on-global (`sim/np-availability.json`), so v31's Dark and Green had it; v32 runs them without it. Compare v32's files with v32's own base, not with v31's anchor numbers.
+
 About 1,730 battles (18 files x 6 opponents x attack and defense x 8 seeds).
 
 ## Reading the results
