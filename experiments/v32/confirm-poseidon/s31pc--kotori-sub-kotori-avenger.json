@@ -1,0 +1,72 @@
+{
+ "id": "s31pc--kotori-sub-kotori-avenger",
+ "base": "ow31-poseidon",
+ "name": "s31pc--kotori-sub-kotori-avenger",
+ "notes": "Screen base + kotori-sub=kotori-avenger (screen estimate +0.061 +-0.038).",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ],
+   "artifacts": [
+    "golden_fleece",
+    "cupids_arrow",
+    "sealed_magic_bottle",
+    "anubis_scales",
+    "zeuss_thunder",
+    "anka_rune",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "holy_grail",
+    "spear_of_longinus"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "kotori-itsuka",
+    "pos": 1,
+    "order": 4,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Invincible Meow-Meow Fist",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "subclass": "Avenger",
+    "np": {
+     "id": "star_crystal_greathammer"
+    }
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 0
+   },
+   {
+    "hero": "faust",
+    "pos": 4,
+    "order": 5,
+    "odOff": true
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "poseidon",
+    "pos": 7,
+    "order": 2,
+    "odOff": true
+   },
+   {
+    "hero": "loki",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ }
+}
