@@ -822,3 +822,65 @@ Run on the PC the night of 2026-12-09/10; complete (screens 2,904 battles each, 
 - Lupin for Poseidon is the change: +0.16 ±0.10 over the optimized team on seeds 0-3 and +0.19 ±0.09 on fresh seeds 4-7 (+0.17 ±0.07 over all 96). It helps in every matchup but Green: Blue -0.52 -> -0.38, Dark +0.58 -> +0.71, Red -0.54 -> -0.33, XW +0.24 -> +0.64, field Otherworld -0.99 -> -0.89, Green -0.94 -> -0.88 (base -0.75). Poseidon dealt 4% of the team's damage; Lupin deals 13%. Why (judgment, not measured here): his talent opener dispels the enemy's start-of-battle buffs at 320 ms and gives allies +20% ATK / AS for 8 s (mechanics-notes).
 - Lupin for Loki: -0.09 ±0.10 vs optimized (Loki stays the carry); Lupin for Faust: +0.02 ±0.09 (no change). Seeds 0-3 only.
 - Even the Lupin version loses to Blue, Green, Red and the field's Otherworld; it wins against Dark and XW carry.
+
+## Round v32 results: round v31's leads one at a time (2026-12-11, user's PC)
+
+Each lead alone on the v31 base, 8 seeds against the v31 field (Ares without his NP), Δ against the base on the same 96 battles. Rows: `results/v32-confirm-*.jsonl.gz`.
+
+| Change | Poseidon version | Gullveig version | Screen estimates (P / G) |
+|---|---|---|---|
+| Dreamcatcher for Sea God's Trident | +0.087 ±0.058 | | +0.044 / +0.010 |
+| Faust on Elementalist | +0.063 ±0.043 | | +0.048 / -0.030 |
+| Loki on Crit Damage armor | +0.046 ±0.057 | +0.052 ±0.044 | +0.034 / +0.038 |
+| Faust on Attack Speed armor | +0.015 ±0.061 | +0.117 ±0.060 | +0.018 / +0.087 |
+| Loki on Last Whisper + Dragonblood Seal | | +0.072 ±0.045 | -0.024 / +0.053 |
+| Loki on Attack armor | | +0.030 ±0.049 | +0.027 / +0.046 |
+| Spimo's Overdrive first | +0.031 ±0.056 | | +0.041 / +0.001 |
+| Kotori on Guardian | -0.006 ±0.050 | +0.021 ±0.043 | +0.091 / +0.035 |
+| Kotori on Avenger | -0.025 ±0.054 | | +0.061 / +0.007 |
+| Shield Resistance inlay | | +0.019 ±0.054 | +0.018 / +0.038 |
+| Leaders together | +0.089 ±0.060 | +0.165 ±0.056 | |
+
+- Kept: Loki on Crit Damage armor (+0.05 in both versions, pooled about +0.05 ±0.035), Dreamcatcher for the Trident, Faust on Elementalist. Faust on Attack Speed armor is +0.12 with Gullveig but +0.02 with Poseidon; Loki's Last Whisper + Seal only measured with Gullveig.
+- Gone: Kotori on Guardian (the Poseidon screen's top lead, +0.09) is 0 on new battles, the clearest winner's curse of the round; keep her on Martyr. Avenger too.
+
+## Round v34 results: TW units for the user's Otherworld; Green Kurumi vs Dark in the user's account (2026-12-11)
+
+User's PC (6,508 battles in 45 minutes after the self-test: about 144 battles a minute with the full-cores default) plus a cloud fresh-seed rerun of the swap leaders (seeds 2-3, 416 battles). Rows: `results/v34-*.jsonl.gz`.
+
+**A. Swaps in the user's Otherworld** (base: Kotori (Martyr in this file: Guardian), Asmodeus, Faust (Elementalist), Spimo, Lupin, Loki; nethercrypt). Screen: 2 seeds against the global field (24 battles) and the TW field (28), Δ against the base on the same battles; leaders rerun on seeds 2-3.
+
+| Swap | Global screen | Global fresh | Global, 4 seeds | TW field, 4 seeds |
+|---|---|---|---|---|
+| **Hera for Loki** (TW; global 2027-02-04) | +0.50 | +0.35 ±0.16 | **+0.42 ±0.10** | +0.05 ±0.04 |
+| **Hera for Asmodeus** | +0.20 | +0.31 ±0.14 | **+0.25 ±0.07** | +0.00 ±0.03 |
+| Catherine (Yekaterina, 2027-01-14) for Loki | +0.37 | +0.15 ±0.18 | +0.26 ±0.13 | +0.03 ±0.05 |
+| Hera for Faust | +0.36 | -0.03 ±0.20 | +0.17 ±0.14 | +0.01 ±0.04 |
+| Drake for Kotori (TW-only) | +0.30 | -0.12 ±0.11 | +0.09 ±0.08 | +0.03 ±0.04 |
+| Urd for Asmodeus (yardstick) | +0.58 | +0.30 ±0.15 | **+0.44 ±0.10** | **+0.18 ±0.06** |
+| Urd for Loki (yardstick) | +0.41 | +0.02 ±0.15 | +0.22 ±0.10 | **+0.29 ±0.08** |
+
+- Base: -0.23 against the global field (4 seeds), -0.82 against the TW field.
+- **Hera** is the TW unit to watch: in Loki's slot she becomes the carry (29% of the damage; Faust 20%, Lupin 16%) and the team lives longer (54-62% of units alive vs 27-38%). The gain is almost all against Blue (-0.73 -> +0.83), Red (-0.42 -> +0.31) and XW; Green and the field Otherworld still win. Against the TW field she adds little (+0.05). Tested with her own NP; whether it comes to global with her is unknown.
+- **Urd** (global yardstick; not owned) is the best single unit in the screen and the only one that also helps against the TW field (+0.18 to +0.29). dtwiki marks Urd not-global; the repo treats her as global (she's in the global field's Otherworld): to check with the user.
+- Settled from the screen (2 seeds, both fields): never replace Spimo (every swap -0.05 to -0.73); Galahad, Zeus and D'Artagnan make the team worse in every slot; Hercules and Erato are neutral at best; Salome only works in Kotori's slot (+0.15, small).
+- Screen, not rerun: Venus for Loki (+0.39 global, -0.06 TW), Venus for Asmodeus (+0.31 / -0.03), Urd in other slots (+0.17 to +0.32 global).
+
+**B. Account plans** (8 seeds against the global field, Blue skips its mirror; 4 against the TW field). Margins without the Blue opponent so every team faces the same five; paired Δ on the same battles.
+
+| Team | Units | Global | TW field | Carry |
+|---|---|---|---|---|
+| Blue Tohka | Tohka (slot 4), Xuan Wu, Azure Dragon (slot 0), Artemis, Scheherazade, Ophelia; nymph | +0.34 | -0.63 | Tohka 52%, Artemis 23% |
+| Blue, Crassus for Artemis | | -0.05 (Δ -0.39 ±0.08) | -0.83 (Δ -0.20) | Tohka 64% |
+| Dark (user, now) | Pompey, Crassus, Arachne, Lilith, Atanith, Poseidon; shadowbane | **-0.70** (8% wins) | -0.93 | Crassus 26%, Lilith 23% |
+| Dark with Gaia + Hypnos | Gaia, Crassus, Arachne, Lilith, Hypnos, Poseidon | **+0.23** (Δ +1.05 ±0.08) | -0.70 (Δ +0.23) | Crassus 25%, Lilith 24% |
+| Green Kurumi + Artemis | Pompey, Lilith, Arachne, Kurumi, Artemis, Chiron; jade | +0.15 (vs Dark now +0.74 ±0.06) | -0.65 | Kurumi 70% |
+| **Green Kurumi + Poseidon** | Pompey, Lilith, Arachne, Kurumi, Poseidon, Chiron | **+0.05** (vs Dark now **+0.65 ±0.06**, vs Dark future -0.40 ±0.10) | -0.71 (vs future Dark -0.01 ±0.08) | Kurumi 76% |
+| Green + Atanith / + Crassus | | -0.20 / -0.23 | -0.76 / -0.70 | Kurumi 78-81% |
+| Otherworld (Lupin) | v33 / v34 base | -0.15 | -0.82 | Loki 29% |
+
+- **The user's Dark is the account's weak team** (-0.70, every unit dead in 92% of fights; Pompey is alive at the end of 6%). Gaia and Hypnos are what fix it (+1.05).
+- **Green Kurumi in Dark's place, Artemis staying in Blue**: +0.65 for the account against the global field now. Once Gaia and Hypnos are out, the Dark is 0.40 better against the global field, and the two are even against the TW field (-0.01 ±0.08), so Kurumi doesn't age worse than that Dark against TW-strength teams in these tests.
+- **Artemis belongs in Blue**: she's worth +0.39 to Blue (Crassus is the best stand-in) and +0.10 to Green (Poseidon the best stand-in).
+- Account sums (Blue + third team + Otherworld, global field): current plan -0.52; with Kurumi (Poseidon) +0.23; with Gaia and Hypnos +0.41.
+- Green's Pompey is alive at the end of 3% of fights: the tank slot is Green's weak point without Caesar. Overdrive orders of the new Green and of the user's Dark weren't screened.
