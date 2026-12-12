@@ -6,10 +6,18 @@ None of these files are stored in the repo. They belong to other sites, change w
 |---|---|---|
 | Game data `core.json.gz` (about 1.2 MB, 11.7 MB unpacked) | `https://www.hideoutgacha.com/data/dt-sim/core.json.gz`, loaded by the battle simulator page | Download it directly (open the URL in a browser and save it). The copy inside a HAR export came out corrupted once. The file has no gzip end marker; `build_local.py` handles that. |
 | Battle engine chunk (about 2 MB) | `https://www.hideoutgacha.com/_next/static/chunks/97801.<hash>.js` | The hash changes when the site redeploys. Find it in the browser's network tab on `/games/dragon-traveler/battle-simulator`, or save a HAR of that page. It's the large chunk containing `"Game.Table", "EnumProp"`. |
-| Runtime chunk `92619.<hash>.js` (about 22 KB) | `.../_next/static/chunks/92619.<hash>.js` | Loaded by the engine worker; needed by the headless simulator (`sim/`). In a HAR of the simulator page it's captured automatically. |
+| Runtime chunk `92619.<hash>.js` (about 22 KB) | `.../_next/static/chunks/92619.<hash>.js` | Loaded by the engine worker; needed by the headless simulator (`sim/`). Only loads once a battle runs, so a HAR needs one fight; or take the hash from the engine chunk (`n.u=t=>"static/chunks/"+t+".<hash>.js"`) and open the URL directly. |
 | Page chunk (subclass, set and NP lists) | `.../app/games/dragon-traveler/battle-simulator/page-<hash>.js` | Same page. |
 | Extra data `Copy.0.json.gz` | `https://www.hideoutgacha.com/data/dt-sim/Copy.0.json.gz` | A data shard the engine loads on demand (Copy table). Keep it in `local/site/`. |
 | Wiki data | `https://dtwiki.org/data/enUS/<name>.json`: `characters`, `wyrmspells`, `artifacts`, `howlkins`, `gear`, `gear-sets`, `subclasses`, `status-effects`, `noble-phantasm`, `golden-alliances`, `resources` | Live game text and numbers. Use this to spot values that changed since the simulator data was captured. Save `characters.json` to `local/wiki/`. |
+
+## When the site updates
+
+1. Save the new files (above) into a new folder; keep the old `local/site/` until the comparison is done (the user's PC copy has one in `Documents\dt-battle-sim\local\site`).
+2. `python3 -I tools/diff_data.py OLD_SITE NEW_SITE` lists every changed table row (added / removed / changed fields, `__BIN__` lists decoded). For the engine, mask the short minified names and diff (2026-12-11 notes in `docs/mechanics-notes.md`, "Site update").
+3. Build with `tools/build_local.py`, run `node sim/selftest.mjs`; if the engine fails to load, an anchor in `sim/engine_host.mjs` or `sim/catalog.mjs` points at a renamed variable (the minifier renames them on every build).
+4. A stat-snapshot failure for every unit usually means new account content the max preset now owns (howlkins, codex heroes): exclude it in `sim/tiers.json` (`howlkins.exclude` / `excludeRelations`, `codexExclude`). New Noble Phantasms go into `sim/np-availability.json` until they reach global. Check `overrides/live-overrides.json` against the new data (an override whose `old` no longer matches is refused).
+5. `python3 -I tools/mechtests.py`, `node sim/mechtests.mjs`, then `node sim/selftest.mjs --update` with the reasons in the commit.
 
 ## Getting the files into a Claude session
 
@@ -21,5 +29,6 @@ A HAR file also contains your cookies and session tokens. `build_local.py --har`
 
 ## Snapshot used for the notes
 
-- Simulator data and engine captured 2026-11-28 (engine chunk `97801.3b587569870f27ce.js`). Rechecked 2026-12-10 in a browser: same engine chunk, `core.json.gz` 1,221,998 bytes and `Copy.0.json.gz` 25,928 bytes, both last modified 2026-11-27, so the site hasn't redeployed.
-- dtwiki checked 2026-12-05. Known differences: `overrides/live-overrides.json`.
+- **Current: captured 2026-12-11** (site redeployed that day, files modified 2026-12-11 17:25 UTC): engine `97801.bdb62036f1720308.js`, runtime `92619.20c3b0f747f8b57d.js` (unchanged), page `page-cfbd93184ef8635c.js`, `core.json.gz` 1,229,376 bytes, `Copy.0.json.gz` 25,938 bytes. What changed: `docs/mechanics-notes.md`, "Site update 2026-12-11".
+- Previous: captured 2026-11-28 (engine `97801.3b587569870f27ce.js`, `core.json.gz` 1,221,998 bytes, `Copy.0.json.gz` 25,928 bytes); all results up to round v35 ran on it.
+- dtwiki checked 2026-12-05. Known differences: `overrides/live-overrides.json` (all seven taken into the site data on 2026-12-11; none open).

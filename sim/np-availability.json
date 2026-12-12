@@ -2,9 +2,13 @@
  "_about": "Noble Phantasms not yet obtainable on the global server. A hero whose own NP is listed here is simulated without it: Divinity as for heroes without an NP (tier 'awake', not 'npAwake') and a generic SSR relic (the site's default if that isn't the NP, else a class default). Edit as NPs reach global. confirmedGlobal records evidence and changes nothing. Sides with \"server\": \"tw\" (or DT_SERVER=tw) ignore this list (TW-field teams); so does a hero with \"npOut\": true in its team file (a forecast of that NP reaching global).",
  "notGlobal": [
   "aegis_shield",
+  "demonbane_divine_arrow",
   "fist_of_destruction",
   "horned_helm_of_trickery",
   "original_sin_blind_box_lust",
+  "plumed_crown_of_sheba",
+  "starry_grand_hat",
+  "thunderforged_armament",
   "trident_of_the_seven_seas"
  ],
  "notGlobalNotes": {
@@ -12,7 +16,11 @@
   "aegis_shield": "Athena. User (2026-12-07): not out on global. Note: hideoutgacha's global news for 12 Nov 2026 lists Athena's Aegis Shield in that Sea Goddess Vault's store, so it may be obtainable in limited numbers; kept off per the user.",
   "horned_helm_of_trickery": "Loki. User (2026-12-07): his NP is TW-only. Round v18's global Loki trials (Otherworld +0.96) ran with it, before this entry.",
   "original_sin_blind_box_lust": "Asmodeus. User (2026-12-10): no global NP for Asmodeus. Global Otherworld results before this entry ran with it.",
-  "trident_of_the_seven_seas": "Poseidon. User (2026-12-10): not on global. Global Red results before this ran with it."
+  "trident_of_the_seven_seas": "Poseidon. User (2026-12-10): not on global. Global Red results before this ran with it.",
+  "starry_grand_hat": "Morgana. New in the site's data on 2026-12-11 (relic starry_grand_hat); assumed not on global yet (Claude, to confirm with the user). TW sides get it.",
+  "plumed_crown_of_sheba": "Sheba. New in the site's data on 2026-12-11 (relic plumed_crown_of_sheba); assumed not on global yet (Claude, to confirm with the user). TW sides get it.",
+  "demonbane_divine_arrow": "Himiko. New in the site's data on 2026-12-11 (relic demonbane_divine_arrow); assumed not on global yet (Claude, to confirm with the user). TW sides get it.",
+  "thunderforged_armament": "Thor. New in the site's data on 2026-12-11 (relic thunderforged_armament); assumed not on global yet (Claude, to confirm with the user). TW sides get it."
  },
  "confirmedGlobal": {
   "vermilion_bird_feather_fan": "Sea Goddess Vault, 1-15 Oct 2026 (hideoutgacha news)",

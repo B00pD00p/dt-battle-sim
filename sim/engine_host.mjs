@@ -22,8 +22,8 @@ function findFile(dir, re) {
 //   slots are reset, and an empty set skips the work.
 // - Lookups copied each hash entry (a C# struct copy, `_cp()`) just to read it. Read-only loops now read in place.
 const SPEEDUPS = [
-  ['Clear(){this._num=0,this._count=0,this._freeLink=-1,ew(this._buckets,0,this._buckets.length,0),ew(this._link,0,this._link.length,()=>new pY),this._operation=this._operation+1|0}',
-   'Clear(){let c=this._count;this._num=0,this._count=0,this._freeLink=-1,0!==c&&(ew(this._buckets,0,this._buckets.length,0),ew(this._link,0,c,()=>new pY)),this._operation=this._operation+1|0}'],
+  ['Clear(){this._num=0,this._count=0,this._freeLink=-1,ew(this._buckets,0,this._buckets.length,0),ew(this._link,0,this._link.length,()=>new dQ),this._operation=this._operation+1|0}',
+   'Clear(){let c=this._count;this._num=0,this._count=0,this._freeLink=-1,0!==c&&(ew(this._buckets,0,this._buckets.length,0),ew(this._link,0,c,()=>new dQ)),this._operation=this._operation+1|0}'],
   ['if((_=this._link[l]._cp()).hash_===i&&this._KeyEquals(', 'if((_=this._link[l]).hash_===i&&this._KeyEquals('],
   ['if((l=this._link[o]._cp()).hash_===e&&this._KeyEquals(tJ(l.key),tJ(t)))return o;', 'if((l=this._link[o]).hash_===e&&this._KeyEquals(tJ(l.key),tJ(t)))return o;'],
   ['if((o=this._link[e]._cp()).next_>=-1&&', 'if((o=this._link[e]).next_>=-1&&'],
@@ -105,15 +105,15 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
   let src = fs.readFileSync(findFile(siteDir, /^97801\..*\.js$/), 'utf8');
   // Hook: lets us edit each side's account data (artifact levels, howlkins, wyrmspell quality...) after the
   // engine builds it from the match, before the battle is created. See sim/account.mjs.
-  const anchor = '{copy:10,players:[t,DS(o.right,0x3b9aca02,2)]}';
+  const anchor = '{copy:10,players:[t,DF(o.right,0x3b9aca02,2)]}';
   if (!src.includes(anchor)) throw new Error('engine changed: arena anchor not found; update sim/engine_host.mjs');
-  src = src.replace(anchor, '{copy:10,players:globalThis.__dtPlayers([t,DS(o.right,0x3b9aca02,2)],o)}');
+  src = src.replace(anchor, '{copy:10,players:globalThis.__dtPlayers([t,DF(o.right,0x3b9aca02,2)],o)}');
   globalThis.__dtPlayers = globalThis.__dtPlayers || ((players) => players);
   // Hook: extra per-side attributes (practice dummies, sim/drill.mjs). A side's player data may carry
   // __dtExtraAttrs = { attrId: value } (set through account.patch); the engine adds them to every hero of that side
   // with the account (howlkin) attributes, i.e. into the same attribute pools (e.g. 310 HP%, 110 ATK%).
   for (const [a, b] of [
-    ['let r=t||{},s=Object.keys(r).filter(t=>!gw.has(t))', 'let r=t||{},s=Object.keys(r).filter(t=>!gw.has(t)&&t!=="__dtExtraAttrs")'],
+    ['let r=t||{},s=Object.keys(r).filter(t=>!gA.has(t))', 'let r=t||{},s=Object.keys(r).filter(t=>!gA.has(t)&&t!=="__dtExtraAttrs")'],
     ['this.initDemons(r.DemonList??null,r.DemonRelationLvList),', 'this.initDemons(r.DemonList??null,r.DemonRelationLvList),this.__dtExtra=r.__dtExtraAttrs||null,'],
     ['demonAttrs(t,e,i){for(let[t,e]of this.demon_base)i.add(t,e);', 'demonAttrs(t,e,i){if(this.__dtExtra)for(let[k,v]of Object.entries(this.__dtExtra))i.add(+k,v);for(let[t,e]of this.demon_base)i.add(t,e);'],
     // Hook: globalThis.__dtImmune(world, target, buffRow, addRequest) is called whenever a buff is blocked by a buff-tag
@@ -129,9 +129,9 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
   // srcRoleEntity) after each damage / heal value is computed (Action_Prop_Export_Hp), before shields and export.
   // Used by sim/pierce_probe.mjs to count how many enemies each Zayin hits.
   if (process.env.DT_HIT_HOOK) {
-    const a = 'this._isAttack&&nn.CalcAttackAddAnger(t,r),fs.EventComputeAfter(t,e,h,g,P,p,m)';
+    const a = 'this._isAttack&&nn.CalcAttackAddAnger(t,r),fn.EventComputeAfter(t,e,h,g,P,d,m)';
     if (src.split(a).length !== 2) throw new Error('engine changed: hit hook anchor not found; update sim/engine_host.mjs');
-    src = src.replace(a, 'this._isAttack&&nn.CalcAttackAddAnger(t,r),(globalThis.__dtHit&&globalThis.__dtHit(t,e,h,d,g,s)),fs.EventComputeAfter(t,e,h,g,P,p,m)');
+    src = src.replace(a, 'this._isAttack&&nn.CalcAttackAddAnger(t,r),(globalThis.__dtHit&&globalThis.__dtHit(t,e,h,p,g,s)),fn.EventComputeAfter(t,e,h,g,P,d,m)');
   }
   // Timing hooks (DT_TIMING_HOOKS=1), used by sim/start_order_test.mjs to check start-of-battle ordering:
   //   __dtSite(world)                         a side enters the site (_SiteEnterBattle)
@@ -145,7 +145,7 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
       ['t.Kit_Port().NoteASkillPlay(i,this.UID,this.DictId)', '(globalThis.__dtCast&&globalThis.__dtCast(t,this.UID,this.DictId),t.Kit_Port().NoteASkillPlay(i,this.UID,this.DictId))'],
       ['_SiteEnterBattle(t){let e,i;for(t.ChangeTo(1),', '_SiteEnterBattle(t){globalThis.__dtSite&&globalThis.__dtSite(this.W);let e,i;for(t.ChangeTo(1),'],
       ['u__NormalExe(t,e,i){let o,l,_,r;o=t.cache.listIntPool.Spawn()', 'u__NormalExe(t,e,i){globalThis.__dtAFactor&&globalThis.__dtAFactor(t,this,e,i);let o,l,_,r;o=t.cache.listIntPool.Spawn()'],
-      ['RealExe(t,e,i,o,l){let _,r,s,n,a,u,c,h,p', 'RealExe(t,e,i,o,l){globalThis.__dtPFactor&&globalThis.__dtPFactor(t,this,e);let _,r,s,n,a,u,c,h,p'],
+      ['RealExe(t,e,i,o,l){let _,r,s,n,a,u,c,h,d', 'RealExe(t,e,i,o,l){globalThis.__dtPFactor&&globalThis.__dtPFactor(t,this,e);let _,r,s,n,a,u,c,h,d'],
       ['u__NormalExe(t,e){let i,o,l,_,r,s,n;i=t.cache.listIntPool.Spawn()', 'u__NormalExe(t,e){globalThis.__dtBFactor&&globalThis.__dtBFactor(t,this,e);let i,o,l,_,r,s,n;i=t.cache.listIntPool.Spawn()'],
       ['Tick__World_i_i_i(t,e,i,o){if(this.IsEndless)', 'Tick__World_i_i_i(t,e,i,o){globalThis.__dtATick&&globalThis.__dtATick(t,this,e,i,o);if(this.IsEndless)'],
     ]) {
@@ -160,7 +160,7 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
   if (process.env.DT_EXPOSE_BATTLE) {
     const a = 'let S=a.Battlefield.copyInfo.battleTimeMilliseconds';
     if (src.split(a).length !== 2) throw new Error('engine changed: probe anchor not found; update sim/engine_host.mjs');
-    src = src.replace(a, 'globalThis.__dtBattle=a;globalThis.__dtNum=Da;' + a);
+    src = src.replace(a, 'globalThis.__dtBattle=a;globalThis.__dtNum=Du;' + a);
   }
   vm.runInThisContext(src, { filename: 'engine.js' });
   await new Promise(r => setTimeout(r, 0));

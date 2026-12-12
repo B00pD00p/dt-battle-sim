@@ -267,7 +267,10 @@ export function applyAccount(player, account) {
   }
   // Luminary Codex (atlas) completion share: keep that share of codex entries (by hero id), drop the rest
   if (account.codex !== undefined && player.AlbumInfo?.FighterList) {
-    const list = player.AlbumInfo.FighterList.slice().sort((a, b) => a.FighterTid - b.FighterTid);
+    // codexExclude: heroes the site's data has but the account can't (e.g. 4704, added 2026-12-11, out 2026-12-24),
+    // dropped before the share is taken so the kept entries stay the same as before they appeared
+    const skip = new Set(account.codexExclude || []);
+    const list = player.AlbumInfo.FighterList.filter(x => !skip.has(x.FighterTid)).sort((a, b) => a.FighterTid - b.FighterTid);
     const keep = new Set(list.filter((x, k) => Math.floor((k + 1) * account.codex) > Math.floor(k * account.codex)).map(x => x.FighterTid));
     player.AlbumInfo = { ...player.AlbumInfo, FighterList: player.AlbumInfo.FighterList.filter(x => keep.has(x.FighterTid)) };
   }
@@ -302,6 +305,13 @@ export function applyAccount(player, account) {
       // caps for all howlkins ({star, level, effect}), or per rarity: byQuality { "<Demon.Quality>": caps | "max" | "none" }
       const q = howlkinQuality();
       const kept = [];
+      // exclude: howlkin ids the account doesn't have (e.g. ones the site added after the tier was set up);
+      // excludeRelations: howlkin bond ids (DemonRelation, player.DemonRelationLvList IKey) to drop with them.
+      const skip = new Set(account.howlkins.exclude || []);
+      const skipRel = new Set(account.howlkins.excludeRelations || []);
+      if (skipRel.size && player.DemonRelationLvList) player.DemonRelationLvList = player.DemonRelationLvList.filter(r => !skipRel.has(r.IKey));
+      // before the loop, so the per-rarity spreads below (unowned, star / level lists) count only the kept ones
+      if (skip.size) player.DemonList = player.DemonList.filter(d => !skip.has(d.Tid));
       for (const d of player.DemonList) {
         let cap = account.howlkins.byQuality?.[q.get(d.Tid)] ?? account.howlkins;
         if (cap === 'none') continue;
