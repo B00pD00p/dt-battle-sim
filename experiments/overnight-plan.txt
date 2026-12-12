@@ -20,9 +20,4 @@ node sim\league.mjs compare experiments\v36\hera --field experiments\v31\field -
 #
 # Round v35 ran on the PC on 2026-12-12 (old 2026-11-28 data); its results are in results\v35-* and git. Kept here,
 # commented out, until they are written into docs/findings.md.
-# ===== Round v35 (planned 2026-12-11): the user's future teams (Otherworld with Asmodeus's / Loki's NPs, Dark with Gaia
-# and Hypnos) against the TW field, plus the TW field's own league. 30M. See experiments\v35\README.md
-# (rebuild: python experiments\v35\make.py). About 2,960 battles, about 21 minutes at 144 a minute, ~25 with the self-test.
-# node sim\league.mjs league teams-tw-field --tier 30m --seeds 8 --out results\v35-tw-league.jsonl > results\v35-tw-league.txt
-# node sim\league.mjs compare experiments\v35\teams --field teams-tw-field --tier 30m --seeds 12 --out results\v35-vs-tw.jsonl > results\v35-vs-tw.txt
-# node sim\league.mjs compare experiments\v35\teams --field experiments\v31\field --tier 30m --seeds 8 --out results\v35-vs-global.jsonl > results\v35-vs-global.txt
+# (no round queued: round v35 finished 2026-12-12; results in docs/findings-archive.md)
