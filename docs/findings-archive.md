@@ -908,3 +908,8 @@ Question (user): rerun the Tohka results the site update could move (Twin Slash 
 ## Round v37 (cloud check): Xuan Wu's tankiest relic (2026-12-12)
 
 See `experiments/v37/README.md` for the full table. Dwarven Warhammer (Block +400) is tankiest: -10.9% damage taken per second alive, +1.9 s ±1.0 alive overall and +7.5 s ±3.8 against Otherworld (where she dies in almost every fight), over the site default Dwarven Codex, 18 seeds against `teams-global` in the user's Blue Tohka. Elven Greatshield is close (-10.7%, +5.6 s against Otherworld), Star Crystal Greatsword third. The team's margin moves by no more than ±0.04 with any relic.
+
+## Round v38 (cloud check): Green Kurumi for the Dark with a Red 1 Kurumi, green vs dark wyrm (2026-12-12)
+
+Full table in `experiments/v38/README.md`. The user's Green Kurumi alternative with Kurumi at Red 1 on the jade wyrm: -0.33 (35% wins) against `teams-global`, +0.24 ±0.06 over the user's Dark on the same battles (the Diamond version is +0.61). Red 1 costs 0.38 ±0.05 (Kurumi 122M -> 73M per battle). On the shadowbane wyrm with the Dark's wyrmspells the same team is -0.52, +0.04 ±0.04 over the Dark: the jade wyrm is worth +0.19 ±0.05 (Kurumi 45M per battle without Wild Advance), better against every opponent but XW carry.
+

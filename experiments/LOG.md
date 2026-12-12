@@ -364,5 +364,11 @@ One line per round: why it was run, what happened, what it taught. A round that 
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
-| v37: Xuan Wu on each of the 12 generic relics in the user's Blue Tohka vs `teams-global`, 30M (720 battles at 6 seeds, the base and top four to 18 seeds; 1,320 in all) | A defensive relic (Greatshield's Damage Reduction or Greatsword's growing armor) beats the site's Dwarven Codex | Dwarven Warhammer is tankiest (Block +400: -10.9% damage taken per second, +1.9 s ±1.0 alive, +7.5 s ±3.8 against Otherworld), Elven Greatshield close (-10.7%, +1.4 s), Greatsword third (-6.8%); the team's margin doesn't move with any of them (±0.04) | Xuan Wu dies almost only against Otherworld; damage taken per second alive is a better tankiness measure than time alive when the unit usually survives |
+| v37: Xuan Wu on each of the 12 generic relics in the user's Blue Tohka vs `teams-global`, 30M (720 battles at 6 seeds, the base and top four to 18 seeds; 1,320 in all) | A defensive relic (Greatshield's Damage Reduction or Greatsword's growing armor) beats the site's Dwarven Codex | Dwarven Warhammer is tankiest (Block +400: -10.9% damage taken per second, +1.9 s ±1.0 alive, +7.5 s ±3.8 against Otherworld), Elven Greatshield close (-10.7%, +1.4 s), Greatsword third (-6.8%); the team's margin doesn't move with any of them (±0.04) | The Warhammer is what the user's team already runs (set under `np` in the team files; Claude misread it as the Codex on 2026-12-12). Xuan Wu dies almost only against Otherworld; damage taken per second alive is a better tankiness measure than time alive when the unit usually survives |
+
+## 2026-12-12 Round v38 (cloud check): Green Kurumi for the Dark with a Red 1 Kurumi, green vs dark wyrm
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v38: the user's Green Kurumi alternative (Pompey, Lilith, Arachne, Poseidon, Kurumi, Chiron) with Kurumi Red 1 on the jade and on the shadowbane wyrm, plus Diamond Kurumi and the user's Dark as references, vs `teams-global`, 30M, 12 seeds (576 battles) | A Red 1 Kurumi still beats the Dark; the wyrm matters through Wild Advance | Red 1 jade -0.33, +0.24 ±0.06 over the Dark (Diamond would be +0.61); Red 1 costs 0.38; on the dark wyrm -0.52, only +0.04 over the Dark: jade is worth +0.19 ±0.05 (Kurumi 73M vs 45M per battle) | Keep Green on its own wyrm; a Red 1 Kurumi Green is a modest upgrade over the Dark, mostly against Red, Dark and Green |
 
