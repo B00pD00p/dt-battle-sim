@@ -376,5 +376,11 @@ One line per round: why it was run, what happened, what it taught. A round that 
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
-| v39 A: one-unit swaps of TW units (Gaia, Hypnos, Galahad, Drake, Hercules, D'Artagnan, Erato, Zeus, Catherine, Hera, Urd) into the user's Dark today and with Gaia + Hypnos, vs the global and TW fields, 2 seeds (111 teams, 5,772 battles) | Gaia is the bigger of the two planned upgrades; Hera or Urd may beat both | Queued | |
-| v39 B / C: multi-change screens (121 teams each, 2,904 battles each, global field) of the user's Dark (defense aura, roar, special, Overdrive order, 9 artifact slots) and Otherworld (9 artifact slots); each unused artifact offered in one same-size slot | The Dark's loadout, tuned for the field Dark's other units, has a few clear swaps; the Otherworld's is close to right | Queued | |
+| v39 A: one-unit swaps of TW units (Gaia, Hypnos, Galahad, Drake, Hercules, D'Artagnan, Erato, Zeus, Catherine, Hera, Urd) into the user's Dark today and with Gaia + Hypnos, vs the global and TW fields, 2 seeds (111 teams, 5,772 battles) | Gaia is the bigger of the two planned upgrades; Hera or Urd may beat both | Gaia for Pompey +0.54, Hypnos for Atanith +0.27 (global); with both in, only Crassus's slot gains (Urd +0.23, Catherine +0.20, Drake +0.16); nothing moves today's Dark against the TW field | Gaia yes; Hera no (she helps the Otherworld, not the Dark). The replaceable slot is Crassus's, not the support slots |
+| v39 B / C: multi-change screens (121 teams each, 2,904 battles each, global field) of the user's Dark (defense aura, roar, special, Overdrive order, 9 artifact slots) and Otherworld (9 artifact slots); each unused artifact offered in one same-size slot | The Dark's loadout, tuned for the field Dark's other units, has a few clear swaps; the Otherworld's is close to right | Both close to right: Dark leads +0.04-0.06, Otherworld Sage's Stone for Zeus's Thunder +0.07; keep Codex, Dreamcatcher, Sealed Magic Bottle; Pompey / Poseidon not first | Wrong about the Dark: its borrowed loadout already suits these units. Each unused artifact in one slot kept the design clean |
+
+## 2026-12-12 Round v40 planned: fresh seeds for round v39's leads
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v40: Dark loadout leads one at a time + together, Otherworld Sage's Stone / Dagda's Cauldron for Zeus's Thunder (8 seeds, global field); Gaia for Pompey, Hypnos for Atanith, and Urd / Drake / Catherine / D'Artagnan for Crassus in the Gaia + Hypnos Dark (seeds 2-5 fresh, both fields). About 2,110 battles, ~15-20 minutes | The loadout leads hold at about half size; Gaia's lead holds; the Crassus-slot swaps shrink (winner's curse on noisy 2-seed numbers) | Queued | |
