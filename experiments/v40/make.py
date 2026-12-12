@@ -1,5 +1,6 @@
 """Round v40 (planned 2026-12-12): fresh-seed confirmation of round v39's leads. Runs with Crassus's and Lilith's NPs
-off on global (user, 2026-12-12; round v39 had them on), so it rechecks the leads in the corrected setup.
+off on global (user, 2026-12-12; round v39 had them on) for today's Dark; the Gaia + Hypnos Dark is a TW-meta forecast
+and keeps them on (user, 2026-12-12).
 
 Run from the repo root after `python3 -I tools/pack_results.py unpack`: python3 -I experiments/v40/make.py
 
@@ -13,6 +14,17 @@ Run from the repo root after `python3 -I tools/pack_results.py unpack`: python3 
 - d39n--poseidon-np, d39f--poseidon-np: both bases with Poseidon's NP treated as out (it isn't on global; npOut).
 """
 import os, shutil, subprocess, sys
+import json
+
+
+def tw_nps(path):
+    """The Gaia + Hypnos Dark is a TW-meta forecast, so Crassus's and Lilith's NPs stay on there (user, 2026-12-12),
+    though they're off on global sides (sim/np-availability.json)."""
+    d = json.load(open(path))
+    for h in d['side']['heroes']:
+        if h['hero'] in ('crassus', 'lilith'):
+            h['npOut'] = True
+    json.dump(d, open(path, 'w'), indent=1); open(path, 'a').write('\n')
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 V39, HERE = os.path.join(ROOT, 'experiments/v39'), os.path.join(ROOT, 'experiments/v40')
 run = lambda *a: subprocess.run([sys.executable, '-I', *a], cwd=ROOT, check=True)
@@ -27,13 +39,15 @@ for folder, ids in [('swaps-now', ['d39n--base', 'd39n--gaia-for-pompey', 'd39n-
         if f.endswith('.json'): os.remove(os.path.join(out, f))
     for i in ids:
         shutil.copy(os.path.join(V39, folder, i + '.json'), out)
+        if folder == 'swaps-future':  # TW-meta version: Crassus's and Lilith's NPs on (user, 2026-12-12)
+            tw_nps(os.path.join(out, i + '.json'))
 # Poseidon's NP (Trident of the Seven Seas) isn't on global, so every Dark above runs him without it; one copy of each
 # base with it treated as out (npOut, round v35), paired with the base on the same seeds (all 6 fresh for these files)
 import json
 for folder, base in [('swaps-now', 'd39n--base'), ('swaps-future', 'd39f--base')]:
     d = json.load(open(os.path.join(V39, folder, base + '.json')))
     for h in d['side']['heroes']:
-        if h['hero'] == 'poseidon':
+        if h['hero'] == 'poseidon' or (folder == 'swaps-future' and h['hero'] in ('crassus', 'lilith')):
             h['npOut'] = True
     d['id'] = d['name'] = base.split('--')[0] + '--poseidon-np'
     d['notes'] = "Base with Poseidon's NP out (forecast)."

@@ -3,7 +3,8 @@
 Run from the repo root: python3 -I experiments/v41/make.py
 
 Global sides run without Crassus's and Lilith's NPs from this round on (user, 2026-12-12: TW-only;
-sim/np-availability.json), like Poseidon's, Asmodeus's and Loki's.
+sim/np-availability.json), like Poseidon's, Asmodeus's and Loki's, except the Gaia + Hypnos Dark, a TW-meta forecast,
+where both stay on (npOut; user, 2026-12-12).
 
 A. wyrmspells/: the Dark's roar x special, every combination (one team each, so interactions such as Ultimate
    Punishment needing punishment procs are measured directly). Roars: Punishing (now), Dominating, Temporal, Mana,
@@ -73,6 +74,9 @@ def place(side, out, cand):
 
 dark = load('experiments/v39/base/dark39-user.json')
 dark_f = load('experiments/v39/swaps-future/d39f--base.json')
+for h in dark_f['heroes']:  # TW-meta forecast: Crassus's and Lilith's NPs on (user, 2026-12-12)
+    if h['hero'] in ('crassus', 'lilith'):
+        h['npOut'] = True
 ow = load('experiments/v39/base/ow39-lupin.json')
 hera = load('experiments/v34/ow-swaps/ow34--hera-for-loki.json')
 n = {}

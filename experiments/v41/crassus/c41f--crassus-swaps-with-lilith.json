@@ -34,7 +34,8 @@
    {
     "hero": "crassus",
     "pos": 6,
-    "order": 1
+    "order": 1,
+    "npOut": true
    },
    {
     "hero": "arachne",
@@ -44,7 +45,8 @@
    {
     "hero": "lilith",
     "pos": 3,
-    "order": 0
+    "order": 0,
+    "npOut": true
    },
    {
     "hero": "hypnos",

@@ -10,7 +10,7 @@
 # About 2,420 battles, about 20 minutes (global field ~125 a minute, TW field ~107; round v39 ran at ~159), plus the self-test.
 # Includes both Dark bases with Poseidon's NP treated as out (+312 battles, ~3 minutes).
 # The swap blocks run to 6 seeds. With Crassus's and Lilith's NPs now off on global (2026-12-12), every battle differs from
-# round v39's, so all six seeds are new; the leads are rechecked in the corrected setup.
+# round v39's for today's Dark, so all six seeds are new there; the Gaia + Hypnos Dark keeps the two NPs (TW meta).
 node sim\league.mjs compare experiments\v40\confirm-dark --field experiments\v31\field --tier 30m --seeds 8 --out results\v40-confirm-dark.jsonl > results\v40-confirm-dark.txt
 node sim\league.mjs compare experiments\v40\confirm-ow --field experiments\v31\field --tier 30m --seeds 8 --out results\v40-confirm-ow.jsonl > results\v40-confirm-ow.txt
 node sim\league.mjs compare experiments\v40\swaps-future --field experiments\v31\field --tier 30m --seeds 6 --out results\v40-swaps-future-global.jsonl > results\v40-swaps-future-global.txt
@@ -19,7 +19,8 @@ node sim\league.mjs compare experiments\v40\swaps-now --field experiments\v31\fi
 node sim\league.mjs compare experiments\v40\swaps-now --field teams-tw-field --tier 30m --seeds 6 --out results\v40-swaps-now-tw.jsonl > results\v40-swaps-now-tw.txt
 
 # ===== Round v41 (planned 2026-12-12): the user's Dark and Otherworld: roar x special, more TW swaps, Crassus's slot,
-# gear / substat / relic / subclass screens. 30M; global sides now without Crassus's and Lilith's NPs. See
+# gear / substat / relic / subclass screens. 30M; global sides now without Crassus's and Lilith's NPs (kept on in the
+# Gaia + Hypnos Dark, a TW-meta forecast). See
 # experiments\v41\README.md (rebuild: python experiments\v41\make.py). About 18,140 battles, about 2.5 hours (global
 # field ~125 a minute, TW field ~107; round v39 ran at ~159, which would make it about 1 h 55 min).
 node sim\league.mjs compare experiments\v41\crassus --field experiments\v31\field --tier 30m --seeds 4 --out results\v41-crassus-global.jsonl > results\v41-crassus-global.txt

@@ -44,7 +44,8 @@
    {
     "hero": "lilith",
     "pos": 6,
-    "order": 0
+    "order": 0,
+    "npOut": true
    },
    {
     "hero": "hypnos",

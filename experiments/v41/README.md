@@ -6,7 +6,8 @@ safer spot); gear, substats and relics (for units without a usable NP) for both 
 choices in its docstring).
 
 **Setup change**: from this round, global sides run without Crassus's Molten Gold Crown and Lilith's Embrace of
-Rebirth (user: TW meta, not global; dtwiki marks the Crown global, the Embrace not). Every global result before
+Rebirth (user: TW meta, not global; dtwiki marks the Crown global, the Embrace not), except in the Gaia + Hypnos
+Dark, a TW-meta forecast, where both stay on (user, 2026-12-12). Every global result before
 (rounds v16-v40 with Crassus or Lilith: the field Dark and Green, the user's Dark and Green Kurumi) ran with them on.
 
 | Block | Teams | Field | Seeds | Battles |
