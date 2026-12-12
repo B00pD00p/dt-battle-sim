@@ -904,3 +904,7 @@ Question (user): rerun the Tohka results the site update could move (Twin Slash 
 **Hera leads in the user's Otherworld vs the optimized global field, 12 seeds (D).** 169 of 432 identical. Hera for Loki +0.19 -> +0.18 (over base +0.38 ±0.05 -> +0.43 ±0.06), Hera for Asmodeus +0.02 -> +0.01 (+0.22 -> +0.25 over base); the base fell -0.19 -> -0.25 (-0.05 ±0.02), all of it against Blue-opt (-0.28 ±0.09). Hera's new faction cleanse changes nothing measurable here (Hera's damage +1%).
 
 **Lessons.** A data update can leave a team's total unchanged while moving single matchups a lot (Blue vs Green -0.31, Blue vs XW +0.23): read the matchup table, not only the total. A formation change can switch a mechanic change on or off (the barrier placement costs the slot-0 Blue, not the slot-4 one). Same-seed old-data runs make data changes measurable at small seed counts (the identical battles show which matchups the change doesn't touch).
+
+## Round v37 (cloud check): Xuan Wu's tankiest relic (2026-12-12)
+
+See `experiments/v37/README.md` for the full table. Dwarven Warhammer (Block +400) is tankiest: -10.9% damage taken per second alive, +1.9 s ±1.0 alive overall and +7.5 s ±3.8 against Otherworld (where she dies in almost every fight), over the site default Dwarven Codex, 18 seeds against `teams-global` in the user's Blue Tohka. Elven Greatshield is close (-10.7%, +5.6 s against Otherworld), Star Crystal Greatsword third. The team's margin moves by no more than ±0.04 with any relic.

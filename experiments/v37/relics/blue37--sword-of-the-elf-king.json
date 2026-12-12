@@ -1,0 +1,109 @@
+{
+ "id": "blue37--sword-of-the-elf-king",
+ "base": "blue-tohka",
+ "name": "blue37--sword-of-the-elf-king",
+ "notes": "User's Blue Tohka (slot-4 Tohka, round v30 loadout) with Xuan Wu on sword_of_the_elf_king. From experiments/v30/opp-blue/blue-tohka.json.",
+ "side": {
+  "wyrm": {
+   "id": "nymph_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "aether_roar",
+    "efficiency_mastery"
+   ],
+   "artifacts": [
+    "heimdalls_horn",
+    "sages_stone",
+    "holy_grail",
+    "the_elysian_cup",
+    "vajra",
+    "eye_of_horus",
+    "midass_hand",
+    "dreamcatcher",
+    "golden_fleece",
+    "solomons_ring",
+    "anka_rune"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "tohka-yatogami",
+    "pos": 4,
+    "order": 2,
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "np": {
+     "id": "star_crystal_greatsword"
+    }
+   },
+   {
+    "hero": "xuanwu",
+    "pos": 1,
+    "order": 3,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Flamelord's Sword",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "np": {
+     "id": "sword_of_the_elf_king"
+    },
+    "lines": {
+     "pdef": 6,
+     "critres": 6
+    }
+   },
+   {
+    "hero": "azure-dragon",
+    "pos": 0,
+    "order": 4,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Arcane",
+     "accessory": "Arcane"
+    }
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_greathammer"
+    },
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 7,
+    "order": 5
+   },
+   {
+    "hero": "ophelia",
+    "pos": 8,
+    "order": 1,
+    "gear": {
+     "weapon": "Arcane",
+     "accessory": "Arcane"
+    }
+   }
+  ],
+  "account": {
+   "subSpells": {
+    "agility_aura": [
+     "brutality_aura",
+     "crit_aura",
+     "swiftstorm_aura",
+     "master_damage_boost_aura"
+    ],
+    "reflect_aura": [
+     "master_damage_reduction_aura",
+     "shield_resistance_aura"
+    ]
+   }
+  }
+ }
+}

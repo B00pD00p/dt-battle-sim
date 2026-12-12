@@ -1,0 +1,15 @@
+
+== relics (Xuan Wu; change vs base; HP / ATK / Armor / MRes in %, the rest in points)
+variant                                  hp      atk    armor     mres     crit  critRes    dodge    block       as   dmgRed  physImm   magImm    hpPct   beHeal  reflect    leechshieldEff
+blue37--base-dwarven-codex           13.20M 668814.3 758479.4 683055.9      782      832      592      803       34     79.3     81.6     14.4       15       34       22        0     34.9
+blue37--dwarven-axe                   +1.6%    -8.3%    +1.7%    +2.2%        .     +400        .        .        .        .        .        .        .        .        .        .        .
+blue37--dwarven-musket                -0.8%        .    +0.6%    +0.7%        .        .        .        .        .        .        .        .        .        .        .        .        .
+blue37--dwarven-warhammer             +1.6%    -8.3%    +1.7%    +2.2%        .        .        .     +400        .        .        .        .        .        .        .        .        .
+blue37--elven-greatshield             +2.3%   -10.0%    +1.7%    +2.2%        .        .        .        .        .      +40        .        .        .        .        .        .        .
+blue37--elven-quiver                  +1.6%    -8.3%    +1.7%    +2.2%        .        .     +400        .        .        .        .        .        .        .        .        .        .
+blue37--elven-shortsword              -0.8%    -1.7%    +1.2%    +1.5%        .        .        .        .        .        .        .        .        .        .        .        .        .
+blue37--star-crystal-bow              -0.8%    -1.7%    +1.2%    +1.5%     +400        .        .        .        .        .        .        .        .        .        .        .        .
+blue37--star-crystal-greathammer      +2.3%    -8.3%    +1.2%    +1.5%        .        .        .        .        .        .        .        .        .        .        .        .        .
+blue37--star-crystal-greatsword       +1.6%    +1.5%    +7.4%    +6.9%        .        .        .        .        .        .        .        .        .        .        .        .        .
+blue37--star-crystal-spear            +2.3%    -5.0%        .        .        .        .        .        .        .        .        .        .        .        .        .        .        .
+blue37--sword-of-the-elf-king         -0.8%    -1.7%    +1.2%    +1.5%        .        .        .        .        .        .        .        .        .        .        .        .        .
