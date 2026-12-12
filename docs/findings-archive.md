@@ -944,3 +944,8 @@ See `experiments/v37/README.md` for the full table. Dwarven Warhammer (Block +40
 
 - On the old data Blue topped the TW field ahead of Claude's Reflect (round v25: Claude's Reflect +0.60, Blue +0.66 with Tohka, about even); on the new data (v36) Blue +0.54, Claude's Reflect +0.46 and Dark +0.45 are close. Units, carries and difference makers for this table weren't measured here (league rows don't keep per-unit damage); see round v25.
 - On this scale the user's teams sit at the bottom: the Otherworld with both NPs (-0.76 against all seven) is level with TW Red (-0.77 against the other six), the best of them (Blue Tohka, -0.61) next to TW Light (-0.59).
+
+## Round v38 (cloud check): Green Kurumi for the Dark with a Red 1 Kurumi, green vs dark wyrm (2026-12-12)
+
+Full table in `experiments/v38/README.md`. The user's Green Kurumi alternative with Kurumi at Red 1 on the jade wyrm: -0.33 (35% wins) against `teams-global`, +0.24 ±0.06 over the user's Dark on the same battles (the Diamond version is +0.61). Red 1 costs 0.38 ±0.05 (Kurumi 122M -> 73M per battle). On the shadowbane wyrm with the Dark's wyrmspells the same team is -0.52, +0.04 ±0.04 over the Dark: the jade wyrm is worth +0.19 ±0.05 (Kurumi 45M per battle without Wild Advance), better against every opponent but XW carry.
+
