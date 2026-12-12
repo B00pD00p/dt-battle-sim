@@ -1,8 +1,8 @@
 # Dragon Traveler battle mechanics notes
 
-Everything here was read out of the hideoutgacha.com battle-simulator engine (a transpiled copy of the game's C# battle logic) and its game data (`core.json`, captured 2026-11-28), and cross-checked with dtwiki.org. The engine is not stored in this repo; see `docs/data-sources.md`. "Prop N" means the engine's `EnumProp` id (list in `local/props.txt`). Line numbers refer to the prettier-formatted engine and drift by a few dozen lines between prettier versions, so search for the names instead.
+Everything here was read out of the hideoutgacha.com battle-simulator engine (a transpiled copy of the game's C# battle logic) and its game data (`core.json`, captured 2026-11-28; since 2026-12-11 the newer snapshot, changes in the last section), and cross-checked with dtwiki.org. The engine is not stored in this repo; see `docs/data-sources.md`. "Prop N" means the engine's `EnumProp` id (list in `local/props.txt`). Line numbers refer to the prettier-formatted engine and drift by a few dozen lines between prettier versions, so search for the names instead.
 
-Values that changed in the live game since the data was captured are listed in `overrides/live-overrides.json`.
+Values that changed in the live game since the data was captured are listed in `overrides/live-overrides.json` (none open since the 2026-12-11 data).
 
 ## Engine basics
 
