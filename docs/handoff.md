@@ -1,6 +1,6 @@
 # Where things stand (handoff for new chats)
 
-Last updated 2026-12-10 (chain merged into `main`; results in git; findings split into current state + archive). **Work from `main`** (since 2026-12-10 the round chain is merged and every round branches off `main`; see CLAUDE.md). Read `CLAUDE.md`, then `docs/findings.md` (standing assumptions and the current state), `docs/mechanics-notes.md` (verified mechanics) and, when a question needs a round's numbers, `docs/findings-archive.md`. This file is the short version plus the open threads.
+Last updated 2026-12-11 (ask before merging; chain merged into `main`; results in git; findings split into current state + archive). **Work from `main`** (since 2026-12-10 the round chain is merged and every round branches off `main`; see CLAUDE.md). Read `CLAUDE.md`, then `docs/findings.md` (standing assumptions and the current state), `docs/mechanics-notes.md` (verified mechanics) and, when a question needs a round's numbers, `docs/findings-archive.md`. This file is the short version plus the open threads.
 
 ## What exists
 
@@ -22,10 +22,11 @@ Last updated 2026-12-10 (chain merged into `main`; results in git; findings spli
 7. **Assumptions to check in game**: Kurumi's D6 marker lasts 4 s in the data; Lord's Overdrive bonus is 100x smaller than described; whether all of Tohka's Enhanced Basic Attacks deal damage; Lilith's talent L7 has no Echo-of-Pain check in the data; whether Faust's NP strike hits the dragon (candidate fix in `overrides/candidate-overrides.json`).
 8. **The user's PC copy** (`Documents\dt-battle-sim`) is not a git clone. Sessions place new files there through the device bridge, as a sync archive (`vNN-sync.tgz`) with a backup of what they replace (`pre-vNN-backup.tgz`). `overnight.cmd` reads the plan once at start, so a plan placed during a run needs a restart. Measured pace (30M): about 144 battles a minute with the current default (all cores but two; rounds v32 + v34, 6,508 battles in 45 minutes on 2026-12-11; 125-185 a minute by block, TW-field and swap-screen blocks slowest), about 96 a minute with a quarter of the cores (round v31). Against the TW field it is slower: about 107 a minute (round v35), so estimates for TW-field blocks use that. The cloud workspace does about 9-23 a minute. Every addition to the plan comes with its expected duration (CLAUDE.md).
 
-**How tests reach the user**: he runs batches on his PC with `overnight.cmd`, which runs the self-test and then every line of `experiments/overnight-plan.txt`. A request for tests means: write the next round (`experiments/vN/`, generator script + README), replace the plan with that round's block once the previous round's results are in findings, log it in `experiments/LOG.md`, push a branch off `main`, open a PR to `main` and merge it once the results are in findings.
+**How tests reach the user**: he runs batches on his PC with `overnight.cmd`, which runs the self-test and then every line of `experiments/overnight-plan.txt`. A request for tests means: write the next round (`experiments/vN/`, generator script + README), replace the plan with that round's block once the previous round's results are in findings, log it in `experiments/LOG.md`, push a branch off `main`, open a PR to `main`, and once the results are in findings ask "merge #NN?" and merge after a yes.
 
 ## How the person likes answers
 
+- He likes being asked. Before merging a PR, say in one line what's in it and ask "merge #NN?"; merge after a yes (user, 2026-12-11). He doesn't use GitHub himself, so never leave a step for him to do there.
 - Questions like "where does X apply?" mean "is X as big as described?": give the pool, what shares it, and the real gain on a realistic build.
 - The game doesn't nerf after release; trust the data's mechanics, and only mention live differences that were actually found.
 - Noble Phantasms at their lowest rank unless told otherwise.

@@ -6,7 +6,7 @@ This project is about Dragon Traveler battle mechanics and team testing. The Git
 
 Repo
 - You have my standing approval to attach the repo with push access, clone, pull, push branches and open PRs on it without asking.
-- Work from `main`. Each round or fix goes on a new branch off `main` with a PR to `main`, merged once its results are in docs/findings.md (CLAUDE.md has the details). You may merge those PRs without asking.
+- Work from `main`. Each round or fix goes on a new branch off `main` with a PR to `main`, merged once its results are in docs/findings.md (CLAUDE.md has the details). When a PR is ready, tell me in one line what's in it and ask "merge #NN?"; merge after I say yes.
 - Before answering, read CLAUDE.md, docs/handoff.md, docs/findings.md (current state; "Setup used" holds the standing assumptions), docs/mechanics-notes.md and the end of experiments/LOG.md; older round details are in docs/findings-archive.md. The copies of these docs in this project can lag behind the repo; the repo wins.
 
 Answering
