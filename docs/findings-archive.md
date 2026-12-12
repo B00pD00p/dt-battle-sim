@@ -911,7 +911,7 @@ See `experiments/v37/README.md` for the full table. Dwarven Warhammer (Block +40
 
 ## Round v35 results: the user's future teams against the TW field (2026-12-12, user's PC)
 
-`experiments/v35/`, 30M. Against the TW field (`teams-tw-field`, with Tohka) 12 seeds (168 battles per team); against the v31 global field 8 seeds (96; Blue skips its mirror); the TW field's own league 8 seeds. Δ = paired, same battles. Rows: `results/v35-*.jsonl.gz`. Pace: 1,680 TW-field battles in 15.7 minutes (107 a minute), 944 global-field battles in 8.1 minutes (117 a minute).
+`experiments/v35/`, 30M, **on the 2026-11-28 site data** (rows `env` ba8f4c1aad0b; the PC ran it a few hours before the 2026-12-11 update reached it). Round v36 reran the TW league and the Otherworld's Hera leads on the new data: TW league Blue +0.54, Claude's Reflect +0.46, Dark +0.45, Otherworld +0.13, Green -0.42, Light -0.49, Red -0.68; the user's Otherworld base -0.19 -> -0.25 against the global field (all of it against Blue), Hera for Loki +0.43 over it. The update changed none of the Otherworld's units or Asmodeus's / Loki's NPs, so the NP gains below are expected to carry over; not rerun. Against the TW field (`teams-tw-field`, with Tohka) 12 seeds (168 battles per team); against the v31 global field 8 seeds (96; Blue skips its mirror); the TW field's own league 8 seeds. Δ = paired, same battles. Rows: `results/v35-*.jsonl.gz`. Pace: 1,680 TW-field battles in 15.7 minutes (107 a minute), 944 global-field battles in 8.1 minutes (117 a minute).
 
 **The user's Otherworld** (Kotori, Asmodeus, Faust, Spimo, Lupin, Loki; nethercrypt):
 
@@ -930,7 +930,7 @@ See `experiments/v37/README.md` for the full table. Dwarven Warhammer (Block +40
 
 **The rest of the account against the TW field**: Blue Tohka -0.61 (beats Light +0.17 and Red +0.13), Dark with Gaia + Hypnos -0.65 (even with Red), Green Kurumi -0.72, the user's Dark today -0.94 (no wins). Against the global field the numbers match round v34 (Blue +0.34, Dark future +0.31, Green -0.10, Dark today -0.74).
 
-**TW field league** (first since Claude's Reflect and TW Blue moved to legal slots; margin over the other six, win %):
+**TW field league** (old data; first since Claude's Reflect and TW Blue moved to legal slots; margin over the other six, win %; superseded by round v36's rerun on the new data, above):
 
 | Team | Units | Margin | Wins |
 |---|---|---|---|
@@ -942,5 +942,5 @@ See `experiments/v37/README.md` for the full table. Dwarven Warhammer (Block +40
 | Light (Tohka for Vivian) | | -0.59 | 18% |
 | Red | | -0.77 | 1% |
 
-- Blue now tops the TW field ahead of Claude's Reflect (round v25: Claude's Reflect +0.60, Blue +0.66 with Tohka, about even). Units, carries and difference makers for this table weren't measured here (league rows don't keep per-unit damage); see round v25.
+- On the old data Blue topped the TW field ahead of Claude's Reflect (round v25: Claude's Reflect +0.60, Blue +0.66 with Tohka, about even); on the new data (v36) Blue +0.54, Claude's Reflect +0.46 and Dark +0.45 are close. Units, carries and difference makers for this table weren't measured here (league rows don't keep per-unit damage); see round v25.
 - On this scale the user's teams sit at the bottom: the Otherworld with both NPs (-0.76 against all seven) is level with TW Red (-0.77 against the other six), the best of them (Blue Tohka, -0.61) next to TW Light (-0.59).
