@@ -372,3 +372,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | v38: the user's Green Kurumi alternative (Pompey, Lilith, Arachne, Poseidon, Kurumi, Chiron) with Kurumi Red 1 on the jade and on the shadowbane wyrm, plus Diamond Kurumi and the user's Dark as references, vs `teams-global`, 30M, 12 seeds (576 battles) | A Red 1 Kurumi still beats the Dark; the wyrm matters through Wild Advance | Red 1 jade -0.33, +0.24 ±0.06 over the Dark (Diamond would be +0.61); Red 1 costs 0.38; on the dark wyrm -0.52, only +0.04 over the Dark: jade is worth +0.19 ±0.05 (Kurumi 73M vs 45M per battle) | Keep Green on its own wyrm; a Red 1 Kurumi Green is a modest upgrade over the Dark, mostly against Red, Dark and Green |
 
+## 2026-12-12 Round v39 planned: TW swaps for the user's Dark; loadout screens for the Dark and the Otherworld
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v39 A: one-unit swaps of TW units (Gaia, Hypnos, Galahad, Drake, Hercules, D'Artagnan, Erato, Zeus, Catherine, Hera, Urd) into the user's Dark today and with Gaia + Hypnos, vs the global and TW fields, 2 seeds (111 teams, 5,772 battles) | Gaia is the bigger of the two planned upgrades; Hera or Urd may beat both | Queued | |
+| v39 B / C: multi-change screens (121 teams each, 2,904 battles each, global field) of the user's Dark (defense aura, roar, special, Overdrive order, 9 artifact slots) and Otherworld (9 artifact slots); each unused artifact offered in one same-size slot | The Dark's loadout, tuned for the field Dark's other units, has a few clear swaps; the Otherworld's is close to right | Queued | |

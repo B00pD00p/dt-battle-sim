@@ -1,0 +1,383 @@
+{
+ "_about": "Round v39: multi-change screen of the user's Dark (make.py).",
+ "base": "experiments/v39/base/dark39-user.json",
+ "prefix": "s39d",
+ "variants": 120,
+ "seed": 39,
+ "tier": "30m",
+ "groups": {
+  "defense-aura": [
+   {
+    "name": "reflect+shield-res",
+    "account": {
+     "subSpells": {
+      "agility_aura": [
+       "brutality_aura",
+       "crit_aura",
+       "swiftstorm_aura",
+       "master_damage_boost_aura"
+      ],
+      "reflect_aura": [
+       "master_damage_reduction_aura",
+       "shield_resistance_aura"
+      ]
+     }
+    }
+   },
+   {
+    "name": "reflect+crit-resist",
+    "account": {
+     "subSpells": {
+      "agility_aura": [
+       "brutality_aura",
+       "crit_aura",
+       "swiftstorm_aura",
+       "master_damage_boost_aura"
+      ],
+      "reflect_aura": [
+       "master_damage_reduction_aura",
+       "crit_resist_aura"
+      ]
+     }
+    }
+   },
+   {
+    "name": "drain-host",
+    "spells": {
+     "1": "drain_aura"
+    },
+    "account": {
+     "subSpells": {
+      "agility_aura": [
+       "brutality_aura",
+       "crit_aura",
+       "swiftstorm_aura",
+       "master_damage_boost_aura"
+      ],
+      "drain_aura": [
+       "master_damage_reduction_aura",
+       "reflect_aura"
+      ]
+     }
+    }
+   },
+   {
+    "name": "physres-host+drain",
+    "spells": {
+     "1": "physical_resistance_aura"
+    },
+    "account": {
+     "subSpells": {
+      "agility_aura": [
+       "brutality_aura",
+       "crit_aura",
+       "swiftstorm_aura",
+       "master_damage_boost_aura"
+      ],
+      "physical_resistance_aura": [
+       "master_damage_reduction_aura",
+       "drain_aura"
+      ]
+     }
+    }
+   },
+   {
+    "name": "magicblock-host+drain",
+    "spells": {
+     "1": "magic_block_aura"
+    },
+    "account": {
+     "subSpells": {
+      "agility_aura": [
+       "brutality_aura",
+       "crit_aura",
+       "swiftstorm_aura",
+       "master_damage_boost_aura"
+      ],
+      "magic_block_aura": [
+       "master_damage_reduction_aura",
+       "drain_aura"
+      ]
+     }
+    }
+   }
+  ],
+  "roar": [
+   {
+    "name": "dominating_roar",
+    "spells": {
+     "2": "dominating_roar"
+    }
+   },
+   {
+    "name": "temporal_roar",
+    "spells": {
+     "2": "temporal_roar"
+    }
+   },
+   {
+    "name": "mana_roar",
+    "spells": {
+     "2": "mana_roar"
+    }
+   },
+   {
+    "name": "pulsing_roar",
+    "spells": {
+     "2": "pulsing_roar"
+    }
+   },
+   {
+    "name": "pactbound_roar",
+    "spells": {
+     "2": "pactbound_roar"
+    }
+   }
+  ],
+  "special": [
+   {
+    "name": "costly_bane",
+    "spells": {
+     "3": "costly_bane"
+    }
+   },
+   {
+    "name": "prey_on_the_weak",
+    "spells": {
+     "3": "prey_on_the_weak"
+    }
+   },
+   {
+    "name": "disruptive_exhaustion",
+    "spells": {
+     "3": "disruptive_exhaustion"
+    }
+   }
+  ],
+  "od-order": [
+   {
+    "name": "crassus-first",
+    "hero": {
+     "crassus": {
+      "order": -1
+     }
+    }
+   },
+   {
+    "name": "atanith-first",
+    "hero": {
+     "atanith": {
+      "order": -1
+     }
+    }
+   },
+   {
+    "name": "pompey-first",
+    "hero": {
+     "pompey": {
+      "order": -1
+     }
+    }
+   },
+   {
+    "name": "poseidon-first",
+    "hero": {
+     "poseidon": {
+      "order": -1
+     }
+    }
+   },
+   {
+    "name": "poseidon-od-off",
+    "hero": {
+     "poseidon": {
+      "odOff": true
+     }
+    }
+   }
+  ],
+  "heimdall-slot": [
+   {
+    "name": "heimdalls_horn>golden_fleece",
+    "artifacts": {
+     "drop": [
+      "heimdalls_horn"
+     ],
+     "add": [
+      "golden_fleece"
+     ]
+    }
+   },
+   {
+    "name": "heimdalls_horn>zeuss_thunder",
+    "artifacts": {
+     "drop": [
+      "heimdalls_horn"
+     ],
+     "add": [
+      "zeuss_thunder"
+     ]
+    }
+   }
+  ],
+  "solomon-slot": [
+   {
+    "name": "solomons_ring>sages_stone",
+    "artifacts": {
+     "drop": [
+      "solomons_ring"
+     ],
+     "add": [
+      "sages_stone"
+     ]
+    }
+   },
+   {
+    "name": "solomons_ring>aladdins_lamp",
+    "artifacts": {
+     "drop": [
+      "solomons_ring"
+     ],
+     "add": [
+      "aladdins_lamp"
+     ]
+    }
+   }
+  ],
+  "midas-slot": [
+   {
+    "name": "midass_hand>flame_of_olympus",
+    "artifacts": {
+     "drop": [
+      "midass_hand"
+     ],
+     "add": [
+      "flame_of_olympus"
+     ]
+    }
+   },
+   {
+    "name": "midass_hand>traders_scepter",
+    "artifacts": {
+     "drop": [
+      "midass_hand"
+     ],
+     "add": [
+      "traders_scepter"
+     ]
+    }
+   }
+  ],
+  "grail-slot": [
+   {
+    "name": "holy_grail>anubis_scales",
+    "artifacts": {
+     "drop": [
+      "holy_grail"
+     ],
+     "add": [
+      "anubis_scales"
+     ]
+    }
+   },
+   {
+    "name": "holy_grail>dagdas_cauldron",
+    "artifacts": {
+     "drop": [
+      "holy_grail"
+     ],
+     "add": [
+      "dagdas_cauldron"
+     ]
+    }
+   }
+  ],
+  "codex-slot": [
+   {
+    "name": "necromancers_codex>vajra",
+    "artifacts": {
+     "drop": [
+      "necromancers_codex"
+     ],
+     "add": [
+      "vajra"
+     ]
+    }
+   },
+   {
+    "name": "necromancers_codex>cupids_arrow",
+    "artifacts": {
+     "drop": [
+      "necromancers_codex"
+     ],
+     "add": [
+      "cupids_arrow"
+     ]
+    }
+   }
+  ],
+  "horus-slot": [
+   {
+    "name": "eye_of_horus>sealed_magic_bottle",
+    "artifacts": {
+     "drop": [
+      "eye_of_horus"
+     ],
+     "add": [
+      "sealed_magic_bottle"
+     ]
+    }
+   },
+   {
+    "name": "eye_of_horus>sun_gods_cloak",
+    "artifacts": {
+     "drop": [
+      "eye_of_horus"
+     ],
+     "add": [
+      "sun_gods_cloak"
+     ]
+    }
+   }
+  ],
+  "orpheus-slot": [
+   {
+    "name": "orpheus_lyre>anka_rune",
+    "artifacts": {
+     "drop": [
+      "orpheus_lyre"
+     ],
+     "add": [
+      "anka_rune"
+     ]
+    }
+   }
+  ],
+  "spear-slot": [
+   {
+    "name": "spear_of_longinus>sword_of_damocles",
+    "artifacts": {
+     "drop": [
+      "spear_of_longinus"
+     ],
+     "add": [
+      "sword_of_damocles"
+     ]
+    }
+   }
+  ],
+  "trident-slot": [
+   {
+    "name": "sea_gods_trident>dreamcatcher",
+    "artifacts": {
+     "drop": [
+      "sea_gods_trident"
+     ],
+     "add": [
+      "dreamcatcher"
+     ]
+    }
+   }
+  ]
+ }
+}

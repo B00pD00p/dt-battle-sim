@@ -59,8 +59,22 @@ def build(base, groups, levels):
         if lv is not None:
             apply(s, groups[g][lv])
     heroes = [h['hero'] for h in s['heroes']]
-    ok = len(heroes) == len(set(heroes)) and fits(s['wyrm'].get('artifacts', [])) and legal(s)
+    ok = len(heroes) == len(set(heroes)) and fits(s['wyrm'].get('artifacts', [])) and legal(s) \
+        and len(s['wyrm'].get('artifacts', [])) == expected_artifacts(base, groups, levels)
     return s, ok
+
+
+def expected_artifacts(base, groups, levels):
+    """Artifact count the chosen options should give; fewer means two options added the same artifact (one slot
+    lost), so the row is redrawn (2026-12-12, loadout screens where one artifact is an option in several groups)."""
+    have = list(base['wyrm'].get('artifacts', []))
+    n = len(have)
+    for g, lv in levels.items():
+        if lv is None or 'artifacts' not in groups[g][lv]:
+            continue
+        a = groups[g][lv]['artifacts']
+        n += len(a.get('add', [])) - sum(1 for x in a.get('drop', []) if x in have)
+    return n
 
 
 def legal(side):

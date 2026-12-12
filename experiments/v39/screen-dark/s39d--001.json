@@ -1,0 +1,60 @@
+{
+ "id": "s39d--001",
+ "base": "dark39-user",
+ "name": "s39d--001",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "temporal_roar",
+    "prey_on_the_weak"
+   ],
+   "artifacts": [
+    "spear_of_longinus",
+    "the_elysian_cup",
+    "eye_of_horus",
+    "golden_fleece",
+    "aladdins_lamp",
+    "traders_scepter",
+    "dagdas_cauldron",
+    "vajra",
+    "anka_rune",
+    "dreamcatcher"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "pompey",
+    "pos": 1,
+    "order": 3
+   },
+   {
+    "hero": "crassus",
+    "pos": 3,
+    "order": 1
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "atanith",
+    "pos": 7,
+    "order": -1
+   },
+   {
+    "hero": "poseidon",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ }
+}
