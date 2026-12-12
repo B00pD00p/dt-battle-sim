@@ -383,4 +383,4 @@ One line per round: why it was run, what happened, what it taught. A round that 
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
-| v40: Dark loadout leads one at a time + together, Otherworld Sage's Stone / Dagda's Cauldron for Zeus's Thunder (8 seeds, global field); Gaia for Pompey, Hypnos for Atanith, and Urd / Drake / Catherine / D'Artagnan for Crassus in the Gaia + Hypnos Dark (seeds 2-5 fresh, both fields). About 2,110 battles, ~15-20 minutes | The loadout leads hold at about half size; Gaia's lead holds; the Crassus-slot swaps shrink (winner's curse on noisy 2-seed numbers) | Queued | |
+| v40: Dark loadout leads one at a time + together, Otherworld Sage's Stone / Dagda's Cauldron for Zeus's Thunder (8 seeds, global field); Gaia for Pompey, Hypnos for Atanith, and Urd / Drake / Catherine / D'Artagnan for Crassus in the Gaia + Hypnos Dark (seeds 2-5 fresh, both fields); both Dark bases with Poseidon's NP out. About 2,420 battles, ~20 minutes | The loadout leads hold at about half size; Gaia's lead holds; the Crassus-slot swaps shrink (winner's curse on noisy 2-seed numbers) | Queued | |

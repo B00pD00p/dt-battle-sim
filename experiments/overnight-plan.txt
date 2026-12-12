@@ -7,7 +7,8 @@
 # docs/handoff.md); the user is told the duration of every addition.
 #
 # ===== Round v40 (planned 2026-12-12): fresh seeds for round v39's leads. 30M. See experiments\v40\make.py.
-# About 2,110 battles, about 15-20 minutes (global field ~125 a minute, TW field ~107; round v39 ran at ~159), plus the self-test.
+# About 2,420 battles, about 20 minutes (global field ~125 a minute, TW field ~107; round v39 ran at ~159), plus the self-test.
+# Includes both Dark bases with Poseidon's NP treated as out (+312 battles, ~3 minutes).
 # The swap blocks run to 6 seeds: seeds 0-1 repeat round v39's battles, seeds 2-5 are the fresh ones.
 node sim\league.mjs compare experiments\v40\confirm-dark --field experiments\v31\field --tier 30m --seeds 8 --out results\v40-confirm-dark.jsonl > results\v40-confirm-dark.txt
 node sim\league.mjs compare experiments\v40\confirm-ow --field experiments\v31\field --tier 30m --seeds 8 --out results\v40-confirm-ow.jsonl > results\v40-confirm-ow.txt
