@@ -3,7 +3,7 @@
 2026-12-12. User: "a small check on Xuan Wu to see which relic makes her tankiest." Xuan Wu has no Noble Phantasm, so
 the candidates are the 12 generic SSR relics at the 30M tier's rank 1 / 4 stars; her site default is the Dwarven Codex
 (+28 Bonus Damage on her area hits). Team: the user's Blue Tohka (Tohka slot 4, Azure Dragon slot 0, Xuan Wu slot 1,
-round v30 loadout). Field: `teams-global`, 30M, 2026-12-11 data. 6 seeds for all 12 (720 battles), then 18 seeds for
+round v30 loadout). Correction (2026-12-12): the user's team already runs Xuan Wu on the **Dwarven Warhammer** (user, 2026-12-07; in every Blue file since, set under `np`); the Codex row below is a variant with the site default put in for comparison, not the user's build. Field: `teams-global`, 30M, 2026-12-11 data. 6 seeds for all 12 (720 battles), then 18 seeds for
 the base and the four best (1,320 battles in all). Files: `results/v37-xw-relics.*`, `results/v37-xw-stats.txt`.
 
 **Start-of-battle stats** (`xw_stats.mjs`, vs the Codex): Warhammer +400 Block (prop 70: 803 -> 1,203), Axe +400 Crit
@@ -26,7 +26,7 @@ At 6 seeds the rest ranked lower on the damage rate (Musket -10.5%, Quiver -9.8%
 -6.0%, Elf King -1.7%, Greathammer +1.6%); the -6% to -9% of relics with no defensive stat (Bow, Shortsword) is about
 the noise floor of that measure.
 
-**Answer: Dwarven Warhammer**, with the Elven Greatshield close behind and the Greatsword third. She dies almost only
+**Answer: Dwarven Warhammer, the relic the user's team already has**, with the Elven Greatshield close behind and the Greatsword third. She dies almost only
 against Otherworld (33-35 of 36 fights; 2-7 of 36 against each other team), and that's where the Warhammer gains most
 (+7.5 s). None of them changes the team's result (all within ±0.04 of the Codex): Blue's wins and losses don't hinge on
 Xuan Wu's relic. Why the Warhammer: her Block is already 803, and the +400 lands in uncapped pool B, so against
