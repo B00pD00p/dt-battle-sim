@@ -1,0 +1,98 @@
+{
+ "id": "s41d--173",
+ "base": "dark39-user",
+ "name": "s41d--173",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "punishing_roar",
+    "ultimate_punishment"
+   ],
+   "artifacts": [
+    "heimdalls_horn",
+    "solomons_ring",
+    "necromancers_codex",
+    "spear_of_longinus",
+    "midass_hand",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "holy_grail",
+    "eye_of_horus",
+    "orpheus_lyre"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "pompey",
+    "pos": 1,
+    "order": 3,
+    "gear": {
+     "armor": "Magic Defense"
+    },
+    "lines": {
+     "mdef": 6
+    }
+   },
+   {
+    "hero": "crassus",
+    "pos": 3,
+    "order": 1,
+    "gear": {
+     "armor": "Crit Damage",
+     "weapon": "Tome of Stars",
+     "accessory": "Starlight Magisterium"
+    },
+    "subclass": "Rune Mage",
+    "lines": {
+     "hp": 6
+    }
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 5,
+    "gear": {
+     "armor": "Crit Damage"
+    },
+    "np": {
+     "id": "star_crystal_greathammer"
+    },
+    "lines": {
+     "critdmg": 6
+    }
+   },
+   {
+    "hero": "lilith",
+    "pos": 6,
+    "order": 0,
+    "subclass": "Masked Thief",
+    "lines": {
+     "haste": 6
+    }
+   },
+   {
+    "hero": "atanith",
+    "pos": 7,
+    "order": 2,
+    "gear": {
+     "armor": "Healing"
+    }
+   },
+   {
+    "hero": "poseidon",
+    "pos": 8,
+    "order": 4,
+    "gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "lines": {
+     "crit": 6
+    }
+   }
+  ]
+ }
+}

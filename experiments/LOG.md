@@ -384,3 +384,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | v40: Dark loadout leads one at a time + together, Otherworld Sage's Stone / Dagda's Cauldron for Zeus's Thunder (8 seeds, global field); Gaia for Pompey, Hypnos for Atanith, and Urd / Drake / Catherine / D'Artagnan for Crassus in the Gaia + Hypnos Dark (seeds 2-5 fresh, both fields); both Dark bases with Poseidon's NP out. About 2,420 battles, ~20 minutes | The loadout leads hold at about half size; Gaia's lead holds; the Crassus-slot swaps shrink (winner's curse on noisy 2-seed numbers) | Queued | |
+
+## 2026-12-12 Round v41 planned: the user's Dark and Otherworld, four questions; Crassus's and Lilith's NPs off on global
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v41: Dark roar x special (64 teams), Otherworld TW swaps not tested before (58), Crassus's slot (12), gear / substat / relic / subclass screens for both teams (241 + 241); about 18,140 battles, ~2.5 hours. Global sides now run without Crassus's and Lilith's NPs (user: TW-only) | Mana Roar suits a 99%-magic team; Crassus in the back row gains from the Holy Grail and safety; Arachne's subclass (Astrologer, -20% skill damage) is the biggest build fix; crit lines matter most for the magic carries | Queued | |

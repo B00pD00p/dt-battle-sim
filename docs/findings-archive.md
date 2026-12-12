@@ -951,7 +951,7 @@ Full table in `experiments/v38/README.md`. The user's Green Kurumi alternative w
 
 ## Round v39 results: TW swaps for the user's Dark; loadout screens for the Dark and the Otherworld (2026-12-12, user's PC)
 
-2026-12-11 site data (env 788f90ecb393), 30M, 2 seeds per team (screens, first pass): leads go to round v40 on fresh seeds. 11,580 battles in 73 minutes after the self-test (about 159 a minute; 95-247 by block, short fights fastest). Rows: `results/v39-*.jsonl.gz`.
+2026-12-11 site data (env 788f90ecb393), 30M, 2 seeds per team (screens, first pass): leads go to round v40 on fresh seeds. **Ran with Crassus's and Lilith's NPs on**, which the user says aren't on global (2026-12-12); round v40 rechecks the leads without them. 11,580 battles in 73 minutes after the self-test (about 159 a minute; 95-247 by block, short fights fastest). Rows: `results/v39-*.jsonl.gz`.
 
 **A. TW swaps into the user's Dark** (Δ paired against each base on the same battles; 24 global-field battles, 28 TW-field battles per swap):
 

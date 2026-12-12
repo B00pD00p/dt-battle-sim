@@ -1,4 +1,5 @@
-"""Round v40 (planned 2026-12-12): fresh-seed confirmation of round v39's leads.
+"""Round v40 (planned 2026-12-12): fresh-seed confirmation of round v39's leads. Runs with Crassus's and Lilith's NPs
+off on global (user, 2026-12-12; round v39 had them on), so it rechecks the leads in the corrected setup.
 
 Run from the repo root after `python3 -I tools/pack_results.py unpack`: python3 -I experiments/v40/make.py
 
