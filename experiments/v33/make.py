@@ -1,5 +1,5 @@
 """Round v33 (cloud check, 2026-12-10): the user's global Otherworld, optimized (round v31's screen leaders together,
-Poseidon version) and with Lupin swapped in. Lupin is a forecast on global (2026-12-31); site build, own NP.
+Poseidon version) and with Lupin swapped in. Lupin is a forecast on global (2026-12-31); site build (no NP of his own in the data: the site's generic relic).
 Run from the repo root: python3 -I experiments/v33/make.py
 """
 import copy, json, os
@@ -17,7 +17,7 @@ def lupin_for(side, out):
     s = copy.deepcopy(side)
     i = next(i for i, h in enumerate(s['heroes']) if h['hero'] == out)
     old = s['heroes'][i]
-    s['heroes'][i] = {'hero': 'lupin', 'pos': old['pos'], 'order': old.get('order', 5)}  # site build, own NP, Overdrive on
+    s['heroes'][i] = {'hero': 'lupin', 'pos': old['pos'], 'order': old.get('order', 5)}  # site build (no own NP), Overdrive on
     return s
 
 write('ow33--base', copy.deepcopy(base['side']), 'User global Otherworld, Poseidon version (round v31 default).')

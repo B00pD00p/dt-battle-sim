@@ -51,8 +51,9 @@ function buildHero(h, i, defaults = {}, server = 'global', anyPos = false) {
   // tier hero investment (star, promotion, topJob, awake; npAwake for heroes that own a Noble Phantasm), unless the hero sets it
   // Owning a Noble Phantasm decides Divinity, not which relic is equipped.
   const ownNp = c.DF.relics.find(r => r.owner === meta.id);
-  // NP not out on global (sim/np-availability.json); a side with server 'tw' (side.server or DT_SERVER) keeps them
-  const npOff = server !== 'tw' && ownNp && npAvailability().notGlobal.includes(ownNp.slug);
+  // NP not out on global (sim/np-availability.json); a side with server 'tw' (side.server or DT_SERVER) keeps them,
+  // and so does a hero with "npOut": true (a forecast: that one hero's NP treated as released on global; round v35)
+  const npOff = server !== 'tw' && !h.npOut && ownNp && npAvailability().notGlobal.includes(ownNp.slug);
   const hasNp = !!ownNp && !npOff;
   const d = { ...defaults };
   if (hasNp && d.npAwake !== undefined) d.awake = d.npAwake;

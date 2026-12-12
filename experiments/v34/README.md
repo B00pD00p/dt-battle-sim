@@ -16,8 +16,9 @@ not used by the user's other teams, not Dead or Alive collab, not SSR): Galahad 
 D'Artagnan, Hera (archers), Erato (priest), Zeus, Catherine = dtwiki's Yekaterina (mages). Yardsticks: Salome, Urd,
 Venus (the field Otherworld's units, global). Global dates (dtwiki 2026-12-10): Lupin 2026-12-31, Zeus 2027-01-07,
 Yekaterina 2027-01-14, Hera 2027-02-04; Galahad, Drake, D'Artagnan, Erato and Hercules have none. Bice and Siegrid
-(global 2027-02-11) are newer than the simulator data and can't be tested. TW candidates run with their own Noble
-Phantasm, as on TW; on global a unit's NP can come later or not at all (Loki, Asmodeus, Poseidon).
+(global 2027-02-11) are newer than the simulator data and can't be tested. Of the candidates only Catherine owns a Noble
+Phantasm (Scepter of Deep Winter), which runs as on TW; Hera, Drake, Galahad, Zeus, D'Artagnan, Erato, Hercules, Urd
+and Lupin have none in the data (checked 2026-12-11).
 Screen: 2 seeds against the optimized global field (`experiments/v31/field`, 24 battles per team) and against the TW
 field with Tohka (`teams-tw-field`, the likely future meta; 28 battles), 3,172 battles. Then confirm the leaders one at a
 time on fresh seeds.
