@@ -1,6 +1,6 @@
 # Where things stand (handoff for new chats)
 
-Last updated 2026-12-10 (chain merged into `main`; results in git; findings split into current state + archive). **Work from `main`** (since 2026-12-10 the round chain is merged and every round branches off `main`; see CLAUDE.md). Read `CLAUDE.md`, then `docs/findings.md` (standing assumptions and the current state), `docs/mechanics-notes.md` (verified mechanics) and, when a question needs a round's numbers, `docs/findings-archive.md`. This file is the short version plus the open threads.
+Last updated 2026-12-11 (ask before merging; chain merged into `main`; results in git; findings split into current state + archive). **Work from `main`** (since 2026-12-10 the round chain is merged and every round branches off `main`; see CLAUDE.md). Read `CLAUDE.md`, then `docs/findings.md` (standing assumptions and the current state), `docs/mechanics-notes.md` (verified mechanics) and, when a question needs a round's numbers, `docs/findings-archive.md`. This file is the short version plus the open threads.
 
 ## What exists
 
@@ -26,6 +26,7 @@ Last updated 2026-12-10 (chain merged into `main`; results in git; findings spli
 
 ## How the person likes answers
 
+- He likes being asked. Before merging a PR, say in one line what's in it and ask "merge #NN?"; merge after a yes (user, 2026-12-11). He doesn't use GitHub himself, so never leave a step for him to do there.
 - Questions like "where does X apply?" mean "is X as big as described?": give the pool, what shares it, and the real gain on a realistic build.
 - The game doesn't nerf after release; trust the data's mechanics, and only mention live differences that were actually found.
 - Noble Phantasms at their lowest rank unless told otherwise.
