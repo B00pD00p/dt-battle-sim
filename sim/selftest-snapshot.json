@@ -1,13 +1,14 @@
 {
  "_about": "Written by node sim/selftest.mjs --update. Start-of-battle stats of reference setups (the side each was built from is stored with it, so team-file edits do not change the check) and items known to do nothing (liveness, global teams). Update only for intended changes, and say why in the commit.",
  "env": {
-  "env": "ba8f4c1aad0b",
+  "env": "788f90ecb393",
   "parts": {
    "92619.js": "86de7b47fe25",
-   "97801.js": "5d543efb0fa4",
-   "Copy.0.json.gz": "c6a35ee470a9",
-   "core.json.gz": "4c9192b0a399",
-   "override:live-overrides.json": "c2feb2c006e2"
+   "97801.js": "ee2374d8ad43",
+   "Copy.0.json.gz": "678f7e8eddb0",
+   "core.json.gz": "4b4bef941f37",
+   "page-cfbd93184ef8635c.js": "a12186be5a84",
+   "override:live-overrides.json": "3c1adaf6bd83"
   }
  },
  "setups": {
@@ -128,10 +129,10 @@
    },
    "stats": {
     "artemis": {
-     "hpMax": 41590429,
-     "atk": 5876093.66,
-     "armor": 2138257.815,
-     "mres": 1813577.265,
+     "hpMax": 41996248,
+     "atk": 6158368.508,
+     "armor": 2143313.186,
+     "mres": 2030638.078,
      "pen": 272976,
      "crit": 1500,
      "critRes": 1500,
@@ -143,7 +144,7 @@
      "bonusDmg": 46.2,
      "physDmg": 1953.6,
      "dmgRed": 46.2,
-     "physImm": 1584,
+     "physImm": 2046,
      "ignore": 0,
      "critDmg": 0
     }
@@ -2427,7 +2428,7 @@
      "critDmg": 0
     },
     "morgana": {
-     "hpMax": 8702057,
+     "hpMax": 8909910,
      "atk": 940391.057,
      "armor": 313475.642,
      "mres": 374377.858,
@@ -2474,11 +2475,11 @@
    "artifact Solomon's Ring",
    "artifact Holy Grail"
   ],
-  "ow-global": [
-   "artifact Anubis Scales"
-  ],
   "red-poseidon": [
    "wyrmspell Scorching Devastation"
+  ],
+  "xw-carry": [
+   "artifact Sea God's Trident"
   ]
  }
 }

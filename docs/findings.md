@@ -4,7 +4,8 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 
 ## Setup used
 
-- Tohka runs with her live Spiritual Power gain (dtwiki talent Sandalphon L1: 40 per Awakening, 20 per Blessing; the site data has 30 / 15), via `overrides/live-overrides.json`; all her other numbers are the data's.
+- Site data (2026-12-11): results from round v36 on run on the hideoutgacha snapshot of 2026-12-11; everything before ran on the 2026-11-28 snapshot (`docs/data-sources.md`; what changed: `docs/mechanics-notes.md`, "Site update 2026-12-11"). Don't mix rows from the two in one comparison (their `prov.env` differs).
+- Tohka runs with her live Spiritual Power gain (dtwiki talent Sandalphon L1: 40 per Awakening, 20 per Blessing), and Kurumi with her live Zayin / clone numbers: through `overrides/live-overrides.json` until 2026-12-11, in the site data itself since. All their other numbers are the data's.
 - Standing assumptions (user, 2026-12-06): Tohka is always built 4 Haste armor + Last Whisper + Eagle Warrior Portrait. Both teams always have a maxed (UR) Agility Aura. Wyrmspells are faction-locked. Tohka's allies: Xuan Wu + Scheherazade, 2-3 ally Overdrives per Tohka Overdrive. Noble Phantasm effects are always applied at their lowest rank. "Executioner" in requests means the Executor priest subclass (enemy energy regen). Kurumi's allies: Lilith, Artemis, Chiron.
 - Simulated matches (user, 2026-12-06): unless stated otherwise both teams are at roughly equal power: an account-level change (artifact levels, wyrmspell quality, howlkins, account systems) is applied to both sides. One-sided tests are for items and builds: an artifact equipped vs taken off, a wyrmspell, a unit's build, a unit swapped in or out.
 - Builds (user, 2026-12-06): unless stated otherwise every unit uses hideoutgacha's recommended build (the simulator's default), and every unit with a Noble Phantasm has it with the Divinity 3 effect active, at the lowest rank.

@@ -18,7 +18,10 @@ let _cat = null;
 export function catalog() {
   if (_cat) return _cat;
   const src = fs.readFileSync(engineFile(), 'utf8');
-  const start = src.indexOf("let DF=JSON.parse('") + "let DF=JSON.parse('".length;
+  // The catalog literal's variable name changes with each site build (DF until 2026-11-28, DT from 2026-12-11).
+  const m = /let [\w$]+=JSON\.parse\('(?=\{"caps")/.exec(src);
+  if (!m) throw new Error('engine changed: catalog literal not found; update sim/catalog.mjs');
+  const start = m.index + m[0].length;
   const end = src.indexOf("')", start);
   const DF = JSON.parse(src.slice(start, end).replace(/\\'/g, "'"));
   const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '');

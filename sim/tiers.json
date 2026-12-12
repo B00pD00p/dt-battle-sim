@@ -91,6 +91,9 @@
       "eye_of_horus": 18
     },
     "howlkins": {
+     "exclude": [814045, 814046, 815057, 815058, 815059, 816060, 816061, 816062],
+     "excludeRelations": [38, 39],
+     "_exclude": "howlkins and bonds the site added on 2026-12-11; the tier accounts were set up before them",
      "byQuality": {
       "3": {
        "star": 7,
@@ -152,6 +155,7 @@
     },
     "artifactParts": "match",
     "codex": 0.6,
+    "codexExclude": [4704],
     "stellar": {
      "title": 56,
      "attrLevel": 560
@@ -198,6 +202,9 @@
       "eye_of_horus": 11
     },
     "howlkins": {
+     "exclude": [814045, 814046, 815057, 815058, 815059, 816060, 816061, 816062],
+     "excludeRelations": [38, 39],
+     "_exclude": "howlkins and bonds the site added on 2026-12-11; the tier accounts were set up before them",
      "byQuality": {
       "3": {
        "star": 7,
@@ -263,6 +270,7 @@
     },
     "artifactParts": "match",
     "codex": 0.3,
+    "codexExclude": [4704],
     "stellar": {
      "title": 47,
      "attrLevel": 477
@@ -310,6 +318,9 @@
      ]
     },
     "howlkins": {
+     "exclude": [814045, 814046, 815057, 815058, 815059, 816060, 816061, 816062],
+     "excludeRelations": [38, 39],
+     "_exclude": "howlkins and bonds the site added on 2026-12-11; the tier accounts were set up before them",
      "byQuality": {
       "3": {
        "star": 7,
@@ -381,6 +392,9 @@
       "eye_of_horus": 20
     },
     "howlkins": {
+     "exclude": [814045, 814046, 815057, 815058, 815059, 816060, 816061, 816062],
+     "excludeRelations": [38, 39],
+     "_exclude": "howlkins and bonds the site added on 2026-12-11; the tier accounts were set up before them",
      "byQuality": {
       "3": {
        "star": 7,
@@ -442,6 +456,7 @@
     },
     "artifactParts": "match",
     "codex": 0.9,
+    "codexExclude": [4704],
     "stellar": {
      "title": 64,
      "attrLevel": 640

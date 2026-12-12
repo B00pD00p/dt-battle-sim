@@ -1,6 +1,8 @@
 {
-  "_about": "Differences between the simulator's game data (hideoutgacha.com core.json, captured 2026-11-28) and the live game as shown on dtwiki.org (checked 2026-12-05). Apply these on top of core.json before simulating. 'field' names are core.json column names; Buff life_circle is a binary int list in ms.",
-  "overrides": [
+  "_about": "Differences between the simulator's game data (hideoutgacha.com core.json, captured 2026-12-11; before that 2026-11-28) and the live game as shown on dtwiki.org (checked 2026-12-05). Apply these on top of core.json before simulating. 'field' names are core.json column names; Buff life_circle is a binary int list in ms.",
+  "overrides": [],
+  "_retired_note": "All seven overrides below were taken into the site's own data in the 2026-12-11 redeploy (engine 97801.bdb62036f1720308.js), with the same values (Zayin written 3 instead of 3.0). They are kept for the record and no longer applied; results from before and after are the same for these units.",
+  "retired_2026_12_11": [
     {
       "what": "Kurumi Zayin damage (bullet and Castle Zayins share this action)",
       "table": "UniversalAction", "id": 56113501, "field": "action_param",
@@ -56,7 +58,7 @@
     {
       "what": "Lord subclass Overdrive bonus is 100x too small",
       "table": "UniversalAction", "pskill": 40304001, "field": "action_param",
-      "value": "Buff_P_10001 * (0.3 + (Lv-1)*0.01) added to prop 801 (Bonus Damage, in percentage points)",
+      "value": "Buff_P_10001 * (0.3 + (Lv-1)*0.01) in percentage points; since 2026-12-11 a 10 s buff (40304201, BuffTrigger 40304301) adding it to prop 810 (Overdrive Damage Boost) instead of 801",
       "note": "Description and SkillDesValue say 30-39% per buff (max 120-156%). Every other prop-801 attack-time modifier is written in whole points."
     }
   ]
