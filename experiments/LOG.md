@@ -351,7 +351,7 @@ One line per round: why it was run, what happened, what it taught. A round that 
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
-| v35: the user's Otherworld with Asmodeus's / Loki's NPs (new per-hero `npOut`), Hera for Loki, the user's Dark now and with Gaia + Hypnos, Green Kurumi and Blue, against the TW field (12 seeds) and the global field (8); the TW field's own league (8 seeds). About 2,960 battles, ~25 minutes | Loki's NP is the bigger of the two and brings the Otherworld near Hera's level; the Gaia + Hypnos Dark sits in the TW field's lower half | Queued | |
+| v35: the user's Otherworld with Asmodeus's / Loki's NPs (new per-hero `npOut`), Hera for Loki, the user's Dark now and with Gaia + Hypnos, Green Kurumi and Blue, against the TW field (12 seeds) and the global field (8); the TW field's own league (8 seeds). About 2,960 battles, ~25 minutes | Loki's NP is the bigger of the two and brings the Otherworld near Hera's level; the Gaia + Hypnos Dark sits in the TW field's lower half | Global field: Asmodeus NP +0.21, Loki NP +0.23, both +0.38 (to +0.20, 66% wins) = Hera for Loki; TW field: all versions -0.75 to -0.81, NPs +0.04; Gaia + Hypnos Dark -0.65 vs TW (bottom, with Red). TW league: Blue +0.67 over Claude's Reflect +0.52 | The NPs are about equal, not Loki's bigger, and they add up. Against TW-strength teams the user's account is bottom-tier whatever NPs arrive |
 
 ## 2026-12-11 Site update (hideoutgacha redeploy) and round v36 planned: Tohka, Green and Hera on the new data
 

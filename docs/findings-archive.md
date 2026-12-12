@@ -908,3 +908,39 @@ Question (user): rerun the Tohka results the site update could move (Twin Slash 
 ## Round v37 (cloud check): Xuan Wu's tankiest relic (2026-12-12)
 
 See `experiments/v37/README.md` for the full table. Dwarven Warhammer (Block +400) is tankiest: -10.9% damage taken per second alive, +1.9 s ±1.0 alive overall and +7.5 s ±3.8 against Otherworld (where she dies in almost every fight), over the site default Dwarven Codex, 18 seeds against `teams-global` in the user's Blue Tohka. Elven Greatshield is close (-10.7%, +5.6 s against Otherworld), Star Crystal Greatsword third. The team's margin moves by no more than ±0.04 with any relic.
+
+## Round v35 results: the user's future teams against the TW field (2026-12-12, user's PC)
+
+`experiments/v35/`, 30M. Against the TW field (`teams-tw-field`, with Tohka) 12 seeds (168 battles per team); against the v31 global field 8 seeds (96; Blue skips its mirror); the TW field's own league 8 seeds. Δ = paired, same battles. Rows: `results/v35-*.jsonl.gz`. Pace: 1,680 TW-field battles in 15.7 minutes (107 a minute), 944 global-field battles in 8.1 minutes (117 a minute).
+
+**The user's Otherworld** (Kotori, Asmodeus, Faust, Spimo, Lupin, Loki; nethercrypt):
+
+| Version | Global field | Δ | TW field | Δ | Carry (global) |
+|---|---|---|---|---|---|
+| Today (no Asmodeus / Loki NP) | -0.19 (44% wins) | | -0.81 (11%) | | Loki 29% |
+| Asmodeus's NP | +0.03 (54%) | +0.21 ±0.06 | -0.78 | +0.03 ±0.01 | Loki 25% |
+| Loki's NP | +0.04 (60%) | +0.23 ±0.06 | -0.78 | +0.02 ±0.01 | Loki 39% |
+| **Both NPs** | **+0.20 (66%)** | **+0.38 ±0.06** | **-0.76 (14%)** | +0.04 ±0.02 | Loki 39% |
+| Hera for Loki | +0.18 (65%) | +0.37 ±0.07 | -0.75 | +0.05 ±0.03 | Hera 31% |
+| Hera for Loki + Asmodeus's NP | +0.19 (65%) | +0.37 ±0.06 | -0.77 | +0.04 ±0.03 | Hera 31% |
+
+- The two NPs add up (+0.21 and +0.23 alone, +0.38 together) against the global field. With both, the team wins 66%: best against XW (+0.83), Dark (+0.82) and Blue (+0.77, from -0.38); even with Red (-0.03); still loses to Green (-0.49) and the field Otherworld (-0.73). More of the team survives (39-65% alive vs 13-41%), Loki's share rises from 29% to 39%.
+- Hera for Loki is worth exactly as much as both NPs (+0.01 ±0.05 between them). Asmodeus's NP adds nothing once Hera replaces Loki (+0.00), so it pays off through Loki.
+- Against the TW field every version loses almost everything (11-14% wins): it beats only Red (+0.18 today, +0.48 with both NPs) and loses -0.89 to -1.00 to Blue, Dark, Claude's Reflect, Light and the TW Otherworld. The NPs move it by +0.04.
+
+**The rest of the account against the TW field**: Blue Tohka -0.61 (beats Light +0.17 and Red +0.13), Dark with Gaia + Hypnos -0.65 (even with Red), Green Kurumi -0.72, the user's Dark today -0.94 (no wins). Against the global field the numbers match round v34 (Blue +0.34, Dark future +0.31, Green -0.10, Dark today -0.74).
+
+**TW field league** (first since Claude's Reflect and TW Blue moved to legal slots; margin over the other six, win %):
+
+| Team | Units | Margin | Wins |
+|---|---|---|---|
+| Blue (Tohka for Urd) | Gaia, Drake, Artemis, Hypnos, Honoka, Tohka | +0.67 | 84% |
+| Claude's Reflect (Drake slot 3, Hypnos slot 7) | Gaia, Hypnos, Urd, Artemis, Drake, Spimo | +0.52 | 80% |
+| Dark (Tohka for Arachne) | | +0.37 | 69% |
+| Otherworld (Loki) | | +0.11 | 58% |
+| Green (Tohka for Caesar) | | -0.30 | 40% |
+| Light (Tohka for Vivian) | | -0.59 | 18% |
+| Red | | -0.77 | 1% |
+
+- Blue now tops the TW field ahead of Claude's Reflect (round v25: Claude's Reflect +0.60, Blue +0.66 with Tohka, about even). Units, carries and difference makers for this table weren't measured here (league rows don't keep per-unit damage); see round v25.
+- On this scale the user's teams sit at the bottom: the Otherworld with both NPs (-0.76 against all seven) is level with TW Red (-0.77 against the other six), the best of them (Blue Tohka, -0.61) next to TW Light (-0.59).
