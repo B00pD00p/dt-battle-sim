@@ -1,0 +1,10 @@
+┌─────────┬────────────────────────────────────────────────────────────────────────────────┬──────────────┬────────────────┬───────────────┐
+│ (index) │ team                                                                           │ attack win % │ defense hold % │ avg HP margin │
+├─────────┼────────────────────────────────────────────────────────────────────────────────┼──────────────┼────────────────┼───────────────┤
+│ 0       │ 'Global Otherworld: Loki for Lupin (round v19)'                                │ 77           │ 82             │ 0.59          │
+│ 1       │ 'Blue Tohka, round v29 best (+1.00 vs Green, +0.26 vs the field)'              │ 63           │ 73             │ 0.317         │
+│ 2       │ 'Green Kurumi: Kurumi back-middle + Ares for Arachne (round v22)'              │ 70           │ 90             │ 0.289         │
+│ 3       │ 'Red: Drain Aura host (round v22 lead)'                                        │ 33           │ 35             │ -0.188        │
+│ 4       │ 'Dark: Ares for Crassus (round v19)'                                           │ 22           │ 35             │ -0.429        │
+│ 5       │ 'XW carry: Azure Dragon Crusader + Artemis for Scheherazade (round v25 leads)' │ 10           │ 10             │ -0.579        │
+└─────────┴────────────────────────────────────────────────────────────────────────────────┴──────────────┴────────────────┴───────────────┘

@@ -1,0 +1,65 @@
+{
+ "id": "green36--caesar2+atanith",
+ "base": "green36",
+ "name": "green36--caesar2+atanith",
+ "notes": "Caesar to slot 2, Atanith for Chiron (round v30: +1.19 vs the lead Blue). Copied from experiments/v30/stack2/t30--caesar2+atanith.json.",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "invigorating_roar",
+    "wild_advance"
+   ],
+   "artifacts": [
+    "spear_of_longinus",
+    "dagdas_cauldron",
+    "golden_fleece",
+    "cupids_arrow",
+    "eye_of_horus",
+    "dreamcatcher",
+    "the_elysian_cup",
+    "sages_stone",
+    "vajra",
+    "orpheus_lyre"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "caesar",
+    "pos": 2,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 4
+   },
+   {
+    "hero": "kurumi-tokisaki",
+    "pos": 6,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_bow"
+    }
+   },
+   {
+    "hero": "artemis",
+    "pos": 7,
+    "order": 1,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "atanith",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ }
+}
