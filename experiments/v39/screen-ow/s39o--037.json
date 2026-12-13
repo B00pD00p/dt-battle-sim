@@ -1,0 +1,71 @@
+{
+ "id": "s39o--037",
+ "base": "ow39-lupin",
+ "name": "s39o--037",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ],
+   "artifacts": [
+    "cupids_arrow",
+    "the_elysian_cup",
+    "dreamcatcher",
+    "midass_hand",
+    "traders_scepter",
+    "dagdas_cauldron",
+    "aladdins_lamp",
+    "orpheus_lyre",
+    "necromancers_codex",
+    "sword_of_damocles"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "kotori-itsuka",
+    "pos": 1,
+    "order": 4,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Invincible Meow-Meow Fist",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "subclass": "Guardian",
+    "np": {
+     "id": "star_crystal_greathammer"
+    }
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 0
+   },
+   {
+    "hero": "faust",
+    "pos": 4,
+    "order": 5,
+    "odOff": true,
+    "subclass": "Elementalist"
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": -1
+   },
+   {
+    "hero": "lupin",
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "loki",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ }
+}

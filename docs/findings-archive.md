@@ -949,3 +949,44 @@ See `experiments/v37/README.md` for the full table. Dwarven Warhammer (Block +40
 
 Full table in `experiments/v38/README.md`. The user's Green Kurumi alternative with Kurumi at Red 1 on the jade wyrm: -0.33 (35% wins) against `teams-global`, +0.24 ±0.06 over the user's Dark on the same battles (the Diamond version is +0.61). Red 1 costs 0.38 ±0.05 (Kurumi 122M -> 73M per battle). On the shadowbane wyrm with the Dark's wyrmspells the same team is -0.52, +0.04 ±0.04 over the Dark: the jade wyrm is worth +0.19 ±0.05 (Kurumi 45M per battle without Wild Advance), better against every opponent but XW carry.
 
+## Round v39 results: TW swaps for the user's Dark; loadout screens for the Dark and the Otherworld (2026-12-12, user's PC)
+
+2026-12-11 site data (env 788f90ecb393), 30M, 2 seeds per team (screens, first pass): leads go to round v40 on fresh seeds. **Ran with Crassus's and Lilith's NPs on**, which the user says aren't on global (2026-12-12); round v40 rechecks the leads without them. 11,580 battles in 73 minutes after the self-test (about 159 a minute; 95-247 by block, short fights fastest). Rows: `results/v39-*.jsonl.gz`.
+
+**A. TW swaps into the user's Dark** (Δ paired against each base on the same battles; 24 global-field battles, 28 TW-field battles per swap):
+
+| Base | Units | Global field | TW field | Carry | Best / worst (global) |
+|---|---|---|---|---|---|
+| Dark today | Pompey, Crassus, Arachne, Lilith, Atanith, Poseidon; shadowbane | -0.70 | -0.96 | Crassus 24%, Lilith 22%, Arachne 22% | XW +0.33 / Otherworld -0.98 |
+| Dark with Gaia + Hypnos | Gaia, Crassus, Arachne, Lilith, Hypnos, Poseidon | +0.50 | -0.50 | Lilith 25%, Crassus 23% | Blue +1.00, XW +0.96, Red +0.87 / Otherworld -0.23, Green -0.11 |
+
+- Today's Dark: **Gaia for Pompey +0.54 ±0.15** (the planned upgrade, and the biggest single swap; team survival 8% -> 38-42% of units alive), Hypnos for Atanith +0.27 ±0.12; Gaia or Hypnos also help in Crassus's or Lilith's slot (+0.27 to +0.35). Other TW units mostly in Crassus's slot: Urd +0.15, Drake +0.15, Hercules +0.14, Hera +0.09. Against the TW field nothing moves it (-0.96, it loses everything).
+- With Gaia + Hypnos: **Crassus's slot is the only one worth replacing**: Urd +0.23 ±0.13 (TW +0.14), Catherine +0.20 ±0.16, D'Artagnan +0.17 ±0.19, Drake +0.16 ±0.20 (TW +0.16; Drake then deals 49% of the team's damage). Every swap for Gaia, Hypnos, Lilith or Poseidon loses against the global field (Gaia or Hypnos out: -0.43 to -1.15). Hera for Crassus +0.16 global but -0.31 TW.
+- Worst: D'Artagnan or Zeus for Arachne or Atanith (-0.20 to -0.25).
+
+**B. Dark loadout screen** (120 combinations + base, global field; base -0.70; main effects ±0.02):
+- Leads (t >= 2): Sealed Magic Bottle for Eye of Horus +0.058, Reflect host with Shield Resistance as its second inlay +0.051, Dreamcatcher for Sea God's Trident +0.045, Sage's Stone for Solomon's Ring +0.036.
+- Settled (t <= -2.5): keep Necromancer's Codex (Vajra -0.050, Cupid's Arrow -0.044), keep Solomon's Ring over Aladdin's Lamp (-0.046), not the Magic Block host (-0.057), not Pompey or Poseidon first in the Overdrive order (-0.070 each; Atanith first -0.046).
+- Roars and specials: no clear winner (Temporal +0.028, Mana +0.018; Costly Bane -0.035); keep Punishing Roar + Ultimate Punishment. Every effect is small: the loadout the Dark has is close to right for these units.
+- One interaction stands out (Poseidon first x Aladdin's Lamp +0.11 ±0.04), between two options that are bad alone.
+
+**C. Otherworld artifact screen** (Lupin version, base -0.27; main effects ±0.02):
+- Lead: **Sage's Stone for Zeus's Thunder +0.071 ±0.018** (Dagda's Cauldron for it +0.035).
+- Settled: keep Dreamcatcher (Sea God's Trident for it -0.075, t -5.0), keep Sealed Magic Bottle (Orpheus Lyre -0.065, Sun God's Cloak -0.041), keep Holy Grail over Solomon's Ring (-0.042). The rest within ±0.03.
+
+## Round v40 results: fresh seeds for round v39's leads (2026-12-12)
+
+PC run, 2,424 battles in 16 minutes. Crassus's and Lilith's NPs off on global from this round (user); the Gaia + Hypnos Dark keeps them (TW-meta forecast). Tables: `reports/v40-v41.md`. Swap files ran 6 seeds; seeds 0-1 repeat round v39's battles, so confirmations use seeds 2-5 (48 global / 56 TW battles per variant).
+
+- Today's Dark: base −0.76 on seeds 2-5 (−0.80 over all six; round v39 −0.70 with the two NPs). Gaia for Pompey +0.29 ±0.09 (+19 pts), Hypnos for Atanith +0.17 ±0.07 (+10), Poseidon's NP +0.15 ±0.05 (+4; Poseidon then deals 41% of the damage). Against TW the team loses every fight whatever changes. With Gaia every unit lives about twice as long (17 s -> 33-35 s) and is alive at the end of 20-25% of fights instead of 6%.
+- Gaia + Hypnos Dark: base +0.46 (75% wins) global, −0.78 (9%) TW. For Crassus: Drake +0.33 ±0.10 / +0.23 ±0.10 (global / TW; Drake 47% of the damage), Urd +0.26 ±0.10 / +0.31 ±0.12 (Urd 28%), D'Artagnan +0.20 / +0.16 and Catherine +0.18 / +0.05 (unclear). Poseidon's NP +0.21 ±0.11 / +0.11 (unclear).
+- Dark loadout leads (8 seeds, new team files): Sage's Stone for Solomon's Ring +0.10 ±0.05 (t 1.9), all four together +0.10 ±0.05; Sealed Magic Bottle for Eye of Horus +0.01, Dreamcatcher for Sea God's Trident +0.02, Reflect + Shield Res −0.02. Otherworld: Sage's Stone for Zeus's Thunder −0.08 ±0.05, Dagda's Cauldron −0.01. The screen's 0.04-0.07 leads were mostly winner's curse.
+
+## Round v41 results: the user's Dark and Otherworld: wyrmspells, TW swaps, Crassus's slot, gear (2026-12-12)
+
+PC run, 18,136 battles in 1 h 49 min (fights of today's Dark ~22 s ran at ~290 a minute, Otherworld fights ~35 s at ~115-140). Tables: `reports/v40-v41.md`; reports now follow `docs/reporting.md`.
+
+- **A. Roar x special** (3 seeds, 36 battles each, global). Gaia + Hypnos Dark (base Punishing + Ultimate Punishment +0.59): no combination better (best Pactbound + UP +0.02); averaged over roars, Ultimate Punishment +0.51 vs Costly Bane +0.43, Disruptive Exhaustion +0.46, Prey on the Weak +0.39; roars Punishing / Mana +0.51 down to Pulsing +0.36. Today's Dark: any other special about +0.06 over UP (±0.04; fights end before UP pays off); roars all alike.
+- **B. Otherworld TW swaps** (2 seeds; leads). Lupin OW (base −0.28 global, −0.93 TW): Gaia for Kotori +0.79 ±0.15 (+42 pts; TW +0.16), for Faust +0.66, Asmodeus +0.66, Lupin +0.63, Loki +0.48; Hypnos for Loki +0.39; Tohka small anywhere, −0.52 for Spimo. With Gaia, Spimo, Loki, Lupin, Asmodeus survive 33-46 s instead of 18-24 s; Gaia herself deals 7-10%. Hera-for-Loki OW (base +0.31 global, −0.82 TW): Urd for Asmodeus +0.48 ±0.14 / +0.31 (TW), Urd for Faust +0.31 / +0.33, Catherine for Asmodeus +0.31 / +0.26, Urd for Lupin +0.30 / +0.19, Gaia for Kotori +0.26 / +0.23, Urd for Kotori +0.25 / +0.26; Zeus, Drake, D'Artagnan, Hercules, Erato, Galahad, Tohka for Lupin −0.27 to −0.57.
+- **C. Crassus's slot** (4 seeds). Gaia + Hypnos Dark: trading with Poseidon (back row) +0.05 / +0.19 (global / TW, unclear), Arachne −0.02 / −0.11, Lilith −0.07 / +0.02, Hypnos −0.16 / −0.04, slot 5 −0.17 / −0.09. Today's Dark: all within ±0.07.
+- **D. Gear screens** (240 combinations, 2 seeds, 5,784 battles each, global; vs site defaults). Dark (residual SD 0.27): Crassus Grand Archmage +0.035 ±0.014, Rune Mage +0.034; worse: Atanith Dwarven Codex −0.041, Poseidon Grand Archmage −0.037, Crassus Infinite Holy Sword −0.029, Atanith Elven Greatshield −0.027, Lilith Infinite / Last Whisper −0.025 to −0.027; Arachne's best +0.023 (HP substats). Otherworld (SD 0.40): Spimo Attack Speed substats +0.083 ±0.018 (t 4.5), Loki ATK +0.047, Attack Speed +0.045, Haste +0.043 substats, Spimo Haste substats +0.037, Spimo Mana's Tide + Tear +0.033; worse: Asmodeus Haste substats −0.057, Lord −0.054, Vanguard −0.040. In win rate every option is within about ±5 pts.

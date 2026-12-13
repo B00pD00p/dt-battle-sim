@@ -372,3 +372,29 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | v38: the user's Green Kurumi alternative (Pompey, Lilith, Arachne, Poseidon, Kurumi, Chiron) with Kurumi Red 1 on the jade and on the shadowbane wyrm, plus Diamond Kurumi and the user's Dark as references, vs `teams-global`, 30M, 12 seeds (576 battles) | A Red 1 Kurumi still beats the Dark; the wyrm matters through Wild Advance | Red 1 jade -0.33, +0.24 ±0.06 over the Dark (Diamond would be +0.61); Red 1 costs 0.38; on the dark wyrm -0.52, only +0.04 over the Dark: jade is worth +0.19 ±0.05 (Kurumi 73M vs 45M per battle) | Keep Green on its own wyrm; a Red 1 Kurumi Green is a modest upgrade over the Dark, mostly against Red, Dark and Green |
 
+## 2026-12-12 Round v39 planned: TW swaps for the user's Dark; loadout screens for the Dark and the Otherworld
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v39 A: one-unit swaps of TW units (Gaia, Hypnos, Galahad, Drake, Hercules, D'Artagnan, Erato, Zeus, Catherine, Hera, Urd) into the user's Dark today and with Gaia + Hypnos, vs the global and TW fields, 2 seeds (111 teams, 5,772 battles) | Gaia is the bigger of the two planned upgrades; Hera or Urd may beat both | Gaia for Pompey +0.54, Hypnos for Atanith +0.27 (global); with both in, only Crassus's slot gains (Urd +0.23, Catherine +0.20, Drake +0.16); nothing moves today's Dark against the TW field | Gaia yes; Hera no (she helps the Otherworld, not the Dark). The replaceable slot is Crassus's, not the support slots |
+| v39 B / C: multi-change screens (121 teams each, 2,904 battles each, global field) of the user's Dark (defense aura, roar, special, Overdrive order, 9 artifact slots) and Otherworld (9 artifact slots); each unused artifact offered in one same-size slot | The Dark's loadout, tuned for the field Dark's other units, has a few clear swaps; the Otherworld's is close to right | Both close to right: Dark leads +0.04-0.06, Otherworld Sage's Stone for Zeus's Thunder +0.07; keep Codex, Dreamcatcher, Sealed Magic Bottle; Pompey / Poseidon not first | Wrong about the Dark: its borrowed loadout already suits these units. Each unused artifact in one slot kept the design clean |
+
+## 2026-12-12 Round v40 planned: fresh seeds for round v39's leads
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v40: Dark loadout leads one at a time + together, Otherworld Sage's Stone / Dagda's Cauldron for Zeus's Thunder (8 seeds, global field); Gaia for Pompey, Hypnos for Atanith, and Urd / Drake / Catherine / D'Artagnan for Crassus in the Gaia + Hypnos Dark (seeds 2-5 fresh, both fields); both Dark bases with Poseidon's NP out. About 2,420 battles, ~20 minutes | The loadout leads hold at about half size; Gaia's lead holds; the Crassus-slot swaps shrink (winner's curse on noisy 2-seed numbers) | Queued | |
+
+## 2026-12-12 Round v41 planned: the user's Dark and Otherworld, four questions; Crassus's and Lilith's NPs off on global
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v41: Dark roar x special (64 teams), Otherworld TW swaps not tested before (58), Crassus's slot (12), gear / substat / relic / subclass screens for both teams (241 + 241); about 18,140 battles, ~2.5 hours. Global sides now run without Crassus's and Lilith's NPs (user: TW-only) | Mana Roar suits a 99%-magic team; Crassus in the back row gains from the Holy Grail and safety; Arachne's subclass (Astrologer, -20% skill damage) is the biggest build fix; crit lines matter most for the magic carries | Queued | |
+
+## 2026-12-13 Rounds v40 and v41 results; round v42 planned
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v40: fresh seeds (2-5) for round v39's Dark swaps; loadout leads one at a time (8 seeds); Crassus's and Lilith's NPs now off on global (2,424 battles, 16 min on the PC) | v39's leads hold | Today's Dark −0.80 (4% wins; −0.70 with the two NPs). Gaia for Pompey +0.29 (+19 pts), Hypnos for Atanith +0.17 (+10), Poseidon's NP +0.15: confirmed. Gaia + Hypnos Dark: Drake +0.33, Urd +0.26 for Crassus confirmed on both fields; D'Artagnan, Catherine unclear. Loadout leads gone except Sage's Stone for Solomon's Ring (+0.10, unclear); OW Sage's Stone for Zeus −0.08 | unit swaps held; artifact leads of 0.04-0.07 were mostly chance (winner's curse) |
+| v41: roar x special (64), OW TW swaps (58, 2 seeds), Crassus's slot (12), gear screens of today's Dark and the Lupin OW (241 + 241) (18,136 battles, 1 h 49 min) | other wyrmspells, a back-row Crassus or better gear help | Keep Punishing Roar + Ultimate Punishment (best in the Gaia + Hypnos Dark). No Crassus move helps. Gaia in the Lupin OW +0.63 to +0.79 (+38 to +42 pts) in any of four slots; Hypnos for Loki +0.39; with Hera, Urd for Asmodeus +0.48, Catherine for Asmodeus +0.31 (leads). Gear: every option within ~±5 pts; leads Spimo Attack Speed substats +0.08, Loki ATK / AS / Haste substats ~+0.045, Crassus Grand Archmage / Rune Mage +0.035 | Gaia's value is survival (the whole OW lives about twice as long), larger in the OW than in the Dark; gear is small next to units; a team losing 96% squeezes a screen |
+| v42 planned: fresh seeds (2-7) for the OW swap leads; Gaia account plans; OW gear confirmations; drills; gear screen of the Gaia + Hypnos Dark (~7,700 battles + 1,980 drills, ~1 h 30 min) | | | |

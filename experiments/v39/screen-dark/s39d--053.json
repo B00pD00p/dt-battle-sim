@@ -1,0 +1,74 @@
+{
+ "id": "s39d--053",
+ "base": "dark39-user",
+ "name": "s39d--053",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "magic_block_aura",
+    "mana_roar",
+    "disruptive_exhaustion"
+   ],
+   "artifacts": [
+    "spear_of_longinus",
+    "the_elysian_cup",
+    "holy_grail",
+    "orpheus_lyre",
+    "golden_fleece",
+    "sages_stone",
+    "flame_of_olympus",
+    "vajra",
+    "sun_gods_cloak",
+    "dreamcatcher"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "pompey",
+    "pos": 1,
+    "order": -1
+   },
+   {
+    "hero": "crassus",
+    "pos": 3,
+    "order": 1
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "atanith",
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "poseidon",
+    "pos": 8,
+    "order": 4
+   }
+  ],
+  "account": {
+   "subSpells": {
+    "agility_aura": [
+     "brutality_aura",
+     "crit_aura",
+     "swiftstorm_aura",
+     "master_damage_boost_aura"
+    ],
+    "magic_block_aura": [
+     "master_damage_reduction_aura",
+     "drain_aura"
+    ]
+   }
+  }
+ }
+}

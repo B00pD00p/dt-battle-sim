@@ -1,0 +1,72 @@
+{
+ "id": "o41h--tohka-for-lupin",
+ "base": "o41h",
+ "name": "o41h--tohka-for-lupin",
+ "notes": "Hera for Loki, then tohka-yatogami for lupin.",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ],
+   "artifacts": [
+    "golden_fleece",
+    "cupids_arrow",
+    "sealed_magic_bottle",
+    "anubis_scales",
+    "zeuss_thunder",
+    "anka_rune",
+    "the_elysian_cup",
+    "holy_grail",
+    "spear_of_longinus",
+    "dreamcatcher"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "kotori-itsuka",
+    "pos": 1,
+    "order": 4,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Invincible Meow-Meow Fist",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "subclass": "Guardian",
+    "np": {
+     "id": "star_crystal_greathammer"
+    }
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 0
+   },
+   {
+    "hero": "faust",
+    "pos": 4,
+    "order": 5,
+    "odOff": true,
+    "subclass": "Elementalist"
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": -1
+   },
+   {
+    "hero": "tohka-yatogami",
+    "pos": 5,
+    "order": 2
+   },
+   {
+    "hero": "hera",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ }
+}

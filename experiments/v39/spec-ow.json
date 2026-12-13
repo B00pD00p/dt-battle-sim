@@ -1,0 +1,193 @@
+{
+ "_about": "Round v39: multi-change screen of the user's Otherworld (make.py).",
+ "base": "experiments/v39/base/ow39-lupin.json",
+ "prefix": "s39o",
+ "variants": 120,
+ "seed": 39,
+ "tier": "30m",
+ "groups": {
+  "fleece-slot": [
+   {
+    "name": "golden_fleece>heimdalls_horn",
+    "artifacts": {
+     "drop": [
+      "golden_fleece"
+     ],
+     "add": [
+      "heimdalls_horn"
+     ]
+    }
+   },
+   {
+    "name": "golden_fleece>midass_hand",
+    "artifacts": {
+     "drop": [
+      "golden_fleece"
+     ],
+     "add": [
+      "midass_hand"
+     ]
+    }
+   }
+  ],
+  "anubis-slot": [
+   {
+    "name": "anubis_scales>flame_of_olympus",
+    "artifacts": {
+     "drop": [
+      "anubis_scales"
+     ],
+     "add": [
+      "flame_of_olympus"
+     ]
+    }
+   },
+   {
+    "name": "anubis_scales>traders_scepter",
+    "artifacts": {
+     "drop": [
+      "anubis_scales"
+     ],
+     "add": [
+      "traders_scepter"
+     ]
+    }
+   }
+  ],
+  "zeus-slot": [
+   {
+    "name": "zeuss_thunder>sages_stone",
+    "artifacts": {
+     "drop": [
+      "zeuss_thunder"
+     ],
+     "add": [
+      "sages_stone"
+     ]
+    }
+   },
+   {
+    "name": "zeuss_thunder>dagdas_cauldron",
+    "artifacts": {
+     "drop": [
+      "zeuss_thunder"
+     ],
+     "add": [
+      "dagdas_cauldron"
+     ]
+    }
+   }
+  ],
+  "grail-slot": [
+   {
+    "name": "holy_grail>aladdins_lamp",
+    "artifacts": {
+     "drop": [
+      "holy_grail"
+     ],
+     "add": [
+      "aladdins_lamp"
+     ]
+    }
+   },
+   {
+    "name": "holy_grail>solomons_ring",
+    "artifacts": {
+     "drop": [
+      "holy_grail"
+     ],
+     "add": [
+      "solomons_ring"
+     ]
+    }
+   }
+  ],
+  "cupid-slot": [
+   {
+    "name": "cupids_arrow>eye_of_horus",
+    "artifacts": {
+     "drop": [
+      "cupids_arrow"
+     ],
+     "add": [
+      "eye_of_horus"
+     ]
+    }
+   },
+   {
+    "name": "cupids_arrow>vajra",
+    "artifacts": {
+     "drop": [
+      "cupids_arrow"
+     ],
+     "add": [
+      "vajra"
+     ]
+    }
+   }
+  ],
+  "bottle-slot": [
+   {
+    "name": "sealed_magic_bottle>sun_gods_cloak",
+    "artifacts": {
+     "drop": [
+      "sealed_magic_bottle"
+     ],
+     "add": [
+      "sun_gods_cloak"
+     ]
+    }
+   },
+   {
+    "name": "sealed_magic_bottle>orpheus_lyre",
+    "artifacts": {
+     "drop": [
+      "sealed_magic_bottle"
+     ],
+     "add": [
+      "orpheus_lyre"
+     ]
+    }
+   }
+  ],
+  "anka-slot": [
+   {
+    "name": "anka_rune>necromancers_codex",
+    "artifacts": {
+     "drop": [
+      "anka_rune"
+     ],
+     "add": [
+      "necromancers_codex"
+     ]
+    }
+   }
+  ],
+  "spear-slot": [
+   {
+    "name": "spear_of_longinus>sword_of_damocles",
+    "artifacts": {
+     "drop": [
+      "spear_of_longinus"
+     ],
+     "add": [
+      "sword_of_damocles"
+     ]
+    }
+   }
+  ],
+  "dreamcatcher-slot": [
+   {
+    "name": "dreamcatcher>sea_gods_trident",
+    "artifacts": {
+     "drop": [
+      "dreamcatcher"
+     ],
+     "add": [
+      "sea_gods_trident"
+     ]
+    }
+   }
+  ]
+ }
+}

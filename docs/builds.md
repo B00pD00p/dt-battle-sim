@@ -1,0 +1,54 @@
+# Builds of the user's teams in the sims
+
+Policy (user, 2026-12-13; docs/reporting.md): the user's teams run on the best-known builds. A build the user gives is
+the default until a better one is confirmed on fresh seeds; otherwise the site's default (hideoutgacha) is the start.
+Every change here is announced in that round's report ("Builds changed"). Field teams and other suboptimized teams
+stay on site defaults. "Site default" means the build `sim/scenario.mjs` gives a hero with no gear / subclass / relic
+set; with an NP not out on global (sim/np-availability.json) the relic falls back to the class's generic one.
+
+Last changed: 2026-12-13 (file created; no build changed by rounds v40-v41).
+
+## Dark (today): `experiments/v39/base/dark39-user.json`
+
+Formation and Overdrive order: Pompey 1 (4th), Crassus 3 (2nd), Arachne 4 (6th), Lilith 6 (1st), Atanith 7 (3rd),
+Poseidon 8 (5th). Shadowbane: Agility Aura, Reflect Aura, Punishing Roar, Ultimate Punishment (kept: round v41).
+Artifacts: Heimdall's Horn, Solomon's Ring, Necromancer's Codex, Spear of Longinus, Midas's Hand, Elysian Cup, Sea
+God's Trident, Holy Grail, Eye of Horus, Orpheus Lyre (round v39 screen; v40 found no confirmed improvement).
+
+| Unit | Sim build | Source | Open leads |
+|---|---|---|---|
+| Pompey | Templar; HP armor; Flamelord's Sword + Blessing of the Sacred Tree; Axe of Judgment (NP) | site default | none |
+| Crassus | Potion Master; Haste armor; Touch of the Undying Flame + Eagle Warrior Portrait; generic relic (NP off on global) | site default | Grand Archmage / Rune Mage subclass (round v41 lead; v42 drill + future-Dark screen) |
+| Arachne | Astrologer; Haste armor; Touch + Eagle; Star Crystal Greatsword | site default | none above +0.02 margin (round v41) |
+| Lilith | Forest Bandit; Haste armor; Tome of Stars + Starlight Magisterium; generic relic (NP off on global) | site default | none |
+| Atanith | High Priest; Haste armor; Tome + Starlight; Star Crystal Greathammer | site default | avoid Dwarven Codex (round v41) |
+| Poseidon | Elementalist; Attack armor; Touch + Dragonblood Seal; generic relic (NP off on global) | site default | avoid Grand Archmage (round v41) |
+
+## Dark with Gaia + Hypnos (forecast): `experiments/v40/swaps-future/d39f--base.json`
+
+As today's Dark with Gaia in Pompey's slot and Hypnos in Atanith's; Crassus's and Lilith's NPs on (TW-meta forecast,
+user 2026-12-12). Gaia: HP armor, Tome + Starlight, Elven Greatshield (site default); Hypnos: Haste armor, Tome +
+Starlight, Star Crystal Greathammer (site default). Screened in round v42.
+
+## Otherworld (Lupin version, forecast for 2026-12-31): `experiments/v39/base/ow39-lupin.json`
+
+Formation and Overdrive order: Kotori 1 (5th), Asmodeus 3 (1st), Faust 4 (Overdrive off), Spimo 6 (first, order -1),
+Lupin 7 (3rd), Loki 8 (4th). Nethercrypt: Agility Aura, Reflect Aura, Soulguard Roar, Summoning March. Artifacts:
+Golden Fleece, Cupid's Arrow, Sealed Magic Bottle, Anubis Scales, Zeus's Thunder, Anka Rune, Elysian Cup, Holy Grail,
+Spear of Longinus, Dreamcatcher (Dreamcatcher confirmed round v32; Zeus's Thunder kept, round v40).
+
+| Unit | Sim build | Source | Open leads |
+|---|---|---|---|
+| Kotori | Guardian; HP armor; Invincible Meow-Meow Fist + Spirit Turtle Talisman; Star Crystal Greathammer | user's build, but the user plays **Martyr** (round v31 files); Guardian came in with round v33's optimized team and measured equal (round v32). To set back to Martyr from round v43 (v42 reuses v41's files for fresh seeds) | none |
+| Asmodeus | Sword Master; Haste armor; Tome + Starlight; generic relic (NP off on global) | site default | avoid Lord / Vanguard and Haste substats (round v41) |
+| Faust | Elementalist; Attack armor; Mana's Tide + Mana's Tear; Bottled Homunculus (NP) | Elementalist confirmed (round v32); rest site default | none |
+| Spimo | Executor; Attack Speed armor; Tome + Starlight; Ring City Insignia (NP) | site default | **Attack Speed substats** (round v41 lead, confirming in v42) |
+| Lupin | Sharpshooter; Haste armor; Tome + Starlight; Star Crystal Greatsword | site default | Crit Damage / Crit substats (round v41, unclear) |
+| Loki | Astrologer; Haste armor; Last Whisper + Eagle Warrior Portrait; Dwarven Musket (NP off on global) | site default | ATK / Attack Speed / Haste substats (round v41 leads, v42); Crit Damage armor (round v32 lead, never confirmed) |
+
+Units carry no gear substat lines unless a file sets `lines` (round v41's screens are the first to try them).
+
+## Blue Tohka
+
+The user's Blue Tohka (Xuan Wu, Tohka, Azure Dragon, Artemis, Ophelia, Scheherazade) last ran as
+`experiments/v34/accounts/acct-blue--base.json` (round v34). Its builds haven't been reviewed under this policy yet.

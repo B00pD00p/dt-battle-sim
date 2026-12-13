@@ -1,7 +1,7 @@
 """Multi-change screen, step 2: estimate every change's effect from battles of random combinations
 (testing plan item 2; step 1 is analysis/screen_design.py).
 
-Usage: python3 -I analysis/screen_fit.py RESULTS.jsonl DESIGN_DIR [--pairs K] [--synthetic]
+Usage: python3 -I analysis/screen_fit.py RESULTS.jsonl DESIGN_DIR [--pairs K] [--synthetic] [--md]
 
 Regression of each battle's own HP margin on: one indicator per option (level vs the group's base), plus fixed effects
 for opponent x side and for seed. Each option's coefficient is its average effect over all the backgrounds it was
@@ -9,6 +9,10 @@ combined with; standard errors are heteroskedasticity-robust (HC1). With --pairs
 |t| also get pairwise interaction terms , so changes that help or hurt each other show up.
 --synthetic: ignore RESULTS, simulate battles from known effects on the same design and check they come back
 (a self-check of the method: prints true vs estimated).
+--md: one markdown table per group (usually one unit's slot) for round reports (docs/reporting.md): each option's
+change in win rate in points (a second fit, on wins) with a likely range (+-2 SE), its margin effect and a label
+(lead: |t| >= 2 on the margin; unclear: 1-2; no effect: < 1). Effects are vs the group's base level (the team file's
+build). Screen effects are leads until rechecked on fresh seeds.
 """
 import argparse, json, math, os, random, sys
 from collections import defaultdict
@@ -28,7 +32,8 @@ def load(design_dir, results=None):
         if m.get('team') not in d['files']:
             continue
         side = r['name'].split()[1]
-        rows.append((d['files'][m['team']], f"{m['opp']}|{side}", r.get('seed', 0), r['margin'] * m['sign']))
+        rows.append((d['files'][m['team']], f"{m['opp']}|{side}", r.get('seed', 0), r['margin'] * m['sign'],
+                     100.0 * (r['margin'] * m['sign'] > 0)))
     return d, opts, rows
 
 
@@ -36,7 +41,7 @@ def design_matrix(opts, rows, pairs=()):
     fe1 = sorted({r[1] for r in rows}); fe2 = sorted({r[2] for r in rows})
     cols = [f'{g}={o}' for g, o in opts] + [f'{a} x {b}' for a, b in pairs]
     X = np.zeros((len(rows), len(cols) + len(fe1) + len(fe2) - 1))
-    for i, (lv, f1, f2, y) in enumerate(rows):
+    for i, (lv, f1, f2, *_y) in enumerate(rows):
         for j, (g, o) in enumerate(opts):
             X[i, j] = 1.0 if lv.get(g) == o else 0.0
         for j, (a, b) in enumerate(pairs):
@@ -74,6 +79,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('results'); ap.add_argument('design')
     ap.add_argument('--pairs', type=int, default=0); ap.add_argument('--synthetic', action='store_true')
+    ap.add_argument('--md', action='store_true')
     o = ap.parse_args()
     if o.synthetic:
         d = json.load(open(os.path.join(o.design, 'design.json.txt')))
@@ -87,7 +93,7 @@ def main():
             for k in opps:
                 for seed in range(2):
                     y = offs[k] + sum(truth[f'{g}={x}'] for g, x in lv.items() if x is not None) + rng.gauss(0, 0.6)
-                    rows.append((lv, k, seed, max(-1, min(1, y))))
+                    rows.append((lv, k, seed, max(-1, min(1, y)), 100.0 * (y > 0)))
         X, cols = design_matrix(opts, rows)
         b, se, sd = ols(X, np.array([r[3] for r in rows]))
         print(f'synthetic: {len(rows)} battles, noise SD 0.6, margins clipped to [-1, 1]')
@@ -104,6 +110,18 @@ def main():
     X, cols = design_matrix(opts, rows)
     b, se, sd = ols(X, y)
     k = len(opts)
+    if o.md:
+        bw, sew, _ = ols(X, np.array([r[4] for r in rows]))
+        print(f'{len(rows)} battles. Effects vs the base build; labels from the margin fit (lead |t| >= 2, unclear 1-2, '
+              f'no effect < 1).')
+        for g in d['groups']:
+            idx = [j for j, (gg, _) in enumerate(opts) if gg == g]
+            print(f'\n| {g} | win-rate change | label [margin] |\n|---|---|---|')
+            for j in sorted(idx, key=lambda j: -b[j]):
+                t = b[j] / se[j] if se[j] else 0
+                lab = ('lead' + (' (worse)' if b[j] < 0 else '')) if abs(t) >= 2 else 'unclear' if abs(t) >= 1 else 'no effect'
+                print(f'| {opts[j][1]} | {bw[j]:+.0f} pts (±{2 * sew[j]:.0f}) | {lab} [{b[j]:+.3f}] |')
+        return
     report(opts, cols[:k], b[:k], se[:k], sd, len(rows), 'Main effects (vs each group\'s base level)')
     if o.pairs:
         top = sorted(range(k), key=lambda j: -abs(b[j] / se[j]) if se[j] else 0)[:o.pairs]

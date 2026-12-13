@@ -3,21 +3,23 @@
 # cost nothing when run again. Replace this plan after reading the results; each block says what it should teach.
 #
 # overnight.cmd runs the self-test (sim\selftest.mjs) before this plan and stops if it fails, so it isn't listed here.
-# Durations: each block states its expected run time at the PC's measured pace (about 96 battles a minute in round v31,
-# docs/handoff.md); the user is told the duration of every addition.
+# Durations: each block states its expected run time at the PC's measured pace (docs/handoff.md; rounds v39-v41: about
+# 160 battles a minute overall, faster for short fights, ~120 for 45-50 s ones); the user is told the duration of every addition.
 #
-# ===== Round v36 (planned 2026-12-11): the Tohka, Green and Hera results again, on the 2026-12-11 site data (new engine,
-# Tohka / Hera / Xuan Wu / Hypnos changes). 30M. See experiments\v36\README.md (rebuild: python experiments\v36\make.py).
-# About 1,870 battles: about 13 minutes at 144 a minute (handoff pace, 2026-12-11), ~18 with the self-test; the TW
-# league runs slower. The two global leagues have same-seed runs on the old data (cloud) to compare with; the TW
-# league repeats round v35's (same 8 seeds, old data).
-node sim\league.mjs league teams-global --tier 30m --seeds 12 --out results\v36-league-global.jsonl > results\v36-league-global.txt
-node sim\league.mjs league experiments\v31\field --tier 30m --seeds 12 --out results\v36-league-v31field.jsonl > results\v36-league-v31field.txt
-node sim\league.mjs league teams-tw-field --tier 30m --seeds 8 --out results\v36-tw-league.jsonl > results\v36-tw-league.txt
-node sim\league.mjs compare experiments\v36\blue --field teams-global --tier 30m --seeds 12 --out results\v36-blue.jsonl > results\v36-blue.txt
-node sim\league.mjs compare experiments\v36\green --field experiments\v36\opp --tier 30m --seeds 24 --out results\v36-green.jsonl > results\v36-green.txt
-node sim\league.mjs compare experiments\v36\hera --field experiments\v31\field --tier 30m --seeds 12 --out results\v36-hera.jsonl > results\v36-hera.txt
-#
-# Round v35 ran on the PC on 2026-12-12 (old 2026-11-28 data); its results are in results\v35-* and git. Kept here,
-# commented out, until they are written into docs/findings.md.
-# (no round queued: round v35 finished 2026-12-12; results in docs/findings-archive.md)
+# ===== Round v42 (planned 2026-12-13): fresh seeds for round v41's leads, where Gaia should go, gear on the Gaia + Hypnos
+# Dark. 30M. See experiments\v42\README.md (rebuild: python experiments\v42\make.py).
+# About 7,700 battles and 1,980 drills, about 1 hour 30 minutes at rounds v40-v41's measured paces (Otherworld fights
+# ~115 a minute, Gaia + Hypnos Dark fights ~123 on global / ~95 against TW, 30 s drills ~220), plus the self-test.
+# A. Otherworld swap leads on seeds 2-7 (v41 used 0-1): ~2,030 battles, ~17 minutes.
+node sim\league.mjs compare experiments\v42\ow-swaps --field experiments\v31\field --tier 30m --seeds 8 --first-seed 2 --out results\v42-ow-swaps-global.jsonl > results\v42-ow-swaps-global.txt
+node sim\league.mjs compare experiments\v42\ow-swaps --field teams-tw-field --tier 30m --seeds 8 --first-seed 2 --out results\v42-ow-swaps-tw.jsonl > results\v42-ow-swaps-tw.txt
+# B. Gaia account plans, 8 seeds: ~830 battles, ~8 minutes.
+node sim\league.mjs compare experiments\v42\plans --field experiments\v31\field --tier 30m --seeds 8 --out results\v42-plans-global.jsonl > results\v42-plans-global.txt
+node sim\league.mjs compare experiments\v42\plans --field teams-tw-field --tier 30m --seeds 8 --out results\v42-plans-tw.jsonl > results\v42-plans-tw.txt
+# C. Otherworld gear leads, 8 seeds: ~580 battles, ~5 minutes.
+node sim\league.mjs compare experiments\v42\confirm-ow-gear --field experiments\v31\field --tier 30m --seeds 8 --out results\v42-confirm-ow-gear.jsonl > results\v42-confirm-ow-gear.txt
+# D. Drills (each unit's own output against the practice dummy, 30 s, 60 seeds): ~1,980 drills, ~9 minutes.
+node sim\drill.mjs experiments\v42\drills\ow-offense.json --seeds 60 --out results\v42-drill-ow.jsonl > results\v42-drill-ow.txt
+node sim\drill.mjs experiments\v42\drills\dark-future-offense.json --seeds 60 --out results\v42-drill-dark-future.jsonl > results\v42-drill-dark-future.txt
+# E. Gear screen of the Gaia + Hypnos Dark, 2 seeds: ~5,780 battles, ~47 minutes.
+node sim\league.mjs compare experiments\v42\screen-dark-future --field experiments\v31\field --tier 30m --seeds 2 --out results\v42-screen-dark-future.jsonl > results\v42-screen-dark-future.txt

@@ -1,0 +1,1045 @@
+{
+ "_about": "Round v42 E: gear, subclass, relic and substat screen of the Gaia + Hypnos Dark (make.py).",
+ "base": "experiments/v40/swaps-future/d39f--base.json",
+ "prefix": "s42f",
+ "variants": 240,
+ "seed": 42,
+ "tier": "30m",
+ "groups": {
+  "gaia-armor": [
+   {
+    "name": "gaia-magic-defense",
+    "hero": {
+     "gaia": {
+      "gear": {
+       "armor": "Magic Defense"
+      }
+     }
+    }
+   },
+   {
+    "name": "gaia-physical-defense",
+    "hero": {
+     "gaia": {
+      "gear": {
+       "armor": "Physical Defense"
+      }
+     }
+    }
+   },
+   {
+    "name": "gaia-block",
+    "hero": {
+     "gaia": {
+      "gear": {
+       "armor": "Block"
+      }
+     }
+    }
+   }
+  ],
+  "gaia-acc": [
+   {
+    "name": "gaia-spirit",
+    "hero": {
+     "gaia": {
+      "gear": {
+       "accessory": "Spirit Turtle Talisman"
+      }
+     }
+    }
+   },
+   {
+    "name": "gaia-ancient",
+    "hero": {
+     "gaia": {
+      "gear": {
+       "accessory": "Ancient Dragon Scale"
+      }
+     }
+    }
+   },
+   {
+    "name": "gaia-magic",
+    "hero": {
+     "gaia": {
+      "gear": {
+       "accessory": "Magic Mirror of the Soul"
+      }
+     }
+    }
+   }
+  ],
+  "gaia-relic": [
+   {
+    "name": "gaia-star_crystal_spear",
+    "hero": {
+     "gaia": {
+      "np": {
+       "id": "star_crystal_spear"
+      }
+     }
+    }
+   },
+   {
+    "name": "gaia-dwarven_warhammer",
+    "hero": {
+     "gaia": {
+      "np": {
+       "id": "dwarven_warhammer"
+      }
+     }
+    }
+   },
+   {
+    "name": "gaia-sword_of_the_elf_king",
+    "hero": {
+     "gaia": {
+      "np": {
+       "id": "sword_of_the_elf_king"
+      }
+     }
+    }
+   }
+  ],
+  "gaia-sub": [
+   {
+    "name": "gaia-templar",
+    "hero": {
+     "gaia": {
+      "subclass": "Templar"
+     }
+    }
+   },
+   {
+    "name": "gaia-lionheart-knight",
+    "hero": {
+     "gaia": {
+      "subclass": "Lionheart Knight"
+     }
+    }
+   },
+   {
+    "name": "gaia-guardian",
+    "hero": {
+     "gaia": {
+      "subclass": "Guardian"
+     }
+    }
+   },
+   {
+    "name": "gaia-avenger",
+    "hero": {
+     "gaia": {
+      "subclass": "Avenger"
+     }
+    }
+   }
+  ],
+  "gaia-lines": [
+   {
+    "name": "gaia-lines-hp",
+    "hero": {
+     "gaia": {
+      "lines": {
+       "hp": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "gaia-lines-mdef",
+    "hero": {
+     "gaia": {
+      "lines": {
+       "mdef": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "gaia-lines-pdef",
+    "hero": {
+     "gaia": {
+      "lines": {
+       "pdef": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "gaia-lines-block",
+    "hero": {
+     "gaia": {
+      "lines": {
+       "block": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "gaia-lines-critres",
+    "hero": {
+     "gaia": {
+      "lines": {
+       "critres": 6
+      }
+     }
+    }
+   }
+  ],
+  "hypnos-armor": [
+   {
+    "name": "hypnos-hp",
+    "hero": {
+     "hypnos": {
+      "gear": {
+       "armor": "HP"
+      }
+     }
+    }
+   },
+   {
+    "name": "hypnos-magic-defense",
+    "hero": {
+     "hypnos": {
+      "gear": {
+       "armor": "Magic Defense"
+      }
+     }
+    }
+   },
+   {
+    "name": "hypnos-healing",
+    "hero": {
+     "hypnos": {
+      "gear": {
+       "armor": "Healing"
+      }
+     }
+    }
+   }
+  ],
+  "hypnos-wa": [
+   {
+    "name": "hypnos-mana+mana",
+    "hero": {
+     "hypnos": {
+      "gear": {
+       "weapon": "Mana's Tide",
+       "accessory": "Mana's Tear"
+      }
+     }
+    }
+   },
+   {
+    "name": "hypnos-touch+eagle",
+    "hero": {
+     "hypnos": {
+      "gear": {
+       "weapon": "Touch of the Undying Flame",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   }
+  ],
+  "hypnos-relic": [
+   {
+    "name": "hypnos-star_crystal_greatsword",
+    "hero": {
+     "hypnos": {
+      "np": {
+       "id": "star_crystal_greatsword"
+      }
+     }
+    }
+   },
+   {
+    "name": "hypnos-elven_greatshield",
+    "hero": {
+     "hypnos": {
+      "np": {
+       "id": "elven_greatshield"
+      }
+     }
+    }
+   },
+   {
+    "name": "hypnos-dwarven_codex",
+    "hero": {
+     "hypnos": {
+      "np": {
+       "id": "dwarven_codex"
+      }
+     }
+    }
+   }
+  ],
+  "hypnos-sub": [
+   {
+    "name": "hypnos-high-priest",
+    "hero": {
+     "hypnos": {
+      "subclass": "High Priest"
+     }
+    }
+   },
+   {
+    "name": "hypnos-bishop",
+    "hero": {
+     "hypnos": {
+      "subclass": "Bishop"
+     }
+    }
+   },
+   {
+    "name": "hypnos-executor",
+    "hero": {
+     "hypnos": {
+      "subclass": "Executor"
+     }
+    }
+   },
+   {
+    "name": "hypnos-divine-officer",
+    "hero": {
+     "hypnos": {
+      "subclass": "Divine Officer"
+     }
+    }
+   }
+  ],
+  "hypnos-lines": [
+   {
+    "name": "hypnos-lines-hp",
+    "hero": {
+     "hypnos": {
+      "lines": {
+       "hp": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "hypnos-lines-haste",
+    "hero": {
+     "hypnos": {
+      "lines": {
+       "haste": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "hypnos-lines-mdef",
+    "hero": {
+     "hypnos": {
+      "lines": {
+       "mdef": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "hypnos-lines-critres",
+    "hero": {
+     "hypnos": {
+      "lines": {
+       "critres": 6
+      }
+     }
+    }
+   }
+  ],
+  "crassus-armor": [
+   {
+    "name": "crassus-crit",
+    "hero": {
+     "crassus": {
+      "gear": {
+       "armor": "Crit"
+      }
+     }
+    }
+   },
+   {
+    "name": "crassus-crit-damage",
+    "hero": {
+     "crassus": {
+      "gear": {
+       "armor": "Crit Damage"
+      }
+     }
+    }
+   },
+   {
+    "name": "crassus-attack",
+    "hero": {
+     "crassus": {
+      "gear": {
+       "armor": "Attack"
+      }
+     }
+    }
+   }
+  ],
+  "crassus-wa": [
+   {
+    "name": "crassus-last+eagle",
+    "hero": {
+     "crassus": {
+      "gear": {
+       "weapon": "Last Whisper",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "crassus-infinite+eagle",
+    "hero": {
+     "crassus": {
+      "gear": {
+       "weapon": "Infinite Holy Sword",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "crassus-tome+starlight",
+    "hero": {
+     "crassus": {
+      "gear": {
+       "weapon": "Tome of Stars",
+       "accessory": "Starlight Magisterium"
+      }
+     }
+    }
+   },
+   {
+    "name": "crassus-touch+dragonblood",
+    "hero": {
+     "crassus": {
+      "gear": {
+       "weapon": "Touch of the Undying Flame",
+       "accessory": "Dragonblood Seal"
+      }
+     }
+    }
+   }
+  ],
+  "crassus-sub": [
+   {
+    "name": "crassus-elementalist",
+    "hero": {
+     "crassus": {
+      "subclass": "Elementalist"
+     }
+    }
+   },
+   {
+    "name": "crassus-astrologer",
+    "hero": {
+     "crassus": {
+      "subclass": "Astrologer"
+     }
+    }
+   },
+   {
+    "name": "crassus-grand-archmage",
+    "hero": {
+     "crassus": {
+      "subclass": "Grand Archmage"
+     }
+    }
+   },
+   {
+    "name": "crassus-rune-mage",
+    "hero": {
+     "crassus": {
+      "subclass": "Rune Mage"
+     }
+    }
+   }
+  ],
+  "crassus-lines": [
+   {
+    "name": "crassus-lines-crit",
+    "hero": {
+     "crassus": {
+      "lines": {
+       "crit": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "crassus-lines-critdmg",
+    "hero": {
+     "crassus": {
+      "lines": {
+       "critdmg": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "crassus-lines-atk",
+    "hero": {
+     "crassus": {
+      "lines": {
+       "atk": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "crassus-lines-haste",
+    "hero": {
+     "crassus": {
+      "lines": {
+       "haste": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "crassus-lines-as",
+    "hero": {
+     "crassus": {
+      "lines": {
+       "as": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "crassus-lines-hp",
+    "hero": {
+     "crassus": {
+      "lines": {
+       "hp": 6
+      }
+     }
+    }
+   }
+  ],
+  "arachne-armor": [
+   {
+    "name": "arachne-crit",
+    "hero": {
+     "arachne": {
+      "gear": {
+       "armor": "Crit"
+      }
+     }
+    }
+   },
+   {
+    "name": "arachne-crit-damage",
+    "hero": {
+     "arachne": {
+      "gear": {
+       "armor": "Crit Damage"
+      }
+     }
+    }
+   },
+   {
+    "name": "arachne-attack",
+    "hero": {
+     "arachne": {
+      "gear": {
+       "armor": "Attack"
+      }
+     }
+    }
+   }
+  ],
+  "arachne-wa": [
+   {
+    "name": "arachne-last+eagle",
+    "hero": {
+     "arachne": {
+      "gear": {
+       "weapon": "Last Whisper",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "arachne-infinite+eagle",
+    "hero": {
+     "arachne": {
+      "gear": {
+       "weapon": "Infinite Holy Sword",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "arachne-tome+starlight",
+    "hero": {
+     "arachne": {
+      "gear": {
+       "weapon": "Tome of Stars",
+       "accessory": "Starlight Magisterium"
+      }
+     }
+    }
+   }
+  ],
+  "arachne-relic": [
+   {
+    "name": "arachne-star_crystal_bow",
+    "hero": {
+     "arachne": {
+      "np": {
+       "id": "star_crystal_bow"
+      }
+     }
+    }
+   },
+   {
+    "name": "arachne-star_crystal_greathammer",
+    "hero": {
+     "arachne": {
+      "np": {
+       "id": "star_crystal_greathammer"
+      }
+     }
+    }
+   },
+   {
+    "name": "arachne-dwarven_codex",
+    "hero": {
+     "arachne": {
+      "np": {
+       "id": "dwarven_codex"
+      }
+     }
+    }
+   }
+  ],
+  "arachne-sub": [
+   {
+    "name": "arachne-elementalist",
+    "hero": {
+     "arachne": {
+      "subclass": "Elementalist"
+     }
+    }
+   },
+   {
+    "name": "arachne-grand-archmage",
+    "hero": {
+     "arachne": {
+      "subclass": "Grand Archmage"
+     }
+    }
+   },
+   {
+    "name": "arachne-rune-mage",
+    "hero": {
+     "arachne": {
+      "subclass": "Rune Mage"
+     }
+    }
+   },
+   {
+    "name": "arachne-potion-master",
+    "hero": {
+     "arachne": {
+      "subclass": "Potion Master"
+     }
+    }
+   }
+  ],
+  "arachne-lines": [
+   {
+    "name": "arachne-lines-crit",
+    "hero": {
+     "arachne": {
+      "lines": {
+       "crit": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "arachne-lines-critdmg",
+    "hero": {
+     "arachne": {
+      "lines": {
+       "critdmg": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "arachne-lines-atk",
+    "hero": {
+     "arachne": {
+      "lines": {
+       "atk": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "arachne-lines-haste",
+    "hero": {
+     "arachne": {
+      "lines": {
+       "haste": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "arachne-lines-hp",
+    "hero": {
+     "arachne": {
+      "lines": {
+       "hp": 6
+      }
+     }
+    }
+   }
+  ],
+  "lilith-armor": [
+   {
+    "name": "lilith-crit",
+    "hero": {
+     "lilith": {
+      "gear": {
+       "armor": "Crit"
+      }
+     }
+    }
+   },
+   {
+    "name": "lilith-crit-damage",
+    "hero": {
+     "lilith": {
+      "gear": {
+       "armor": "Crit Damage"
+      }
+     }
+    }
+   },
+   {
+    "name": "lilith-attack",
+    "hero": {
+     "lilith": {
+      "gear": {
+       "armor": "Attack"
+      }
+     }
+    }
+   }
+  ],
+  "lilith-wa": [
+   {
+    "name": "lilith-touch+eagle",
+    "hero": {
+     "lilith": {
+      "gear": {
+       "weapon": "Touch of the Undying Flame",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "lilith-last+eagle",
+    "hero": {
+     "lilith": {
+      "gear": {
+       "weapon": "Last Whisper",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "lilith-infinite+eagle",
+    "hero": {
+     "lilith": {
+      "gear": {
+       "weapon": "Infinite Holy Sword",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   }
+  ],
+  "lilith-sub": [
+   {
+    "name": "lilith-masked-thief",
+    "hero": {
+     "lilith": {
+      "subclass": "Masked Thief"
+     }
+    }
+   },
+   {
+    "name": "lilith-executioner",
+    "hero": {
+     "lilith": {
+      "subclass": "Executioner"
+     }
+    }
+   },
+   {
+    "name": "lilith-shadow-dancer",
+    "hero": {
+     "lilith": {
+      "subclass": "Shadow Dancer"
+     }
+    }
+   },
+   {
+    "name": "lilith-outlaw",
+    "hero": {
+     "lilith": {
+      "subclass": "Outlaw"
+     }
+    }
+   }
+  ],
+  "lilith-lines": [
+   {
+    "name": "lilith-lines-crit",
+    "hero": {
+     "lilith": {
+      "lines": {
+       "crit": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "lilith-lines-critdmg",
+    "hero": {
+     "lilith": {
+      "lines": {
+       "critdmg": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "lilith-lines-atk",
+    "hero": {
+     "lilith": {
+      "lines": {
+       "atk": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "lilith-lines-haste",
+    "hero": {
+     "lilith": {
+      "lines": {
+       "haste": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "lilith-lines-hp",
+    "hero": {
+     "lilith": {
+      "lines": {
+       "hp": 6
+      }
+     }
+    }
+   }
+  ],
+  "poseidon-armor": [
+   {
+    "name": "poseidon-crit-damage",
+    "hero": {
+     "poseidon": {
+      "gear": {
+       "armor": "Crit Damage"
+      }
+     }
+    }
+   },
+   {
+    "name": "poseidon-crit",
+    "hero": {
+     "poseidon": {
+      "gear": {
+       "armor": "Crit"
+      }
+     }
+    }
+   },
+   {
+    "name": "poseidon-haste",
+    "hero": {
+     "poseidon": {
+      "gear": {
+       "armor": "Haste"
+      }
+     }
+    }
+   }
+  ],
+  "poseidon-wa": [
+   {
+    "name": "poseidon-touch+eagle",
+    "hero": {
+     "poseidon": {
+      "gear": {
+       "weapon": "Touch of the Undying Flame",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "poseidon-tome+starlight",
+    "hero": {
+     "poseidon": {
+      "gear": {
+       "weapon": "Tome of Stars",
+       "accessory": "Starlight Magisterium"
+      }
+     }
+    }
+   },
+   {
+    "name": "poseidon-last+eagle",
+    "hero": {
+     "poseidon": {
+      "gear": {
+       "weapon": "Last Whisper",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   }
+  ],
+  "poseidon-relic": [
+   {
+    "name": "poseidon-star_crystal_greathammer",
+    "hero": {
+     "poseidon": {
+      "np": {
+       "id": "star_crystal_greathammer"
+      }
+     }
+    }
+   },
+   {
+    "name": "poseidon-star_crystal_bow",
+    "hero": {
+     "poseidon": {
+      "np": {
+       "id": "star_crystal_bow"
+      }
+     }
+    }
+   },
+   {
+    "name": "poseidon-dwarven_codex",
+    "hero": {
+     "poseidon": {
+      "np": {
+       "id": "dwarven_codex"
+      }
+     }
+    }
+   }
+  ],
+  "poseidon-sub": [
+   {
+    "name": "poseidon-astrologer",
+    "hero": {
+     "poseidon": {
+      "subclass": "Astrologer"
+     }
+    }
+   },
+   {
+    "name": "poseidon-grand-archmage",
+    "hero": {
+     "poseidon": {
+      "subclass": "Grand Archmage"
+     }
+    }
+   },
+   {
+    "name": "poseidon-rune-mage",
+    "hero": {
+     "poseidon": {
+      "subclass": "Rune Mage"
+     }
+    }
+   }
+  ],
+  "poseidon-lines": [
+   {
+    "name": "poseidon-lines-crit",
+    "hero": {
+     "poseidon": {
+      "lines": {
+       "crit": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "poseidon-lines-critdmg",
+    "hero": {
+     "poseidon": {
+      "lines": {
+       "critdmg": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "poseidon-lines-atk",
+    "hero": {
+     "poseidon": {
+      "lines": {
+       "atk": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "poseidon-lines-haste",
+    "hero": {
+     "poseidon": {
+      "lines": {
+       "haste": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "poseidon-lines-hp",
+    "hero": {
+     "poseidon": {
+      "lines": {
+       "hp": 6
+      }
+     }
+    }
+   }
+  ]
+ }
+}

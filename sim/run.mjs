@@ -144,11 +144,12 @@ export async function probeInputs(cases, { workers = defaultWorkers(), seconds =
   return out;
 }
 
-export async function runAll(cases, { seeds = 10, workers = defaultWorkers(), seconds = 120, onResult = () => {}, skip = new Set(), done = null, deadline = Infinity, quiet = false } = {}) {
+export async function runAll(cases, { seeds = 10, firstSeed = 0, workers = defaultWorkers(), seconds = 120, onResult = () => {}, skip = new Set(), done = null, deadline = Infinity, quiet = false } = {}) {
   // Resume: pass `done` (rows already in the results file). A row is reused only if its provenance (sim/provenance.mjs)
   // matches this run's engine / data / overrides and the case's input hash; else the battle runs again. Rows without
   // a label are reused with a warning. `skip` (a Set of `${name}|${seed}`) is the older form: reused unchecked.
-  // deadline: ms timestamp after which no new battles start.
+  // deadline: ms timestamp after which no new battles start. firstSeed: run seeds firstSeed..seeds-1 only (fresh seeds for
+  // a lead whose screen used the lower ones).
   const maxFrames = Math.round(seconds * 1000 / 40);
   const { env } = envInfo();
   skip = new Set(skip);
@@ -160,13 +161,13 @@ export async function runAll(cases, { seeds = 10, workers = defaultWorkers(), se
       if (!want.has(r.name)) continue;
       if (!r.prov) { legacy++; skip.add(`${r.name}|${r.seed}`); continue; }
       if (r.prov.env === env && r.prov.input === inputs.get(r.name)) skip.add(`${r.name}|${r.seed}`);
-      else if (r.seed < seeds) stale++;
+      else if (r.seed < seeds && r.seed >= firstSeed) stale++;
     }
     if (!quiet && legacy) process.stderr.write(`WARNING: reusing ${legacy} finished battles that have no provenance label (made before 2026-12-08); their inputs can't be checked. Delete the results file to rerun them.\n`);
     if (!quiet && stale) process.stderr.write(`NOTE: ${stale} finished battles ran with other inputs (team files, tiers, code, engine, data or overrides changed); running them again.\n`);
   }
   const jobs = [];
-  for (let s = 0; s < seeds; s++) for (const c of cases) if (!skip.has(`${c.name}|${s}`)) jobs.push({ id: jobs.length, name: c.name, scenario: c.scenario, seed: s, maxFrames, drill: c.drill });
+  for (let s = firstSeed; s < seeds; s++) for (const c of cases) if (!skip.has(`${c.name}|${s}`)) jobs.push({ id: jobs.length, name: c.name, scenario: c.scenario, seed: s, maxFrames, drill: c.drill });
   if (!jobs.length) return [];
   const results = new Array(jobs.length);
   let count = 0;

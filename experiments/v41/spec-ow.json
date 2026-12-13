@@ -1,0 +1,680 @@
+{
+ "_about": "Round v41 D: gear, substat and relic screen of the user's Otherworld (make.py).",
+ "base": "experiments/v39/base/ow39-lupin.json",
+ "prefix": "s41o",
+ "variants": 240,
+ "seed": 41,
+ "tier": "30m",
+ "groups": {
+  "kotori-lines": [
+   {
+    "name": "kotori-itsuka-lines-hp",
+    "hero": {
+     "kotori-itsuka": {
+      "lines": {
+       "hp": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "kotori-itsuka-lines-pdef",
+    "hero": {
+     "kotori-itsuka": {
+      "lines": {
+       "pdef": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "kotori-itsuka-lines-mdef",
+    "hero": {
+     "kotori-itsuka": {
+      "lines": {
+       "mdef": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "kotori-itsuka-lines-block",
+    "hero": {
+     "kotori-itsuka": {
+      "lines": {
+       "block": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "kotori-itsuka-lines-critres",
+    "hero": {
+     "kotori-itsuka": {
+      "lines": {
+       "critres": 6
+      }
+     }
+    }
+   }
+  ],
+  "asmodeus-armor": [
+   {
+    "name": "asmodeus-crit",
+    "hero": {
+     "asmodeus": {
+      "gear": {
+       "armor": "Crit"
+      }
+     }
+    }
+   },
+   {
+    "name": "asmodeus-crit-damage",
+    "hero": {
+     "asmodeus": {
+      "gear": {
+       "armor": "Crit Damage"
+      }
+     }
+    }
+   },
+   {
+    "name": "asmodeus-attack",
+    "hero": {
+     "asmodeus": {
+      "gear": {
+       "armor": "Attack"
+      }
+     }
+    }
+   }
+  ],
+  "asmodeus-wa": [
+   {
+    "name": "asmodeus-last+eagle",
+    "hero": {
+     "asmodeus": {
+      "gear": {
+       "weapon": "Last Whisper",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "asmodeus-infinite+eagle",
+    "hero": {
+     "asmodeus": {
+      "gear": {
+       "weapon": "Infinite Holy Sword",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "asmodeus-sword+overlord",
+    "hero": {
+     "asmodeus": {
+      "gear": {
+       "weapon": "Sword of the Overlord",
+       "accessory": "Overlord's Proof"
+      }
+     }
+    }
+   }
+  ],
+  "asmodeus-relic": [
+   {
+    "name": "asmodeus-star_crystal_greatsword",
+    "hero": {
+     "asmodeus": {
+      "np": {
+       "id": "star_crystal_greatsword"
+      }
+     }
+    }
+   },
+   {
+    "name": "asmodeus-dwarven_axe",
+    "hero": {
+     "asmodeus": {
+      "np": {
+       "id": "dwarven_axe"
+      }
+     }
+    }
+   },
+   {
+    "name": "asmodeus-sword_of_the_elf_king",
+    "hero": {
+     "asmodeus": {
+      "np": {
+       "id": "sword_of_the_elf_king"
+      }
+     }
+    }
+   }
+  ],
+  "asmodeus-sub": [
+   {
+    "name": "asmodeus-vanguard",
+    "hero": {
+     "asmodeus": {
+      "subclass": "Vanguard"
+     }
+    }
+   },
+   {
+    "name": "asmodeus-berserker",
+    "hero": {
+     "asmodeus": {
+      "subclass": "Berserker"
+     }
+    }
+   },
+   {
+    "name": "asmodeus-lord",
+    "hero": {
+     "asmodeus": {
+      "subclass": "Lord"
+     }
+    }
+   }
+  ],
+  "asmodeus-lines": [
+   {
+    "name": "asmodeus-lines-crit",
+    "hero": {
+     "asmodeus": {
+      "lines": {
+       "crit": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "asmodeus-lines-critdmg",
+    "hero": {
+     "asmodeus": {
+      "lines": {
+       "critdmg": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "asmodeus-lines-atk",
+    "hero": {
+     "asmodeus": {
+      "lines": {
+       "atk": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "asmodeus-lines-as",
+    "hero": {
+     "asmodeus": {
+      "lines": {
+       "as": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "asmodeus-lines-haste",
+    "hero": {
+     "asmodeus": {
+      "lines": {
+       "haste": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "asmodeus-lines-hp",
+    "hero": {
+     "asmodeus": {
+      "lines": {
+       "hp": 6
+      }
+     }
+    }
+   }
+  ],
+  "faust-lines": [
+   {
+    "name": "faust-lines-crit",
+    "hero": {
+     "faust": {
+      "lines": {
+       "crit": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "faust-lines-critdmg",
+    "hero": {
+     "faust": {
+      "lines": {
+       "critdmg": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "faust-lines-atk",
+    "hero": {
+     "faust": {
+      "lines": {
+       "atk": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "faust-lines-haste",
+    "hero": {
+     "faust": {
+      "lines": {
+       "haste": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "faust-lines-as",
+    "hero": {
+     "faust": {
+      "lines": {
+       "as": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "faust-lines-hp",
+    "hero": {
+     "faust": {
+      "lines": {
+       "hp": 6
+      }
+     }
+    }
+   }
+  ],
+  "spimo-armor": [
+   {
+    "name": "spimo-haste",
+    "hero": {
+     "spimo": {
+      "gear": {
+       "armor": "Haste"
+      }
+     }
+    }
+   },
+   {
+    "name": "spimo-hp",
+    "hero": {
+     "spimo": {
+      "gear": {
+       "armor": "HP"
+      }
+     }
+    }
+   },
+   {
+    "name": "spimo-healing",
+    "hero": {
+     "spimo": {
+      "gear": {
+       "armor": "Healing"
+      }
+     }
+    }
+   }
+  ],
+  "spimo-wa": [
+   {
+    "name": "spimo-mana+mana",
+    "hero": {
+     "spimo": {
+      "gear": {
+       "weapon": "Mana's Tide",
+       "accessory": "Mana's Tear"
+      }
+     }
+    }
+   },
+   {
+    "name": "spimo-last+eagle",
+    "hero": {
+     "spimo": {
+      "gear": {
+       "weapon": "Last Whisper",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   }
+  ],
+  "spimo-lines": [
+   {
+    "name": "spimo-lines-hp",
+    "hero": {
+     "spimo": {
+      "lines": {
+       "hp": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "spimo-lines-haste",
+    "hero": {
+     "spimo": {
+      "lines": {
+       "haste": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "spimo-lines-as",
+    "hero": {
+     "spimo": {
+      "lines": {
+       "as": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "spimo-lines-critres",
+    "hero": {
+     "spimo": {
+      "lines": {
+       "critres": 6
+      }
+     }
+    }
+   }
+  ],
+  "lupin-armor": [
+   {
+    "name": "lupin-crit",
+    "hero": {
+     "lupin": {
+      "gear": {
+       "armor": "Crit"
+      }
+     }
+    }
+   },
+   {
+    "name": "lupin-crit-damage",
+    "hero": {
+     "lupin": {
+      "gear": {
+       "armor": "Crit Damage"
+      }
+     }
+    }
+   },
+   {
+    "name": "lupin-attack",
+    "hero": {
+     "lupin": {
+      "gear": {
+       "armor": "Attack"
+      }
+     }
+    }
+   },
+   {
+    "name": "lupin-attack-speed",
+    "hero": {
+     "lupin": {
+      "gear": {
+       "armor": "Attack Speed"
+      }
+     }
+    }
+   }
+  ],
+  "lupin-wa": [
+   {
+    "name": "lupin-last+eagle",
+    "hero": {
+     "lupin": {
+      "gear": {
+       "weapon": "Last Whisper",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "lupin-infinite+eagle",
+    "hero": {
+     "lupin": {
+      "gear": {
+       "weapon": "Infinite Holy Sword",
+       "accessory": "Eagle Warrior Portrait"
+      }
+     }
+    }
+   },
+   {
+    "name": "lupin-silver+wolf",
+    "hero": {
+     "lupin": {
+      "gear": {
+       "weapon": "Silver Sword of Demon Hunting",
+       "accessory": "Wolf's Will"
+      }
+     }
+    }
+   }
+  ],
+  "lupin-relic": [
+   {
+    "name": "lupin-star_crystal_bow",
+    "hero": {
+     "lupin": {
+      "np": {
+       "id": "star_crystal_bow"
+      }
+     }
+    }
+   },
+   {
+    "name": "lupin-elven_quiver",
+    "hero": {
+     "lupin": {
+      "np": {
+       "id": "elven_quiver"
+      }
+     }
+    }
+   },
+   {
+    "name": "lupin-dwarven_musket",
+    "hero": {
+     "lupin": {
+      "np": {
+       "id": "dwarven_musket"
+      }
+     }
+    }
+   }
+  ],
+  "lupin-sub": [
+   {
+    "name": "lupin-sniper",
+    "hero": {
+     "lupin": {
+      "subclass": "Sniper"
+     }
+    }
+   },
+   {
+    "name": "lupin-light-ranger",
+    "hero": {
+     "lupin": {
+      "subclass": "Light Ranger"
+     }
+    }
+   },
+   {
+    "name": "lupin-bounty-hunter",
+    "hero": {
+     "lupin": {
+      "subclass": "Bounty Hunter"
+     }
+    }
+   }
+  ],
+  "lupin-lines": [
+   {
+    "name": "lupin-lines-crit",
+    "hero": {
+     "lupin": {
+      "lines": {
+       "crit": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "lupin-lines-critdmg",
+    "hero": {
+     "lupin": {
+      "lines": {
+       "critdmg": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "lupin-lines-atk",
+    "hero": {
+     "lupin": {
+      "lines": {
+       "atk": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "lupin-lines-as",
+    "hero": {
+     "lupin": {
+      "lines": {
+       "as": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "lupin-lines-haste",
+    "hero": {
+     "lupin": {
+      "lines": {
+       "haste": 6
+      }
+     }
+    }
+   }
+  ],
+  "loki-relic": [
+   {
+    "name": "loki-star_crystal_greatsword",
+    "hero": {
+     "loki": {
+      "np": {
+       "id": "star_crystal_greatsword"
+      }
+     }
+    }
+   },
+   {
+    "name": "loki-star_crystal_bow",
+    "hero": {
+     "loki": {
+      "np": {
+       "id": "star_crystal_bow"
+      }
+     }
+    }
+   },
+   {
+    "name": "loki-dwarven_codex",
+    "hero": {
+     "loki": {
+      "np": {
+       "id": "dwarven_codex"
+      }
+     }
+    }
+   }
+  ],
+  "loki-lines": [
+   {
+    "name": "loki-lines-crit",
+    "hero": {
+     "loki": {
+      "lines": {
+       "crit": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "loki-lines-critdmg",
+    "hero": {
+     "loki": {
+      "lines": {
+       "critdmg": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "loki-lines-atk",
+    "hero": {
+     "loki": {
+      "lines": {
+       "atk": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "loki-lines-haste",
+    "hero": {
+     "loki": {
+      "lines": {
+       "haste": 6
+      }
+     }
+    }
+   },
+   {
+    "name": "loki-lines-as",
+    "hero": {
+     "loki": {
+      "lines": {
+       "as": 6
+      }
+     }
+    }
+   }
+  ]
+ }
+}

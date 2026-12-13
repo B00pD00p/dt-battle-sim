@@ -1,0 +1,75 @@
+{
+ "id": "s39d--077",
+ "base": "dark39-user",
+ "name": "s39d--077",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "dominating_roar",
+    "prey_on_the_weak"
+   ],
+   "artifacts": [
+    "heimdalls_horn",
+    "spear_of_longinus",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "eye_of_horus",
+    "orpheus_lyre",
+    "aladdins_lamp",
+    "flame_of_olympus",
+    "dagdas_cauldron",
+    "vajra"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "pompey",
+    "pos": 1,
+    "order": 3
+   },
+   {
+    "hero": "crassus",
+    "pos": 3,
+    "order": 1
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "atanith",
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "poseidon",
+    "pos": 8,
+    "order": 4,
+    "odOff": true
+   }
+  ],
+  "account": {
+   "subSpells": {
+    "agility_aura": [
+     "brutality_aura",
+     "crit_aura",
+     "swiftstorm_aura",
+     "master_damage_boost_aura"
+    ],
+    "reflect_aura": [
+     "master_damage_reduction_aura",
+     "shield_resistance_aura"
+    ]
+   }
+  }
+ }
+}

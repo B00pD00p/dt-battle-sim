@@ -1,0 +1,116 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "team": "experiments/v41/ow-swaps/o41l--base.json",
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "variants": [
+  {
+   "name": "spimo-lines-as",
+   "set": {
+    "spimo.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "spimo-lines-haste",
+   "set": {
+    "spimo.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "spimo-mana+mana",
+   "set": {
+    "spimo.gear": {
+     "weapon": "Mana's Tide",
+     "accessory": "Mana's Tear"
+    }
+   }
+  },
+  {
+   "name": "loki-lines-atk",
+   "set": {
+    "loki.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "loki-lines-as",
+   "set": {
+    "loki.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "loki-lines-haste",
+   "set": {
+    "loki.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "loki-lines-crit",
+   "set": {
+    "loki.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "lupin-lines-critdmg",
+   "set": {
+    "lupin.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "lupin-lines-crit",
+   "set": {
+    "lupin.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "faust-lines-as",
+   "set": {
+    "faust.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "asmodeus-lines-haste",
+   "set": {
+    "asmodeus.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "asmodeus-lines-atk",
+   "set": {
+    "asmodeus.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "asmodeus-lord",
+   "set": {
+    "asmodeus.subclass": "Lord"
+   }
+  }
+ ]
+}

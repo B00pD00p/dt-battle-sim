@@ -1,0 +1,63 @@
+{
+ "id": "w41f--pactbound+costly_bane",
+ "base": "w41f",
+ "name": "w41f--pactbound+costly_bane",
+ "notes": "Dark with Gaia + Hypnos: pactbound_roar + costly_bane.",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "pactbound_roar",
+    "costly_bane"
+   ],
+   "artifacts": [
+    "heimdalls_horn",
+    "solomons_ring",
+    "necromancers_codex",
+    "spear_of_longinus",
+    "midass_hand",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "holy_grail",
+    "eye_of_horus",
+    "orpheus_lyre"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 3
+   },
+   {
+    "hero": "crassus",
+    "pos": 3,
+    "order": 1,
+    "npOut": true
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 6,
+    "order": 0,
+    "npOut": true
+   },
+   {
+    "hero": "hypnos",
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "poseidon",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ }
+}

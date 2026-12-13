@@ -1,0 +1,111 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "team": "experiments/v40/swaps-future/d39f--base.json",
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "variants": [
+  {
+   "name": "crassus-grand-archmage",
+   "set": {
+    "crassus.subclass": "Grand Archmage"
+   }
+  },
+  {
+   "name": "crassus-rune-mage",
+   "set": {
+    "crassus.subclass": "Rune Mage"
+   }
+  },
+  {
+   "name": "crassus-elementalist",
+   "set": {
+    "crassus.subclass": "Elementalist"
+   }
+  },
+  {
+   "name": "crassus-astrologer",
+   "set": {
+    "crassus.subclass": "Astrologer"
+   }
+  },
+  {
+   "name": "arachne-grand-archmage",
+   "set": {
+    "arachne.subclass": "Grand Archmage"
+   }
+  },
+  {
+   "name": "arachne-elementalist",
+   "set": {
+    "arachne.subclass": "Elementalist"
+   }
+  },
+  {
+   "name": "poseidon-grand-archmage",
+   "set": {
+    "poseidon.subclass": "Grand Archmage"
+   }
+  },
+  {
+   "name": "poseidon-lines-atk",
+   "set": {
+    "poseidon.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "poseidon-lines-haste",
+   "set": {
+    "poseidon.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "lilith-lines-atk",
+   "set": {
+    "lilith.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "lilith-lines-critdmg",
+   "set": {
+    "lilith.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "arachne-lines-hp",
+   "set": {
+    "arachne.lines": {
+     "hp": 6
+    }
+   }
+  },
+  {
+   "name": "arachne-lines-atk",
+   "set": {
+    "arachne.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "crassus-lines-crit",
+   "set": {
+    "crassus.lines": {
+     "crit": 6
+    }
+   }
+  }
+ ]
+}

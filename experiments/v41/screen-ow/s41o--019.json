@@ -1,0 +1,105 @@
+{
+ "id": "s41o--019",
+ "base": "ow39-lupin",
+ "name": "s41o--019",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ],
+   "artifacts": [
+    "golden_fleece",
+    "cupids_arrow",
+    "sealed_magic_bottle",
+    "anubis_scales",
+    "zeuss_thunder",
+    "anka_rune",
+    "the_elysian_cup",
+    "holy_grail",
+    "spear_of_longinus",
+    "dreamcatcher"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "kotori-itsuka",
+    "pos": 1,
+    "order": 4,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Invincible Meow-Meow Fist",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "subclass": "Guardian",
+    "np": {
+     "id": "star_crystal_greathammer"
+    },
+    "lines": {
+     "block": 6
+    }
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 0,
+    "np": {
+     "id": "sword_of_the_elf_king"
+    },
+    "subclass": "Vanguard",
+    "lines": {
+     "critdmg": 6
+    }
+   },
+   {
+    "hero": "faust",
+    "pos": 4,
+    "order": 5,
+    "odOff": true,
+    "subclass": "Elementalist",
+    "lines": {
+     "crit": 6
+    }
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": -1,
+    "gear": {
+     "armor": "Healing"
+    },
+    "lines": {
+     "hp": 6
+    }
+   },
+   {
+    "hero": "lupin",
+    "pos": 7,
+    "order": 2,
+    "gear": {
+     "armor": "Attack Speed",
+     "weapon": "Infinite Holy Sword",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "np": {
+     "id": "star_crystal_bow"
+    },
+    "subclass": "Bounty Hunter",
+    "lines": {
+     "crit": 6
+    }
+   },
+   {
+    "hero": "loki",
+    "pos": 8,
+    "order": 3,
+    "lines": {
+     "critdmg": 6
+    }
+   }
+  ]
+ }
+}

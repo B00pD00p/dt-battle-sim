@@ -5,7 +5,8 @@
 //     Every team attacks every other team (left = attacker). Arena rule: the attacker must wipe the defender; at
 //     time-out the defender wins. Reports attack win rate, how often a fight timed out, and the HP margin.
 //
-//   node sim/league.mjs compare <team files or dirs...> [--field teams/] [--tier 30m] [--seeds 3] [--race] [--mirror]
+//   node sim/league.mjs compare <team files or dirs...> [--field teams/] [--tier 30m] [--seeds 3] [--first-seed 0] [--race] [--mirror]
+//     --first-seed N runs seeds N..seeds-1 only: fresh seeds for a screen's leads (2026-12-13).
 //     Each team (e.g. variants of one team) attacks and defends against every field team except the original it was
 //     made from (--mirror keeps that matchup); --race drops clear losers after each seed round instead of running
 //     every variant to the full seed count. With --report, rows against the original are dropped unless --mirror.
@@ -40,7 +41,7 @@ const vr = a => a.length > 1 ? a.reduce((x, y) => x + (y - mean(a)) ** 2, 0) / (
 function readDone(out) { return latestRows(readRows(out)); }
 
 // groups: [[cases, seeds], ...] run in order (e.g. baselines first, with more seeds)
-async function execute(groups, { seconds, workers, budget, out, deadline: dl }) {
+async function execute(groups, { seconds, workers, budget, out, deadline: dl, firstSeed = 0 }) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const done = readDone(out);
   const stream = fs.createWriteStream(out, { flags: 'a' });
@@ -49,7 +50,7 @@ async function execute(groups, { seconds, workers, budget, out, deadline: dl }) 
   for (const [cases, seeds] of groups) {
     const meta = new Map(cases.map(c => [c.name, c.meta]));
     await runAll(cases, {
-      seeds, seconds, workers, done, deadline: dl ?? (budget ? t0 + budget * 1000 : Infinity),
+      seeds, firstSeed, seconds, workers, done, deadline: dl ?? (budget ? t0 + budget * 1000 : Infinity),
       onResult: (r, d, n) => {
         // per-unit detail is large; keep side totals plus a compact row per hero: [side, hero id, damage, healing, taken, fellAt]
         const { units, ...slim } = r;
@@ -62,7 +63,7 @@ async function execute(groups, { seconds, workers, budget, out, deadline: dl }) 
   await new Promise(r => stream.end(r));
   process.stderr.write('\n');
   const limit = new Map(groups.flatMap(([cs, sd]) => cs.map(c => [c.name, sd])));
-  const rows = readDone(out).filter(r => r.seed < (limit.get(r.name) ?? 0));
+  const rows = readDone(out).filter(r => r.seed >= firstSeed && r.seed < (limit.get(r.name) ?? 0));
   printWarnings(rows);
   return rows;
 }
@@ -158,6 +159,7 @@ if (isCli) {
   const args = process.argv.slice(2);
   const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
   const flag = k => { const i = args.indexOf(k); if (i >= 0) { args.splice(i, 1); return true; } return false; };
+  const firstSeed = Number(opt('--first-seed', 0));
   const seeds = Number(opt('--seeds', 4)), seconds = Number(opt('--seconds', 120));
   const workers = Number(opt('--workers', defaultWorkers())), budget = Number(opt('--budget', 0));
   const tier = opt('--tier', 'max');
@@ -243,9 +245,9 @@ if (isCli) {
         for (const x of stat) if (x.m < best - k * 0.45 / Math.sqrt(x.n)) { alive.delete(x.id); process.stderr.write(`race: dropped ${x.id} after ${x.n} battles (${x.m.toFixed(2)} vs best ${best.toFixed(2)})\n`); }
       }
       rows = readDone(out).filter(r => teams.some(t => t.id === r.meta.team));
-    } else rows = await execute([[cases, seeds]], { seconds, workers, budget, out });
+    } else rows = await execute([[cases, seeds]], { seconds, workers, budget, out, firstSeed });
     const caseNames = new Set(cases.map(c => c.name));
-    rows = rows.filter(r => caseNames.has(r.name) && r.seed < seeds);  // e.g. drops mirror rows from older runs
+    rows = rows.filter(r => caseNames.has(r.name) && r.seed >= firstSeed && r.seed < seeds);  // e.g. drops mirror rows from older runs
     const by = new Map();
     for (const r of rows) { const k = r.meta.team; if (!by.has(k)) by.set(k, []); by.get(k).push(r); }
     const table = [...by].map(([team, rs]) => {

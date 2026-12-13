@@ -1,0 +1,60 @@
+{
+ "id": "s39d--111",
+ "base": "dark39-user",
+ "name": "s39d--111",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "punishing_roar",
+    "disruptive_exhaustion"
+   ],
+   "artifacts": [
+    "necromancers_codex",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "eye_of_horus",
+    "golden_fleece",
+    "aladdins_lamp",
+    "flame_of_olympus",
+    "dagdas_cauldron",
+    "anka_rune",
+    "sword_of_damocles"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "pompey",
+    "pos": 1,
+    "order": 3
+   },
+   {
+    "hero": "crassus",
+    "pos": 3,
+    "order": 1
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "atanith",
+    "pos": 7,
+    "order": -1
+   },
+   {
+    "hero": "poseidon",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ }
+}
