@@ -11,9 +11,11 @@ its docstring). Report format: docs/reporting.md.
 | B. Gaia account plans (`plans/`): Dark Gaia + Hypnos vs Hypnos only; Lupin OW vs Gaia for Kotori | 4 | global + TW | 8 | ~830 |
 | C. Otherworld gear leads (`confirm-ow-gear/`, screen_confirm): Spimo Attack Speed substats, Loki ATK / Attack Speed / Haste substats, together | 6 | global | 8 | ~580 |
 | D. Drills (`drills/`): 30 s against the practice dummy, each lead's effect on the units' own damage / healing | 33 variants | dummy | 60 | ~1,980 drills |
+| F. Kotori's subclass (`kotori/`): Lionheart Knight and Guardian vs her real build (Martyr), Lupin OW; defense drills vs global Green / Otherworld (user, 2026-12-13) | 3 | global + TW; drills | 8; drills 40 | ~620 + 240 drills |
+| G. Dark-only wyrmspells v41 left out (`wyrmspells/`): Purging Roar, Punishing Frenzy, Gaia + Hypnos Dark | 4 | global | 6 | ~290 |
 | E. Gear screen of the Gaia + Hypnos Dark (`screen-dark-future/`): per unit armor, weapon + accessory, relic (Gaia, Hypnos, Arachne, Poseidon), subclass, substats | 241 | global | 2 | ~5,780 |
 
-About 7,700 battles and 1,980 drills: about 1 hour 30 minutes at rounds v40-v41's measured paces.
+About 8,600 battles and 2,220 drills: about 1 hour 40 minutes at rounds v40-v41's measured paces.
 
 ## Reading the results
 

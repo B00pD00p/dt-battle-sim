@@ -7,8 +7,8 @@ read-out (overnight results, cloud checks).
 
 1. **Verdict per question first.** One line for each thing the user asked: change X / keep Y / not worth it /
    lead, being confirmed. Then anything new the round turned up.
-2. **Team summaries next**, in CLAUDE.md's report format: each team's units, damage carry with its %, difference
-   maker, best / worst matchups.
+2. **Team summaries next**, in CLAUDE.md's report format: each team's units with their slots, **Overdrive order**
+   (user, 2026-12-13), damage carry with its %, difference maker, best / worst matchups.
 3. **Effect sizes as win rate plus who lives and dies**: "+19 pts win rate (±11); Arachne, Lilith and Crassus alive
    in 25% of fights instead of 6%, Gaia survives 41 s". The HP margin can follow in brackets. Units' survival comes
    from `analysis/paired.py --units` (share of battles alive at the end, average seconds alive) and their damage share
