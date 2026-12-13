@@ -16,6 +16,12 @@ C. confirm-ow-gear/: the Otherworld screen's substat / gear leads one at a time 
 D. drills/: offense drills (30 s against the dummy, 60 seeds) for the gear leads of both teams.
 E. screen-dark-future/: gear, subclass, relic and substat screen of the Gaia + Hypnos Dark (240 combinations,
    2 seeds, global field), as round v41's.
+F. kotori/ (user, 2026-12-13): Kotori on Lionheart Knight (ATK +8%, PDEF +16%; a control she applies also cuts the
+   target's ATK 21% for 10 s) against her real build (Martyr: HP armor, Invincible Meow-Meow Fist, Spirit Turtle
+   Talisman, Star Crystal Greathammer) in the Lupin Otherworld; Guardian (what rounds v33-v41 ran) for reference.
+   8 seeds, both fields, plus a defense drill (her survival against the global Green and Otherworld, 40 seeds).
+G. wyrmspells/: the two Dark-only wyrmspells round v41 left out, Purging Roar and Punishing Frenzy (SSR at most), in
+   the Gaia + Hypnos Dark. Slots 3 and 4 test only faction wyrmspells from now on (user, 2026-12-13).
 """
 import copy, json, os, shutil, subprocess, sys
 
@@ -162,4 +168,34 @@ with open(sp, 'w') as f:
     json.dump(spec, f, indent=1); f.write('\n')
 run('analysis/screen_design.py', sp, os.path.join(HERE, 'screen-dark-future'))
 n['screen-dark-future'] = len([f for f in os.listdir(os.path.join(HERE, 'screen-dark-future')) if f.endswith('.json')])
+
+# ---- F. Kotori's subclass (base: her real build, Martyr)
+F = os.path.join(HERE, 'kotori'); clean(F)
+ow_m = json.loads(json.dumps(ow_a))
+for h in ow_m['heroes']:
+    if h['hero'] == 'kotori-itsuka':
+        h['subclass'] = 'Martyr'
+write(F, 'k42--base', ow_m, "Lupin Otherworld, Kotori on the user's build (Martyr).", 'k42')
+for sc in ['Lionheart Knight', 'Guardian']:
+    s2 = json.loads(json.dumps(ow_m))
+    next(h for h in s2['heroes'] if h['hero'] == 'kotori-itsuka')['subclass'] = sc
+    write(F, f'k42--{sc.lower().replace(" ", "-")}', s2, f'Kotori on {sc}.', 'k42')
+n['kotori'] = len(os.listdir(F))
+for opp in ['green-opt', 'ow-opt']:
+    spec = {'tier': '30m', 'mode': 'defense', 'seconds': 60, 'team': 'experiments/v42/kotori/k42--base.json',
+            'opponent': f'experiments/v31/field/{opp}.json', 'windows': [20, 40, 60],
+            'variants': [{'name': 'lionheart-knight', 'set': {'kotori-itsuka.subclass': 'Lionheart Knight'}},
+                         {'name': 'guardian', 'set': {'kotori-itsuka.subclass': 'Guardian'}}]}
+    with open(os.path.join(D, f'kotori-defense-{opp}.json'), 'w') as f:
+        json.dump(spec, f, indent=1); f.write('\n')
+
+# ---- G. Dark-only wyrmspells round v41 left out (Gaia + Hypnos Dark; base Punishing Roar + Ultimate Punishment)
+G = os.path.join(HERE, 'wyrmspells'); clean(G)
+for roar, sp in [('punishing_roar', 'ultimate_punishment'), ('purging_roar', 'ultimate_punishment'),
+                 ('punishing_roar', 'punishing_frenzy'), ('purging_roar', 'punishing_frenzy')]:
+    s2 = copy.deepcopy(dark_a)
+    s2['wyrm']['spells'][2], s2['wyrm']['spells'][3] = roar, sp
+    name = 'base' if (roar, sp) == ('punishing_roar', 'ultimate_punishment') else f'{roar.replace("_roar", "")}+{sp}'
+    write(G, f'w42f--{name}', s2, f'Gaia + Hypnos Dark: {roar} + {sp}.', 'w42f')
+n['wyrmspells'] = len(os.listdir(G))
 print(n)

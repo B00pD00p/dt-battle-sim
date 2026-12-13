@@ -1,0 +1,26 @@
+{
+ "tier": "30m",
+ "mode": "defense",
+ "seconds": 60,
+ "team": "experiments/v42/kotori/k42--base.json",
+ "opponent": "experiments/v31/field/green-opt.json",
+ "windows": [
+  20,
+  40,
+  60
+ ],
+ "variants": [
+  {
+   "name": "lionheart-knight",
+   "set": {
+    "kotori-itsuka.subclass": "Lionheart Knight"
+   }
+  },
+  {
+   "name": "guardian",
+   "set": {
+    "kotori-itsuka.subclass": "Guardian"
+   }
+  }
+ ]
+}
