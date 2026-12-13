@@ -3,31 +3,23 @@
 # cost nothing when run again. Replace this plan after reading the results; each block says what it should teach.
 #
 # overnight.cmd runs the self-test (sim\selftest.mjs) before this plan and stops if it fails, so it isn't listed here.
-# Durations: each block states its expected run time at the PC's measured pace (about 96 battles a minute in round v31,
-# docs/handoff.md); the user is told the duration of every addition.
+# Durations: each block states its expected run time at the PC's measured pace (docs/handoff.md; rounds v39-v41: about
+# 160 battles a minute overall, faster for short fights, ~120 for 45-50 s ones); the user is told the duration of every addition.
 #
-# ===== Round v40 (planned 2026-12-12): fresh seeds for round v39's leads. 30M. See experiments\v40\make.py.
-# About 2,420 battles, about 20 minutes (global field ~125 a minute, TW field ~107; round v39 ran at ~159), plus the self-test.
-# Includes both Dark bases with Poseidon's NP treated as out (+312 battles, ~3 minutes).
-# The swap blocks run to 6 seeds. With Crassus's and Lilith's NPs now off on global (2026-12-12), every battle differs from
-# round v39's for today's Dark, so all six seeds are new there; the Gaia + Hypnos Dark keeps the two NPs (TW meta).
-node sim\league.mjs compare experiments\v40\confirm-dark --field experiments\v31\field --tier 30m --seeds 8 --out results\v40-confirm-dark.jsonl > results\v40-confirm-dark.txt
-node sim\league.mjs compare experiments\v40\confirm-ow --field experiments\v31\field --tier 30m --seeds 8 --out results\v40-confirm-ow.jsonl > results\v40-confirm-ow.txt
-node sim\league.mjs compare experiments\v40\swaps-future --field experiments\v31\field --tier 30m --seeds 6 --out results\v40-swaps-future-global.jsonl > results\v40-swaps-future-global.txt
-node sim\league.mjs compare experiments\v40\swaps-future --field teams-tw-field --tier 30m --seeds 6 --out results\v40-swaps-future-tw.jsonl > results\v40-swaps-future-tw.txt
-node sim\league.mjs compare experiments\v40\swaps-now --field experiments\v31\field --tier 30m --seeds 6 --out results\v40-swaps-now-global.jsonl > results\v40-swaps-now-global.txt
-node sim\league.mjs compare experiments\v40\swaps-now --field teams-tw-field --tier 30m --seeds 6 --out results\v40-swaps-now-tw.jsonl > results\v40-swaps-now-tw.txt
-
-# ===== Round v41 (planned 2026-12-12): the user's Dark and Otherworld: roar x special, more TW swaps, Crassus's slot,
-# gear / substat / relic / subclass screens. 30M; global sides now without Crassus's and Lilith's NPs (kept on in the
-# Gaia + Hypnos Dark, a TW-meta forecast). See
-# experiments\v41\README.md (rebuild: python experiments\v41\make.py). About 18,140 battles, about 2.5 hours (global
-# field ~125 a minute, TW field ~107; round v39 ran at ~159, which would make it about 1 h 55 min).
-node sim\league.mjs compare experiments\v41\crassus --field experiments\v31\field --tier 30m --seeds 4 --out results\v41-crassus-global.jsonl > results\v41-crassus-global.txt
-node sim\league.mjs compare experiments\v41\crassus --field teams-tw-field --tier 30m --seeds 4 --out results\v41-crassus-tw.jsonl > results\v41-crassus-tw.txt
-node sim\league.mjs compare experiments\v41\wyrmspells --field experiments\v31\field --tier 30m --seeds 3 --out results\v41-wyrmspells.jsonl > results\v41-wyrmspells.txt
-node sim\league.mjs compare experiments\v41\ow-swaps --field experiments\v31\field --tier 30m --seeds 2 --out results\v41-ow-swaps-global.jsonl > results\v41-ow-swaps-global.txt
-node sim\league.mjs compare experiments\v41\ow-swaps --field teams-tw-field --tier 30m --seeds 2 --out results\v41-ow-swaps-tw.jsonl > results\v41-ow-swaps-tw.txt
-node sim\league.mjs compare experiments\v41\screen-dark --field experiments\v31\field --tier 30m --seeds 2 --out results\v41-screen-dark.jsonl > results\v41-screen-dark.txt
-node sim\league.mjs compare experiments\v41\screen-ow --field experiments\v31\field --tier 30m --seeds 2 --out results\v41-screen-ow.jsonl > results\v41-screen-ow.txt
-
+# ===== Round v42 (planned 2026-12-13): fresh seeds for round v41's leads, where Gaia should go, gear on the Gaia + Hypnos
+# Dark. 30M. See experiments\v42\README.md (rebuild: python experiments\v42\make.py).
+# About 7,700 battles and 1,980 drills, about 1 hour 30 minutes at rounds v40-v41's measured paces (Otherworld fights
+# ~115 a minute, Gaia + Hypnos Dark fights ~123 on global / ~95 against TW, 30 s drills ~220), plus the self-test.
+# A. Otherworld swap leads on seeds 2-7 (v41 used 0-1): ~2,030 battles, ~17 minutes.
+node sim\league.mjs compare experiments\v42\ow-swaps --field experiments\v31\field --tier 30m --seeds 8 --first-seed 2 --out results\v42-ow-swaps-global.jsonl > results\v42-ow-swaps-global.txt
+node sim\league.mjs compare experiments\v42\ow-swaps --field teams-tw-field --tier 30m --seeds 8 --first-seed 2 --out results\v42-ow-swaps-tw.jsonl > results\v42-ow-swaps-tw.txt
+# B. Gaia account plans, 8 seeds: ~830 battles, ~8 minutes.
+node sim\league.mjs compare experiments\v42\plans --field experiments\v31\field --tier 30m --seeds 8 --out results\v42-plans-global.jsonl > results\v42-plans-global.txt
+node sim\league.mjs compare experiments\v42\plans --field teams-tw-field --tier 30m --seeds 8 --out results\v42-plans-tw.jsonl > results\v42-plans-tw.txt
+# C. Otherworld gear leads, 8 seeds: ~580 battles, ~5 minutes.
+node sim\league.mjs compare experiments\v42\confirm-ow-gear --field experiments\v31\field --tier 30m --seeds 8 --out results\v42-confirm-ow-gear.jsonl > results\v42-confirm-ow-gear.txt
+# D. Drills (each unit's own output against the practice dummy, 30 s, 60 seeds): ~1,980 drills, ~9 minutes.
+node sim\drill.mjs experiments\v42\drills\ow-offense.json --seeds 60 --out results\v42-drill-ow.jsonl > results\v42-drill-ow.txt
+node sim\drill.mjs experiments\v42\drills\dark-future-offense.json --seeds 60 --out results\v42-drill-dark-future.jsonl > results\v42-drill-dark-future.txt
+# E. Gear screen of the Gaia + Hypnos Dark, 2 seeds: ~5,780 battles, ~47 minutes.
+node sim\league.mjs compare experiments\v42\screen-dark-future --field experiments\v31\field --tier 30m --seeds 2 --out results\v42-screen-dark-future.jsonl > results\v42-screen-dark-future.txt

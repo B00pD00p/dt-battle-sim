@@ -1,0 +1,121 @@
+{
+ "id": "s42f--005",
+ "base": "d39f--base",
+ "name": "s42f--005",
+ "side": {
+  "wyrm": {
+   "id": "shadowbane_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "punishing_roar",
+    "ultimate_punishment"
+   ],
+   "artifacts": [
+    "heimdalls_horn",
+    "solomons_ring",
+    "necromancers_codex",
+    "spear_of_longinus",
+    "midass_hand",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "holy_grail",
+    "eye_of_horus",
+    "orpheus_lyre"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 3,
+    "gear": {
+     "armor": "Magic Defense",
+     "accessory": "Ancient Dragon Scale"
+    },
+    "subclass": "Templar",
+    "lines": {
+     "critres": 6
+    }
+   },
+   {
+    "hero": "crassus",
+    "pos": 3,
+    "order": 1,
+    "npOut": true,
+    "gear": {
+     "weapon": "Touch of the Undying Flame",
+     "accessory": "Dragonblood Seal"
+    },
+    "subclass": "Elementalist",
+    "lines": {
+     "haste": 6
+    }
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 5,
+    "gear": {
+     "armor": "Attack",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "np": {
+     "id": "star_crystal_bow"
+    },
+    "subclass": "Potion Master",
+    "lines": {
+     "atk": 6
+    }
+   },
+   {
+    "hero": "lilith",
+    "pos": 6,
+    "order": 0,
+    "npOut": true,
+    "gear": {
+     "armor": "Attack",
+     "weapon": "Touch of the Undying Flame",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "subclass": "Masked Thief",
+    "lines": {
+     "hp": 6
+    }
+   },
+   {
+    "hero": "hypnos",
+    "pos": 7,
+    "order": 2,
+    "gear": {
+     "armor": "Magic Defense"
+    },
+    "np": {
+     "id": "star_crystal_greatsword"
+    },
+    "subclass": "Executor",
+    "lines": {
+     "mdef": 6
+    }
+   },
+   {
+    "hero": "poseidon",
+    "pos": 8,
+    "order": 4,
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Tome of Stars",
+     "accessory": "Starlight Magisterium"
+    },
+    "np": {
+     "id": "dwarven_codex"
+    },
+    "subclass": "Grand Archmage",
+    "lines": {
+     "crit": 6
+    }
+   }
+  ]
+ }
+}
