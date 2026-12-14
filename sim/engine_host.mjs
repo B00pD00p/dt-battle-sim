@@ -82,7 +82,17 @@ function patchedCore(file) {
   return (_core = zlib.gzipSync(Buffer.from(JSON.stringify(data))));
 }
 
-export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'site'), log = false } = {}) {
+// Table shards in the site folder (<Table>.<n>.json.gz, e.g. Copy.13.json.gz, Monsters.145.json.gz). PvE stages
+// (Wyrmbone Ruins) need Copy / CopyEnemy / Monsters / MonsterMyths shards; the engine loads the ones a stage needs while
+// building it, but a shard first needed mid-battle (a summon, say) makes the site's worker ask for a restart with that
+// shard preloaded. Preloading every shard present avoids that; arena battles read none of them, so their results don't
+// change (sim/check_speedups.mjs-style check: `node sim/selftest.mjs` stat snapshot and determinism).
+export function shardFiles(siteDir = path.join(LOCAL, 'site')) {
+  return fs.existsSync(siteDir) ? fs.readdirSync(siteDir).map(n => n.match(/^([A-Za-z]+\.\d+)\.json\.gz$/)).filter(Boolean).map(m => m[1]).sort() : [];
+}
+
+export async function startEngine({ preload = 'all', siteDir = path.join(LOCAL, 'site'), log = false } = {}) {
+  if (preload === 'all') preload = shardFiles(siteDir);
   const listeners = [];
   const self = globalThis.self = globalThis;
   self.postMessage = msg => { for (const l of listeners.slice()) l(msg); };
@@ -98,7 +108,10 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
     const m = String(url).match(/\/data\/dt-sim\/([^?]+)/);
     if (!m) return realFetch(url, ...rest);
     const file = path.join(siteDir, m[1]);
-    if (!fs.existsSync(file)) return new Response(null, { status: 404 });
+    if (!fs.existsSync(file)) {
+      if (/^[A-Za-z]+\.\d+\.json\.gz$/.test(m[1])) throw new Error(`table shard ${m[1]} is not in ${siteDir} (save it from /data/dt-sim/${m[1]}; docs/data-sources.md)`);
+      return new Response(null, { status: 404 });
+    }
     if (m[1] === 'core.json.gz') return new Response(patchedCore(file));
     return new Response(fs.readFileSync(file));
   };
@@ -108,6 +121,11 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
   const anchor = '{copy:10,players:[t,DF(o.right,0x3b9aca02,2)]}';
   if (!src.includes(anchor)) throw new Error('engine changed: arena anchor not found; update sim/engine_host.mjs');
   src = src.replace(anchor, '{copy:10,players:globalThis.__dtPlayers([t,DF(o.right,0x3b9aca02,2)],o)}');
+  // Same hook for PvE stages (Wyrmbone Ruins, Main Story, Trial Realms: match = { copy, serverDay, left }): only the
+  // left side is a player; the enemies come from the stage's CopyEnemy / Monsters rows.
+  const pve = ':{copy:o.copy,players:[t]})';
+  if (src.split(pve).length !== 2) throw new Error('engine changed: PvE anchor not found; update sim/engine_host.mjs');
+  src = src.replace(pve, ':{copy:o.copy,players:globalThis.__dtPlayers([t],o)})');
   globalThis.__dtPlayers = globalThis.__dtPlayers || ((players) => players);
   // Hook: extra per-side attributes (practice dummies, sim/drill.mjs). A side's player data may carry
   // __dtExtraAttrs = { attrId: value } (set through account.patch); the engine adds them to every hero of that side
@@ -183,6 +201,9 @@ export async function startEngine({ preload = [], siteDir = path.join(LOCAL, 'si
         if (msg.type === 'result') results.push({ seed: msg.seed, result: msg.result });
         else if (msg.type === 'done') { listeners.splice(listeners.indexOf(l), 1); resolve(); }
         else if (msg.type === 'error') { listeners.splice(listeners.indexOf(l), 1); reject(new Error(msg.message)); }
+        // the site restarts its worker with these shards preloaded; here every shard in the site folder is preloaded,
+        // so this means a file is missing (docs/data-sources.md, "Wyrmbone Ruins")
+        else if (msg.type === 'restart') { listeners.splice(listeners.indexOf(l), 1); reject(new Error(`the battle needs table shards that aren't in the site folder: ${msg.shards.filter(s => !preload.includes(s)).join(', ') || msg.shards.join(', ')} (save <name>.json.gz from /data/dt-sim/ into local/site; docs/data-sources.md)`)); }
         else if (log) console.error('engine:', msg.type, msg);
       };
       listeners.push(l);

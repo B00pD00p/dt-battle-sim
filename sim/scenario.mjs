@@ -1,6 +1,9 @@
 // Turns a readable scenario (names, gear sets, artifact levels...) into the simulator's match object, and applies
 // per-side account settings (artifact levels, howlkins, wyrmspell quality) through the engine hook.
 import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { fileURLToPath } from 'node:url';
 import { catalog, tables } from './catalog.mjs';
 import { packLoadout, sizeOf, fits, isGlobal } from './grid.mjs';
 import { inputHash } from './provenance.mjs';
@@ -199,7 +202,45 @@ function withTier(side, tier) {
 export function resolveSide(side, tier) { return withTier(side, tier); }
 
 export function buildMatch(sc) {
+  if (sc.mode === 'ruins') return buildRuinsMatch(sc);
+  if (sc.mode && sc.mode !== 'arena') throw new Error(`unknown mode ${sc.mode} (arena, ruins)`);
   return { left: buildSide(withTier(sc.left, sc.tier)), right: buildSide(withTier(sc.right, sc.tier)) };
+}
+
+// ---------- Wyrmbone Ruins (PvE) ----------
+// The site's stage list (/data/dt-sim/stages.json.gz, in local/site): ruins[floor - 1] = [floor, [copy id per battle],
+// elite 0/1]. Floors from about 1300 have three battles, each fought by a different team.
+let _stages;
+export function stages() {
+  if (_stages) return _stages;
+  const file = path.join(process.env.DT_LOCAL || fileURLToPath(new URL('../local', import.meta.url)), 'site', 'stages.json.gz');
+  if (!fs.existsSync(file)) throw new Error('local/site/stages.json.gz is missing: save it from the site (/data/dt-sim/stages.json.gz; docs/data-sources.md)');
+  const b = fs.readFileSync(file);
+  return (_stages = JSON.parse((b[0] === 31 && b[1] === 139 ? zlib.gunzipSync(b) : b).toString('utf8')));
+}
+export function ruinsFloor(floor) {
+  const st = stages().ruins;
+  const e = st[floor - 1];
+  if (!e || e[0] !== floor) throw new Error(`no Wyrmbone Ruins floor ${floor} (the site has 1-${st.length})`);
+  return { floor, copies: e[1], elite: e[2] === 1 };
+}
+
+// Scenario: { "mode": "ruins", "floor": 2001, "battle": 0, "tier": "30m", "left": { ...side, "power": 250000000 } }
+// battle: 0-based index into the floor's battles (one team per battle). left.power is the team's CP from the formation
+// screen: in the ruins every hit is scaled by the two teams' CP (up to x2 / down to x0.5; unit levels count too), so the
+// engine needs the real number. "power": "theirs" sets it equal to the enemy's (the site's default; the CP gap starts
+// even): sim/run.mjs resolves it with a build-only probe. The engine treats the side as the player's account, as in
+// the arena (preset "max" unless the side says otherwise), with the tier's account settings applied by the hook.
+function buildRuinsMatch(sc) {
+  const fl = ruinsFloor(Number(sc.floor));
+  const b = Number(sc.battle ?? 0);
+  if (!(b >= 0 && b < fl.copies.length)) throw new Error(`floor ${fl.floor} has ${fl.copies.length} battle(s); battle must be 0-${fl.copies.length - 1}`);
+  const power = sc.left.power;
+  if (power === undefined) throw new Error(`ruins floor ${fl.floor}: set left.power (the team's CP from the formation screen) or "theirs"`);
+  if (power !== 'theirs' && !(Number(power) > 0)) throw new Error(`left.power must be a positive number or "theirs", got ${JSON.stringify(power)}`);
+  const left = buildSide(withTier({ ...sc.left, power: power === 'theirs' ? undefined : Number(power) }, sc.tier));
+  if (power === 'theirs') left.power = 'theirs';
+  return { copy: fl.copies[b], serverDay: sc.serverDay ?? 0, left };
 }
 
 // ---------- account patches (engine hook) ----------
