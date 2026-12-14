@@ -6,32 +6,6 @@
 # Durations: each block states its expected run time at the PC's measured pace (docs/handoff.md; rounds v39-v41: about
 # 160 battles a minute overall, faster for short fights, ~120 for 45-50 s ones); the user is told the duration of every addition.
 #
-# ===== Round v42 (planned 2026-12-13): fresh seeds for round v41's leads, where Gaia should go, gear on the Gaia + Hypnos
-# Dark. 30M. See experiments\v42\README.md (rebuild: python experiments\v42\make.py).
-# About 8,600 battles and 2,220 drills, about 1 hour 40 minutes (blocks F and G, added 2026-12-13, ~11 minutes) at rounds v40-v41's measured paces (Otherworld fights
-# ~115 a minute, Gaia + Hypnos Dark fights ~123 on global / ~95 against TW, 30 s drills ~220), plus the self-test.
-# A. Otherworld swap leads on seeds 2-7 (v41 used 0-1): ~2,030 battles, ~17 minutes.
-node sim\league.mjs compare experiments\v42\ow-swaps --field experiments\v31\field --tier 30m --seeds 8 --first-seed 2 --out results\v42-ow-swaps-global.jsonl > results\v42-ow-swaps-global.txt
-node sim\league.mjs compare experiments\v42\ow-swaps --field teams-tw-field --tier 30m --seeds 8 --first-seed 2 --out results\v42-ow-swaps-tw.jsonl > results\v42-ow-swaps-tw.txt
-# B. Gaia account plans, 8 seeds: ~830 battles, ~8 minutes.
-node sim\league.mjs compare experiments\v42\plans --field experiments\v31\field --tier 30m --seeds 8 --out results\v42-plans-global.jsonl > results\v42-plans-global.txt
-node sim\league.mjs compare experiments\v42\plans --field teams-tw-field --tier 30m --seeds 8 --out results\v42-plans-tw.jsonl > results\v42-plans-tw.txt
-# C. Otherworld gear leads, 8 seeds: ~580 battles, ~5 minutes.
-node sim\league.mjs compare experiments\v42\confirm-ow-gear --field experiments\v31\field --tier 30m --seeds 8 --out results\v42-confirm-ow-gear.jsonl > results\v42-confirm-ow-gear.txt
-# D. Drills (each unit's own output against the practice dummy, 30 s, 60 seeds): ~1,980 drills, ~9 minutes.
-node sim\drill.mjs experiments\v42\drills\ow-offense.json --seeds 60 --out results\v42-drill-ow.jsonl > results\v42-drill-ow.txt
-node sim\drill.mjs experiments\v42\drills\dark-future-offense.json --seeds 60 --out results\v42-drill-dark-future.jsonl > results\v42-drill-dark-future.txt
-# E. Gear screen of the Gaia + Hypnos Dark, 2 seeds: ~5,780 battles, ~47 minutes.
-node sim\league.mjs compare experiments\v42\screen-dark-future --field experiments\v31\field --tier 30m --seeds 2 --out results\v42-screen-dark-future.jsonl > results\v42-screen-dark-future.txt
-# F. Kotori on Lionheart Knight vs her real build (Martyr) and Guardian, Lupin Otherworld, 8 seeds: ~620 battles, ~6 minutes;
-#    defense drills (her survival against the global Green and Otherworld, 40 seeds): 240 drills, ~2 minutes.
-node sim\league.mjs compare experiments\v42\kotori --field experiments\v31\field --tier 30m --seeds 8 --out results\v42-kotori-global.jsonl > results\v42-kotori-global.txt
-node sim\league.mjs compare experiments\v42\kotori --field teams-tw-field --tier 30m --seeds 8 --out results\v42-kotori-tw.jsonl > results\v42-kotori-tw.txt
-node sim\drill.mjs experiments\v42\drills\kotori-defense-green-opt.json --seeds 40 --out results\v42-drill-kotori-green.jsonl > results\v42-drill-kotori-green.txt
-node sim\drill.mjs experiments\v42\drills\kotori-defense-ow-opt.json --seeds 40 --out results\v42-drill-kotori-ow.jsonl > results\v42-drill-kotori-ow.txt
-# G. The Dark-only wyrmspells round v41 left out (Purging Roar, Punishing Frenzy), Gaia + Hypnos Dark, 6 seeds: ~290 battles, ~3 minutes.
-node sim\league.mjs compare experiments\v42\wyrmspells --field experiments\v31\field --tier 30m --seeds 6 --out results\v42-wyrmspells.jsonl > results\v42-wyrmspells.txt
-
 # ===== Round v44 (planned 2026-12-14): Wyrmbone Ruins frontier per account plan, 30M, 8 seeds. See experiments\v44\README.md.
 # Needs the ruins data in local\site (stages.json.gz and the table shards, docs\data-sources.md; on this PC since 2026-12-14).
 # About 12,460 fights, about 2 h 45 min at ~75 fights a minute (the 45-50 s pace of rounds v40-v41, ~110 a minute, scaled to

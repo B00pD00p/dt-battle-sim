@@ -1,0 +1,96 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 45,
+ "team": "experiments/v40/swaps-future/d39f--base.json",
+ "windows": [
+  15,
+  30,
+  45
+ ],
+ "variants": [
+  {
+   "name": "crassus-back",
+   "set": {
+    "crassus.pos": 6,
+    "lilith.pos": 3
+   }
+  },
+  {
+   "name": "no-horus",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "crassus-back-no-horus",
+   "set": {
+    "crassus.pos": 6,
+    "lilith.pos": 3,
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "holy_grail",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "no-grail",
+   "set": {
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "eye_of_horus",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "crassus-back-no-grail",
+   "set": {
+    "crassus.pos": 6,
+    "lilith.pos": 3,
+    "wyrm.artifacts": [
+     "heimdalls_horn",
+     "solomons_ring",
+     "necromancers_codex",
+     "spear_of_longinus",
+     "midass_hand",
+     "the_elysian_cup",
+     "sea_gods_trident",
+     "eye_of_horus",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "crassus-to-8-poseidon-to-3",
+   "set": {
+    "crassus.pos": 8,
+    "poseidon.pos": 3
+   }
+  }
+ ],
+ "_about": "Round v42 H: why Crassus in the back row isn't better (user, 2026-12-13). Gaia + Hypnos Dark, Crassus slot 3 vs 6 (trading with Lilith), with and without Eye of Horus (middle row only) and Holy Grail (back-row Overdrive cost 4+ -1)."
+}
