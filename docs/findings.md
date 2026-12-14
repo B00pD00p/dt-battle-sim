@@ -70,7 +70,7 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 - Enemy: estimated near-max unit. Physical Defense 140k, 55 damage-reduction points (20 DR + 35 PvP Physical Damage Immunity), Crit Resist 200, Dodge 300, Block 200, Max HP 1.5M, Holy Res 0.
 - 6v6: Zayin pierces 2 targets, Halvanhelev hits 4, Twin Slash and Enhanced Basic Attacks hit 2. Runs before r15 fire Overdrives whenever off cooldown; r15 and later use the team energy model (`model/team_energy.py`).
 
-## Current state (2026-12-13)
+## Current state (2026-12-14)
 
 The short version for new chats. Details, numbers and methods for every round are in `docs/findings-archive.md` (section names below); this section is rewritten when a round changes the picture. Margins are own HP margin at 30M unless noted (+1 = always wins at full HP, -1 = always loses), ±1 SE.
 
@@ -120,6 +120,8 @@ The short version for new chats. Details, numbers and methods for every round ar
 - Keep Punishing Roar + Ultimate Punishment (the best special in the Gaia + Hypnos Dark); no other Crassus slot helps (back row neutral, slot 5 worse). Artifacts: keep both loadouts; round v39's 0.04-0.07 leads didn't hold except Sage's Stone for Solomon's Ring in the Dark (+0.10, unclear).
 - Otherworld (Lupin version, −0.29, 38% wins): **Gaia in any of Kotori's, Faust's, Asmodeus's or Lupin's slot is +0.63 to +0.79 (+38 to +42 pts)**, about twice her gain in the Dark: the whole team lives about twice as long. Hypnos for Loki +0.39. With Hera for Loki: Urd for Asmodeus +0.48, Urd for Faust +0.31, Catherine for Asmodeus +0.31. All 2-seed leads, confirming in round v42 with the account question (Gaia to the Dark or the Otherworld).
 - Gear, substats, relics, subclasses: every option within about ±5 pts of the site default. Leads: Spimo Attack Speed substats (+0.08), Loki ATK / Attack Speed / Haste substats (~+0.045), Crassus Grand Archmage or Rune Mage (+0.035). Worse: Asmodeus Haste substats, Lord / Vanguard; Poseidon Grand Archmage; Atanith Dwarven Codex. Arachne's default build is as good as anything tried. Sim builds per unit: `docs/builds.md`.
+
+**Wyrmbone Ruins** (round v43, cloud check, 2 seeds: leads; `reports/v43.md`; mechanics in `docs/mechanics-notes.md`, "Wyrmbone Ruins"): three battles per floor from 1201, one team each. At 30M (tier and CP) the plans with Green Kurumi (Red 1) clear through about floor 2002 and stall at 2004; the plan with the Dark already fails 1800 and 1950 (the Dark wins 7 of 30 battles over 1800-2000, Green 23-27). Artemis in Green or in Blue: no difference found. The Otherworld (Gullveig) limits every Green plan (1 win in 24 over 2002-2008). Blue loses to the 120 s clock (damage-limited), Green and the Dark get wiped. 55M: ~2005-2009; 80M: ~2019, floor 2020 a gate. Past 2000 the wall is enemy HP (0.39B -> 2.6B from 2000 to 2050) while CP keeps every hit at ×0.5 / ×2. Not yet checked against the user's real floor (1567).
 
 **Kotori cross-faction** (round v28 block B): no host gains clearly. In Red, for Salome, the user's build was +0.28 on the first seeds but +0.09 ±0.08 on fresh seeds (+0.15 ±0.07 over all 12): a small plausible gain, not a promotion. Neutral in Blue / Green, worse in Dark (-0.21) and Otherworld (-0.25). Her shred stays at about 5 of 50 stacks per enemy at 30M fight lengths.
 

@@ -82,18 +82,22 @@ for (const r of rows) { if (!byName.has(r.name)) byName.set(r.name, []); byName.
 const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
 const pct = x => `${Math.round(100 * x)}%`;
 const lines = [`Wyrmbone Ruins, tier ${tier}, seeds ${firstSeed}-${seeds - 1} (${out})`, '',
-  '| Floor | Battle | Team | Wins | Won once | Fight (s) | Time-outs | Enemy HP left | Own dead | CP ratio (own / enemy) |', '|---|---|---|---|---|---|---|---|---|---|'];
+  '| Floor | Battle | Team | Wins | Won once | Fight (s) | Time-outs | Enemy HP left | Enemy wyrm HP left | Own dead | CP ratio (own / enemy) |', '|---|---|---|---|---|---|---|---|---|---|---|'];
+// In the ruins the enemy wyrm (slot 9) has HP and must fall too (2026-12-14: floor 2000 battles timed out with every
+// enemy hero dead and the wyrm at 28%), so HP left here counts it, unlike the arena summary's rightHp.
+const enemyLeft = r => { const us = r.units.filter(u => u.side === 'right'); return us.reduce((a, u) => a + u.hpEnd, 0) / us.reduce((a, u) => a + u.hpMax, 0); };
+const wyrmLeft = r => { const w = r.units.find(u => u.side === 'right' && u.formate === 9); return w ? w.hpEnd / w.hpMax : NaN; };
 const floorRows = [];
 for (const floor of floors) {
   const cs = cases.filter(c => c.floor === floor);
   let all = 1, every = true, missing = false;
   for (const c of cs) {
     const rs = byName.get(c.name) || [];
-    if (!rs.length) { missing = true; lines.push(`| ${floor}${c.elite ? ' (elite)' : ''} | ${c.battle + 1} | ${c.team} | not run | | | | | | |`); continue; }
+    if (!rs.length) { missing = true; lines.push(`| ${floor}${c.elite ? ' (elite)' : ''} | ${c.battle + 1} | ${c.team} | not run | | | | | | | |`); continue; }
     const w = mean(rs.map(r => r.win ? 1 : 0));
     all *= w; every &&= rs.some(r => r.win);
     const ratio = rs[0].pve && rs[0].pve.enemyPower ? (rs[0].pve.power / rs[0].pve.enemyPower).toFixed(2) : '?';
-    lines.push(`| ${floor}${c.elite ? ' (elite)' : ''} | ${c.battle + 1} | ${c.team} | ${rs.filter(r => r.win).length}/${rs.length} | ${rs.some(r => r.win) ? 'yes' : 'no'} | ${mean(rs.map(r => r.ms / 1000)).toFixed(0)} | ${rs.filter(r => r.timeUp).length} | ${pct(mean(rs.map(r => r.rightHp)))} | ${mean(rs.map(r => r.leftDead)).toFixed(1)} | ${ratio} |`);
+    lines.push(`| ${floor}${c.elite ? ' (elite)' : ''} | ${c.battle + 1} | ${c.team} | ${rs.filter(r => r.win).length}/${rs.length} | ${rs.some(r => r.win) ? 'yes' : 'no'} | ${mean(rs.map(r => r.ms / 1000)).toFixed(0)} | ${rs.filter(r => r.timeUp).length} | ${pct(mean(rs.map(enemyLeft)))} | ${pct(mean(rs.map(wyrmLeft)))} | ${mean(rs.map(r => r.leftDead)).toFixed(1)} | ${ratio} |`);
   }
   floorRows.push({ floor, all: missing ? null : all, every: missing ? null : every });
 }

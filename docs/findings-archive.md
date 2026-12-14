@@ -990,3 +990,12 @@ PC run, 18,136 battles in 1 h 49 min (fights of today's Dark ~22 s ran at ~290 a
 - **B. Otherworld TW swaps** (2 seeds; leads). Lupin OW (base −0.28 global, −0.93 TW): Gaia for Kotori +0.79 ±0.15 (+42 pts; TW +0.16), for Faust +0.66, Asmodeus +0.66, Lupin +0.63, Loki +0.48; Hypnos for Loki +0.39; Tohka small anywhere, −0.52 for Spimo. With Gaia, Spimo, Loki, Lupin, Asmodeus survive 33-46 s instead of 18-24 s; Gaia herself deals 7-10%. Hera-for-Loki OW (base +0.31 global, −0.82 TW): Urd for Asmodeus +0.48 ±0.14 / +0.31 (TW), Urd for Faust +0.31 / +0.33, Catherine for Asmodeus +0.31 / +0.26, Urd for Lupin +0.30 / +0.19, Gaia for Kotori +0.26 / +0.23, Urd for Kotori +0.25 / +0.26; Zeus, Drake, D'Artagnan, Hercules, Erato, Galahad, Tohka for Lupin −0.27 to −0.57.
 - **C. Crassus's slot** (4 seeds). Gaia + Hypnos Dark: trading with Poseidon (back row) +0.05 / +0.19 (global / TW, unclear), Arachne −0.02 / −0.11, Lilith −0.07 / +0.02, Hypnos −0.16 / −0.04, slot 5 −0.17 / −0.09. Today's Dark: all within ±0.07.
 - **D. Gear screens** (240 combinations, 2 seeds, 5,784 battles each, global; vs site defaults). Dark (residual SD 0.27): Crassus Grand Archmage +0.035 ±0.014, Rune Mage +0.034; worse: Atanith Dwarven Codex −0.041, Poseidon Grand Archmage −0.037, Crassus Infinite Holy Sword −0.029, Atanith Elven Greatshield −0.027, Lilith Infinite / Last Whisper −0.025 to −0.027; Arachne's best +0.023 (HP substats). Otherworld (SD 0.40): Spimo Attack Speed substats +0.083 ±0.018 (t 4.5), Loki ATK +0.047, Attack Speed +0.045, Haste +0.043 substats, Spimo Haste substats +0.037, Spimo Mana's Tide + Tear +0.033; worse: Asmodeus Haste substats −0.057, Lord −0.054, Vanguard −0.040. In win rate every option is within about ±5 pts.
+
+## Round v43 (cloud check): Wyrmbone Ruins, first look at the user's account plans (2026-12-14)
+
+Files: `experiments/v43/README.md`, teams `experiments/ruins/` (`make.py`), results `results/ruins/` (`plans-30m.md`,
+`plans-55m.md`, `plans-80m.md`, `units-30m-2002-2008.txt`), report `reports/v43.md`. Summary in findings.md ("Wyrmbone
+Ruins"). Per-team win counts (30M, floors 1800-2000 every 50, 30 battles each): Blue Artemis 28, Green Poseidon 27,
+Green Artemis 23, Otherworld 11, Dark 7. Floors 2002-2012 (every 2, 36 battles each): Blue Artemis 14, Blue Atanith 11,
+Blue Crassus 11, Green Artemis 10, Blue Poseidon 9, Green Poseidon 7, Otherworld 1, Dark 0. How teams lose at 2002-2008
+(24 fights each): Blue 2-4 wipes, 9-11 time-outs; Green 14-15 wipes; Otherworld 8 wipes, 15 time-outs; Dark 18 wipes.
