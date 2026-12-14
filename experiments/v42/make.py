@@ -20,8 +20,13 @@ F. kotori/ (user, 2026-12-13): Kotori on Lionheart Knight (ATK +8%, PDEF +16%; a
    target's ATK 21% for 10 s) against her real build (Martyr: HP armor, Invincible Meow-Meow Fist, Spirit Turtle
    Talisman, Star Crystal Greathammer) in the Lupin Otherworld; Guardian (what rounds v33-v41 ran) for reference.
    8 seeds, both fields, plus a defense drill (her survival against the global Green and Otherworld, 40 seeds).
-G. wyrmspells/: the two Dark-only wyrmspells round v41 left out, Purging Roar and Punishing Frenzy (SSR at most), in
-   the Gaia + Hypnos Dark. Slots 3 and 4 test only faction wyrmspells from now on (user, 2026-12-13).
+G. wyrmspells/: every Dark-only roar x Dark-only special (user, 2026-12-13: slots 3 and 4 test the faction's own
+   wyrmspells, and all of them): roars Punishing, Dominating, Temporal, Purging; specials Ultimate Punishment, Costly
+   Bane, Prey on the Weak, Disruptive Exhaustion, Punishing Frenzy. 20 combinations in both Dark versions, 6 new seeds
+   (round v41 ran 12 of them on 3 seeds and left out Purging Roar and Punishing Frenzy).
+H. drills/crassus-position.json (written by hand, 2026-12-13): Crassus in slot 3 vs the back row, with and without Eye
+   of Horus (middle row only) and Holy Grail (back-row Overdrive cost 4+ -1), to see why round v41's back-row moves
+   didn't gain.
 """
 import copy, json, os, shutil, subprocess, sys
 
@@ -189,13 +194,15 @@ for opp in ['green-opt', 'ow-opt']:
     with open(os.path.join(D, f'kotori-defense-{opp}.json'), 'w') as f:
         json.dump(spec, f, indent=1); f.write('\n')
 
-# ---- G. Dark-only wyrmspells round v41 left out (Gaia + Hypnos Dark; base Punishing Roar + Ultimate Punishment)
+# ---- G. every Dark-only roar x special, both Dark versions (base Punishing Roar + Ultimate Punishment)
 G = os.path.join(HERE, 'wyrmspells'); clean(G)
-for roar, sp in [('punishing_roar', 'ultimate_punishment'), ('purging_roar', 'ultimate_punishment'),
-                 ('punishing_roar', 'punishing_frenzy'), ('purging_roar', 'punishing_frenzy')]:
-    s2 = copy.deepcopy(dark_a)
-    s2['wyrm']['spells'][2], s2['wyrm']['spells'][3] = roar, sp
-    name = 'base' if (roar, sp) == ('punishing_roar', 'ultimate_punishment') else f'{roar.replace("_roar", "")}+{sp}'
-    write(G, f'w42f--{name}', s2, f'Gaia + Hypnos Dark: {roar} + {sp}.', 'w42f')
+dark_n = json.load(open(os.path.join(ROOT, 'experiments/v39/base/dark39-user.json')))['side']
+for tag, base, label in [('w42n', dark_n, 'Dark today'), ('w42f', dark_a, 'Gaia + Hypnos Dark')]:
+    for roar in ['punishing_roar', 'dominating_roar', 'temporal_roar', 'purging_roar']:
+        for sp in ['ultimate_punishment', 'costly_bane', 'prey_on_the_weak', 'disruptive_exhaustion', 'punishing_frenzy']:
+            s2 = copy.deepcopy(base)
+            s2['wyrm']['spells'][2], s2['wyrm']['spells'][3] = roar, sp
+            name = 'base' if (roar, sp) == ('punishing_roar', 'ultimate_punishment') else f'{roar.replace("_roar", "")}+{sp}'
+            write(G, f'{tag}--{name}', s2, f'{label}: {roar} + {sp}.', tag)
 n['wyrmspells'] = len(os.listdir(G))
 print(n)

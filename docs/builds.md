@@ -6,7 +6,7 @@ Every change here is announced in that round's report ("Builds changed"). Field 
 stay on site defaults. "Site default" means the build `sim/scenario.mjs` gives a hero with no gear / subclass / relic
 set; with an NP not out on global (sim/np-availability.json) the relic falls back to the class's generic one.
 
-Last changed: 2026-12-13 (file created; no build changed by rounds v40-v41).
+Last changed: 2026-12-14 (round v42: Kotori back to Martyr from round v43; Spimo AS lines and Loki ATK lines worth doing).
 
 ## Dark (today): `experiments/v39/base/dark39-user.json`
 
@@ -28,7 +28,7 @@ God's Trident, Holy Grail, Eye of Horus, Orpheus Lyre (round v39 screen; v40 fou
 
 As today's Dark with Gaia in Pompey's slot and Hypnos in Atanith's; Crassus's and Lilith's NPs on (TW-meta forecast,
 user 2026-12-12). Gaia: HP armor, Tome + Starlight, Elven Greatshield (site default); Hypnos: Haste armor, Tome +
-Starlight, Star Crystal Greathammer (site default). Screened in round v42.
+Starlight, Star Crystal Greathammer (site default). Screened in round v42 (2 seeds): keep Hypnos's subclass and relic (alternatives -4 to -13 pts); leads Gaia PDef lines +9 pts and HP lines +6 (need fresh seeds); avoid Gaia's Magic accessory, Lilith's Infinite + Eagle and Shadow Dancer.
 
 ## Otherworld (Lupin version, forecast for 2026-12-31): `experiments/v39/base/ow39-lupin.json`
 
@@ -39,12 +39,12 @@ Spear of Longinus, Dreamcatcher (Dreamcatcher confirmed round v32; Zeus's Thunde
 
 | Unit | Sim build | Source | Open leads |
 |---|---|---|---|
-| Kotori | Guardian; HP armor; Invincible Meow-Meow Fist + Spirit Turtle Talisman; Star Crystal Greathammer | user's build, but the user plays **Martyr** (round v31 files); Guardian came in with round v33's optimized team and measured equal (round v32). To set back to Martyr from round v43 (v42 reuses v41's files for fresh seeds) | none |
+| Kotori | **Martyr** from round v43 (her real build); HP armor; Invincible Meow-Meow Fist + Spirit Turtle Talisman; Star Crystal Greathammer | user's build | Lionheart Knight and Guardian no better (round v42: +1 / 0 pts global, +1 / -4 TW; same survival in drills) |
 | Asmodeus | Sword Master; Haste armor; Tome + Starlight; generic relic (NP off on global) | site default | avoid Lord / Vanguard and Haste substats (round v41) |
 | Faust | Elementalist; Attack armor; Mana's Tide + Mana's Tear; Bottled Homunculus (NP) | Elementalist confirmed (round v32); rest site default | none |
-| Spimo | Executor; Attack Speed armor; Tome + Starlight; Ring City Insignia (NP) | site default | **Attack Speed substats** (round v41 lead, confirming in v42) |
+| Spimo | Executor; Attack Speed armor; Tome + Starlight; Ring City Insignia (NP) | site default | **Attack Speed substats worth doing** (round v42: drill +45% healing / +20% damage, battles -3 ±8 pts); not in the sim file (no unit carries lines by default) |
 | Lupin | Sharpshooter; Haste armor; Tome + Starlight; Star Crystal Greatsword | site default | Crit Damage / Crit substats (round v41, unclear) |
-| Loki | Astrologer; Haste armor; Last Whisper + Eagle Warrior Portrait; Dwarven Musket (NP off on global) | site default | ATK / Attack Speed / Haste substats (round v41 leads, v42); Crit Damage armor (round v32 lead, never confirmed) |
+| Loki | Astrologer; Haste armor; Last Whisper + Eagle Warrior Portrait; Dwarven Musket (NP off on global) | site default | **ATK substats worth doing** (round v42: drill +14% Loki damage, battles +5 ±7 pts); Attack Speed / Haste substats no effect (v42); Crit Damage armor (round v32 lead, never confirmed) |
 
 Units carry no gear substat lines unless a file sets `lines` (round v41's screens are the first to try them).
 

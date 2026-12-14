@@ -70,7 +70,7 @@ Results from `model/damage_model.py`, a hand-built expected-value model (not the
 - Enemy: estimated near-max unit. Physical Defense 140k, 55 damage-reduction points (20 DR + 35 PvP Physical Damage Immunity), Crit Resist 200, Dodge 300, Block 200, Max HP 1.5M, Holy Res 0.
 - 6v6: Zayin pierces 2 targets, Halvanhelev hits 4, Twin Slash and Enhanced Basic Attacks hit 2. Runs before r15 fire Overdrives whenever off cooldown; r15 and later use the team energy model (`model/team_energy.py`).
 
-## Current state (2026-12-13)
+## Current state (2026-12-14)
 
 The short version for new chats. Details, numbers and methods for every round are in `docs/findings-archive.md` (section names below); this section is rewritten when a round changes the picture. Margins are own HP margin at 30M unless noted (+1 = always wins at full HP, -1 = always loses), ±1 SE.
 
@@ -118,8 +118,14 @@ The short version for new chats. Details, numbers and methods for every round ar
 - Today's Dark (Pompey, Crassus, Arachne, Lilith, Atanith, Poseidon) is −0.80 against the global field (4% wins; Lilith 23% of the damage) and is wiped at about 17 s in most fights. Confirmed on fresh seeds: Gaia for Pompey +0.29 (+19 pts win rate), Hypnos for Atanith +0.17 (+10), Poseidon's NP +0.15.
 - The Dark with Gaia + Hypnos: +0.50, 75% wins on global, −0.69 (14%) against TW. Only Crassus's slot is worth replacing later: Drake +0.33 / +0.23 (global / TW) and Urd +0.26 / +0.31, confirmed; D'Artagnan, Catherine unclear.
 - Keep Punishing Roar + Ultimate Punishment (the best special in the Gaia + Hypnos Dark); no other Crassus slot helps (back row neutral, slot 5 worse). Artifacts: keep both loadouts; round v39's 0.04-0.07 leads didn't hold except Sage's Stone for Solomon's Ring in the Dark (+0.10, unclear).
-- Otherworld (Lupin version, −0.29, 38% wins): **Gaia in any of Kotori's, Faust's, Asmodeus's or Lupin's slot is +0.63 to +0.79 (+38 to +42 pts)**, about twice her gain in the Dark: the whole team lives about twice as long. Hypnos for Loki +0.39. With Hera for Loki: Urd for Asmodeus +0.48, Urd for Faust +0.31, Catherine for Asmodeus +0.31. All 2-seed leads, confirming in round v42 with the account question (Gaia to the Dark or the Otherworld).
+- Otherworld (Lupin version, −0.29, 38% wins): **Gaia in any of Kotori's, Faust's, Asmodeus's or Lupin's slot is +0.63 to +0.79 (+38 to +42 pts)**, about twice her gain in the Dark: the whole team lives about twice as long. Hypnos for Loki +0.39. With Hera for Loki: Urd for Asmodeus +0.48, Urd for Faust +0.31, Catherine for Asmodeus +0.31. Confirmed in round v42 (below).
 - Gear, substats, relics, subclasses: every option within about ±5 pts of the site default. Leads: Spimo Attack Speed substats (+0.08), Loki ATK / Attack Speed / Haste substats (~+0.045), Crassus Grand Archmage or Rune Mage (+0.035). Worse: Asmodeus Haste substats, Lord / Vanguard; Poseidon Grand Archmage; Atanith Dwarven Codex. Arachne's default build is as good as anything tried. Sim builds per unit: `docs/builds.md`.
+
+**Round v42** (fresh seeds, 2026-12-14; report `reports/v42.md`):
+- **Gaia goes to the Dark**: without her the Gaia + Hypnos Dark loses -52 pts (global) / -12 (TW); in the Lupin Otherworld she adds +36 / +9 (Kotori's slot) or +35 / +15 (Faust's slot, her best). Plan B (Gaia to the Otherworld, Pompey stays) is -16 pts (±14) worse on global and level on TW.
+- Otherworld swaps held on fresh seeds: Lupin version Gaia for Faust / Kotori / Asmodeus / Lupin +31 to +35 pts global (TW +15 / +7 / +4 / +4); Hera version **Urd for Asmodeus +24 / +15** (to +0.75 margin, 72% -> 96% alive for Spimo / Kotori), Urd for Faust +11 / +19, Lupin +17 / +7, Kotori +11 / +10, Gaia for Kotori +15 / +7, Catherine for Asmodeus +8 (unclear) / +12. Hypnos for Loki unclear.
+- Substats: Loki ATK lines (drill +14% Loki damage) and Spimo Attack Speed lines (drill +45% healing, +20% damage) are worth doing (no battle loss); Haste / AS lines elsewhere no effect. Kotori: keep Martyr (Lionheart Knight and Guardian no better). Dark wyrmspells: keep Punishing Roar + Ultimate Punishment (no combination of the 20 confirmed; Punishing Frenzy +7 ±11 unclear). Crassus stays in slot 3: the back row cuts both his and Lilith's damage in drills, and Eye of Horus / Holy Grail don't explain it.
+- Gaia + Hypnos Dark gear screen (2-seed leads): Gaia PDef lines +9 pts, HP lines +6; keep Hypnos's subclass and NP (alternatives -4 to -13 pts).
 
 **Kotori cross-faction** (round v28 block B): no host gains clearly. In Red, for Salome, the user's build was +0.28 on the first seeds but +0.09 ±0.08 on fresh seeds (+0.15 ±0.07 over all 12): a small plausible gain, not a promotion. Neutral in Blue / Green, worse in Dark (-0.21) and Otherworld (-0.25). Her shred stays at about 5 of 50 stacks per enemy at 30M fight lengths.
 
