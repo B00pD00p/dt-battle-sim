@@ -9,6 +9,7 @@ None of these files are stored in the repo. They belong to other sites, change w
 | Runtime chunk `92619.<hash>.js` (about 22 KB) | `.../_next/static/chunks/92619.<hash>.js` | Loaded by the engine worker; needed by the headless simulator (`sim/`). Only loads once a battle runs, so a HAR needs one fight; or take the hash from the engine chunk (`n.u=t=>"static/chunks/"+t+".<hash>.js"`) and open the URL directly. |
 | Page chunk (subclass, set and NP lists) | `.../app/games/dragon-traveler/battle-simulator/page-<hash>.js` | Same page. |
 | Extra data `Copy.0.json.gz` | `https://www.hideoutgacha.com/data/dt-sim/Copy.0.json.gz` | A data shard the engine loads on demand (Copy table). Keep it in `local/site/`. |
+| Wyrmbone Ruins: `stages.json.gz` (75,560 bytes) and table shards `<Table>.<n>.json.gz` | `https://www.hideoutgacha.com/data/dt-sim/<name>?v=<r>` (`r` = the page's data version, `9ac37fabf80d3f92` on the 2026-12-11 deploy) | Floors and copy ids per battle; the shards hold the stages' Copy / CopyEnemy / Monsters / MonsterMyths rows (id ranges in `core.json` `shards`). Floors 1801-2500 need Copy 12-13, CopyEnemy 12-13, MonsterMyths 8-10, Monsters 133-145 (about 420 KB in all); floors 1301-1800 add Copy 10-11, CopyEnemy 10-11, MonsterMyths 5-7, Monsters 112-132 (scan 2026-12-14; the second command below also takes CopyEnemy 0, MonsterMyths 0, Monsters 12-14). Arena runs don't read them: they stay out of the arena provenance label (`sim/provenance.mjs` `isPveData`). How to get them: below. |
 | Wiki data | `https://dtwiki.org/data/enUS/<name>.json`: `characters`, `wyrmspells`, `artifacts`, `howlkins`, `gear`, `gear-sets`, `subclasses`, `status-effects`, `noble-phantasm`, `golden-alliances`, `resources` | Live game text and numbers. Use this to spot values that changed since the simulator data was captured. Save `characters.json` to `local/wiki/`. |
 
 ## When the site updates
@@ -24,6 +25,18 @@ None of these files are stored in the repo. They belong to other sites, change w
 The session's shell can't reach these sites directly. Either:
 1. Download the files yourself and attach them to the chat, then run `python3 -I tools/build_local.py --dir <folder with the files>`; or
 2. Have Claude fetch them through the browser, if a browser tool is available in that session.
+
+Wyrmbone Ruins files (2026-12-14): the shell on the user's PC and the cloud shell are both blocked from the site, and the built-in browser reads the files but doesn't save downloads. Use PowerShell on the PC (not the sandboxed shell), into `local\site`:
+
+    $d="$HOME\Documents\dt-battle-sim\local\site"; $n=@('stages','Copy.12','Copy.13','CopyEnemy.12','CopyEnemy.13','MonsterMyths.8','MonsterMyths.9','MonsterMyths.10')+(133..145|%{"Monsters.$_"}); foreach($f in $n){Invoke-WebRequest -UseBasicParsing "https://www.hideoutgacha.com/data/dt-sim/$f.json.gz?v=9ac37fabf80d3f92" -OutFile "$d\$f.json.gz"}
+
+Floors 1301-1800 (same, with this list):
+
+    $n=@('Copy.10','Copy.11','CopyEnemy.0','CopyEnemy.10','CopyEnemy.11','MonsterMyths.0','MonsterMyths.5','MonsterMyths.6','MonsterMyths.7')+(12..14|%{"Monsters.$_"})+(112..132|%{"Monsters.$_"})
+
+The first list worked on 2026-12-14 (21 files, same bytes as the site served the browser). Then stage the new files from the PC's `local\site` into the cloud copy's `local/site/`.
+
+To find which shards other floors need, run the site's engine worker in the page (a blob worker that wraps `fetch` and `importScripts('/_next/static/chunks/97801.<hash>.js')`) on each floor's copies with `maxFrames: 1` and list the files it fetches; `sim/engine_host.mjs` names any missing shard in its error.
 
 A HAR file also contains your cookies and session tokens. `build_local.py --har` only reads response bodies of `.js` and `.gz` URLs, but never commit or share the HAR itself.
 

@@ -97,11 +97,20 @@ if (!isMainThread) {
   parentPort.on('message', async job => {
     try {
       const match = buildMatch(job.scenario);
+      // Wyrmbone Ruins with "power": "theirs": the team's CP set to the enemy's (the site's default), read from a
+      // build-only run (enemy units carry their team's CP as `power`)
+      if (match.copy !== undefined && match.left.power === 'theirs') {
+        const [p] = await eng.run({ ...match, left: { ...match.left, power: 1e7 } }, [0], { maxFrames: 1 });
+        match.left.power = p.result.units.find(u => !u.self).power;
+      }
       // probe: build the battle without running it, to learn its input hash (sim/provenance.mjs)
       if (job.probe) { await eng.run(match, [0], { maxFrames: 0 }); parentPort.postMessage({ id: job.id, ok: true, input: globalThis.__dtLastInput }); return; }
       const [r] = await eng.run(match, [job.seed], { maxFrames: job.maxFrames, record: !!job.drill });
       const input = globalThis.__dtLastInput;
-      parentPort.postMessage({ id: job.id, ok: true, input, summary: job.drill ? drillSummary(r.result, job.drill) : summarize(r.result) });
+      const summary = job.drill ? drillSummary(r.result, job.drill) : summarize(r.result);
+      // PvE: the stage and both CPs, so reports can show the CP gap
+      if (match.copy !== undefined) summary.pve = { copy: match.copy, power: match.left.power, enemyPower: r.result.units.find(u => !u.self)?.power ?? null };
+      parentPort.postMessage({ id: job.id, ok: true, input, summary });
     } catch (e) {
       parentPort.postMessage({ id: job.id, ok: false, error: String(e && e.stack || e) });
     }
@@ -151,7 +160,10 @@ export async function runAll(cases, { seeds = 10, firstSeed = 0, workers = defau
   // deadline: ms timestamp after which no new battles start. firstSeed: run seeds firstSeed..seeds-1 only (fresh seeds for
   // a lead whose screen used the lower ones).
   const maxFrames = Math.round(seconds * 1000 / 40);
-  const { env } = envInfo();
+  // PvE cases (Wyrmbone Ruins) are labelled with the stage data too (sim/provenance.mjs isPveData)
+  const isPve = c => c.scenario?.mode === 'ruins';
+  const envOf = c => envInfo({ pve: isPve(c) }).env;
+  const caseOf = new Map(cases.map(c => [c.name, c]));
   skip = new Set(skip);
   if (done && done.length) {
     const inputs = await probeInputs(cases, { workers, seconds });
@@ -160,7 +172,7 @@ export async function runAll(cases, { seeds = 10, firstSeed = 0, workers = defau
     for (const r of latestRows(done)) {
       if (!want.has(r.name)) continue;
       if (!r.prov) { legacy++; skip.add(`${r.name}|${r.seed}`); continue; }
-      if (r.prov.env === env && r.prov.input === inputs.get(r.name)) skip.add(`${r.name}|${r.seed}`);
+      if (r.prov.env === envOf(caseOf.get(r.name)) && r.prov.input === inputs.get(r.name)) skip.add(`${r.name}|${r.seed}`);
       else if (r.seed < seeds && r.seed >= firstSeed) stale++;
     }
     if (!quiet && legacy) process.stderr.write(`WARNING: reusing ${legacy} finished battles that have no provenance label (made before 2026-12-08); their inputs can't be checked. Delete the results file to rerun them.\n`);
@@ -173,7 +185,8 @@ export async function runAll(cases, { seeds = 10, firstSeed = 0, workers = defau
   let count = 0;
   const at = new Date().toISOString().slice(0, 10);
   await pool(jobs, workers, { deadline, onDone: (j, m) => {
-    results[j.id] = { name: j.name, seed: j.seed, ...m.summary, prov: { env, input: shortHash(m.input + '|' + maxFrames), at } };
+    const c = caseOf.get(j.name);
+    results[j.id] = { name: j.name, seed: j.seed, ...m.summary, prov: { env: envOf(c), input: shortHash(m.input + '|' + maxFrames), at } };
     onResult(results[j.id], ++count, jobs.length);
   } });
   return results.filter(Boolean);

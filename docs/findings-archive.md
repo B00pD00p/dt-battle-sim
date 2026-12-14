@@ -1007,3 +1007,22 @@ Report with every table: `reports/v42.md`. Analysis: `analysis/paired.py ... --f
 ## Hypnos in Blue Tohka (cloud check, 2026-12-14)
 
 User: can Hypnos improve Blue Tohka by replacing either priest? The user's Blue (round v34 account file); Hypnos in the replaced priest's slot and Overdrive order, default build; optimized global field + TW field, seeds 0-3 (288 battles; `experiments/blue-hypnos/`, `results/blue-hypnos-*`, `reports/blue-hypnos.md`). Base 78% (+0.50) global, 16% (-0.66) TW. Hypnos for Scheherazade: +8 pts (±8) [+0.14] / +20 (±14) [+0.36]; Tohka and Xuan Wu 72% -> 85% alive (global). Hypnos for Ophelia: +0 (±12) [+0.06] / +27 (±12) [+0.47]. On TW the base loses every fight to Blue and Dark (-1.00); with Hypnos its worst matchups become Otherworld and Gaia-Hypnos. Hypnos heals 52-65% of the team's healing.
+
+## Round v43 (cloud check): Wyrmbone Ruins, first look at the user's account plans (2026-12-14)
+
+Files: `experiments/v43/README.md`, teams `experiments/ruins/` (`make.py`), results `results/ruins/` (`plans-30m.md`,
+`plans-55m.md`, `plans-80m.md`, `units-30m-2002-2008.txt`), report `reports/v43.md`. Summary in findings.md ("Wyrmbone
+Ruins"). Per-team win counts (30M, floors 1800-2000 every 50, 30 battles each): Blue Artemis 28, Green Poseidon 27,
+Green Artemis 23, Otherworld 11, Dark 7. Floors 2002-2012 (every 2, 36 battles each): Blue Artemis 14, Blue Atanith 11,
+Blue Crassus 11, Green Artemis 10, Blue Poseidon 9, Green Poseidon 7, Otherworld 1, Dark 0. How teams lose at 2002-2008
+(24 fights each): Blue 2-4 wipes, 9-11 time-outs; Green 14-15 wipes; Otherworld 8 wipes, 15 time-outs; Dark 18 wipes.
+
+## Round v44 results: Wyrmbone Ruins frontier per account plan (2026-12-14, PC)
+
+12,456 fights, about 3 h (about 70 a minute), data label `db443523c7c9`. Report `reports/v44.md`; tables
+`results/ruins/v44-plans.md`, `v44-units-1980-2005.txt`. First floor not cleared at 30M: plan A 1985 (also 1995,
+2001+), plan B 2003 (2001 at 5% per attempt), plan C2 2001. Expected attempts over 1940-1984: A 127, B 54, C2 55;
+plan A over 1805-1935 (every 5): no floor stuck, 1925 5% and 1950 3% per attempt. Wins near the frontier (floors
+1980-2005, 624 fights each): Blue Atanith 540, Blue Artemis 536, Green Poseidon 515, Green Artemis 503, Otherworld 334
+(212 time-outs), Dark 190 (257 time-outs, 177 wipes). Carries: Tohka 79-87%, Kurumi 47-55% with Arachne 29-35%,
+Spimo 41%, the Dark's Arachne 56%.
