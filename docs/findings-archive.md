@@ -1016,3 +1016,13 @@ Ruins"). Per-team win counts (30M, floors 1800-2000 every 50, 30 battles each): 
 Green Artemis 23, Otherworld 11, Dark 7. Floors 2002-2012 (every 2, 36 battles each): Blue Artemis 14, Blue Atanith 11,
 Blue Crassus 11, Green Artemis 10, Blue Poseidon 9, Green Poseidon 7, Otherworld 1, Dark 0. How teams lose at 2002-2008
 (24 fights each): Blue 2-4 wipes, 9-11 time-outs; Green 14-15 wipes; Otherworld 8 wipes, 15 time-outs; Dark 18 wipes.
+
+## Round v44 results: Wyrmbone Ruins frontier per account plan (2026-12-14, PC)
+
+12,456 fights, about 3 h (about 70 a minute), data label `db443523c7c9`. Report `reports/v44.md`; tables
+`results/ruins/v44-plans.md`, `v44-units-1980-2005.txt`. First floor not cleared at 30M: plan A 1985 (also 1995,
+2001+), plan B 2003 (2001 at 5% per attempt), plan C2 2001. Expected attempts over 1940-1984: A 127, B 54, C2 55;
+plan A over 1805-1935 (every 5): no floor stuck, 1925 5% and 1950 3% per attempt. Wins near the frontier (floors
+1980-2005, 624 fights each): Blue Atanith 540, Blue Artemis 536, Green Poseidon 515, Green Artemis 503, Otherworld 334
+(212 time-outs), Dark 190 (257 time-outs, 177 wipes). Carries: Tohka 79-87%, Kurumi 47-55% with Arachne 29-35%,
+Spimo 41%, the Dark's Arachne 56%.

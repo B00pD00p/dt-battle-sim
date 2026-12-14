@@ -1,0 +1,6 @@
+blue-artemis (624 fights): tohka-yatogami@4 79% (77 s alive), xuanwu@1 12% (77 s alive), artemis@6 6% (77 s alive), azure-dragon@0 2% (76 s alive), wyrm 1% (77 s alive), ophelia@8 0% (76 s alive), scheherazade@7 0% (76 s alive)
+blue-atanith (624 fights): tohka-yatogami@4 87% (77 s alive), xuanwu@1 10% (78 s alive), azure-dragon@0 2% (77 s alive), wyrm 1% (78 s alive), atanith@6 0% (77 s alive), ophelia@8 0% (76 s alive), scheherazade@7 0% (77 s alive)
+dark (624 fights): arachne@4 56% (94 s alive), lilith@6 20% (84 s alive), crassus@3 12% (76 s alive), wyrm 6% (91 s alive), pompey@1 3% (90 s alive), poseidon@8 2% (78 s alive), atanith@7 1% (88 s alive)
+green-artemis (624 fights): kurumi-tokisaki@7 47% (58 s alive), arachne@4 35% (63 s alive), lilith@3 11% (42 s alive), artemis@6 5% (57 s alive), pompey@1 1% (41 s alive), wyrm 0% (59 s alive), chiron@8 0% (53 s alive)
+green-poseidon (624 fights): kurumi-tokisaki@7 55% (63 s alive), arachne@4 29% (65 s alive), lilith@3 13% (58 s alive), pompey@1 2% (54 s alive), poseidon@6 2% (58 s alive), chiron@8 0% (59 s alive), wyrm 0% (66 s alive)
+ow-gullveig (624 fights): spimo@6 41% (82 s alive), asmodeus@3 20% (71 s alive), loki@8 19% (56 s alive), faust@4 11% (47 s alive), wyrm 4% (84 s alive), kotori-itsuka@1 3% (81 s alive), gullveig@7 1% (55 s alive)

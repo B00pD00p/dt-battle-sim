@@ -1,4 +1,4 @@
-# Round v44 (planned 2026-12-14): Wyrmbone Ruins frontier per account plan, 8 seeds
+# Round v44 (2026-12-14; results in reports/v44.md): Wyrmbone Ruins frontier per account plan, 8 seeds
 
 User request (2026-12-14): push Wyrmbone Ruins past floor 2000 with Blue Tohka, Dark and the Otherworld, and see how much
 deeper Green Kurumi goes (Artemis in Green or Blue). Team CP 30M (the 30m tier). "Just test the new blue team": Blue
