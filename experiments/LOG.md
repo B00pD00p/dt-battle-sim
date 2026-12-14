@@ -400,3 +400,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | v42 planned: fresh seeds (2-7) for the OW swap leads; Gaia account plans; OW gear confirmations; drills; gear screen of the Gaia + Hypnos Dark; added 2026-12-13: Kotori on Lionheart Knight vs Martyr / Guardian, every Dark-only roar x special (20) in both Dark versions, Crassus-position drills (~11,200 battles + 2,640 drills, ~2 h) | | | |
 | cloud probe 2026-12-13: Crassus slot 3 vs back row, offense drill, Gaia + Hypnos Dark, 12 seeds, 45 s | the Holy Grail's back-row discount should make a back-row Crassus better | in slot 6 he casts 7.4 Overdrives instead of 6.8 (the discount works) but deals 69M instead of 98M; slots 7 / 8 (other lanes) 49M / 30M; the units moved forward lose their own discount or damage (Lilith 251M -> 208M) | the discount is real but small next to what the middle row gives him (Eye of Horus is middle-row only); 60-seed drills in v42 H separate the two |
 | v42 run 2026-12-14 on the PC (~11,200 battles + 2,640 drills, ~2 h 10 min) | the OW swap leads hold; Gaia is worth more in the OW than in the Dark; substat leads hold | swap leads held at about 4/5 of their 2-seed size (Gaia +31 to +35 pts global, Urd for Asmodeus +24 / +15); Gaia goes to the Dark (Plan B -16 pts global); Loki ATK and Spimo AS lines worth doing (drills); Kotori keeps Martyr; keep Punishing + Ultimate Punishment; Crassus stays in slot 3 | report `reports/v42.md` |
+
+## 2026-12-14 Hypnos in Blue Tohka (cloud check)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Hypnos for Scheherazade / Ophelia in the user's Blue (`experiments/blue-hypnos/`, 288 battles, global + TW, 4 seeds) | Hypnos (Arcane Wisdom, healer) can replace a priest | for Scheherazade +8 / +20 pts, for Ophelia +0 / +27 (global / TW), confirmed | Hypnos helps Blue most on TW; account trade-off with the Dark open |
