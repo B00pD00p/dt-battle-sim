@@ -31,3 +31,19 @@ node sim\drill.mjs experiments\v42\drills\kotori-defense-green-opt.json --seeds 
 node sim\drill.mjs experiments\v42\drills\kotori-defense-ow-opt.json --seeds 40 --out results\v42-drill-kotori-ow.jsonl > results\v42-drill-kotori-ow.txt
 # G. The Dark-only wyrmspells round v41 left out (Purging Roar, Punishing Frenzy), Gaia + Hypnos Dark, 6 seeds: ~290 battles, ~3 minutes.
 node sim\league.mjs compare experiments\v42\wyrmspells --field experiments\v31\field --tier 30m --seeds 6 --out results\v42-wyrmspells.jsonl > results\v42-wyrmspells.txt
+
+# ===== Round v44 (planned 2026-12-14): Wyrmbone Ruins frontier per account plan, 30M, 8 seeds. See experiments\v44\README.md.
+# Needs the ruins data in local\site (stages.json.gz and the table shards, docs\data-sources.md; on this PC since 2026-12-14).
+# About 12,460 fights, about 2 h 45 min at ~75 fights a minute (the 45-50 s pace of rounds v40-v41, ~110 a minute, scaled to
+# ruins fights of ~70 s near the frontier; the first ruins run on this PC, so the pace is a guess: check it afterwards).
+# A. Floors 1940-2012, every floor and battle, six teams: 10,512 fights, ~2 h 20 min.
+node sim\ruins.mjs --floors 1940-2012 --teams experiments\ruins\teams\blue-artemis.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-a-blue-artemis.jsonl > results\ruins\v44-a-blue-artemis.txt
+node sim\ruins.mjs --floors 1940-2012 --teams experiments\ruins\teams\dark.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-a-dark.jsonl > results\ruins\v44-a-dark.txt
+node sim\ruins.mjs --floors 1940-2012 --teams experiments\ruins\teams\ow-gullveig.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-a-ow-gullveig.jsonl > results\ruins\v44-a-ow-gullveig.txt
+node sim\ruins.mjs --floors 1940-2012 --teams experiments\ruins\teams\green-poseidon.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-a-green-poseidon.jsonl > results\ruins\v44-a-green-poseidon.txt
+node sim\ruins.mjs --floors 1940-2012 --teams experiments\ruins\teams\green-artemis.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-a-green-artemis.jsonl > results\ruins\v44-a-green-artemis.txt
+node sim\ruins.mjs --floors 1940-2012 --teams experiments\ruins\teams\blue-atanith.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-a-blue-atanith.jsonl > results\ruins\v44-a-blue-atanith.txt
+# B. Floors 1805-1935 every 5, plan A's teams: 1,944 fights, ~25 min.
+node sim\ruins.mjs --floors 1805-1935:5 --teams experiments\ruins\teams\blue-artemis.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-b-blue-artemis.jsonl > results\ruins\v44-b-blue-artemis.txt
+node sim\ruins.mjs --floors 1805-1935:5 --teams experiments\ruins\teams\dark.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-b-dark.jsonl > results\ruins\v44-b-dark.txt
+node sim\ruins.mjs --floors 1805-1935:5 --teams experiments\ruins\teams\ow-gullveig.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-b-ow-gullveig.jsonl > results\ruins\v44-b-ow-gullveig.txt

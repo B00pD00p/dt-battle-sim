@@ -5,8 +5,10 @@ Usage: python3 -I analysis/ruins_plans.py results/ruins/sweep30-*.jsonl [--plans
 Each team file ran every battle of every floor (sim/ruins.mjs with one team). A plan is three teams with no hero in two
 of them; on a three-battle floor each team takes one battle, so for each floor this picks the assignment of the plan's
 teams to the battles that maximizes the chance of winning all three in one go (product of the win rates), and reports
-whether every battle was won at least once under that assignment (a battle can be retried in game). The frontier is the
-first floor in the run that the plan can't clear, i.e. no assignment wins every battle at least once.
+whether every battle was won at least once under that assignment (a battle can be retried in game), with the expected
+number of attempts (1 / chance of winning all three in one go). The frontier is the first floor in the run that the plan
+can't clear, i.e. no assignment wins every battle at least once. With 2 seeds this is strict: floor 1800 looked
+uncleared for the user's Dark at 2 seeds but was won 9 times in 16 (round v43), so judge frontiers on 8+ seeds.
 """
 import gzip, itertools, json, re, sys
 
@@ -81,7 +83,8 @@ def main(argv):
             (once, p), perm = best
             if not once and frontier is None:
                 frontier = f
-            out.append(f"{f}: {'clear' if once else 'stuck'} ({p:.0%} in one go; " + ', '.join(f'b{b + 1} {t}' for b, t in enumerate(perm)) + ')')
+            tries = f'about {1 / p:.0f} tries' if p > 0 else 'no full clear seen'
+            out.append(f"{f}: {'clear' if once else 'stuck'} ({p:.0%} per attempt, {tries}; " + ', '.join(f'b{b + 1} {t}' for b, t in enumerate(perm)) + ')')
         print(f'**{name}**: first floor it can\'t clear in this run: {frontier or "none (all cleared)"}')
         for line in out:
             print('  ' + line)
