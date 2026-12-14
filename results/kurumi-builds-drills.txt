@@ -1,0 +1,35 @@
+acc-break              Kurumi 40s  +60.5% ±14.6 | 20s  +96.7% | team +54.4% | blue +90.8  dark +25.0  ow +73.4
+acc-evade              Kurumi 40s  +57.4% ±14.6 | 20s  +94.4% | team +53.8% | blue +107.8  dark +22.7  ow +53.1
+wa-rage                Kurumi 40s  +54.4% ±12.6 | 20s  +59.8% | team +56.6% | blue +94.8  dark +24.6  ow +51.6
+wa-chaos               Kurumi 40s  +46.7% ±14.2 | 20s  +85.3% | team +44.0% | blue +85.3  dark +15.9  ow +47.0
+acc-longevity          Kurumi 40s  +41.6% ±14.5 | 20s  +81.7% | team +40.5% | blue +78.3  dark +10.4  ow +44.2
+armor-attack           Kurumi 40s  +34.8% ±13.5 | 20s  +16.1% | team +34.4% | blue +13.7  dark +15.2  ow +86.9
+relic-greatsword       Kurumi 40s  +33.7% ±12.6 | 20s   +7.2% | team +34.9% | blue  +8.9  dark +12.4  ow +95.2
+wa-focus               Kurumi 40s  +33.5% ±19.3 | 20s  +37.9% | team +31.9% | blue +64.2  dark +20.8  ow +20.0
+armor-critdmg          Kurumi 40s  +33.3% ±15.5 | 20s   +5.8% | team +44.7% | blue +23.1  dark  +7.0  ow +79.7
+wa-arcane              Kurumi 40s  +30.7% ±13.1 | 20s  +55.4% | team +40.5% | blue +51.8  dark  -5.4  ow +55.5
+lines-as               Kurumi 40s  +29.2% ±22.5 | 20s   +3.6% | team +32.8% | blue +78.3  dark  -9.7  ow +34.0
+armor-hp               Kurumi 40s  +25.6% ±13.0 | 20s   +1.0% | team +29.9% | blue  -0.3  dark  +3.1  ow +92.6
+armor-crit2-critdmg2   Kurumi 40s  +18.4% ±11.2 | 20s   +7.2% | team +20.8% | blue  +1.0  dark  +5.4  ow +55.7
+sub-scout              Kurumi 40s  +16.4% ±14.2 | 20s  +18.8% | team +30.7% | blue +31.1  dark  -6.0  ow +28.0
+lines-critdmg          Kurumi 40s  +13.5% ±8.3 | 20s   +5.6% | team +18.4% | blue +23.7  dark  +8.5  ow  +8.9
+lines-atk              Kurumi 40s  +13.5% ±0.2 | 20s  +13.6% | team  +9.3% | blue +12.6  dark +13.9  ow +13.9
+lines-haste            Kurumi 40s  +12.2% ±12.7 | 20s  +18.2% | team +25.0% | blue +37.1  dark +11.0  ow  -7.1
+weapon-impact          Kurumi 40s  +11.5% ±16.5 | 20s  +12.2% | team +15.2% | blue  -9.0  dark  -1.8  ow +55.3
+art-drop-vajra         Kurumi 40s  +11.0% ±6.9 | 20s   +0.3% | team  +9.3% | blue +27.0  dark  -2.1  ow  +9.9
+armor-haste            Kurumi 40s  +10.0% ±16.1 | 20s   +5.5% | team +14.5% | blue +14.6  dark -23.5  ow +51.9
+armor-atkspd           Kurumi 40s   +8.4% ±11.0 | 20s  +14.1% | team +10.1% | blue +15.5  dark  +3.1  ow  +7.1
+weapon-swift-strike    Kurumi 40s   +7.4% ±16.6 | 20s  -13.1% | team +22.1% | blue +36.1  dark -14.7  ow  +6.6
+lines-crit             Kurumi 40s   +7.0% ±5.7 | 20s   +1.0% | team  +7.4% | blue  +0.2  dark  +0.0  ow +22.3
+relic-greathammer      Kurumi 40s   +4.9% ±12.4 | 20s   -2.5% | team +16.8% | blue +30.0  dark  -5.5  ow  -6.0
+lines-hp               Kurumi 40s   +1.4% ±1.1 | 20s   +0.1% | team  +1.1% | blue  +0.0  dark  +3.2  ow  +1.0
+armor-crit2-atkspd2    Kurumi 40s   +1.2% ±17.7 | 20s   -8.9% | team  -1.0% | blue +23.4  dark  +1.1  ow -16.9
+art-drop-sages-stone   Kurumi 40s   +0.5% ±9.7 | 20s   +2.1% | team  +3.5% | blue  +8.8  dark  +2.9  ow  -9.4
+lines-pdef             Kurumi 40s   +0.0% ±0.0 | 20s   +0.0% | team  +0.0% | blue  +0.0  dark  +0.0  ow  +0.0
+weapon-endless         Kurumi 40s   -0.5% ±10.2 | 20s   -6.9% | team  +6.8% | blue +12.0  dark  -9.0  ow  -3.3
+weapon-frenzy          Kurumi 40s   -3.4% ±7.3 | 20s  -14.9% | team  +3.7% | blue -13.0  dark  -5.7  ow  +9.8
+art-drop-elysian-cup   Kurumi 40s   -3.9% ±13.1 | 20s   +4.7% | team  +6.8% | blue +11.8  dark -18.1  ow  -3.2
+weapon-bloodthirst     Kurumi 40s   -4.7% ±4.4 | 20s   -7.2% | team  +3.2% | blue  -4.4  dark -13.7  ow  +5.0
+base blue-tohka Kurumi 40s M 113 share 81 %
+base dark-global Kurumi 40s M 459 share 58 %
+base ow-global Kurumi 40s M 267 share 47 %

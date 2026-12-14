@@ -1,0 +1,337 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 40,
+ "team": "teams-global/green-kurumi.json",
+ "opponent": "teams-global/dark-global.json",
+ "windows": [
+  10,
+  20,
+  30,
+  40
+ ],
+ "variants": [
+  {
+   "name": "armor-critdmg",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit Damage",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "armor-atkspd",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Attack Speed",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "armor-attack",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Attack",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "armor-haste",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "armor-hp",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "HP",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "armor-crit2-critdmg2",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": [
+      "Crit",
+      "Crit Damage"
+     ],
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "armor-crit2-atkspd2",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": [
+      "Crit",
+      "Attack Speed"
+     ],
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "weapon-frenzy",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit",
+     "weapon": "Frenzy",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "weapon-endless",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit",
+     "weapon": "Endless",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "weapon-bloodthirst",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit",
+     "weapon": "Bloodthirst",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "weapon-swift-strike",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit",
+     "weapon": "Swift Strike",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "weapon-impact",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit",
+     "weapon": "Impact",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "wa-rage",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit",
+     "weapon": "Rage",
+     "accessory": "Rage"
+    }
+   }
+  },
+  {
+   "name": "wa-focus",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit",
+     "weapon": "Focus",
+     "accessory": "Focus"
+    }
+   }
+  },
+  {
+   "name": "wa-chaos",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit",
+     "weapon": "Chaos",
+     "accessory": "Chaos"
+    }
+   }
+  },
+  {
+   "name": "wa-arcane",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit",
+     "weapon": "Arcane",
+     "accessory": "Arcane"
+    }
+   }
+  },
+  {
+   "name": "acc-break",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit",
+     "weapon": "Last Whisper",
+     "accessory": "Break"
+    }
+   }
+  },
+  {
+   "name": "acc-evade",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit",
+     "weapon": "Last Whisper",
+     "accessory": "Evade"
+    }
+   }
+  },
+  {
+   "name": "acc-longevity",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit",
+     "weapon": "Last Whisper",
+     "accessory": "Longevity"
+    }
+   }
+  },
+  {
+   "name": "lines-atk",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "lines-as",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "lines-crit",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "lines-critdmg",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "lines-haste",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "lines-hp",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "hp": 6
+    }
+   }
+  },
+  {
+   "name": "lines-pdef",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "pdef": 6
+    }
+   }
+  },
+  {
+   "name": "relic-greathammer",
+   "set": {
+    "kurumi-tokisaki.np": {
+     "id": "star_crystal_greathammer"
+    }
+   }
+  },
+  {
+   "name": "relic-greatsword",
+   "set": {
+    "kurumi-tokisaki.np": {
+     "id": "star_crystal_greatsword"
+    }
+   }
+  },
+  {
+   "name": "sub-scout",
+   "set": {
+    "kurumi-tokisaki.subclass": "Scout"
+   }
+  },
+  {
+   "name": "art-drop-elysian-cup",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "sages_stone",
+     "vajra",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "art-drop-vajra",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "sages_stone",
+     "orpheus_lyre"
+    ]
+   }
+  },
+  {
+   "name": "art-drop-sages-stone",
+   "set": {
+    "wyrm.artifacts": [
+     "spear_of_longinus",
+     "dagdas_cauldron",
+     "golden_fleece",
+     "cupids_arrow",
+     "eye_of_horus",
+     "dreamcatcher",
+     "the_elysian_cup",
+     "vajra",
+     "orpheus_lyre"
+    ]
+   }
+  }
+ ]
+}

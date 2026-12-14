@@ -401,6 +401,12 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | cloud probe 2026-12-13: Crassus slot 3 vs back row, offense drill, Gaia + Hypnos Dark, 12 seeds, 45 s | the Holy Grail's back-row discount should make a back-row Crassus better | in slot 6 he casts 7.4 Overdrives instead of 6.8 (the discount works) but deals 69M instead of 98M; slots 7 / 8 (other lanes) 49M / 30M; the units moved forward lose their own discount or damage (Lilith 251M -> 208M) | the discount is real but small next to what the middle row gives him (Eye of Horus is middle-row only); 60-seed drills in v42 H separate the two |
 | v42 run 2026-12-14 on the PC (~11,200 battles + 2,640 drills, ~2 h 10 min) | the OW swap leads hold; Gaia is worth more in the OW than in the Dark; substat leads hold | swap leads held at about 4/5 of their 2-seed size (Gaia +31 to +35 pts global, Urd for Asmodeus +24 / +15); Gaia goes to the Dark (Plan B -16 pts global); Loki ATK and Spimo AS lines worth doing (drills); Kotori keeps Martyr; keep Punishing + Ultimate Punishment; Crassus stays in slot 3 | report `reports/v42.md` |
 
+## 2026-12-14 Kurumi build check (cloud): gear, substats, relics, artifacts
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| Kurumi builds (`experiments/kurumi-builds/`): 32 one-change variants of global Green's Kurumi, 660 battles vs the global field + 297 offense drills | some gear set, weapon, accessory, substat, relic or artifact clearly beats the site default (4 Crit + Last Whisper + Eagle Warrior Portrait, Bow, Sharpshooter) | Battles: nothing past noise (base 95% wins, Kurumi alive in 19/20: ceiling). Drills: ATK lines +13.5% clean; Haste / AS changes swing her damage -5% to +60% by reordering the bullet / Wild / Castle chain, which battles don't reproduce | Kurumi's output is timing-driven; drills without incoming damage mislead for her; test her gear in battles where Green doesn't win easily |
+
 ## 2026-12-14 Hypnos in Blue Tohka (cloud check)
 
 | Round | Hypothesis | Result | Learned |

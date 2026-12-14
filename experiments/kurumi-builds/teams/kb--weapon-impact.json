@@ -1,0 +1,68 @@
+{
+ "name": "Green Kurumi, Kurumi build check: weapon-impact",
+ "notes": "Global field Green since 2026-12-07 (round v17 sync): Round v16 (2026-12-07): Caesar (NP on global) for Prometheus, Arachne for Hitomi, Kurumi on Star Crystal Bow, artifacts without commons or Sea God's Trident: Spear of Longinus, Dagda's Cauldron, Golden Fleece, Cupid's Arrow, Eye of Horus, Dreamcatcher, Elysian Cup, Sage's Stone, Vajra. +0.28 vs the global field (36 battles). Round v17: + Orpheus Lyre in the free space (+0.05 in 96 battles, noise; defense drill +34 unit-seconds).",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "invigorating_roar",
+    "wild_advance"
+   ],
+   "artifacts": [
+    "spear_of_longinus",
+    "dagdas_cauldron",
+    "golden_fleece",
+    "cupids_arrow",
+    "eye_of_horus",
+    "dreamcatcher",
+    "the_elysian_cup",
+    "sages_stone",
+    "vajra",
+    "orpheus_lyre"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "caesar",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 4
+   },
+   {
+    "hero": "kurumi-tokisaki",
+    "pos": 6,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_bow"
+    },
+    "gear": {
+     "armor": "Crit",
+     "weapon": "Impact",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   },
+   {
+    "hero": "artemis",
+    "pos": 7,
+    "order": 1,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "chiron",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ }
+}
