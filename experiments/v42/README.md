@@ -12,10 +12,11 @@ its docstring). Report format: docs/reporting.md.
 | C. Otherworld gear leads (`confirm-ow-gear/`, screen_confirm): Spimo Attack Speed substats, Loki ATK / Attack Speed / Haste substats, together | 6 | global | 8 | ~580 |
 | D. Drills (`drills/`): 30 s against the practice dummy, each lead's effect on the units' own damage / healing | 33 variants | dummy | 60 | ~1,980 drills |
 | F. Kotori's subclass (`kotori/`): Lionheart Knight and Guardian vs her real build (Martyr), Lupin OW; defense drills vs global Green / Otherworld (user, 2026-12-13) | 3 | global + TW; drills | 8; drills 40 | ~620 + 240 drills |
-| G. Dark-only wyrmspells v41 left out (`wyrmspells/`): Purging Roar, Punishing Frenzy, Gaia + Hypnos Dark | 4 | global | 6 | ~290 |
+| G. Every Dark-only roar (Punishing, Dominating, Temporal, Purging) x special (Ultimate Punishment, Costly Bane, Prey on the Weak, Disruptive Exhaustion, Punishing Frenzy), both Dark versions (`wyrmspells/`) | 40 | global | 6 | ~2,880 |
+| H. Crassus's position (`drills/crassus-position.json`): slot 3 vs back row, with / without Eye of Horus and Holy Grail; drills (user, 2026-12-13) | 7 variants | dummy | 60 | 420 drills |
 | E. Gear screen of the Gaia + Hypnos Dark (`screen-dark-future/`): per unit armor, weapon + accessory, relic (Gaia, Hypnos, Arachne, Poseidon), subclass, substats | 241 | global | 2 | ~5,780 |
 
-About 8,600 battles and 2,220 drills: about 1 hour 40 minutes at rounds v40-v41's measured paces.
+About 11,200 battles and 2,640 drills: about 2 hours at rounds v40-v41's measured paces.
 
 ## Reading the results
 

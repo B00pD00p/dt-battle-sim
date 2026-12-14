@@ -8,7 +8,7 @@
 #
 # ===== Round v42 (planned 2026-12-13): fresh seeds for round v41's leads, where Gaia should go, gear on the Gaia + Hypnos
 # Dark. 30M. See experiments\v42\README.md (rebuild: python experiments\v42\make.py).
-# About 8,600 battles and 2,220 drills, about 1 hour 40 minutes (blocks F and G, added 2026-12-13, ~11 minutes) at rounds v40-v41's measured paces (Otherworld fights
+# About 11,200 battles and 2,640 drills, about 2 hours (blocks F, G and H, added 2026-12-13, ~30 minutes) at rounds v40-v41's measured paces (Otherworld fights
 # ~115 a minute, Gaia + Hypnos Dark fights ~123 on global / ~95 against TW, 30 s drills ~220), plus the self-test.
 # A. Otherworld swap leads on seeds 2-7 (v41 used 0-1): ~2,030 battles, ~17 minutes.
 node sim\league.mjs compare experiments\v42\ow-swaps --field experiments\v31\field --tier 30m --seeds 8 --first-seed 2 --out results\v42-ow-swaps-global.jsonl > results\v42-ow-swaps-global.txt
@@ -29,5 +29,9 @@ node sim\league.mjs compare experiments\v42\kotori --field experiments\v31\field
 node sim\league.mjs compare experiments\v42\kotori --field teams-tw-field --tier 30m --seeds 8 --out results\v42-kotori-tw.jsonl > results\v42-kotori-tw.txt
 node sim\drill.mjs experiments\v42\drills\kotori-defense-green-opt.json --seeds 40 --out results\v42-drill-kotori-green.jsonl > results\v42-drill-kotori-green.txt
 node sim\drill.mjs experiments\v42\drills\kotori-defense-ow-opt.json --seeds 40 --out results\v42-drill-kotori-ow.jsonl > results\v42-drill-kotori-ow.txt
-# G. The Dark-only wyrmspells round v41 left out (Purging Roar, Punishing Frenzy), Gaia + Hypnos Dark, 6 seeds: ~290 battles, ~3 minutes.
+# G. Every Dark-only roar x special (4 x 5 = 20) in both Dark versions, 6 seeds: ~2,880 battles, ~17 minutes
+#    (today's Dark ~290 a minute, Gaia + Hypnos Dark ~123).
 node sim\league.mjs compare experiments\v42\wyrmspells --field experiments\v31\field --tier 30m --seeds 6 --out results\v42-wyrmspells.jsonl > results\v42-wyrmspells.txt
+# H. Why Crassus in the back row isn't better: drills (45 s against the dummy, 60 seeds) of slot 3 vs 6 with and without
+#    Eye of Horus / Holy Grail, Gaia + Hypnos Dark: 420 drills, ~3 minutes.
+node sim\drill.mjs experiments\v42\drills\crassus-position.json --seeds 60 --out results\v42-drill-crassus.jsonl > results\v42-drill-crassus.txt
