@@ -3,7 +3,8 @@
 
     python3 -I analysis/godking_page.py TIERS.json OUT_ROOT [--title "..."] [--note "..."]
 
-Writes OUT_ROOT/project/canvas.json, Main.dc.html (the tier list, for screenshots) and Matchups.dc.html (Elo top,
+Writes OUT_ROOT/project/canvas.json, Main.dc.html (the tier list, for screenshots; every NP owner twice, with and without its NP, when the
+results hold both spots) and Matchups.dc.html (Elo top,
 counterpicks, matchup specialists, season standouts; NP dependence when the two-spot grids are in). Names only, no
 unit art. Per the user (2026-12-15) the tier list shows no factions, classes, vs-NP-field rate or HP left.
 """
@@ -32,7 +33,7 @@ def chip(s):
     if s['np']:
         np_badge = ('<span style="font: 600 11px Inter, sans-serif; color: #9AA4B2; border: 1px solid #4A5468; border-radius: 4px; padding: 1px 5px">no NP</span>'
                     if s['noNp'] else
-                    '<span style="font: 700 11px Inter, sans-serif; color: #1A1406; background: #E2B33C; border-radius: 4px; padding: 2px 6px">NP</span>')
+                    f'<span style="font: 700 11px Inter, sans-serif; color: #1A1406; background: #E2B33C; border-radius: 4px; padding: 2px 6px">NP{"" if "out on global" in s["np"] else "*"}</span>')
     flag = f'<span title="NP-dependent" style="font: 700 15px Inter, sans-serif; color: #F59E0B">{e(s["flag"])}</span>' if s.get('flag') else ''
     border = '1px dashed #6B7487' if s.get('forecast') else '1px solid #2E3648'
     soon = '<span style="font: 500 11px Inter, sans-serif; color: #9AA4B2">soon</span>' if s.get('forecast') else ''
@@ -108,6 +109,7 @@ def main():
     legend = ('<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center; font: 500 14px Inter, sans-serif; color: #C9D0DA">'
               '<span style="display: flex; gap: 8px; align-items: center"><span style="font: 700 11px Inter, sans-serif; color: #1A1406; background: #E2B33C; border-radius: 4px; padding: 2px 6px">NP</span>with its Noble Phantasm</span>'
               '<span style="display: flex; gap: 8px; align-items: center"><span style="font: 600 11px Inter, sans-serif; color: #9AA4B2; border: 1px solid #4A5468; border-radius: 4px; padding: 1px 5px">no NP</span>without it</span>'
+              '<span>NP* = NP not out on global yet</span>'
               '<span><b style="color: #F59E0B">‡</b> heavily NP-dependent (15+ pts) &#160; <b style="color: #F59E0B">†</b> 8-14 pts</span>'
               '<span style="display: flex; gap: 8px; align-items: center"><span style="width: 26px; height: 16px; border: 1px dashed #6B7487; border-radius: 4px"></span>not on global yet</span>'
               '<span>% = win rate against every other unit</span></div>')
