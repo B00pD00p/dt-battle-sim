@@ -1,0 +1,1178 @@
+{
+ "aibell": {
+  "id": 6611,
+  "cls": "mage",
+  "factions": [
+   "otherworld",
+   "elemental"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "andvari": {
+  "id": 4609,
+  "cls": "warrior",
+  "factions": [
+   "arcane",
+   "illusion"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "anubis": {
+  "id": 1601,
+  "cls": "guardian",
+  "factions": [
+   "otherworld",
+   "elemental"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Death's Hood",
+  "globalDate": null
+ },
+ "apollo": {
+  "id": 5701,
+  "cls": "archer",
+  "factions": [
+   "otherworld",
+   "sanctum"
+  ],
+  "quality": 7,
+  "npGlobal": true,
+  "npName": "Sacred Solarflare Bow",
+  "globalDate": null
+ },
+ "arachne": {
+  "id": 6610,
+  "cls": "mage",
+  "factions": [
+   "illusion",
+   "wild"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "ares": {
+  "id": 4701,
+  "cls": "warrior",
+  "factions": [
+   "illusion",
+   "arcane"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": "Fist of Destruction",
+  "globalDate": null
+ },
+ "artemis": {
+  "id": 5702,
+  "cls": "archer",
+  "factions": [
+   "arcane",
+   "illusion"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "arthur": {
+  "id": 4603,
+  "cls": "warrior",
+  "factions": [
+   "sanctum",
+   "illusion"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Holy Sword of the Lake",
+  "globalDate": null
+ },
+ "asmodeus": {
+  "id": 4608,
+  "cls": "warrior",
+  "factions": [
+   "otherworld",
+   "wild"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": "Original Sin Blind Box: Lust",
+  "globalDate": null
+ },
+ "asteros": {
+  "id": 4501,
+  "cls": "warrior",
+  "factions": [
+   "wild",
+   "otherworld"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "atanith": {
+  "id": 2501,
+  "cls": "priest",
+  "factions": [
+   "illusion",
+   "arcane"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "athena": {
+  "id": 1701,
+  "cls": "guardian",
+  "factions": [
+   "sanctum",
+   "wild"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": "Aegis Shield",
+  "globalDate": null
+ },
+ "azure-dragon": {
+  "id": 4607,
+  "cls": "warrior",
+  "factions": [
+   "otherworld",
+   "arcane"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Jade Dragon Seal",
+  "globalDate": null
+ },
+ "beowulf": {
+  "id": 4502,
+  "cls": "warrior",
+  "factions": [
+   "otherworld",
+   "arcane"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "biqisi": {
+  "id": 2608,
+  "cls": "priest",
+  "factions": [
+   "wild",
+   "arcane"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": "Plumed Crown of Sheba",
+  "globalDate": null
+ },
+ "brynhild": {
+  "id": 4601,
+  "cls": "warrior",
+  "factions": [
+   "sanctum",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Reminiscence of the Warborn Goddess",
+  "globalDate": null
+ },
+ "caesar": {
+  "id": 1605,
+  "cls": "guardian",
+  "factions": [
+   "sanctum",
+   "illusion"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Legacy of the Overlord",
+  "globalDate": null
+ },
+ "caligula": {
+  "id": 2502,
+  "cls": "priest",
+  "factions": [
+   "wild",
+   "otherworld"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "catherine": {
+  "id": 6609,
+  "cls": "mage",
+  "factions": [
+   "elemental",
+   "arcane"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Scepter of Deep Winter",
+  "globalDate": "2027-01-14"
+ },
+ "cerberus": {
+  "id": 6501,
+  "cls": "mage",
+  "factions": [
+   "illusion",
+   "elemental"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "chiron": {
+  "id": 2503,
+  "cls": "priest",
+  "factions": [
+   "sanctum",
+   "wild"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "cleopatra": {
+  "id": 6605,
+  "cls": "mage",
+  "factions": [
+   "otherworld",
+   "arcane"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "cleopatra-6503": {
+  "id": 6503,
+  "cls": "mage",
+  "factions": [
+   "otherworld",
+   "arcane"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "crassus": {
+  "id": 6606,
+  "cls": "mage",
+  "factions": [
+   "illusion",
+   "arcane"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": "Molten Gold Crown",
+  "globalDate": null
+ },
+ "drasill": {
+  "id": 1501,
+  "cls": "guardian",
+  "factions": [
+   "wild",
+   "arcane"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "dvalin": {
+  "id": 1604,
+  "cls": "guardian",
+  "factions": [
+   "wild",
+   "elemental"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Dragonbreath Greatsword",
+  "globalDate": null
+ },
+ "erato": {
+  "id": 2611,
+  "cls": "priest",
+  "factions": [
+   "sanctum",
+   "elemental"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "faust": {
+  "id": 6603,
+  "cls": "mage",
+  "factions": [
+   "otherworld",
+   "illusion"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Bottled Homunculus",
+  "globalDate": null
+ },
+ "fenrir": {
+  "id": 3501,
+  "cls": "assassin",
+  "factions": [
+   "elemental",
+   "arcane"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "gabriell": {
+  "id": 6601,
+  "cls": "mage",
+  "factions": [
+   "sanctum",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Horn of Judgment",
+  "globalDate": null
+ },
+ "goren": {
+  "id": 1503,
+  "cls": "guardian",
+  "factions": [
+   "sanctum",
+   "elemental"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "gudong": {
+  "id": 1502,
+  "cls": "guardian",
+  "factions": [
+   "otherworld",
+   "illusion"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "gullveig": {
+  "id": 6602,
+  "cls": "mage",
+  "factions": [
+   "otherworld",
+   "elemental"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Lich Soul Box",
+  "globalDate": null
+ },
+ "guna": {
+  "id": 4503,
+  "cls": "warrior",
+  "factions": [
+   "sanctum",
+   "illusion"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "hades": {
+  "id": 3701,
+  "cls": "assassin",
+  "factions": [
+   "arcane",
+   "otherworld"
+  ],
+  "quality": 7,
+  "npGlobal": true,
+  "npName": "Sighing Spear",
+  "globalDate": null
+ },
+ "heidren": {
+  "id": 1608,
+  "cls": "guardian",
+  "factions": [
+   "otherworld",
+   "wild"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "hel": {
+  "id": 2702,
+  "cls": "priest",
+  "factions": [
+   "sanctum",
+   "otherworld"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "helveil": {
+  "id": 1602,
+  "cls": "guardian",
+  "factions": [
+   "otherworld",
+   "sanctum"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Goddess Relief",
+  "globalDate": null
+ },
+ "hera": {
+  "id": 5703,
+  "cls": "archer",
+  "factions": [
+   "elemental",
+   "wild"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": "2027-02-04"
+ },
+ "hercules": {
+  "id": 4703,
+  "cls": "warrior",
+  "factions": [
+   "wild",
+   "arcane"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "herman": {
+  "id": 1504,
+  "cls": "guardian",
+  "factions": [
+   "arcane",
+   "illusion"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "hermes": {
+  "id": 3702,
+  "cls": "assassin",
+  "factions": [
+   "illusion",
+   "elemental"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "himiko": {
+  "id": 5608,
+  "cls": "archer",
+  "factions": [
+   "arcane",
+   "wild"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": "Demonbane Divine Arrow",
+  "globalDate": null
+ },
+ "hitomi": {
+  "id": 4610,
+  "cls": "warrior",
+  "factions": [
+   "wild",
+   "sanctum"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "huginn-and-muninn": {
+  "id": 5602,
+  "cls": "archer",
+  "factions": [
+   "wild",
+   "illusion"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Dark Raven's Feather",
+  "globalDate": null
+ },
+ "ifrit": {
+  "id": 5601,
+  "cls": "archer",
+  "factions": [
+   "arcane",
+   "elemental"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Flaming Magic Pot",
+  "globalDate": null
+ },
+ "jing": {
+  "id": 5607,
+  "cls": "archer",
+  "factions": [
+   "wild",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Sunpiercer Sheath",
+  "globalDate": null
+ },
+ "jormungandr": {
+  "id": 3604,
+  "cls": "assassin",
+  "factions": [
+   "sanctum",
+   "illusion"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Ringbound Demonblade",
+  "globalDate": null
+ },
+ "kotori-itsuka": {
+  "id": 1610,
+  "cls": "guardian",
+  "factions": [
+   "elemental",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "kurumi-tokisaki": {
+  "id": 5611,
+  "cls": "archer",
+  "factions": [
+   "illusion",
+   "wild"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "lancelot": {
+  "id": 3502,
+  "cls": "assassin",
+  "factions": [
+   "sanctum",
+   "elemental"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "lilith": {
+  "id": 3608,
+  "cls": "assassin",
+  "factions": [
+   "illusion",
+   "wild"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": "Embrace of Rebirth",
+  "globalDate": null
+ },
+ "loki": {
+  "id": 6702,
+  "cls": "mage",
+  "factions": [
+   "otherworld",
+   "wild"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": "Horned Helm of Trickery",
+  "globalDate": null
+ },
+ "lorillin": {
+  "id": 5501,
+  "cls": "archer",
+  "factions": [
+   "sanctum",
+   "elemental"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "lupin": {
+  "id": 5609,
+  "cls": "archer",
+  "factions": [
+   "elemental",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": "2026-12-31"
+ },
+ "marylis": {
+  "id": 4602,
+  "cls": "warrior",
+  "factions": [
+   "arcane",
+   "wild"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Serpent God's Warblade",
+  "globalDate": null
+ },
+ "medusa": {
+  "id": 5604,
+  "cls": "archer",
+  "factions": [
+   "illusion",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "medusa-5503": {
+  "id": 5503,
+  "cls": "archer",
+  "factions": [
+   "illusion",
+   "otherworld"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "melina": {
+  "id": 6502,
+  "cls": "mage",
+  "factions": [
+   "elemental",
+   "sanctum"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "mimir": {
+  "id": 5606,
+  "cls": "archer",
+  "factions": [
+   "sanctum",
+   "arcane"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Flask of the Well of Wisdom",
+  "globalDate": null
+ },
+ "mordred": {
+  "id": 3605,
+  "cls": "assassin",
+  "factions": [
+   "otherworld",
+   "elemental"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Reins of the Undead Warhorse",
+  "globalDate": null
+ },
+ "morgana": {
+  "id": 2606,
+  "cls": "priest",
+  "factions": [
+   "elemental",
+   "illusion"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": "Starry Grand Hat",
+  "globalDate": null
+ },
+ "nanalie": {
+  "id": 6505,
+  "cls": "mage",
+  "factions": [
+   "wild",
+   "arcane"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "nemesis": {
+  "id": 3503,
+  "cls": "assassin",
+  "factions": [
+   "arcane",
+   "illusion"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "ningrose": {
+  "id": 5605,
+  "cls": "archer",
+  "factions": [
+   "illusion",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Scarlet Poison Stamen",
+  "globalDate": null
+ },
+ "oberonnie": {
+  "id": 1505,
+  "cls": "guardian",
+  "factions": [
+   "elemental",
+   "wild"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "oberonnie-1403": {
+  "id": 1403,
+  "cls": "guardian",
+  "factions": [
+   "elemental",
+   "wild"
+  ],
+  "quality": 4,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "ophelia": {
+  "id": 2603,
+  "cls": "priest",
+  "factions": [
+   "sanctum",
+   "illusion"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Holy Sword Fragment",
+  "globalDate": null
+ },
+ "orion": {
+  "id": 5603,
+  "cls": "archer",
+  "factions": [
+   "elemental",
+   "illusion"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Artemis's Sorrow",
+  "globalDate": null
+ },
+ "pan-junbao": {
+  "id": 3601,
+  "cls": "assassin",
+  "factions": [
+   "wild",
+   "illusion"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "pinocchio": {
+  "id": 3610,
+  "cls": "assassin",
+  "factions": [
+   "illusion",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "pompey": {
+  "id": 1603,
+  "cls": "guardian",
+  "factions": [
+   "arcane",
+   "illusion"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Axe of Judgment",
+  "globalDate": null
+ },
+ "poseidon": {
+  "id": 6701,
+  "cls": "mage",
+  "factions": [
+   "elemental",
+   "illusion"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": "Trident of the Seven Seas",
+  "globalDate": null
+ },
+ "prometheus": {
+  "id": 1702,
+  "cls": "guardian",
+  "factions": [
+   "wild",
+   "arcane"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "quetzal": {
+  "id": 2609,
+  "cls": "priest",
+  "factions": [
+   "arcane",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": "2027-02-25"
+ },
+ "rin": {
+  "id": 3607,
+  "cls": "assassin",
+  "factions": [
+   "sanctum",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Rockflow Cut",
+  "globalDate": null
+ },
+ "saad": {
+  "id": 4611,
+  "cls": "warrior",
+  "factions": [
+   "illusion",
+   "elemental"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "salome": {
+  "id": 1606,
+  "cls": "guardian",
+  "factions": [
+   "elemental",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Seven Veils",
+  "globalDate": null
+ },
+ "scheherazade": {
+  "id": 2601,
+  "cls": "priest",
+  "factions": [
+   "arcane",
+   "sanctum"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Night Tale Lamp",
+  "globalDate": null
+ },
+ "siegfried": {
+  "id": 4605,
+  "cls": "warrior",
+  "factions": [
+   "elemental",
+   "wild"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "sigurd": {
+  "id": 3602,
+  "cls": "assassin",
+  "factions": [
+   "sanctum",
+   "arcane"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "spimo": {
+  "id": 2605,
+  "cls": "priest",
+  "factions": [
+   "otherworld",
+   "wild"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Ring City Insignia",
+  "globalDate": null
+ },
+ "talos": {
+  "id": 6604,
+  "cls": "mage",
+  "factions": [
+   "arcane",
+   "wild"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Spirit Elixir Flask",
+  "globalDate": null
+ },
+ "tamamo": {
+  "id": 6608,
+  "cls": "mage",
+  "factions": [
+   "wild",
+   "sanctum"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "telperion": {
+  "id": 6504,
+  "cls": "mage",
+  "factions": [
+   "elemental",
+   "illusion"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "thor": {
+  "id": 4702,
+  "cls": "warrior",
+  "factions": [
+   "elemental",
+   "sanctum"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": "Thunderforged Armament",
+  "globalDate": null
+ },
+ "titania": {
+  "id": 2602,
+  "cls": "priest",
+  "factions": [
+   "wild",
+   "elemental"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Love Potion",
+  "globalDate": null
+ },
+ "tohka-yatogami": {
+  "id": 4614,
+  "cls": "warrior",
+  "factions": [
+   "arcane",
+   "sanctum"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": "2026-12-17"
+ },
+ "tyrfing": {
+  "id": 4606,
+  "cls": "warrior",
+  "factions": [
+   "illusion",
+   "wild"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Cleaving Magic Blade",
+  "globalDate": null
+ },
+ "urd": {
+  "id": 3703,
+  "cls": "assassin",
+  "factions": [
+   "otherworld",
+   "sanctum"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "van-helsing": {
+  "id": 5502,
+  "cls": "archer",
+  "factions": [
+   "arcane",
+   "illusion"
+  ],
+  "quality": 5,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "venus": {
+  "id": 2701,
+  "cls": "priest",
+  "factions": [
+   "wild",
+   "elemental"
+  ],
+  "quality": 7,
+  "npGlobal": true,
+  "npName": "Cradle of Eros",
+  "globalDate": null
+ },
+ "vermilion-bird": {
+  "id": 6607,
+  "cls": "mage",
+  "factions": [
+   "elemental",
+   "illusion"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Vermilion Bird Feather Fan",
+  "globalDate": null
+ },
+ "vivian": {
+  "id": 2604,
+  "cls": "priest",
+  "factions": [
+   "elemental",
+   "sanctum"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Broken Steel Scabbard",
+  "globalDate": null
+ },
+ "white-tiger": {
+  "id": 3603,
+  "cls": "assassin",
+  "factions": [
+   "wild",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Tiger Talisman",
+  "globalDate": null
+ },
+ "xuanwu": {
+  "id": 1607,
+  "cls": "guardian",
+  "factions": [
+   "sanctum",
+   "arcane"
+  ],
+  "quality": 6,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": null
+ },
+ "zagrus": {
+  "id": 3606,
+  "cls": "assassin",
+  "factions": [
+   "elemental",
+   "arcane"
+  ],
+  "quality": 6,
+  "npGlobal": true,
+  "npName": "Blade of Rebellion",
+  "globalDate": null
+ },
+ "zeus": {
+  "id": 6703,
+  "cls": "mage",
+  "factions": [
+   "sanctum",
+   "elemental"
+  ],
+  "quality": 7,
+  "npGlobal": false,
+  "npName": null,
+  "globalDate": "2027-01-07"
+ }
+}

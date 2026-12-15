@@ -33,3 +33,10 @@ Read-out (cloud, after the results come back): tier list per theme from the win-
 field, opponents beaten, ±SE), NP on vs off per unit, the theme moves per faction, best / worst matchups per unit, and
 "sweep" value for the top-8 format (HP left after a win). Not tested here: real per-unit CP, the user's own builds,
 3-unit queues (a follow-up on the top of the list).
+
+Cloud check (2026-12-15, while the PC ran A-C): the five units whose NP the user ruled off global but dtwiki marks
+global (Athena's Aegis Shield, Ares's Fist of Destruction, Asmodeus's Lust box, Crassus's Molten Gold Crown,
+Poseidon's Trident; Loki's and Lilith's are marked not global there too) **with** their NP (`npOut`, roster
+`np-extra.json`) against the whole field, wild, 2 seeds, both ways (1,940 fights, ~330 a minute in the cloud):
+Ares 91% (89 of 98 beaten), Athena 74%, Asmodeus 74%, Poseidon 64%, Crassus 53%
+(`results/godking/v46-np-extra-wild.md`). Athena was 18% without hers in the 16-unit pilot.

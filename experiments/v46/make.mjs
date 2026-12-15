@@ -29,6 +29,17 @@ const roster = heroes
   .map(h => ({ name: slugCount[h.slug] > 1 && best[h.slug] !== h ? `${h.slug}-${h.id}` : h.slug, hero: h.id }))
   .sort((a, b) => a.name.localeCompare(b.name));
 fs.writeFileSync(path.join(HERE, 'roster.json'), JSON.stringify(roster, null, 1) + '\n');
+// unit facts for the read-out (analysis/godking_tiers.py): class, factions, rarity, NP out on global, global date
+const FACTION = { 101: 'elemental', 102: 'wild', 103: 'arcane', 104: 'sanctum', 105: 'otherworld', 106: 'illusion' };
+const npAvail = JSON.parse(fs.readFileSync(path.join(HERE, '../../sim/np-availability.json'), 'utf8'));
+const units = {};
+for (const f of roster) {
+  const h = c.DF.heroes.find(x => x.id === f.hero);
+  const own = c.DF.relics.find(r => r.owner === h.id);
+  units[f.name] = { id: h.id, cls: h.cls, factions: (h.factions || []).map(x => FACTION[x] ?? x), quality: h.quality,
+    npGlobal: !!own && !npAvail.notGlobal.includes(own.slug), npName: own ? own.name ?? own.slug : null, globalDate: servers.scheduled[h.slug] ?? null };
+}
+fs.writeFileSync(path.join(HERE, 'units.json'), JSON.stringify(units, null, 1) + '\n');
 
 const pairs = roster.length * (roster.length - 1);
 const np = JSON.parse(fs.readFileSync(path.join(HERE, '../../sim/np-availability.json'), 'utf8'));
