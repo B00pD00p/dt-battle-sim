@@ -6,17 +6,16 @@
 # Durations: each block states its expected run time at the PC's measured pace (docs/handoff.md; rounds v39-v41: about
 # 160 battles a minute overall, faster for short fights, ~120 for 45-50 s ones); the user is told the duration of every addition.
 #
-# ===== Round v46 (planned 2026-12-15): Godking Clash 1v1 tier list, every global unit against every other, both ways.
-# See experiments\v46\README.md. 98 units, 9506 ordered pairs x 2 seeds; 30m tier, site builds, equal CP, copy 22 (120 s).
-# First Godking run on this PC: pace guessed at ~1,500 a minute (1v1 fights of ~25 s; the cloud did 320 a minute on 2 cores,
-# the PC runs 6v6 battles ~12x faster than the cloud): check it afterwards.
-# A. Current season (wild), with Noble Phantasms: 19012 fights, ~13 min.
-node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 2 --power equal --seeds 2 --out results\godking\v46-wild.jsonl > results\v46-godking-wild.txt
-# B. Wild, without Noble Phantasms (36 units change; fights between two unchanged units are reused from A): 11448 new fights, ~8 min.
-node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 2 --power equal --seeds 2 --no-np --out results\godking\v46-wild.jsonl --md results\godking\v46-wild-nonp.md > results\v46-godking-wild-nonp.txt
-# C. The other five faction themes, with Noble Phantasms: 95060 fights, ~63 min.
-node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 1 --power equal --seeds 2 --out results\godking\v46-elemental.jsonl > results\v46-godking-elemental.txt
-node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 3 --power equal --seeds 2 --out results\godking\v46-arcane.jsonl > results\v46-godking-arcane.txt
-node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 4 --power equal --seeds 2 --out results\godking\v46-sanctum.jsonl > results\v46-godking-sanctum.txt
-node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 5 --power equal --seeds 2 --out results\godking\v46-otherworld.jsonl > results\v46-godking-otherworld.txt
-node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 6 --power equal --seeds 2 --out results\godking\v46-illusion.jsonl > results\v46-godking-illusion.txt
+# ===== Round v46 (planned 2026-12-15, revised the same day): Godking Clash 1v1 tier list with two spots per NP unit.
+# See experiments\v46\README.md. 98 units = 145 spots (47 units own a Noble Phantasm: with it and without it), every spot
+# against every other, both ways, 2 seeds: 41760 fights per theme. 30m tier, site builds, equal CP, copy 22 (120 s).
+# Pace: ~1,500 fights a minute (measured on this PC, 2026-12-15, first plan's block A). Fights from the first plan are reused
+# where names and builds match (wild: about 25,000 of 41760; the other themes start from scratch).
+# Wild (current season) first: ~11 min of new fights.
+node sim\godking.mjs --roster experiments\v46\spots.json --tier 30m --copy 22 --season 2 --power equal --seeds 2 --out results\godking\v46-wild.jsonl > results\v46-godking-wild.txt
+# The other five faction themes: 208800 fights, ~2.3 h.
+node sim\godking.mjs --roster experiments\v46\spots.json --tier 30m --copy 22 --season 1 --power equal --seeds 2 --out results\godking\v46-elemental.jsonl > results\v46-godking-elemental.txt
+node sim\godking.mjs --roster experiments\v46\spots.json --tier 30m --copy 22 --season 3 --power equal --seeds 2 --out results\godking\v46-arcane.jsonl > results\v46-godking-arcane.txt
+node sim\godking.mjs --roster experiments\v46\spots.json --tier 30m --copy 22 --season 4 --power equal --seeds 2 --out results\godking\v46-sanctum.jsonl > results\v46-godking-sanctum.txt
+node sim\godking.mjs --roster experiments\v46\spots.json --tier 30m --copy 22 --season 5 --power equal --seeds 2 --out results\godking\v46-otherworld.jsonl > results\v46-godking-otherworld.txt
+node sim\godking.mjs --roster experiments\v46\spots.json --tier 30m --copy 22 --season 6 --power equal --seeds 2 --out results\godking\v46-illusion.jsonl > results\v46-godking-illusion.txt

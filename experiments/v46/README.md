@@ -1,5 +1,15 @@
 # Round v46: Godking Clash 1v1 tier list (30M)
 
+**Revised 2026-12-15 (user): every unit that owns a Noble Phantasm gets two spots on the tier list, with and without it,
+whether or not the NP is out on global (availability is a label: dtwiki's NP tags are not a source; evidence found
+online is in `sim/np-availability.json`).** The grid is now 145 spots (98 units, 47 of them NP owners) against each
+other, both ways, 2 seeds: 41,760 fights per theme, six themes (`spots.json`; the plan below). The first plan's blocks
+(A: global NPs, B: no NPs) ran in part; their fights are reused where name and build match. A spot's win rate is its
+mean against the 97 other units, each unit weighted once (an NP owner's two spots averaged). Report:
+`python3 -I analysis/godking_tiers.py --units experiments/v46/units.json --spots experiments/v46/spots.json wild=results/godking/v46-wild.jsonl ...`
+
+The first plan, kept for the record:
+
 User (2026-12-15): a tier list of which units are strongest / weakest in Godking Clash 1v1, with and without Noble
 Phantasms, on hideoutgacha's default builds (most players don't regear for Godking); test every faction theme (the
 current season is wild). Godking specialised builds come after the tier list.
