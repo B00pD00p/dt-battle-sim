@@ -1,0 +1,8 @@
+4 matchups on 1 workers
+1/48 battles, 5 s2/48 battles, 7 s3/48 battles, 9 s4/48 battles, 12 s5/48 battles, 14 s6/48 battles, 15 s7/48 battles, 18 s8/48 battles, 20 s9/48 battles, 21 s10/48 battles, 22 s11/48 battles, 24 s12/48 battles, 25 s13/48 battles, 27 s14/48 battles, 28 s15/48 battles, 30 s16/48 battles, 31 s17/48 battles, 33 s18/48 battles, 34 s19/48 battles, 35 s20/48 battles, 36 s21/48 battles, 37 s22/48 battles, 38 s23/48 battles, 40 s24/48 battles, 41 s25/48 battles, 42 s26/48 battles, 43 s27/48 battles, 45 s28/48 battles, 46 s29/48 battles, 47 s30/48 battles, 49 s31/48 battles, 50 s32/48 battles, 52 s33/48 battles, 53 s34/48 battles, 55 s35/48 battles, 56 s36/48 battles, 57 s37/48 battles, 59 s38/48 battles, 60 s39/48 battles, 62 s40/48 battles, 64 s41/48 battles, 65 s42/48 battles, 67 s43/48 battles, 68 s44/48 battles, 70 s45/48 battles, 72 s46/48 battles, 73 s47/48 battles, 75 s48/48 battles, 77 s
+┌─────────┬───────────────────────────────┬────┬───────────────┬───────┬───────────┬────────────┬──────┐
+│ (index) │ team                          │ n  │ own HP margin │ win % │ att win % │ def hold % │ dark │
+├─────────┼───────────────────────────────┼────┼───────────────┼───────┼───────────┼────────────┼──────┤
+│ 0       │ 'acct2--green-kurumi-diamond' │ 24 │ 0.866         │ 100   │ 100       │ 100        │ 0.87 │
+│ 1       │ 'acct2--green-kurumi-red1'    │ 24 │ 0.872         │ 100   │ 100       │ 100        │ 0.87 │
+└─────────┴───────────────────────────────┴────┴───────────────┴───────┴───────────┴────────────┴──────┘

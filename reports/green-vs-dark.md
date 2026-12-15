@@ -56,6 +56,36 @@ Margin change by global opponent, against the Dark: Green Red 1: Blue +0.03, Dar
 
 Head-to-head (12 seeds, each side): Green Red 1 wins 12 / 12 attacking (+0.83) and 12 / 12 defending (+0.87); Green Diamond 12 / 12 (+0.86) and 12 / 12 (+0.88).
 
+
+## Rerun (2026-12-15): Atanith for Chiron, Poseidon's Overdrive off
+
+The user asked for the same comparison with Atanith in Green instead of Chiron (round v45's only confirmed swap) and with Poseidon's Overdrive off in the Dark. Poseidon's Overdrive is also off in both Greens: round v45 found off and on equal there. Same fields, 4 seeds plus 12 head-to-head. Overdrive orders:
+- Dark: Lilith, Crassus, Atanith, Pompey, Arachne; Poseidon off.
+- Green: Kurumi, Lilith, Atanith, Pompey, Arachne; Poseidon off.
+
+| Team | Global field | TW field | Head-to-head vs the Dark |
+|---|---|---|---|
+| Dark (Poseidon Overdrive off) | 2% wins (margin −0.85) | 0% | — |
+| Green, Red 1 Kurumi, Atanith | **25%** (+23 pts ±14, confirmed) | 0% | won 24 of 24 (+0.87) |
+| Green, Diamond Kurumi, Atanith | **44%** (+42 pts ±16, confirmed) | 7% (+7 ±7) | won 24 of 24 (+0.87) |
+
+- **Atanith doubles the Red 1 Green: 12% → 25%** on global (the Chiron version, above, scored 12%). The gains come against Red (+0.40 margin) and XW (+0.31), now both won, and against Green (−0.49).
+- **The Diamond Green stays at 44%** on global. Against TW it now wins 7%, up from 2%.
+- **The Dark is unchanged: 2%.** Turning Poseidon's Overdrive off doesn't help it. It is still wiped at about 14 s: Crassus does 23% of the damage, Lilith 21%, and nobody is alive at the end in 98% of fights.
+- **Best / worst on global:**
+  - Green Red 1: Red +0.40, XW +0.31 / Otherworld −0.99, Blue −0.96.
+  - Green Diamond: XW +0.59, Red +0.44 / Blue −0.84, Otherworld −0.73.
+  - Dark: XW −0.54 / Otherworld −0.99.
+- **Carries:** Kurumi does 61% of the damage at Red 1 and 74% at Diamond.
+
+
+| vs the Dark (Poseidon Overdrive off) | global: win-rate change, label [margin] | tw: win-rate change, label [margin] | who lives / dies |
+|---|---|---|---|
+| (base) | 2% wins (margin -0.85, 48 battles) | 0% wins (margin -0.96, 56 battles) |  |
+| green-kurumi-diamond | +42 pts (±16), confirmed [+0.67] | +7 pts (±7), confirmed [+0.21] | new kurumi: 44% alive at end, 23 s, 74% dmg; lilith 0%->25% alive, 14->15 s; arachne 2%->29% alive, 15->15 s; pompey 2%->27% alive, 14->15 s; poseidon 2%->15% alive, 14->14 s; atanith 0%->21% alive, 14->15 s; out: crassus (23% dmg, 0% alive, 14 s) |
+| green-kurumi-red1 | +23 pts (±14), confirmed [+0.44] | +0 pts (±0), confirmed [+0.03] | new kurumi: 25% alive at end, 18 s, 61% dmg; lilith 0%->17% alive, 14->14 s; arachne 2%->21% alive, 15->16 s; pompey 2%->17% alive, 14->14 s; poseidon 2%->17% alive, 14->15 s; atanith 0%->15% alive, 14->15 s; out: crassus (23% dmg, 0% alive, 14 s) |
+
+
 ## Builds changed
 
 None. The Dark's Crassus now runs with his NP, as the user has it.
