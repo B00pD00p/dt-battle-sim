@@ -22,7 +22,7 @@ If both the intended Blue Tohka and a Green Kurumi are fielded, which team shoul
 |---|---|---|---|---|---|---|
 | Blue Tohka, Artemis | Azure Dragon 0, Xuan Wu 1, Tohka 4, Artemis 6 (Ranger), Scheherazade 7, Ophelia 8; nymph | Artemis, Ophelia, Tohka, Xuan Wu, Azure Dragon, Scheherazade | Tohka 55%, Artemis 22%, Xuan Wu 20% | 78% | 19% | Dark +0.99, XW +0.98 / Otherworld −0.72 |
 | Blue Tohka, Atanith for Artemis | same, Atanith 6 | same | Tohka 71%, Xuan Wu 23% | 40% | 4% | |
-| Green Kurumi (Red 1), Poseidon | Pompey 1, Lilith 3, Arachne 4, Poseidon 6, Kurumi 7, Chiron 8; jade | Kurumi, Poseidon, Lilith, Chiron, Pompey, Arachne | Kurumi 61%, Lilith 17% | 12% | 0% | Red −0.03, Otherworld −0.18 / Green −0.99 |
+| Green Kurumi (Red 1), Poseidon | Pompey 1, Lilith 3, Arachne 4, Poseidon 6, Kurumi 7, Chiron 8; jade | Kurumi, Poseidon, Lilith, Chiron, Pompey, Arachne | Kurumi 61%, Lilith 17% | 12% | 0% | XW −0.03, Red −0.18 / Otherworld −0.99, Blue −0.93 |
 | Green Kurumi (Red 1), Artemis for Poseidon | same, Artemis 6 (Ranger) | same | Kurumi 55%, Artemis 25% | 33% | 0% | |
 
 ## What was tested
