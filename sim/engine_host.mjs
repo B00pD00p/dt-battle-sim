@@ -125,7 +125,11 @@ export async function startEngine({ preload = 'all', siteDir = path.join(LOCAL, 
   // left side is a player; the enemies come from the stage's CopyEnemy / Monsters rows.
   const pve = ':{copy:o.copy,players:[t]})';
   if (src.split(pve).length !== 2) throw new Error('engine changed: PvE anchor not found; update sim/engine_host.mjs');
-  src = src.replace(pve, ':{copy:o.copy,players:globalThis.__dtPlayers([t],o)})');
+  // A copy other than 10 with a right side is a PvP stage of another mode (Godking Clash 1v1: copy 21 / 22, copy type
+  // 16): both players go in, as in the arena. `addition` is the mode context the engine otherwise reads from a game
+  // replay ({ msgId, msg }: e.g. 9530 "arenaking" with the season id, whose theme masteries go to the CampId 1 side);
+  // without it the engine adds no season effects. Ruins / story matches have neither, so they build as before.
+  src = src.replace(pve, ':{copy:o.copy,players:globalThis.__dtPlayers(o.right?[t,DF(o.right,0x3b9aca02,2)]:[t],o),addition:o.addition??null})');
   globalThis.__dtPlayers = globalThis.__dtPlayers || ((players) => players);
   // Hook: extra per-side attributes (practice dummies, sim/drill.mjs). A side's player data may carry
   // __dtExtraAttrs = { attrId: value } (set through account.patch); the engine adds them to every hero of that side

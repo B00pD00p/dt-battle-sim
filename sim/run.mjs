@@ -108,8 +108,10 @@ if (!isMainThread) {
       const [r] = await eng.run(match, [job.seed], { maxFrames: job.maxFrames, record: !!job.drill });
       const input = globalThis.__dtLastInput;
       const summary = job.drill ? drillSummary(r.result, job.drill) : summarize(r.result);
+      // Godking Clash (1v1 PvP): its own provenance label (sim/provenance.mjs), the stage and both CPs
+      if (match.mode === 'godking') { summary.mode = 'godking'; summary.godking = { copy: match.copy, power: match.left.power, enemyPower: match.right.power, season: match.addition?.msg?.SeasonId ?? null }; }
       // PvE: the stage and both CPs, so reports can show the CP gap
-      if (match.copy !== undefined) summary.pve = { copy: match.copy, power: match.left.power, enemyPower: r.result.units.find(u => !u.self)?.power ?? null };
+      else if (match.copy !== undefined) summary.pve = { copy: match.copy, power: match.left.power, enemyPower: r.result.units.find(u => !u.self)?.power ?? null };
       parentPort.postMessage({ id: job.id, ok: true, input, summary });
     } catch (e) {
       parentPort.postMessage({ id: job.id, ok: false, error: String(e && e.stack || e) });
@@ -162,7 +164,8 @@ export async function runAll(cases, { seeds = 10, firstSeed = 0, workers = defau
   const maxFrames = Math.round(seconds * 1000 / 40);
   // PvE cases (Wyrmbone Ruins) are labelled with the stage data too (sim/provenance.mjs isPveData)
   const isPve = c => c.scenario?.mode === 'ruins';
-  const envOf = c => envInfo({ pve: isPve(c) }).env;
+  const modeOf = c => c.scenario?.mode === 'godking' ? 'godking' : null;
+  const envOf = c => envInfo({ pve: isPve(c), mode: modeOf(c) }).env;
   const caseOf = new Map(cases.map(c => [c.name, c]));
   skip = new Set(skip);
   if (done && done.length) {
