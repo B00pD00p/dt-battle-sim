@@ -6,18 +6,17 @@
 # Durations: each block states its expected run time at the PC's measured pace (docs/handoff.md; rounds v39-v41: about
 # 160 battles a minute overall, faster for short fights, ~120 for 45-50 s ones); the user is told the duration of every addition.
 #
-# ===== Round v44 (planned 2026-12-14): Wyrmbone Ruins frontier per account plan, 30M, 8 seeds. See experiments\v44\README.md.
-# Needs the ruins data in local\site (stages.json.gz and the table shards, docs\data-sources.md; on this PC since 2026-12-14).
-# About 12,460 fights, about 2 h 45 min at ~75 fights a minute (the 45-50 s pace of rounds v40-v41, ~110 a minute, scaled to
-# ruins fights of ~70 s near the frontier; the first ruins run on this PC, so the pace is a guess: check it afterwards).
-# A. Floors 1940-2012, every floor and battle, six teams: 10,512 fights, ~2 h 20 min.
-node sim\ruins.mjs --floors 1940-2012 --teams experiments\ruins\teams\blue-artemis.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-a-blue-artemis.jsonl > results\ruins\v44-a-blue-artemis.txt
-node sim\ruins.mjs --floors 1940-2012 --teams experiments\ruins\teams\dark.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-a-dark.jsonl > results\ruins\v44-a-dark.txt
-node sim\ruins.mjs --floors 1940-2012 --teams experiments\ruins\teams\ow-gullveig.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-a-ow-gullveig.jsonl > results\ruins\v44-a-ow-gullveig.txt
-node sim\ruins.mjs --floors 1940-2012 --teams experiments\ruins\teams\green-poseidon.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-a-green-poseidon.jsonl > results\ruins\v44-a-green-poseidon.txt
-node sim\ruins.mjs --floors 1940-2012 --teams experiments\ruins\teams\green-artemis.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-a-green-artemis.jsonl > results\ruins\v44-a-green-artemis.txt
-node sim\ruins.mjs --floors 1940-2012 --teams experiments\ruins\teams\blue-atanith.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-a-blue-atanith.jsonl > results\ruins\v44-a-blue-atanith.txt
-# B. Floors 1805-1935 every 5, plan A's teams: 1,944 fights, ~25 min.
-node sim\ruins.mjs --floors 1805-1935:5 --teams experiments\ruins\teams\blue-artemis.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-b-blue-artemis.jsonl > results\ruins\v44-b-blue-artemis.txt
-node sim\ruins.mjs --floors 1805-1935:5 --teams experiments\ruins\teams\dark.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-b-dark.jsonl > results\ruins\v44-b-dark.txt
-node sim\ruins.mjs --floors 1805-1935:5 --teams experiments\ruins\teams\ow-gullveig.json --power 30000000 --tier 30m --seeds 8 --out results\ruins\v44-b-ow-gullveig.jsonl > results\ruins\v44-b-ow-gullveig.txt
+# ===== Round v46 (planned 2026-12-15): Godking Clash 1v1 tier list, every global unit against every other, both ways.
+# See experiments\v46\README.md. 98 units, 9506 ordered pairs x 2 seeds; 30m tier, site builds, equal CP, copy 22 (120 s).
+# First Godking run on this PC: pace guessed at ~1,500 a minute (1v1 fights of ~25 s; the cloud did 320 a minute on 2 cores,
+# the PC runs 6v6 battles ~12x faster than the cloud): check it afterwards.
+# A. Current season (wild), with Noble Phantasms: 19012 fights, ~13 min.
+node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 2 --power equal --seeds 2 --out results\godking\v46-wild.jsonl > results\v46-godking-wild.txt
+# B. Wild, without Noble Phantasms (36 units change; fights between two unchanged units are reused from A): 11448 new fights, ~8 min.
+node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 2 --power equal --seeds 2 --no-np --out results\godking\v46-wild.jsonl --md results\godking\v46-wild-nonp.md > results\v46-godking-wild-nonp.txt
+# C. The other five faction themes, with Noble Phantasms: 95060 fights, ~63 min.
+node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 1 --power equal --seeds 2 --out results\godking\v46-elemental.jsonl > results\v46-godking-elemental.txt
+node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 3 --power equal --seeds 2 --out results\godking\v46-arcane.jsonl > results\v46-godking-arcane.txt
+node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 4 --power equal --seeds 2 --out results\godking\v46-sanctum.jsonl > results\v46-godking-sanctum.txt
+node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 5 --power equal --seeds 2 --out results\godking\v46-otherworld.jsonl > results\v46-godking-otherworld.txt
+node sim\godking.mjs --roster experiments\v46\roster.json --tier 30m --copy 22 --season 6 --power equal --seeds 2 --out results\godking\v46-illusion.jsonl > results\v46-godking-illusion.txt

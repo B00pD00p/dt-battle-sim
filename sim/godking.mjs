@@ -19,7 +19,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { runAll, defaultWorkers } from './run.mjs';
 import { readRows, latestRows, printWarnings } from './provenance.mjs';
-import { GODKING_COPIES } from './scenario.mjs';
+import { GODKING_COPIES, npAvailability } from './scenario.mjs';
+import { catalog } from './catalog.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
@@ -42,10 +43,21 @@ const powerMode = opt('--power', 'roster');
 if (!['roster', 'equal'].includes(powerMode)) throw new Error('--power must be "roster" (each fighter\'s own power) or "equal"');
 const workers = Number(opt('--workers', defaultWorkers()));
 const mirror = flag('--mirror');
+// --no-np: every fighter without its Noble Phantasm (generic class relic, non-NP Divinity). Only fighters whose NP is out
+// on global change; they get " (no NP)" in their name, the others keep theirs, so pointing --out at the NP run's file
+// reuses every battle between two unchanged fighters.
+const noNp = flag('--no-np');
+const mdOut = opt('--md', null);
 const reportOnly = flag('--report');
 const out = opt('--out', `results/godking/godking-${tier}-c${copy}${season ? `-s${season}` : ''}.jsonl`);
 if (args.length) throw new Error(`unknown arguments: ${args.join(' ')}`);
 
+const npChanges = h => { const c = catalog(); const meta = c.hero(h.hero ?? h.id); const own = meta && c.DF.relics.find(r => r.owner === meta.id); return !!own && !npAvailability().notGlobal.includes(own.slug); };
+if (noNp) for (const f of new Set([...roster, ...opponents])) {
+  const hs = f.queue ?? [f];
+  if (hs.some(npChanges)) f.name = `${f.name} (no NP)`;
+  if (f.queue) f.queue = f.queue.map(h => ({ ...h, noNp: true })); else f.noNp = true;
+}
 const sideOf = f => {
   const { name, power, wyrm, queue, ...hero } = f;
   if (powerMode === 'roster' && !(Number(power) > 0)) throw new Error(`${name}: no "power" (its CP for the fight); give one or run with --power equal`);
@@ -108,5 +120,5 @@ const rank = names.map(x => {
 lines.push('', '| Rank | Fighter | Mean win rate | ± SE | Opponents beaten (> 50%) | Mean fight (s) |', '|---|---|---|---|---|---|');
 rank.forEach((r, i) => lines.push(`| ${i + 1} | ${r.x} | ${pct(r.m)} | ${Math.round(100 * r.se)} | ${r.beats} / ${r.of} | ${r.len.toFixed(0)} |`));
 const text = lines.join('\n') + '\n';
-fs.writeFileSync(out.replace(/\.jsonl$/, '.md'), text);
+fs.writeFileSync(mdOut ?? out.replace(/\.jsonl$/, '.md'), text);
 process.stdout.write(text);

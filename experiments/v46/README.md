@@ -1,0 +1,35 @@
+# Round v46: Godking Clash 1v1 tier list (30M)
+
+User (2026-12-15): a tier list of which units are strongest / weakest in Godking Clash 1v1, with and without Noble
+Phantasms, on hideoutgacha's default builds (most players don't regear for Godking); test every faction theme (the
+current season is wild). Godking specialised builds come after the tier list.
+
+Format (user): 10 registered units fight a 10-round Swiss of single 1v1s in the order set (each unit once); the top 8
+play single-elimination rounds where each side brings 3 units that enter one at a time (a strong first unit can sweep
+all 3; screenshot: quarterfinal / semifinal / final lineups of 3 plus a substitute). Units can't be reused. The
+simulator's Godking stage (copy type 16) runs both: a side is a queue (`docs/mechanics-notes.md`, "Godking Clash").
+
+Setup (generator `make.mjs`, its header has the reasons):
+- 98 units: every unit that can be fielded on global (TW-only left out; units with a scheduled global date are in, as
+  forecasts). Lower-rarity versions that share a name: `cleopatra-6503`, `medusa-5503`, `oberonnie-1403`.
+- 30m tier (Diamond, Divinity 1, Divinity 3 with a Noble Phantasm out on global, NP rank 1), site builds, no wyrm, no
+  artifacts (user: their effects are off in Godking; the account-wide Courage / Intelligence / Justice / Hope values
+  stay, as in the engine), copy 22 (120 s; the user's video shows a 2:00 timer).
+- Equal CP on both sides (10M each): a tier list at equal investment. In game each unit shows its own CP (about 3.3-4.2M
+  on the user's lineup) and every hit is scaled by CP formula 901 (10% CP gap = about ±14% damage at this level), so
+  real fights between unequal units move from these numbers.
+- Every pair both ways (the left side, CampId 1, enters first), 2 seeds: 4 fights per pair, 388 per unit.
+
+Blocks (overnight plan): A. wild theme (season 2) with NPs, 19,012 fights; B. wild without NPs (`--no-np`: the 36
+units whose NP is out on global get the class's generic relic and Divinity 1; fights between two unchanged units are
+reused from A), 11,448 new fights; C. the other five themes (seasons 1, 3, 4, 5, 6) with NPs, 95,060 fights. About
+125,500 fights; the pace on the PC is a guess (~1,500 a minute, so ~85 minutes).
+
+What the cloud pilot showed (16 units, wild, 2 seeds; leads only): Urd 97%, Kurumi 92%, Tohka 78% ... Venus 0%.
+Artemis's opening Darkmoon also covers herself in a 1v1: about 30 of the 97 units die to her in ~7 s without landing
+a hit (they can't target her).
+
+Read-out (cloud, after the results come back): tier list per theme from the win-rate grid (mean win rate against the
+field, opponents beaten, ±SE), NP on vs off per unit, the theme moves per faction, best / worst matchups per unit, and
+"sweep" value for the top-8 format (HP left after a win). Not tested here: real per-unit CP, the user's own builds,
+3-unit queues (a follow-up on the top of the list).

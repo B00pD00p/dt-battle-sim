@@ -421,3 +421,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | Godking match path: `sim/scenario.mjs` mode `godking`, `sim/godking.mjs` (grid, both ways), engine hook for PvP on other copies with a replay context (`addition`), own provenance label; self-test section | Godking Clash is the `OneToOneArena` ladder or a PvP 1v1 | It is copy type 16 (`arenaking`, "WorkOnOnePvP"): copies 21 / 22 (60 / 120 s), one slot, no wyrm, queue of heroes fighting one at a time, time-out by live heroes then HP %, CP formula 901. `OneToOneArena*` is a separate mode (copy types 17 / 42, staged NPC ladder: the Colosseum). Arena and ruins rows unchanged (env 788f90ecb393; floor 1500 rows identical). Full self-test passes | the engine's replay builder names every mode it knows (`gG` msgId map), a quick way to map game modes to copy types; the arena is copy 10 = CopyModel 5 (type 4), not model 10 |
+
+## 2026-12-15 Round v46 planned: Godking Clash 1v1 tier list
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v46: every global unit (98) against every other in Godking 1v1, both ways, 2 seeds, 30m, site builds, equal CP, copy 22; wild theme with and without NPs, then the other five themes (~125,500 fights, PC; pace guessed ~1,500 a minute) | 1v1 favours units with a strong opener or untargetable / sustain phases (Artemis's Darkmoon, Urd, Kurumi); pure supports and healers sink; themes move their own faction | Queued (cloud pilot of 16 units: Urd 97%, Kurumi 92%, Tohka 78%, Venus 0%; Artemis kills ~30 of 97 units in ~7 s before they can target her) | |
