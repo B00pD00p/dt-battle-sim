@@ -83,17 +83,19 @@ def main():
     ap.add_argument('--units', required=True)
     ap.add_argument('--spots', required=True)
     ap.add_argument('--md', default=None)
+    ap.add_argument('--as-global', action='store_true', help='first-plan grids: a plain name of an NP owner whose NP is not out on global is that unit without it')
     ap.add_argument('grids', nargs='+', help='THEME=FILE')
     a = ap.parse_args()
     units = json.load(open(a.units))
-    spots = [s['name'] for s in json.load(open(a.spots))]
+    spots = [s['name'] if isinstance(s, dict) else s for s in json.load(open(a.spots))]
     files = dict(g.split('=', 1) for g in a.grids)
     out = []
     say = out.append
 
     def label(x):
         u = units[base(x)]
-        name = base(x) + ((' (no NP)' if x.endswith(NO) else ' (NP)') if u.get('npOwner') else '')
+        no = x.endswith(NO) or (a.as_global and not u.get('npGlobal'))
+        name = base(x) + ((' (no NP)' if no else ' (NP)') if u.get('npOwner') else '')
         return name + (f' (forecast, {u["globalDate"]})' if u.get('globalDate') else '')
 
     def np_status(x):

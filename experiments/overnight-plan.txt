@@ -9,13 +9,10 @@
 # ===== Round v46 (planned 2026-12-15, revised the same day): Godking Clash 1v1 tier list with two spots per NP unit.
 # See experiments\v46\README.md. 98 units = 145 spots (47 units own a Noble Phantasm: with it and without it), every spot
 # against every other, both ways, 2 seeds: 41760 fights per theme. 30m tier, site builds, equal CP, copy 22 (120 s).
-# Pace: ~1,500 fights a minute (measured on this PC, 2026-12-15, first plan's block A). Fights from the first plan are reused
+# Pace: ~1,250 fights a minute (measured on this PC, 2026-12-15: the first plan's six grids, 1,000-1,500 by block). Fights from the first plan are reused
 # where names and builds match (wild: about 25,000 of 41760; the other themes start from scratch).
-# Wild (current season) first: ~11 min of new fights.
+# Wild (current season): about 17,000 new fights, ~14 min.
 node sim\godking.mjs --roster experiments\v46\spots.json --tier 30m --copy 22 --season 2 --power equal --seeds 2 --out results\godking\v46-wild.jsonl > results\v46-godking-wild.txt
-# The other five faction themes: 208800 fights, ~2.3 h.
-node sim\godking.mjs --roster experiments\v46\spots.json --tier 30m --copy 22 --season 1 --power equal --seeds 2 --out results\godking\v46-elemental.jsonl > results\v46-godking-elemental.txt
-node sim\godking.mjs --roster experiments\v46\spots.json --tier 30m --copy 22 --season 3 --power equal --seeds 2 --out results\godking\v46-arcane.jsonl > results\v46-godking-arcane.txt
-node sim\godking.mjs --roster experiments\v46\spots.json --tier 30m --copy 22 --season 4 --power equal --seeds 2 --out results\godking\v46-sanctum.jsonl > results\v46-godking-sanctum.txt
-node sim\godking.mjs --roster experiments\v46\spots.json --tier 30m --copy 22 --season 5 --power equal --seeds 2 --out results\godking\v46-otherworld.jsonl > results\v46-godking-otherworld.txt
-node sim\godking.mjs --roster experiments\v46\spots.json --tier 30m --copy 22 --season 6 --power equal --seeds 2 --out results\godking\v46-illusion.jsonl > results\v46-godking-illusion.txt
+# The other five themes are left out (2026-12-15): in the first plan's grids each theme moved its own faction's units by
+# -5 to +7 points and the order barely changed, so the two-spot list runs on the current season (wild) only. Add the five
+# lines from experiments\v46\make.mjs (~26,800 new fights each, ~21 min each at 1,250 a minute) if a theme matters.
