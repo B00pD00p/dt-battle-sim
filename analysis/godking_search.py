@@ -101,7 +101,7 @@ td:first-child{{border-radius:10px 0 0 10px}}td:last-child{{border-radius:0 10px
 .nm{{font-weight:700;font-size:17px}}
 .np{{color:var(--dim);font-size:13px}}
 .tag{{display:inline-block;font:700 11px Inter,sans-serif;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}}
-.soon{{color:var(--dim);border:1px dashed #6B7487}}
+
 .tb{{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;font:700 17px 'Space Grotesk',sans-serif;color:#111318;margin-right:8px}}
 .pc{{font-weight:600}}.el{{color:var(--dim);font-size:13px}}
 .gain{{font-weight:700;color:var(--gold)}}
@@ -113,7 +113,7 @@ td:first-child{{border-radius:10px 0 0 10px}}td:last-child{{border-radius:0 10px
 <thead><tr><th>Unit</th><th>Win rate (with NP)</th><th>Without its NP</th><th>NP gain</th><th>Loses most to</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
-<p style="color:var(--dim);font-size:14px;margin-top:20px">Tiers: S 85%+, A 70-84%, B 55-69%, C 40-54%, D 25-39%, E under 25%. "Loses most to" lists its three worst matchups (its win rate in brackets), for the NP version when it has one. Soon = announced for global. Simulated with the game's own battle engine.</p>
+<p style="color:var(--dim);font-size:14px;margin-top:20px">Tiers: S 85%+, A 70-84%, B 55-69%, C 40-54%, D 25-39%, E under 25%. "Loses most to" lists its three worst matchups (its win rate in brackets), for the NP version when it has one. Simulated with the game's own battle engine.</p>
 </main>
 <script>
 {{
@@ -131,7 +131,7 @@ function draw(){{
   r=r.slice().sort(k==='n'?(a,b)=>a.n.localeCompare(b.n):k==='g'?(a,b)=>(b.g??-999)-(a.g??-999):(a,b)=>b.b-a.b);
   rows.innerHTML=r.map(u=>{{
     const lose=(u.w||u.o).l.map(([n,p])=>`<b>${{esc(n)}}</b> (${{p}}%)`).join(', ');
-    return `<tr><td><span class="nm">${{esc(u.n)}}</span>${{u.soon?'<span class="tag soon">soon</span>':''}}${{u.np?`<div class="np">${{esc(u.np)}}</div>`:''}}</td>`+
+    return `<tr><td><span class="nm">${{esc(u.n)}}</span>${{u.np?`<div class="np">${{esc(u.np)}}</div>`:''}}</td>`+
       (u.o?cell(u.w,'With NP')+cell(u.o,'Without NP'):cell(u.w,'Win rate')+'<td data-l="Without NP" class="na">no NP to lose</td>')+
       `<td data-l="NP gain">${{u.g==null?'<span class="na">-</span>':`<span class="gain">${{u.g>0?'+':''}}${{u.g}}</span>`}}</td><td class="loss" data-l="Loses most to">${{lose}}</td></tr>`;
   }}).join('');

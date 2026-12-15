@@ -133,7 +133,7 @@ def main():
         u = units[base(x)]
         no = x.endswith(NO) or (a.as_global and not u.get('npGlobal'))
         name = base(x) + ((' (no NP)' if no else ' (NP)') if u.get('npOwner') else '')
-        return name + (f' (forecast, {u["globalDate"]})' if u.get('globalDate') else '')
+        return name
 
     def np_status(x):
         u = units[base(x)]
