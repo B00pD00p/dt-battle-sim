@@ -36,8 +36,7 @@ def chip(s):
                     f'<span style="font: 700 11px Inter, sans-serif; color: #1A1406; background: #E2B33C; border-radius: 4px; padding: 2px 6px; flex-shrink: 0">NP</span>')
     flag = f'<span title="NP-dependent" style="font: 700 15px Inter, sans-serif; color: #F59E0B">{e(s["flag"])}</span>' if s.get('flag') else ''
     border = '1px dashed #6B7487' if s.get('forecast') else '1px solid #2E3648'
-    soon = ('<span style="font: 500 11px Inter, sans-serif; color: #9AA4B2">soon</span>' if s.get('forecast') else
-            '<span style="font: 700 10px Inter, sans-serif; color: #C4B5FD; border: 1px solid #6D5BB5; border-radius: 4px; padding: 1px 4px">TW</span>' if s.get('tw') else '')
+    soon = '<span style="font: 500 11px Inter, sans-serif; color: #9AA4B2">soon</span>' if s.get('forecast') else ''
     return (f'<div style="display: flex; align-items: center; gap: 7px; padding: 8px 9px; border-radius: 8px; background: #1F2633; border: {border}; min-width: 0">'
             f'<span style="font: 600 {14 if len(name(s["base"])) > 12 else 15}px Inter, sans-serif; color: #F3F4F6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0{"; letter-spacing: -0.3px" if len(name(s["base"])) > 12 else ""}">{e(name(s["base"]))}</span>'
             f'{np_badge}{flag}{soon}'
@@ -112,7 +111,6 @@ def main():
               '<span style="display: flex; gap: 8px; align-items: center"><span style="font: 600 11px Inter, sans-serif; color: #9AA4B2; border: 1px solid #4A5468; border-radius: 4px; padding: 1px 5px">no NP</span>without it</span>'
               '<span><b style="color: #F59E0B">‡</b> heavily NP-dependent (15+ pts) &#160; <b style="color: #F59E0B">†</b> 8-14 pts</span>'
               '<span style="display: flex; gap: 8px; align-items: center"><span style="width: 26px; height: 16px; border: 1px dashed #6B7487; border-radius: 4px"></span>not on global yet</span>'
-              '<span style="display: flex; gap: 8px; align-items: center"><span style="font: 700 10px Inter, sans-serif; color: #C4B5FD; border: 1px solid #6D5BB5; border-radius: 4px; padding: 1px 4px">TW</span>TW server only</span>'
               '<span>% = win rate against every other unit</span></div>')
     header_h = 200
     footer = (f'<div style="font: 400 13px Inter, sans-serif; color: #9AA4B2; line-height: 1.5">{e(a.note)}</div>' if a.note else '')
