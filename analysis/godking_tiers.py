@@ -15,9 +15,19 @@ queue), its worst matchups. Tiers by win rate: S >= 85%, A >= 70%, B >= 55%, C >
 With several THEME=FILE grids the tier list is the average over the seasons (user, 2026-12-15: a generic list,
 regardless of season); a season standout is a spot whose result in that season is 5+ points off its average. NP
 dependence = average with its NP minus average without (same field): flagged ‡ at 15+ points, † at 8-14.
+
+Elo: a Bradley-Terry fit over every fight of every season (P(i beats j) = 1 / (1 + 10^((Ej - Ei) / 400)), centred
+on 1500, a light prior of 0.5 win and 0.5 loss against a 1500 reference so near-unbeaten spots stay finite). It ranks
+by who each spot beats, so it separates the 95%+ spots by their results against each other. Counterpicks: a spot that
+beats a stronger (higher-Elo) spot at 75%+ when the ratings expect much less; "into" columns: win rate against
+guardians, and against slow opponents (the third of the field with the longest fights), minus overall. The tier list
+leaves out factions, classes, the vs-NP-field rate and HP left (user, 2026-12-15).
+--json writes everything for analysis/godking_page.py.
 """
 DEP_HEAVY, DEP_SOME, STANDOUT = .15, .08, .05
+COUNTER_MIN, TOP_FOR_COUNTERS = .75, 30
 import argparse, gzip, json, math, os, sys
+import numpy as np
 from collections import defaultdict
 
 TIERS = [('S', .85), ('A', .70), ('B', .55), ('C', .40), ('D', .25), ('E', -1)]
@@ -83,11 +93,33 @@ def summarize(g, spots, units):
     return out
 
 
+def bradley_terry(g, spots, prior=0.5, iters=2000):
+    idx = {x: i for i, x in enumerate(spots)}
+    n = len(spots)
+    W = np.zeros((n, n)); N = np.zeros((n, n))
+    for x, ops in g.items():
+        for y, c in ops.items():
+            if x in idx and y in idx:
+                W[idx[x], idx[y]] += c[0]; N[idx[x], idx[y]] += c[1]
+    p = np.ones(n)
+    wins = W.sum(1) + prior
+    for _ in range(iters):
+        denom = (N / (p[:, None] + p[None, :])).sum(1) + 2 * prior / (p + 1.0)
+        q = wins / denom
+        q /= np.exp(np.mean(np.log(q)))
+        if np.max(np.abs(q - p)) < 1e-10:
+            p = q; break
+        p = q
+    elo = 1500 + 400 * np.log10(p)
+    return {x: float(elo[i]) for x, i in idx.items()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--units', required=True)
     ap.add_argument('--spots', required=True)
     ap.add_argument('--md', default=None)
+    ap.add_argument('--json', default=None)
     ap.add_argument('--as-global', action='store_true', help='first-plan grids: a plain name of an NP owner whose NP is not out on global is that unit without it')
     ap.add_argument('grids', nargs='+', help='THEME=FILE')
     a = ap.parse_args()
@@ -112,9 +144,15 @@ def main():
         return 'NP in a global Vault store (limited)' if u.get('npVault') else 'NP not on global'
 
     S = {}
+    pooled = defaultdict(lambda: defaultdict(lambda: [0, 0, 0.0, 0, 0]))
     for theme, path in files.items():
         g, envs = grid(read_rows(path), spots)
         S[theme] = summarize(g, spots, units)
+        for x, ops in g.items():
+            for y, c in ops.items():
+                pc = pooled[x][y]
+                for k in range(5):
+                    pc[k] += c[k]
         if len(envs) > 1:
             print(f'WARNING: {theme}: rows from {len(envs)} engine / data labels: {envs}', file=sys.stderr)
         missing = [x for x in spots if x not in S[theme]]
@@ -141,6 +179,28 @@ def main():
     flag = lambda x: ('‡' if dep.get(base(x), 0) >= DEP_HEAVY else '†' if dep.get(base(x), 0) >= DEP_SOME else '') if not x.endswith(NO) and base(x) in dep else ''
     rank = {x: i + 1 for i, (x, _) in enumerate(order(A))}
 
+    present = [x for x in spots if x in A]
+    elo = bradley_terry(pooled, present)
+    rate = lambda x, y: (pooled[x][y][0] / pooled[x][y][1]) if pooled[x][y][1] else None
+    exp_ = lambda x, y: 1 / (1 + 10 ** ((elo[y] - elo[x]) / 400))
+    # opponents' typical fight length (s) over all their fights
+    flen = {x: sum(c[4] for c in pooled[x].values()) / max(1, sum(c[1] for c in pooled[x].values())) / 1000 for x in present}
+    slow_cut = sorted(flen.values())[2 * len(flen) // 3]
+    def into(x, pred):
+        rs = [rate(x, y) for y in present if base(y) != base(x) and pred(y) and rate(x, y) is not None]
+        return (sum(rs) / len(rs) - A[x]['m']) if rs else 0
+    for x in present:
+        A[x]['elo'] = elo[x]
+        A[x]['into_tanks'] = into(x, lambda y: units[base(y)]['cls'] == 'guardian')
+        A[x]['into_slow'] = into(x, lambda y: flen[y] >= slow_cut)
+        A[x]['fight_s'] = flen[x]
+    top = sorted(present, key=lambda x: -elo[x])[:TOP_FOR_COUNTERS]
+    counters = {}
+    for y in top:
+        cs = [(rate(x, y) - exp_(x, y), x, rate(x, y)) for x in present
+              if base(x) != base(y) and elo[x] < elo[y] and rate(x, y) is not None and rate(x, y) >= COUNTER_MIN]
+        counters[y] = sorted(cs, reverse=True)[:4]
+    erank = {x: i + 1 for i, x in enumerate(sorted(present, key=lambda x: -elo[x]))}
     say(f'# Godking Clash 1v1 tier list ({len(set(map(base, spots)))} units, {len(spots)} spots)\n')
     say('Every spot against every other, both ways; equal CP, site builds, 30m tier, copy 22 (120 s), no artifacts. '
         'Units that own a Noble Phantasm appear twice: with it (NP) and without (no NP: class generic relic, Divinity 1). '
@@ -154,6 +214,18 @@ def main():
         by[tier_of(v['m'])].append(f'{label(x)}{flag(x)} {pct(v["m"])}')
     say('\n'.join(f'- **{t}**: ' + ', '.join(by[t]) for t, _ in TIERS if by[t]) + '\n')
 
+    say('## Elo (Bradley-Terry over every fight of every season)\n')
+    say('| Elo rank | Spot | Elo | Win rate | Tier | Into tanks | Into slow fights |')
+    say('|---|---|---|---|---|---|---|')
+    for x in sorted(present, key=lambda x: -elo[x]):
+        v = A[x]
+        say(f'| {erank[x]} | {label(x)}{flag(x)} | {round(v["elo"])} | {pct(v["m"])} | {tier_of(v["m"])} | {round(100 * v["into_tanks"]):+d} | {round(100 * v["into_slow"]):+d} |')
+    say('')
+    say(f'## Counterpicks for the top {TOP_FOR_COUNTERS} by Elo (lower-rated spots that beat them {pct(COUNTER_MIN)}+)\n')
+    for y in top:
+        cs = counters[y]
+        say(f'- **{label(y)}** (Elo {round(elo[y])}): ' + (', '.join(f'{label(x)} {pct(r)} (expected {pct(r - d)})' for d, x, r in cs) or 'none'))
+    say('')
     say('## Noble Phantasm dependence\n')
     say('| Unit | NP | With NP | Without | NP worth (pts) | Tier with / without | Rank with / without |')
     say('|---|---|---|---|---|---|---|')
@@ -172,24 +244,35 @@ def main():
             say(f'- **{t}**: up {f(ups)}; down {f(downs)}')
         say('')
         say('## Seasons side by side (win rate, rank)\n')
-        say('| Spot | Factions | Average | ' + ' | '.join(ths) + ' |')
-        say('|---|---|---|' + '---|' * len(ths))
+        say('| Spot | Average | ' + ' | '.join(ths) + ' |')
+        say('|---|---|' + '---|' * len(ths))
         rk = {t: {x: i + 1 for i, (x, _) in enumerate(order(S[t]))} for t in ths}
         for x, v in order(A):
             cells = [f'{pct(S[t][x]["m"])} ({rk[t][x]})' for t in ths]
-            say(f'| {label(x)}{flag(x)} | {" / ".join(units[base(x)]["factions"])} | {pct(v["m"])} ({rank[x]}) | ' + ' | '.join(cells) + ' |')
+            say(f'| {label(x)}{flag(x)} | {pct(v["m"])} ({rank[x]}) | ' + ' | '.join(cells) + ' |')
         say('')
 
     say('## Details' + (' (season average)' if len(ths) > 1 else '') + '\n')
-    say('| Tier | Rank | Spot | Class | Factions | NP | Win rate | ± | Seasons low-high | vs NP field | Units beaten | HP left on wins | Worst matchups |')
-    say('|---|---|---|---|---|---|---|---|---|---|---|---|---|')
+    say('| Tier | Rank | Elo | Spot | NP | Win rate | ± | Seasons low-high | Units beaten | Worst matchups |')
+    say('|---|---|---|---|---|---|---|---|---|---|')
     for i, (x, v) in enumerate(order(A)):
         u = units[base(x)]
         worst = ', '.join(f'{y} {pct(r)}' for r, y in v['worst'])
-        say(f'| {tier_of(v["m"])} | {i + 1} | {label(x)}{flag(x)} | {u["cls"]} | {" / ".join(u["factions"])} | {np_status(x)} | {pct(v["m"])} | '
-            f'{round(100 * v["se"])} | {pct(v["lo"])}-{pct(v["hi"])} | {pct(v["m_np"])} | {v["beaten"]} / {v["of"]} | {pct(v["hp"])} | {worst} |')
+        say(f'| {tier_of(v["m"])} | {i + 1} | {round(v["elo"])} | {label(x)}{flag(x)} | {np_status(x)} | {pct(v["m"])} | '
+            f'{round(100 * v["se"])} | {pct(v["lo"])}-{pct(v["hi"])} | {v["beaten"]} / {v["of"]} | {worst} |')
     say('')
 
+    if a.json:
+        json.dump(dict(seasons=ths, tiers=[[t, lo] for t, lo in TIERS], dep_heavy=DEP_HEAVY, dep_some=DEP_SOME,
+                       spots={x: dict(label=label(x), base=base(x), noNp=x.endswith(NO) or (a.as_global and units[base(x)].get('npOwner') and not units[base(x)].get('npGlobal')),
+                                      flag=flag(x), np=np_status(x), cls=units[base(x)]['cls'], factions=units[base(x)]['factions'],
+                                      forecast=units[base(x)].get('globalDate'), m=A[x]['m'], lo=A[x]['lo'], hi=A[x]['hi'], elo=A[x]['elo'],
+                                      erank=erank[x], tier=tier_of(A[x]['m']), into_tanks=A[x]['into_tanks'], into_slow=A[x]['into_slow'],
+                                      hp=A[x]['hp'], worst=[[u, r] for r, u in A[x]['worst']],
+                                      seasons={t: S[t][x]['m'] for t in ths}) for x in present},
+                       dep={u: dict(w=A[u]['m'], wo=A[u + NO]['m'], d=d) for u, d in dep.items()},
+                       standouts={t: [[x, S[t][x]['m'] - A[x]['m']] for x in present if abs(S[t][x]['m'] - A[x]['m']) >= STANDOUT] for t in ths},
+                       counters={y: [[x, r, r - d] for d, x, r in cs] for y, cs in counters.items()}), open(a.json, 'w'), indent=0)
     text = '\n'.join(out) + '\n'
     if a.md:
         open(a.md, 'w').write(text)
