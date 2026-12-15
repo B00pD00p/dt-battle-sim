@@ -1,0 +1,151 @@
+{
+ "tier": "30m",
+ "mode": "offense",
+ "seconds": 30,
+ "team": "experiments/kurumi-gear/teams/kg--base.json",
+ "windows": [
+  10,
+  20,
+  30
+ ],
+ "variants": [
+  {
+   "name": "armor-haste",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Haste"
+    }
+   }
+  },
+  {
+   "name": "armor-attack",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Attack"
+    }
+   }
+  },
+  {
+   "name": "armor-attack-speed",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Attack Speed"
+    }
+   }
+  },
+  {
+   "name": "armor-crit-damage",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "Crit Damage"
+    }
+   }
+  },
+  {
+   "name": "armor-hp",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "armor": "HP"
+    }
+   }
+  },
+  {
+   "name": "wa-holy+eagle",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "weapon": "Infinite Holy Sword",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "wa-touch+eagle",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "weapon": "Touch of the Undying Flame",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   }
+  },
+  {
+   "name": "wa-whisper+seal",
+   "set": {
+    "kurumi-tokisaki.gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Dragonblood Seal"
+    }
+   }
+  },
+  {
+   "name": "scout",
+   "set": {
+    "kurumi-tokisaki.subclass": "Scout"
+   }
+  },
+  {
+   "name": "relic-greathammer",
+   "set": {
+    "kurumi-tokisaki.np": {
+     "id": "star_crystal_greathammer"
+    }
+   }
+  },
+  {
+   "name": "relic-greatsword",
+   "set": {
+    "kurumi-tokisaki.np": {
+     "id": "star_crystal_greatsword"
+    }
+   }
+  },
+  {
+   "name": "lines-atk",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "atk": 6
+    }
+   }
+  },
+  {
+   "name": "lines-as",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "as": 6
+    }
+   }
+  },
+  {
+   "name": "lines-haste",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "haste": 6
+    }
+   }
+  },
+  {
+   "name": "lines-critdmg",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "critdmg": 6
+    }
+   }
+  },
+  {
+   "name": "lines-crit",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "crit": 6
+    }
+   }
+  },
+  {
+   "name": "lines-hp",
+   "set": {
+    "kurumi-tokisaki.lines": {
+     "hp": 6
+    }
+   }
+  }
+ ],
+ "_about": "Kurumi gear drills (cloud check 2026-12-15): her own damage against the practice dummy, 30 s."
+}
