@@ -11,7 +11,12 @@ Win rate of a spot = its mean result against the 97 other units, each unit weigh
 spots, the average of the two (a field where half the NP owners have their NP). "vs NP field" uses only the opponents'
 with-NP spots. Also: opponents beaten (> 50%), HP left after its wins (what it carries into the next fight of a top-8
 queue), its worst matchups. Tiers by win rate: S >= 85%, A >= 70%, B >= 55%, C >= 40%, D >= 25%, E below.
+
+With several THEME=FILE grids the tier list is the average over the seasons (user, 2026-12-15: a generic list,
+regardless of season); a season standout is a spot whose result in that season is 5+ points off its average. NP
+dependence = average with its NP minus average without (same field): flagged ‡ at 15+ points, † at 8-14.
 """
+DEP_HEAVY, DEP_SOME, STANDOUT = .15, .08, .05
 import argparse, gzip, json, math, os, sys
 from collections import defaultdict
 
@@ -116,54 +121,74 @@ def main():
         if missing:
             print(f'NOTE: {theme}: {len(missing)} spots have no fights yet ({", ".join(missing[:5])}...)', file=sys.stderr)
     order = lambda s: sorted(s.items(), key=lambda kv: -kv[1]['m'])
-    first = list(files)[0]
+    ths = list(files)
+    # season average per spot (only spots present in every grid)
+    A = {}
+    for x in spots:
+        if all(x in S[t] for t in ths):
+            vs = [S[t][x] for t in ths]
+            units_ = vs[0]['unit_rate'].keys()
+            ur = {u: sum(v['unit_rate'].get(u, 0) for v in vs) / len(vs) for u in units_}
+            A[x] = dict(m=sum(v['m'] for v in vs) / len(vs), m_np=sum(v['m_np'] for v in vs) / len(vs),
+                        se=math.sqrt(sum(v['se'] ** 2 for v in vs)) / len(vs), hp=sum(v['hp'] for v in vs) / len(vs),
+                        beaten=sum(r > .5 for r in ur.values()), of=len(ur), worst=sorted((r, u) for u, r in ur.items())[:3],
+                        lo=min(v['m'] for v in vs), hi=max(v['m'] for v in vs))
+    # NP dependence
+    dep = {}
+    for u, info in units.items():
+        if info.get('npOwner') and u in A and u + NO in A:
+            dep[u] = A[u]['m'] - A[u + NO]['m']
+    flag = lambda x: ('‡' if dep.get(base(x), 0) >= DEP_HEAVY else '†' if dep.get(base(x), 0) >= DEP_SOME else '') if not x.endswith(NO) and base(x) in dep else ''
+    rank = {x: i + 1 for i, (x, _) in enumerate(order(A))}
 
     say(f'# Godking Clash 1v1 tier list ({len(set(map(base, spots)))} units, {len(spots)} spots)\n')
     say('Every spot against every other, both ways; equal CP, site builds, 30m tier, copy 22 (120 s), no artifacts. '
         'Units that own a Noble Phantasm appear twice: with it (NP) and without (no NP: class generic relic, Divinity 1). '
-        'Win rate = mean against the 97 other units, each weighted once (both versions of an NP owner averaged). '
-        f'Tiers: {", ".join(f"{t} >= {round(100 * lo)}%" for t, lo in TIERS[:-1])}, E below.\n')
+        'Win rate = mean against the 97 other units, each weighted once (both versions of an NP owner averaged)'
+        + (f', averaged over the {len(ths)} seasons ({", ".join(ths)}).' if len(ths) > 1 else '.')
+        + f' Tiers: {", ".join(f"{t} >= {round(100 * lo)}%" for t, lo in TIERS[:-1])}, E below. '
+        f'‡ = heavily NP-dependent (its NP is worth {round(100 * DEP_HEAVY)}+ points), † = {round(100 * DEP_SOME)}-{round(100 * DEP_HEAVY) - 1} points.\n')
+    say('## Tier list' + (' (season average)' if len(ths) > 1 else f' ({ths[0]})') + '\n')
+    by = defaultdict(list)
+    for x, v in order(A):
+        by[tier_of(v['m'])].append(f'{label(x)}{flag(x)} {pct(v["m"])}')
+    say('\n'.join(f'- **{t}**: ' + ', '.join(by[t]) for t, _ in TIERS if by[t]) + '\n')
 
-    for theme in files:
-        say(f'## {theme}\n')
-        by = defaultdict(list)
-        for x, v in order(S[theme]):
-            by[tier_of(v['m'])].append(f'{label(x)} {pct(v["m"])}')
-        say('\n'.join(f'- **{t}**: ' + ', '.join(by[t]) for t, _ in TIERS if by[t]) + '\n')
-
-    s0 = S[first]
-    rank = {x: i + 1 for i, (x, _) in enumerate(order(s0))}
-    say(f'## What each Noble Phantasm is worth ({first})\n')
-    say('| Unit | NP | With NP | Without | Change (pts) | Rank with / without |')
-    say('|---|---|---|---|---|---|')
-    owners = [u for u in units if units[u].get('npOwner') and u in s0 and u + NO in s0]
-    for u in sorted(owners, key=lambda u: s0[u + NO]['m'] - s0[u]['m']):
-        w, wo = s0[u]['m'], s0[u + NO]['m']
-        say(f'| {u} | {np_status(u)} | {pct(w)} | {pct(wo)} | {round(100 * (w - wo)):+d} | {rank[u]} / {rank[u + NO]} |')
+    say('## Noble Phantasm dependence\n')
+    say('| Unit | NP | With NP | Without | NP worth (pts) | Tier with / without | Rank with / without |')
+    say('|---|---|---|---|---|---|---|')
+    for u in sorted(dep, key=lambda u: -dep[u]):
+        w, wo = A[u]['m'], A[u + NO]['m']
+        mark = ' ‡' if dep[u] >= DEP_HEAVY else ' †' if dep[u] >= DEP_SOME else ''
+        say(f'| {u}{mark} | {np_status(u)} | {pct(w)} | {pct(wo)} | {round(100 * dep[u]):+d} | {tier_of(w)} / {tier_of(wo)} | {rank[u]} / {rank[u + NO]} |')
     say('')
 
-    if len(files) > 1:
-        ths = list(files)
-        say('## Themes side by side (win rate, rank)\n')
-        say('| Spot | Factions | ' + ' | '.join(ths) + ' | Best theme |')
-        say('|---|---|' + '---|' * len(ths) + '---|')
+    if len(ths) > 1:
+        say(f'## Season standouts ({round(100 * STANDOUT)}+ points off the spot\'s average)\n')
+        for t in ths:
+            ups = sorted(((S[t][x]['m'] - A[x]['m'], x) for x in A if S[t][x]['m'] - A[x]['m'] >= STANDOUT), reverse=True)
+            downs = sorted((S[t][x]['m'] - A[x]['m'], x) for x in A if A[x]['m'] - S[t][x]['m'] >= STANDOUT)
+            f = lambda l: ', '.join(f'{label(x)} {round(100 * d):+d}' for d, x in l) or 'none'
+            say(f'- **{t}**: up {f(ups)}; down {f(downs)}')
+        say('')
+        say('## Seasons side by side (win rate, rank)\n')
+        say('| Spot | Factions | Average | ' + ' | '.join(ths) + ' |')
+        say('|---|---|---|' + '---|' * len(ths))
         rk = {t: {x: i + 1 for i, (x, _) in enumerate(order(S[t]))} for t in ths}
-        for x, _ in order(s0):
-            cells = [f'{pct(S[t][x]["m"])} ({rk[t][x]})' if x in S[t] else '-' for t in ths]
-            best = max((t for t in ths if x in S[t]), key=lambda t: S[t][x]['m'])
-            say(f'| {label(x)} | {" / ".join(units[base(x)]["factions"])} | ' + ' | '.join(cells) + f' | {best} |')
+        for x, v in order(A):
+            cells = [f'{pct(S[t][x]["m"])} ({rk[t][x]})' for t in ths]
+            say(f'| {label(x)}{flag(x)} | {" / ".join(units[base(x)]["factions"])} | {pct(v["m"])} ({rank[x]}) | ' + ' | '.join(cells) + ' |')
         say('')
 
-    for theme in files:
-        say(f'### {theme}: details\n')
-        say('| Tier | Rank | Spot | Class | Factions | NP | Win rate | ± | vs NP field | Units beaten | HP left on wins | Worst matchups |')
-        say('|---|---|---|---|---|---|---|---|---|---|---|---|')
-        for i, (x, v) in enumerate(order(S[theme])):
-            u = units[base(x)]
-            worst = ', '.join(f'{y} {pct(r)}' for r, y in v['worst'])
-            say(f'| {tier_of(v["m"])} | {i + 1} | {label(x)} | {u["cls"]} | {" / ".join(u["factions"])} | {np_status(x)} | {pct(v["m"])} | '
-                f'{round(100 * v["se"])} | {pct(v["m_np"])} | {v["beaten"]} / {v["of"]} | {pct(v["hp"])} | {worst} |')
-        say('')
+    say('## Details' + (' (season average)' if len(ths) > 1 else '') + '\n')
+    say('| Tier | Rank | Spot | Class | Factions | NP | Win rate | ± | Seasons low-high | vs NP field | Units beaten | HP left on wins | Worst matchups |')
+    say('|---|---|---|---|---|---|---|---|---|---|---|---|---|')
+    for i, (x, v) in enumerate(order(A)):
+        u = units[base(x)]
+        worst = ', '.join(f'{y} {pct(r)}' for r, y in v['worst'])
+        say(f'| {tier_of(v["m"])} | {i + 1} | {label(x)}{flag(x)} | {u["cls"]} | {" / ".join(u["factions"])} | {np_status(x)} | {pct(v["m"])} | '
+            f'{round(100 * v["se"])} | {pct(v["lo"])}-{pct(v["hi"])} | {pct(v["m_np"])} | {v["beaten"]} / {v["of"]} | {pct(v["hp"])} | {worst} |')
+    say('')
 
     text = '\n'.join(out) + '\n'
     if a.md:

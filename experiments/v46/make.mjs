@@ -3,6 +3,7 @@
 //
 //   node experiments/v46/make.mjs        writes experiments/v46/roster.json and prints the plan block
 //
+// Two spots per NP owner and a season-average tier list (user, 2026-12-15, revisions below the first plan).
 // Choices (user, 2026-12-15): every unit that can be fielded on global (TW-only units left out; units with a scheduled
 // global date are in, marked as forecasts in the report), hideoutgacha's default build for every unit (most players
 // don't regear for Godking), the 30m tier (Diamond, Divinity 1 / 3 with a Noble Phantasm), no wyrm and no artifacts
@@ -67,11 +68,12 @@ const lines = [
   `# ===== Round v46 (planned 2026-12-15, revised the same day): Godking Clash 1v1 tier list with two spots per NP unit.`,
   `# See experiments\\v46\\README.md. ${roster.length} units = ${nSpots} spots (${spots.length - roster.length} units own a Noble Phantasm: with it and without it), every spot`,
   `# against every other, both ways, ${seeds} seeds: ${per} fights per theme. 30m tier, site builds, equal CP, copy 22 (120 s).`,
-  `# Pace: ~1,500 fights a minute (measured on this PC, 2026-12-15, first plan's block A). Fights from the first plan are reused`,
-  `# where names and builds match (wild: about 25,000 of ${per}; the other themes start from scratch).`,
-  `# Wild (current season) first: ~${Math.round((per - 25000) / 1500)} min of new fights.`,
+  `# The tier list is the average over the six seasons (user, 2026-12-15); each season's standouts are listed apart.`,
+  `# Pace: ~1,250 fights a minute (measured on this PC, 2026-12-15: the first plan's six grids, 1,000-1,500 by block). Fights`,
+  `# from the first plan are reused where names and builds match (wild ~25,000 of ${per}, each other season ~15,000).`,
+  `# Wild (current season): about 17,000 new fights, ~14 min.`,
   runS(2, 'wild'),
-  `# The other five faction themes: ${5 * per} fights, ~${Math.round(5 * per / 1500 / 60 * 10) / 10} h.`,
+  `# The other five seasons: about 26,800 new fights each, ~21 min each, ~1.8 h in all.`,
   ...SEASONS.filter(([x]) => x !== 2).map(([x, n]) => runS(x, n)),
 ];
 console.log(lines.join('\n'));

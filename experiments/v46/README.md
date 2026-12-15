@@ -1,5 +1,7 @@
 # Round v46: Godking Clash 1v1 tier list (30M)
 
+**Revised again 2026-12-15 (user): the tier list is the average over the six seasons (each season's standouts listed apart, 5+ points off a spot's average), and units whose NP is worth 15+ points are flagged ‡ (8-14: †). All six seasons get the two-spot grid.**
+
 **Revised 2026-12-15 (user): every unit that owns a Noble Phantasm gets two spots on the tier list, with and without it,
 whether or not the NP is out on global (availability is a label: dtwiki's NP tags are not a source; evidence found
 online is in `sim/np-availability.json`).** The grid is now 145 spots (98 units, 47 of them NP owners) against each
