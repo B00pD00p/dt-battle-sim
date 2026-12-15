@@ -15,7 +15,7 @@ NAMES = {'kurumi-tokisaki': 'Kurumi', 'tohka-yatogami': 'Tohka', 'kotori-itsuka'
          'huginn-and-muninn': 'Huginn & Muninn', 'xuanwu': 'Xuan Wu', 'medusa-5503': 'Medusa (SSR)',
          'cleopatra-6503': 'Cleopatra (SSR)', 'oberonnie-1403': 'Oberonnie (SR)', 'pan-junbao': 'Pan Junbao',
          'van-helsing': 'Van Helsing', 'white-tiger': 'White Tiger', 'azure-dragon': 'Azure Dragon',
-         'vermilion-bird': 'Vermilion Bird'}
+         'vermilion-bird': 'Vermilion Bird', 'dartagnan': "D'Artagnan", 'marie-rose': 'Marie Rose'}
 TIER_COLOR = {'S': '#F87171', 'A': '#FB923C', 'B': '#FACC15', 'C': '#4ADE80', 'D': '#60A5FA', 'E': '#A1A1AA'}
 TIER_NOTE = {'S': '85%+', 'A': '70-84%', 'B': '55-69%', 'C': '40-54%', 'D': '25-39%', 'E': 'under 25%'}
 W, COLS = 1600, 6
@@ -31,17 +31,17 @@ def name(base):
 def chip(s):
     np_badge = ''
     if s['np']:
-        np_badge = ('<span style="font: 600 11px Inter, sans-serif; color: #9AA4B2; border: 1px solid #4A5468; border-radius: 4px; padding: 1px 5px">no NP</span>'
+        np_badge = ('<span style="font: 600 11px Inter, sans-serif; color: #9AA4B2; border: 1px solid #4A5468; border-radius: 4px; padding: 1px 5px; white-space: nowrap; flex-shrink: 0">no NP</span>'
                     if s['noNp'] else
-                    f'<span style="font: 700 11px Inter, sans-serif; color: #1A1406; background: #E2B33C; border-radius: 4px; padding: 2px 6px">NP</span>')
+                    f'<span style="font: 700 11px Inter, sans-serif; color: #1A1406; background: #E2B33C; border-radius: 4px; padding: 2px 6px; flex-shrink: 0">NP</span>')
     flag = f'<span title="NP-dependent" style="font: 700 15px Inter, sans-serif; color: #F59E0B">{e(s["flag"])}</span>' if s.get('flag') else ''
     border = '1px dashed #6B7487' if s.get('forecast') else '1px solid #2E3648'
     soon = ('<span style="font: 500 11px Inter, sans-serif; color: #9AA4B2">soon</span>' if s.get('forecast') else
             '<span style="font: 700 10px Inter, sans-serif; color: #C4B5FD; border: 1px solid #6D5BB5; border-radius: 4px; padding: 1px 4px">TW</span>' if s.get('tw') else '')
-    return (f'<div style="display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 8px; background: #1F2633; border: {border}; min-width: 0">'
-            f'<span style="font: 600 15px Inter, sans-serif; color: #F3F4F6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{e(name(s["base"]))}</span>'
+    return (f'<div style="display: flex; align-items: center; gap: 7px; padding: 8px 9px; border-radius: 8px; background: #1F2633; border: {border}; min-width: 0">'
+            f'<span style="font: 600 {14 if len(name(s["base"])) > 12 else 15}px Inter, sans-serif; color: #F3F4F6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0{"; letter-spacing: -0.3px" if len(name(s["base"])) > 12 else ""}">{e(name(s["base"]))}</span>'
             f'{np_badge}{flag}{soon}'
-            f'<span style="margin-left: auto; font: 500 13px Inter, sans-serif; color: #B8C0CC">{pct(s["m"])}</span></div>')
+            f'<span style="margin-left: auto; flex-shrink: 0; font: 500 13px Inter, sans-serif; color: #B8C0CC">{pct(s["m"])}</span></div>')
 
 
 def page(title, body, w, h):
@@ -162,7 +162,9 @@ def main():
                     + '</div>')
     col = lambda title, sub, inner: (f'<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><h2 style="margin: 0; font: 700 24px \'Space Grotesk\', sans-serif; color: #F9FAFB">{title}</h2>'
                                      f'<p style="margin: 0 0 6px; font: 400 13px Inter, sans-serif; color: #9AA4B2; line-height: 1.45">{sub}</p>{inner}</div>')
-    MH = 990 + (55 * len(seasons) if len(seasons) > 1 else 0)
+    n_dep = min(len(dep), 16)
+    col3 = 2 * (80 + 8 * 36) + (90 + n_dep * 36 if n_dep else 0) + 44
+    MH = 200 + max(110 + top_n * 30, 110 + 14 * 48, col3) + (90 + 38 * len(seasons) if len(seasons) > 1 else 0)
     match_body = f'''<div style="width: {W}px; min-height: {MH}px; box-sizing: border-box; padding: 48px 56px; background: #0F1218; display: flex; flex-direction: column; gap: 28px; font-family: Inter, sans-serif">
 <h1 style="margin: 0; font: 700 44px 'Space Grotesk', sans-serif; color: #F9FAFB">Matchups and counterpicks</h1>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start">
