@@ -12,7 +12,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "andvari": {
   "id": 4609,
@@ -27,7 +28,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "anubis": {
   "id": 1601,
@@ -42,7 +44,8 @@
   "npGlobal": true,
   "npName": "Death's Hood",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "apollo": {
   "id": 5701,
@@ -57,7 +60,8 @@
   "npGlobal": true,
   "npName": "Sacred Solarflare Bow",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "arachne": {
   "id": 6610,
@@ -72,7 +76,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "ares": {
   "id": 4701,
@@ -87,7 +92,8 @@
   "npGlobal": false,
   "npName": "Fist of Destruction",
   "npNote": "Ares. User (2026-12-10): not out on global. Global results with Ares before this ran with it (rounds v18-v22 Ares variants in Dark / Green, round v30, round v31's field).",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "artemis": {
   "id": 5702,
@@ -102,7 +108,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "arthur": {
   "id": 4603,
@@ -117,7 +124,8 @@
   "npGlobal": true,
   "npName": "Holy Sword of the Lake",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "asmodeus": {
   "id": 4608,
@@ -132,7 +140,8 @@
   "npGlobal": false,
   "npName": "Original Sin Blind Box: Lust",
   "npNote": "Asmodeus. User (2026-12-10): no global NP for Asmodeus. Global Otherworld results before this entry ran with it.",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "asteros": {
   "id": 4501,
@@ -147,7 +156,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "atanith": {
   "id": 2501,
@@ -162,7 +172,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "athena": {
   "id": 1701,
@@ -177,7 +188,8 @@
   "npGlobal": false,
   "npName": "Aegis Shield",
   "npNote": "Athena. User (2026-12-07): not out on global. Note: hideoutgacha's global news for 12 Nov 2026 lists Athena's Aegis Shield in that Sea Goddess Vault's store, so it may be obtainable in limited numbers; kept off per the user.",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "azure-dragon": {
   "id": 4607,
@@ -192,7 +204,8 @@
   "npGlobal": true,
   "npName": "Jade Dragon Seal",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "beowulf": {
   "id": 4502,
@@ -207,7 +220,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "biqisi": {
   "id": 2608,
@@ -222,7 +236,8 @@
   "npGlobal": false,
   "npName": "Plumed Crown of Sheba",
   "npNote": "Sheba. New in the site's data on 2026-12-11 (relic plumed_crown_of_sheba); assumed not on global yet (Claude, to confirm with the user). TW sides get it.",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "brynhild": {
   "id": 4601,
@@ -237,7 +252,8 @@
   "npGlobal": true,
   "npName": "Reminiscence of the Warborn Goddess",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "caesar": {
   "id": 1605,
@@ -252,7 +268,8 @@
   "npGlobal": true,
   "npName": "Legacy of the Overlord",
   "npNote": "Caesar, same Vault",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "caligula": {
   "id": 2502,
@@ -267,7 +284,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "catherine": {
   "id": 6609,
@@ -282,7 +300,8 @@
   "npGlobal": true,
   "npName": "Scepter of Deep Winter",
   "npNote": null,
-  "globalDate": "2027-01-14"
+  "globalDate": "2027-01-14",
+  "twOnly": false
  },
  "cerberus": {
   "id": 6501,
@@ -297,7 +316,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "chiron": {
   "id": 2503,
@@ -312,7 +332,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "cleopatra": {
   "id": 6605,
@@ -327,7 +348,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "cleopatra-6503": {
   "id": 6503,
@@ -342,7 +364,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "crassus": {
   "id": 6606,
@@ -357,7 +380,40 @@
   "npGlobal": false,
   "npName": "Molten Gold Crown",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
+ },
+ "dartagnan": {
+  "id": 5610,
+  "cls": "archer",
+  "factions": [
+   "otherworld",
+   "arcane"
+  ],
+  "quality": 6,
+  "npOwner": false,
+  "npVault": false,
+  "npGlobal": false,
+  "npName": null,
+  "npNote": null,
+  "globalDate": null,
+  "twOnly": true
+ },
+ "drake": {
+  "id": 4613,
+  "cls": "warrior",
+  "factions": [
+   "otherworld",
+   "arcane"
+  ],
+  "quality": 6,
+  "npOwner": false,
+  "npVault": false,
+  "npGlobal": false,
+  "npName": null,
+  "npNote": null,
+  "globalDate": null,
+  "twOnly": true
  },
  "drasill": {
   "id": 1501,
@@ -372,7 +428,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "dvalin": {
   "id": 1604,
@@ -387,7 +444,8 @@
   "npGlobal": true,
   "npName": "Dragonbreath Greatsword",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "erato": {
   "id": 2611,
@@ -402,7 +460,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "faust": {
   "id": 6603,
@@ -417,7 +476,8 @@
   "npGlobal": true,
   "npName": "Bottled Homunculus",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "fenrir": {
   "id": 3501,
@@ -432,7 +492,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "gabriell": {
   "id": 6601,
@@ -447,7 +508,40 @@
   "npGlobal": true,
   "npName": "Horn of Judgment",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
+ },
+ "gaia": {
+  "id": 1703,
+  "cls": "guardian",
+  "factions": [
+   "illusion",
+   "otherworld"
+  ],
+  "quality": 7,
+  "npOwner": false,
+  "npVault": false,
+  "npGlobal": false,
+  "npName": null,
+  "npNote": null,
+  "globalDate": null,
+  "twOnly": true
+ },
+ "galahad": {
+  "id": 1609,
+  "cls": "guardian",
+  "factions": [
+   "arcane",
+   "elemental"
+  ],
+  "quality": 6,
+  "npOwner": false,
+  "npVault": false,
+  "npGlobal": false,
+  "npName": null,
+  "npNote": null,
+  "globalDate": null,
+  "twOnly": true
  },
  "goren": {
   "id": 1503,
@@ -462,7 +556,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "gudong": {
   "id": 1502,
@@ -477,7 +572,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "gullveig": {
   "id": 6602,
@@ -492,7 +588,8 @@
   "npGlobal": true,
   "npName": "Lich Soul Box",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "guna": {
   "id": 4503,
@@ -507,7 +604,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "hades": {
   "id": 3701,
@@ -522,7 +620,8 @@
   "npGlobal": true,
   "npName": "Sighing Spear",
   "npNote": "Hades: fix in the 21 Oct 2026 global maintenance notes",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "heidren": {
   "id": 1608,
@@ -537,7 +636,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "hel": {
   "id": 2702,
@@ -552,7 +652,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "helveil": {
   "id": 1602,
@@ -567,7 +668,8 @@
   "npGlobal": true,
   "npName": "Goddess Relief",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "hera": {
   "id": 5703,
@@ -582,7 +684,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": "2027-02-04"
+  "globalDate": "2027-02-04",
+  "twOnly": false
  },
  "hercules": {
   "id": 4703,
@@ -597,7 +700,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "herman": {
   "id": 1504,
@@ -612,7 +716,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "hermes": {
   "id": 3702,
@@ -627,7 +732,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "himiko": {
   "id": 5608,
@@ -642,7 +748,8 @@
   "npGlobal": false,
   "npName": "Demonbane Divine Arrow",
   "npNote": "Himiko. New in the site's data on 2026-12-11 (relic demonbane_divine_arrow); assumed not on global yet (Claude, to confirm with the user). TW sides get it.",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "hitomi": {
   "id": 4610,
@@ -657,7 +764,24 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
+ },
+ "honoka": {
+  "id": 2610,
+  "cls": "priest",
+  "factions": [
+   "illusion",
+   "arcane"
+  ],
+  "quality": 6,
+  "npOwner": false,
+  "npVault": false,
+  "npGlobal": false,
+  "npName": null,
+  "npNote": null,
+  "globalDate": null,
+  "twOnly": true
  },
  "huginn-and-muninn": {
   "id": 5602,
@@ -672,7 +796,24 @@
   "npGlobal": true,
   "npName": "Dark Raven's Feather",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
+ },
+ "hypnos": {
+  "id": 2703,
+  "cls": "priest",
+  "factions": [
+   "arcane",
+   "illusion"
+  ],
+  "quality": 7,
+  "npOwner": false,
+  "npVault": false,
+  "npGlobal": false,
+  "npName": null,
+  "npNote": null,
+  "globalDate": null,
+  "twOnly": true
  },
  "ifrit": {
   "id": 5601,
@@ -687,7 +828,8 @@
   "npGlobal": true,
   "npName": "Flaming Magic Pot",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "jing": {
   "id": 5607,
@@ -702,7 +844,8 @@
   "npGlobal": true,
   "npName": "Sunpiercer Sheath",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "jormungandr": {
   "id": 3604,
@@ -717,7 +860,24 @@
   "npGlobal": true,
   "npName": "Ringbound Demonblade",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
+ },
+ "kasumi": {
+  "id": 3609,
+  "cls": "assassin",
+  "factions": [
+   "wild",
+   "sanctum"
+  ],
+  "quality": 6,
+  "npOwner": false,
+  "npVault": false,
+  "npGlobal": false,
+  "npName": null,
+  "npNote": null,
+  "globalDate": null,
+  "twOnly": true
  },
  "kotori-itsuka": {
   "id": 1610,
@@ -732,7 +892,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "kurumi-tokisaki": {
   "id": 5611,
@@ -747,7 +908,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "lancelot": {
   "id": 3502,
@@ -762,7 +924,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "lilith": {
   "id": 3608,
@@ -777,7 +940,8 @@
   "npGlobal": false,
   "npName": "Embrace of Rebirth",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "loki": {
   "id": 6702,
@@ -792,7 +956,8 @@
   "npGlobal": false,
   "npName": "Horned Helm of Trickery",
   "npNote": "Loki. User (2026-12-07): his NP is TW-only. Round v18's global Loki trials (Otherworld +0.96) ran with it, before this entry.",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "lorillin": {
   "id": 5501,
@@ -807,7 +972,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "lupin": {
   "id": 5609,
@@ -822,7 +988,24 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": "2026-12-31"
+  "globalDate": "2026-12-31",
+  "twOnly": false
+ },
+ "marie-rose": {
+  "id": 4612,
+  "cls": "warrior",
+  "factions": [
+   "elemental",
+   "otherworld"
+  ],
+  "quality": 6,
+  "npOwner": false,
+  "npVault": false,
+  "npGlobal": false,
+  "npName": null,
+  "npNote": null,
+  "globalDate": null,
+  "twOnly": true
  },
  "marylis": {
   "id": 4602,
@@ -837,7 +1020,8 @@
   "npGlobal": true,
   "npName": "Serpent God's Warblade",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "medusa": {
   "id": 5604,
@@ -852,7 +1036,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "medusa-5503": {
   "id": 5503,
@@ -867,7 +1052,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "melina": {
   "id": 6502,
@@ -882,7 +1068,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "mimir": {
   "id": 5606,
@@ -897,7 +1084,8 @@
   "npGlobal": true,
   "npName": "Flask of the Well of Wisdom",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "mordred": {
   "id": 3605,
@@ -912,7 +1100,8 @@
   "npGlobal": true,
   "npName": "Reins of the Undead Warhorse",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "morgana": {
   "id": 2606,
@@ -927,7 +1116,8 @@
   "npGlobal": false,
   "npName": "Starry Grand Hat",
   "npNote": "Morgana. New in the site's data on 2026-12-11 (relic starry_grand_hat); assumed not on global yet (Claude, to confirm with the user). TW sides get it.",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "nanalie": {
   "id": 6505,
@@ -942,7 +1132,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "nemesis": {
   "id": 3503,
@@ -957,7 +1148,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "ningrose": {
   "id": 5605,
@@ -972,7 +1164,8 @@
   "npGlobal": true,
   "npName": "Scarlet Poison Stamen",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "oberonnie": {
   "id": 1505,
@@ -987,7 +1180,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "oberonnie-1403": {
   "id": 1403,
@@ -1002,7 +1196,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "ophelia": {
   "id": 2603,
@@ -1017,7 +1212,8 @@
   "npGlobal": true,
   "npName": "Holy Sword Fragment",
   "npNote": "Ophelia, same Vault",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "orion": {
   "id": 5603,
@@ -1032,7 +1228,8 @@
   "npGlobal": true,
   "npName": "Artemis's Sorrow",
   "npNote": "Orion, same Vault",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "pan-junbao": {
   "id": 3601,
@@ -1047,7 +1244,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "pinocchio": {
   "id": 3610,
@@ -1062,7 +1260,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "pompey": {
   "id": 1603,
@@ -1077,7 +1276,8 @@
   "npGlobal": true,
   "npName": "Axe of Judgment",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "poseidon": {
   "id": 6701,
@@ -1092,7 +1292,8 @@
   "npGlobal": false,
   "npName": "Trident of the Seven Seas",
   "npNote": "Poseidon. User (2026-12-10): not on global. Global Red results before this ran with it.",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "prometheus": {
   "id": 1702,
@@ -1107,7 +1308,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "quetzal": {
   "id": 2609,
@@ -1122,7 +1324,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": "2027-02-25"
+  "globalDate": "2027-02-25",
+  "twOnly": false
  },
  "rin": {
   "id": 3607,
@@ -1137,7 +1340,8 @@
   "npGlobal": true,
   "npName": "Rockflow Cut",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "saad": {
   "id": 4611,
@@ -1152,7 +1356,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "salome": {
   "id": 1606,
@@ -1167,7 +1372,8 @@
   "npGlobal": true,
   "npName": "Seven Veils",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "scheherazade": {
   "id": 2601,
@@ -1182,7 +1388,8 @@
   "npGlobal": true,
   "npName": "Night Tale Lamp",
   "npNote": "Scheherazade, same Vault",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "siegfried": {
   "id": 4605,
@@ -1197,7 +1404,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "sigurd": {
   "id": 3602,
@@ -1212,7 +1420,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "spimo": {
   "id": 2605,
@@ -1227,7 +1436,8 @@
   "npGlobal": true,
   "npName": "Ring City Insignia",
   "npNote": "Spimo, same Vault",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "talos": {
   "id": 6604,
@@ -1242,7 +1452,8 @@
   "npGlobal": true,
   "npName": "Spirit Elixir Flask",
   "npNote": "Talos, Sea Goddess Vault 12-26 Nov 2026",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "tamamo": {
   "id": 6608,
@@ -1257,7 +1468,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "telperion": {
   "id": 6504,
@@ -1272,7 +1484,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "thor": {
   "id": 4702,
@@ -1287,7 +1500,8 @@
   "npGlobal": false,
   "npName": "Thunderforged Armament",
   "npNote": "Thor. New in the site's data on 2026-12-11 (relic thunderforged_armament); assumed not on global yet (Claude, to confirm with the user). TW sides get it.",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "titania": {
   "id": 2602,
@@ -1302,7 +1516,8 @@
   "npGlobal": true,
   "npName": "Love Potion",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "tohka-yatogami": {
   "id": 4614,
@@ -1317,7 +1532,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": "2026-12-17"
+  "globalDate": "2026-12-17",
+  "twOnly": false
  },
  "tyrfing": {
   "id": 4606,
@@ -1332,7 +1548,8 @@
   "npGlobal": true,
   "npName": "Cleaving Magic Blade",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "urd": {
   "id": 3703,
@@ -1347,7 +1564,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "van-helsing": {
   "id": 5502,
@@ -1362,7 +1580,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "venus": {
   "id": 2701,
@@ -1377,7 +1596,8 @@
   "npGlobal": true,
   "npName": "Cradle of Eros",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "vermilion-bird": {
   "id": 6607,
@@ -1392,7 +1612,8 @@
   "npGlobal": true,
   "npName": "Vermilion Bird Feather Fan",
   "npNote": "Sea Goddess Vault, 1-15 Oct 2026 (hideoutgacha news)",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "vivian": {
   "id": 2604,
@@ -1407,7 +1628,8 @@
   "npGlobal": true,
   "npName": "Broken Steel Scabbard",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "white-tiger": {
   "id": 3603,
@@ -1422,7 +1644,8 @@
   "npGlobal": true,
   "npName": "Tiger Talisman",
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "xuanwu": {
   "id": 1607,
@@ -1437,7 +1660,8 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "zagrus": {
   "id": 3606,
@@ -1452,7 +1676,8 @@
   "npGlobal": true,
   "npName": "Blade of Rebellion",
   "npNote": "Zagreus, same Vault",
-  "globalDate": null
+  "globalDate": null,
+  "twOnly": false
  },
  "zeus": {
   "id": 6703,
@@ -1467,6 +1692,7 @@
   "npGlobal": false,
   "npName": null,
   "npNote": null,
-  "globalDate": "2027-01-07"
+  "globalDate": "2027-01-07",
+  "twOnly": false
  }
 }

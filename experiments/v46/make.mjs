@@ -4,8 +4,8 @@
 //   node experiments/v46/make.mjs        writes experiments/v46/roster.json and prints the plan block
 //
 // Two spots per NP owner and a season-average tier list (user, 2026-12-15, revisions below the first plan).
-// Choices (user, 2026-12-15): every unit that can be fielded on global (TW-only units left out; units with a scheduled
-// global date are in, marked as forecasts in the report), hideoutgacha's default build for every unit (most players
+// Choices (user, 2026-12-15): every unit in the data (first plan: global units only; the user, 15:04: add the TW-only
+// ones too, marked TW in the report; units with a scheduled global date are marked as forecasts), hideoutgacha's default build for every unit (most players
 // don't regear for Godking), the 30m tier (Diamond, Divinity 1 / 3 with a Noble Phantasm), no wyrm and no artifacts
 // (the user: artifact effects are off in Godking; the account-wide Courage / Intelligence / Justice / Hope values stay,
 // as in the engine), equal CP on both sides (a tier list at equal investment; the game's CP per unit isn't in the data),
@@ -20,7 +20,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const servers = JSON.parse(fs.readFileSync(path.join(HERE, '../../sim/servers.json'), 'utf8'));
 const tw = new Set([...Object.keys(servers.notGlobal), ...Object.keys(servers.unconfirmed)]);
 const c = catalog();
-const heroes = c.DF.heroes.filter(h => !tw.has(h.slug));
+const heroes = c.DF.heroes; // all units (user, 2026-12-15); TW-only ones are marked in units.json
 const slugCount = {};
 for (const h of heroes) slugCount[h.slug] = (slugCount[h.slug] || 0) + 1;
 // two versions share a slug (Cleopatra, Medusa, Oberonnie): the lower-rarity one is named by its id
@@ -39,7 +39,7 @@ for (const f of roster) {
   const own = c.DF.relics.find(r => r.owner === h.id);
   units[f.name] = { id: h.id, cls: h.cls, factions: (h.factions || []).map(x => FACTION[x] ?? x), quality: h.quality,
     npOwner: !!own, npVault: !!own && !!npAvail.seenInGlobalVault?.[own.slug], npGlobal: !!own && !npAvail.notGlobal.includes(own.slug), npName: own ? own.name ?? own.slug : null,
-    npNote: own ? (npAvail.notGlobalNotes?.[own.slug] ?? npAvail.confirmedGlobal?.[own.slug] ?? null) : null, globalDate: servers.scheduled[h.slug] ?? null };
+    npNote: own ? (npAvail.notGlobalNotes?.[own.slug] ?? npAvail.confirmedGlobal?.[own.slug] ?? null) : null, globalDate: servers.scheduled[h.slug] ?? null, twOnly: tw.has(h.slug) };
 }
 fs.writeFileSync(path.join(HERE, 'units.json'), JSON.stringify(units, null, 1) + '\n');
 
@@ -63,7 +63,7 @@ const run = (season, extra, tag) => `node sim\\godking.mjs --roster experiments\
 const SEASONS = [[1, 'elemental'], [2, 'wild'], [3, 'arcane'], [4, 'sanctum'], [5, 'otherworld'], [6, 'illusion']];
 const nSpots = spots.length, spotPairs = nSpots * (nSpots - 1);
 const per = spotPairs * seeds;
-const runS = (season, n) => `node sim\\godking.mjs --roster experiments\\v46\\spots.json --tier 30m --copy 22 --season ${season} --power equal --seeds ${seeds} --out results\\godking\\v46-${n}.jsonl > results\\v46-godking-${n}.txt`;
+const runS = (season, n) => `node sim\\godking.mjs --workers 2 --roster experiments\\v46\\spots.json --tier 30m --copy 22 --season ${season} --power equal --seeds ${seeds} --out results\\godking\\v46-${n}.jsonl > results\\v46-godking-${n}.txt`;
 const lines = [
   `# ===== Round v46 (planned 2026-12-15, revised the same day): Godking Clash 1v1 tier list with two spots per NP unit.`,
   `# See experiments\\v46\\README.md. ${roster.length} units = ${nSpots} spots (${spots.length - roster.length} units own a Noble Phantasm: with it and without it), every spot`,

@@ -52,3 +52,10 @@ Poseidon's Trident; Loki's and Lilith's are marked not global there too) **with*
 `np-extra.json`) against the whole field, wild, 2 seeds, both ways (1,940 fights, ~330 a minute in the cloud):
 Ares 91% (89 of 98 beaten), Athena 74%, Asmodeus 74%, Poseidon 64%, Crassus 53%
 (`results/godking/v46-np-extra-wild.md`). Athena was 18% without hers in the 16-unit pilot.
+
+## Revision 3 (2026-12-15 15:04): every unit, two workers
+
+The user: add every unit we have (Urd is in, and she came out after Gaia and Hypnos). The 8 TW-only units (D'Artagnan,
+Drake, Gaia, Galahad, Honoka, Hypnos, Kasumi, Marie Rose; none has its own Noble Phantasm in the data) join the roster:
+106 units, 153 spots, 46,512 fights per theme; `units.json` marks them `twOnly` and the report and page tag them "TW".
+The six Godking lines run first and on 2 battle workers (`--workers 2`); the rest of the plan stays on one core.

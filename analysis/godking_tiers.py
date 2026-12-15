@@ -133,7 +133,7 @@ def main():
         u = units[base(x)]
         no = x.endswith(NO) or (a.as_global and not u.get('npGlobal'))
         name = base(x) + ((' (no NP)' if no else ' (NP)') if u.get('npOwner') else '')
-        return name + (f' (forecast, {u["globalDate"]})' if u.get('globalDate') else '')
+        return name + (f' (forecast, {u["globalDate"]})' if u.get('globalDate') else '') + (' (TW only)' if u.get('twOnly') else '')
 
     def np_status(x):
         u = units[base(x)]
@@ -266,7 +266,7 @@ def main():
         json.dump(dict(seasons=ths, tiers=[[t, lo] for t, lo in TIERS], dep_heavy=DEP_HEAVY, dep_some=DEP_SOME,
                        spots={x: dict(label=label(x), base=base(x), noNp=x.endswith(NO) or (a.as_global and units[base(x)].get('npOwner') and not units[base(x)].get('npGlobal')),
                                       flag=flag(x), np=np_status(x), cls=units[base(x)]['cls'], factions=units[base(x)]['factions'],
-                                      forecast=units[base(x)].get('globalDate'), m=A[x]['m'], lo=A[x]['lo'], hi=A[x]['hi'], elo=A[x]['elo'],
+                                      forecast=units[base(x)].get('globalDate'), tw=bool(units[base(x)].get('twOnly')), m=A[x]['m'], lo=A[x]['lo'], hi=A[x]['hi'], elo=A[x]['elo'],
                                       erank=erank[x], tier=tier_of(A[x]['m']), into_tanks=A[x]['into_tanks'], into_slow=A[x]['into_slow'],
                                       hp=A[x]['hp'], worst=[[u, r] for r, u in A[x]['worst']],
                                       seasons={t: S[t][x]['m'] for t in ths}) for x in present},

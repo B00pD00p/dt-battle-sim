@@ -168,6 +168,14 @@
   "noNp": true
  },
  {
+  "name": "dartagnan",
+  "hero": 5610
+ },
+ {
+  "name": "drake",
+  "hero": 4613
+ },
+ {
   "name": "drasill",
   "hero": 1501
  },
@@ -208,6 +216,14 @@
   "name": "gabriell (no NP)",
   "hero": 6601,
   "noNp": true
+ },
+ {
+  "name": "gaia",
+  "hero": 1703
+ },
+ {
+  "name": "galahad",
+  "hero": 1609
  },
  {
   "name": "goren",
@@ -290,6 +306,10 @@
   "hero": 4610
  },
  {
+  "name": "honoka",
+  "hero": 2610
+ },
+ {
   "name": "huginn-and-muninn",
   "hero": 5602,
   "npOut": true
@@ -298,6 +318,10 @@
   "name": "huginn-and-muninn (no NP)",
   "hero": 5602,
   "noNp": true
+ },
+ {
+  "name": "hypnos",
+  "hero": 2703
  },
  {
   "name": "ifrit",
@@ -328,6 +352,10 @@
   "name": "jormungandr (no NP)",
   "hero": 3604,
   "noNp": true
+ },
+ {
+  "name": "kasumi",
+  "hero": 3609
  },
  {
   "name": "kotori-itsuka",
@@ -368,6 +396,10 @@
  {
   "name": "lupin",
   "hero": 5609
+ },
+ {
+  "name": "marie-rose",
+  "hero": 4612
  },
  {
   "name": "marylis",
