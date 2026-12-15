@@ -1026,3 +1026,7 @@ plan A over 1805-1935 (every 5): no floor stuck, 1925 5% and 1950 3% per attempt
 1980-2005, 624 fights each): Blue Atanith 540, Blue Artemis 536, Green Poseidon 515, Green Artemis 503, Otherworld 334
 (212 time-outs), Dark 190 (257 time-outs, 177 wipes). Carries: Tohka 79-87%, Kurumi 47-55% with Arachne 29-35%,
 Spimo 41%, the Dark's Arachne 56%.
+
+## Round v45 results: Green Kurumi from the user's roster (2026-12-15)
+
+Screen on the PC (27 teams, 6 seeds, global + TW, 4,212 battles in 22 minutes, ~190 a minute), confirmation in the cloud (8 teams, seeds 6-13, global, 768 battles). Base: Pompey 1, Lilith 3, Arachne 4, Poseidon 6, Kurumi 7 (Red 1), Chiron 8; jade; −0.53 / 18% on global, −0.92 / 0% TW. Screen leaders: Heidren in slot 0 for Poseidon +0.11 (+12 pts), Oberonnie for Pompey +0.17 (+10), Atanith for Chiron +0.16 (+10), Heidren for Pompey +0.10; worst: Tamamo / Talos for Arachne −0.15 / −0.17 (Kurumi alive at the end 3-6% instead of 18%). Fresh seeds (base −0.49, 21%): Atanith for Chiron +0.11 ±0.05 (+9 pts ±8), Heidren + Atanith +0.01, Oberonnie + Atanith +0.07, Oberonnie +0.02, Heidren front −0.03, all three −0.04. Against TW every variant is 0-2% wins. Tables: `reports/v45.md`.
