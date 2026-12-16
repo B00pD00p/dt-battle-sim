@@ -433,6 +433,12 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | v46 theme labels (user spotted elemental units gaining in "wild") | the runs were labelled in faction order | Measured per-faction shift: season 1 sanctum +1.3, 2 elemental +2.0, 3 arcane +0.9, 4 wild +1.0, 5 otherworld +0.6, 6 illusion +0.6; current wild = season 4; files renamed; averages unchanged | Theme names aren't in the data: label themes by what they measurably favour, not by id order |
 
 
+## 2026-12-15 Kurumi's gear (cloud check)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| cloud check 2026-12-15: Kurumi's gear on the user's Green (Red 1, Atanith), 17 one-change variants, 864 battles (4 seeds) + 288 drills (16 seeds), 33 min | Crit armor is wasted at the Crit cap | Attack armor +10% her damage, ATK lines +12% (+12 pts in battles); Last Whisper + Eagle best; Bow = Greatsword; Scout = Sharpshooter | battles can't rank gear at 4 seeds; drills do, and the cap explains the Crit results |
+
 ## 2026-12-15 Round v48 planned: Haste for Kurumi
 
 | Round | Hypothesis | Result | Learned |
