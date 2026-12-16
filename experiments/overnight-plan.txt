@@ -19,3 +19,11 @@ node sim\league.mjs compare experiments\v49\blue --field experiments\v31\field -
 node sim\league.mjs compare experiments\v48\green --field experiments\v31\field --tier 30m --seeds 12 --first-seed 4 --out results\v48-green-global.jsonl > results\v48-green-global.txt
 # Total ~2 h 35 min on one core at the assumed pace, ~16 min with "overnight.cmd full". Round v48 wrote its 672 battles
 # in ~14 min on the PC (results 02:27-02:40 UTC, ~49 a minute); if that run was on one core, this plan takes ~1 h.
+
+# ===== Round v50 (planned 2026-12-15): artifacts for the user's Green Kurumi, Kurumi at Diamond. See experiments\v50\README.md.
+# Multi-change screen: 120 combinations + base of the user's Green (Pompey 1, Lilith 3, Arachne 4, Poseidon 6 Overdrive
+# off, Kurumi 7 Diamond 1, Atanith 8; jade), each unused artifact offered in one same-size slot; seeds 0-1, both sides.
+# Global field (teams-global, 2,904 battles) and TW field (teams-tw-field, 3,388): about 6,300 battles,
+# ~5.2 h on one core at ~20 a minute (~2 h 10 min if round v48's ~49 a minute holds), ~45 min with "overnight.cmd full".
+node sim\league.mjs compare experiments\v50\screen --field teams-global --tier 30m --seeds 2 --out results\v50-screen-global.jsonl > results\v50-screen-global.txt
+node sim\league.mjs compare experiments\v50\screen --field teams-tw-field --tier 30m --seeds 2 --out results\v50-screen-tw.jsonl > results\v50-screen-tw.txt
