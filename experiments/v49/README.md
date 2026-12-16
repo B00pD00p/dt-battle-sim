@@ -28,7 +28,8 @@ unclear) and no Eagle (-8 / -4 pts, lead).
 
 Pace (one core, `overnight.cmd`): about 12 battles a minute for Blue's ~40 s fights (a tenth of the all-but-two-cores
 ~115-140, docs/handoff.md; round v48's one-core estimate was ~20 a minute for ~25 s fights): block A ~2 h, block B
-~35 min, **about 2 h 35 min in all** (~16 min with `overnight.cmd full`). Check against the run and update the pace.
+~35 min, **about 2 h 35 min in all** (~16 min with `overnight.cmd full`). Round v48 wrote its 672 battles in ~14 min (02:27-02:40 UTC, ~49 a minute for ~25 s fights); if that was one core, the
+one-core pace is about 2.5x the assumed one and this plan takes ~1 h. Check against the run and update the pace.
 
 Not tested: other-faction roars / specials (user rule); slot 2 (Drain host, round v47 lead +7 ±8, stays Reflect here);
 the TW field; trigger counts for Aether Roar's ATK and Efficiency Mastery (needs the engine locally; a cast-hook probe

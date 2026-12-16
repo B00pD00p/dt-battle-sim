@@ -17,4 +17,5 @@ node sim\league.mjs compare experiments\v49\blue --field experiments\v31\field -
 # B: round v48's Kurumi files on seeds 8-11 (v48 ran 4-7; resumes into the same file, report over seeds 4-11):
 #    672 battles, ~35 min on one core at ~20 a minute for ~25 s fights (~4 min with "overnight.cmd full").
 node sim\league.mjs compare experiments\v48\green --field experiments\v31\field --tier 30m --seeds 12 --first-seed 4 --out results\v48-green-global.jsonl > results\v48-green-global.txt
-# Total ~2 h 35 min on one core, ~16 min with "overnight.cmd full".
+# Total ~2 h 35 min on one core at the assumed pace, ~16 min with "overnight.cmd full". Round v48 wrote its 672 battles
+# in ~14 min on the PC (results 02:27-02:40 UTC, ~49 a minute); if that run was on one core, this plan takes ~1 h.
