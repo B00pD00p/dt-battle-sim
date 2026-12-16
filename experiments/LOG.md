@@ -456,7 +456,7 @@ One line per round: why it was run, what happened, what it taught. A round that 
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
-| v49 (planned): the user's Blue, every Arcane roar x special (3 x 4 = 12 files) vs the optimized global field, fresh seeds 6-17, 1,440 battles (~2 h on one core, ~12 min "full"); plus round v48's Kurumi files on seeds 8-11 (672, ~35 min) | Blue's wyrm casts ~5 times a fight, so slots 3-4 can matter; round v47's one-change leads (Arcane Frenzy +7, Arcane Legacy +5, ±10) may hold or may need a different roar with them | | |
+| v49 (planned): the user's Blue, every Arcane roar x special (3 x 4 = 12 files) vs the optimized global field, fresh seeds 6-17, 1,440 battles (~2 h on one core, ~12 min "full"); plus round v48's Kurumi files on seeds 8-11 (672, ~35 min) | Blue's wyrm casts ~5 times a fight, so slots 3-4 can matter; round v47's one-change leads (Arcane Frenzy +7, Arcane Legacy +5, ±10) may hold or may need a different roar with them | No pair clearly best (68-76% wins); every alternative special next to Aether Roar +4 to +6 pts over Efficiency Mastery across v47 + v49 (lead, t 1.4-2.0). v48 seeds 8-11: Diamond Attack armor +20% Kurumi damage, +3 pts; Diamond over Red 1 +16 pts | Blue's roar / special are worth a few points at most; 4-seed leads shrink with more seeds (v48 Attack armor +6 -> +3, +30% -> +20%) |
 
 ## 2026-12-15 Round v50 planned: artifacts for the user's Green Kurumi (Kurumi Diamond)
 

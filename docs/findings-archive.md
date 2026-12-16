@@ -1124,3 +1124,13 @@ PC, 30M, env `788f90ecb393`; one change per team file; paired vs each team's bas
 ## Round v48 results (2026-12-15, PC): Haste for Kurumi, Red 1 and Diamond 1
 
 The user's Green (Pompey 1, Lilith 3, Arachne 4, Poseidon 6 Overdrive off, Kurumi 7, Atanith 8; jade), 7 one-change Kurumi variants at Red 1 (star 13, Divinity 0) and Diamond 1 (star 19, Divinity 1), optimized global field, seeds 4-7 (672 battles; planned 8 seeds, but `--seeds 8 --first-seed 4` runs seeds 4-7). Bases: Red 1 35% (-0.29), Kurumi 58% of the damage, 17.6 s alive; Diamond 44% (-0.18), 72%, 21.9 s. Margin / Kurumi's damage per battle (±2 SE), Red 1 then Diamond: no Eagle (Haste 150, Dragonblood Seal +3.7% ATK) -0.19 / -5% (±15), -0.10 / +13% (±10); 6 Haste lines (180) -0.13 / +4%, +0.04 / +9%; Haste armor (182) -0.07 / +3%, +0.01 / +19% (±15); both (200) -0.10 / -12%, -0.07 / +5%; Attack armor -0.02 / -6%, +0.07 / +30% (±15); Attack armor + 6 ATK lines -0.03 / -8%, +0.06 / +31% (±16). Diamond 1 over Red 1: +8 pts (±12) [+0.11], Kurumi +72% (±24), +4.4 s alive. Extra Haste: no measurable value; Eagle's Haste: a lead; ATK at Diamond raises her damage clearly, the team only within noise. Report: `reports/v48.md`.
+
+## Round v49 results: Blue Tohka wyrmspells, slots 3 and 4 (2026-12-16)
+
+PC run, 1,440 battles in ~46 min (~32 a minute, one core, ~40 s Blue fights), plus round v48's seeds 8-11 (672 battles, ~13 min). Report: `reports/v49.md`; v48's 8-seed table appended to `reports/v48.md`.
+
+- The user's Blue (Azure Dragon 0, Xuan Wu 1, Tohka 4, Artemis 6, Scheherazade 7, Ophelia 8; nymph; Agility / Reflect), every roar (Aether, Arcane, Blessed) x special (Efficiency Mastery, Arcane Frenzy, Arcane Blessing, Arcane Legacy), optimized global field, seeds 6-17. Win rates 68-76% (current Aether + Efficiency Mastery 69%, +0.36); roar means 70.2-73.3, special means 71.4-72.8. Paired vs base: +5 to -2 pts, all within ±6-8 (labels no effect / unclear).
+- Pooled with round v47 (seeds 0-5; one change each from the base, 180 battles): Arcane Frenzy +6 pts (±6) [+0.056, t 1.4], Arcane Legacy +4 (±5) [+0.064, t 1.9], Arcane Blessing +4 (±5) [+0.064, t 2.0], Blessed Roar +4 (±5) [+0.041], Arcane Roar +4 (±6) [+0.013]. With Arcane or Blessed Roar, Efficiency Mastery is at 74%, so the current pair may be the weakest of the 12 by a few points.
+- Carries: Tohka 38-54% of the damage, Artemis and Xuan Wu about 22-30% each; 57-75% of units alive at the end in every version.
+- Round v48, seeds 4-11: Diamond Attack armor Kurumi +20% (±10) damage, team +3 pts (±6); + ATK lines +26% / +6 (±7); Haste variants -3 to +1 pts; no Eagle -8 (±9) at both stars; Diamond over Red 1 +16 pts (±9) [+0.19], Kurumi +86% (±19) damage.
+

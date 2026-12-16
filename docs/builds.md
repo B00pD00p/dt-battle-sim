@@ -55,9 +55,9 @@ Formation and Overdrive order: Pompey 1 (4th), Lilith 3 (2nd), Arachne 4 (5th), 
 (round v47: Drain / Physical Resistance / Magic Block hosts −5 to −7 pts, Furious / Cleansing Roar no effect).
 Kurumi: Sharpshooter, Crit armor, Last Whisper + Eagle Warrior Portrait, Star Crystal Bow (site default); open leads
 from the Kurumi gear check (PR #67): Attack armor (+10% her damage) and ATK substats (+12%, battles +12 ±10), not yet
-confirmed together. Other units: site defaults.
+confirmed together. Round v48 (8 seeds): at Diamond Attack armor +20% her damage (+3 pts), with ATK lines +26% (+6 pts, unclear); at Red 1 neither helps; Haste adds nothing. Other units: site defaults.
 
 ## Blue Tohka
 
 The user's Blue Tohka (Xuan Wu, Tohka, Azure Dragon, Artemis, Ophelia, Scheherazade) last ran as
-`experiments/v34/accounts/acct-blue--base.json` (round v34). Its builds haven't been reviewed under this policy yet. Wyrmspells (round v47, 6 seeds): Drain host +7 (±8) and Arcane Frenzy +7 (±10) are unclear leads over Reflect / Efficiency Mastery.
+`experiments/v34/accounts/acct-blue--base.json` (round v34). Its builds haven't been reviewed under this policy yet. Wyrmspells (round v47, 6 seeds): Drain host +7 (±8) is an unclear lead over Reflect. Slots 3-4 (round v49, all 12 Arcane pairs, 18 seeds with v47): no pair clearly best; Arcane Frenzy / Blessing / Legacy in slot 4 are +4 to +6 pts over Efficiency Mastery (lead), so the current Aether Roar + Efficiency Mastery stays.
