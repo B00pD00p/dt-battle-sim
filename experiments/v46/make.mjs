@@ -9,7 +9,8 @@
 // don't regear for Godking), the 30m tier (Diamond, Divinity 1 / 3 with a Noble Phantasm), no wyrm and no artifacts
 // (the user: artifact effects are off in Godking; the account-wide Courage / Intelligence / Justice / Hope values stay,
 // as in the engine), equal CP on both sides (a tier list at equal investment; the game's CP per unit isn't in the data),
-// copy 22 (120 s, seen in the user's video). Seasons: the current one (wild, ThemeType 102 = ArenaKingGlobalSeason 2)
+// copy 22 (120 s, seen in the user's video). Seasons: the current one (wild = ThemeType 104 = ArenaKingGlobalSeason 4;
+// first planned as season 2, which turned out to be the elemental theme, see THEMES below)
 // with and without Noble Phantasms, then the other five faction themes with them.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -60,7 +61,11 @@ const withNp = heroes.filter(h => { const r = c.DF.relics.find(x => x.owner === 
 const noNpPairs = pairs - (roster.length - withNp) * (roster.length - withNp - 1);
 const seeds = 2;
 const run = (season, extra, tag) => `node sim\\godking.mjs --roster experiments\\v46\\roster.json --tier 30m --copy 22 --season ${season} --power equal --seeds ${seeds}${extra} > results\\v46-godking-${tag}.txt`;
-const SEASONS = [[1, 'elemental'], [2, 'wild'], [3, 'arcane'], [4, 'sanctum'], [5, 'otherworld'], [6, 'illusion']];
+// Which faction each season theme favours. Not named in the data (BattleSkill 79101-79106 trigger on events, not on
+// factions); measured from round v46's grids (2026-12-15, average win-rate shift per faction over 46,512 fights a theme):
+// ThemeType 101 sanctum +1.3, 102 elemental +2.0, 103 arcane +0.9, 104 wild +1.0, 105 otherworld +0.6, 106 illusion +0.6.
+// Round v46 first labelled them in faction order (101 elemental, 102 wild, 104 sanctum): wrong for 101, 102 and 104.
+const SEASONS = [[1, 'sanctum'], [2, 'elemental'], [3, 'arcane'], [4, 'wild'], [5, 'otherworld'], [6, 'illusion']];
 const nSpots = spots.length, spotPairs = nSpots * (nSpots - 1);
 const per = spotPairs * seeds;
 const runS = (season, n) => `node sim\\godking.mjs --workers 2 --roster experiments\\v46\\spots.json --tier 30m --copy 22 --season ${season} --power equal --seeds ${seeds} --out results\\godking\\v46-${n}.jsonl > results\\v46-godking-${n}.txt`;
@@ -72,9 +77,9 @@ const lines = [
   `# Pace: ~1,250 fights a minute (measured on this PC, 2026-12-15: the first plan's six grids, 1,000-1,500 by block). Fights`,
   `# from the first plan are reused where names and builds match (wild ~25,000 of ${per}, each other season ~15,000).`,
   `# Wild (current season): about 17,000 new fights, ~14 min.`,
-  runS(2, 'wild'),
+  runS(4, 'wild'),
   `# The other five seasons: about 26,800 new fights each, ~21 min each, ~1.8 h in all.`,
-  ...SEASONS.filter(([x]) => x !== 2).map(([x, n]) => runS(x, n)),
+  ...SEASONS.filter(([x]) => x !== 4).map(([x, n]) => runS(x, n)),
 ];
 console.log(lines.join('\n'));
 console.error(`roster: ${roster.length} units, ${spots.length} spots (${withNp} with a Noble Phantasm out on global); ${spots.length * (spots.length - 1) * seeds} fights per theme`);

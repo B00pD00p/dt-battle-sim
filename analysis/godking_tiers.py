@@ -4,6 +4,9 @@
     python3 -I analysis/godking_tiers.py --units experiments/v46/units.json --spots experiments/v46/spots.json \
         wild=results/godking/v46-wild.jsonl [elemental=results/godking/v46-elemental.jsonl ...] [--md out.md]
 
+Theme labels: season 1 = sanctum, 2 = elemental, 3 = arcane, 4 = wild, 5 = otherworld, 6 = illusion (measured; the
+result files are named by theme since 2026-12-15).
+
 A spot is one fighter of the grid: units that own a Noble Phantasm have two ("X" with it, "X (no NP)" without), the
 others one. Each THEME=FILE is one grid (every spot against every other, both ways).
 
