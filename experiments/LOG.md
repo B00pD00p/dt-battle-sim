@@ -439,3 +439,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | v48 (planned): the user's Green, 7 one-change Kurumi variants (Haste ladder 150-200, Attack armor, Attack armor + ATK lines) at Red 1 and Diamond 1, global, 8 fresh seeds, 1,344 battles, ~7 min with "overnight.cmd full" (~65 min on one core) | Haste is worth little for Kurumi (cloud check: noise in battles; drills mislead); Diamond is worth about +30 pts | | |
 | v48 run 2026-12-15 on the PC: 672 battles (4 seeds, not 8: `--first-seed N` runs seeds N..seeds-1) | as planned | extra Haste no effect (-0.13 to +0.04); no Eagle -0.19 / -0.10 (lead); Diamond Attack armor +30% Kurumi damage; Diamond over Red 1 +8 pts (±12) | Haste isn't worth building on Kurumi; `--seeds` is the last seed + 1, not a count, when `--first-seed` is set |
+
+## 2026-12-15 Round v49 planned: artifacts for the user's Green Kurumi (Kurumi Diamond)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v49 (planned): multi-change artifact screen of the user's Green (Pompey, Lilith, Arachne, Poseidon Overdrive off, Kurumi Diamond 1, Atanith; jade), 120 combinations + base, each unused artifact in one same-size slot (Trident, Damocles; Holy Grail, Anubis, Trader's Scepter, Heimdall, Solomon, Midas, Zeus, Aladdin, Flame; Bottle, Sun God's Cloak, Codex, Anka Rune), 2 seeds vs `teams-global` (2,904) and `teams-tw-field` (3,388); ~5.2 h on one core, ~45 min with "overnight.cmd full" | The current loadout is close to right (Dreamcatcher, Sage's Stone, Cupid's Arrow and Golden Fleece carried Green in rounds v16 / v30); Sealed Magic Bottle (+0.05 in round v17) and Solomon's Ring (energy denial) are the likeliest gains; Aladdin's Lamp and Flame of Olympus (inert in Green) won't help | | |

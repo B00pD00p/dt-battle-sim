@@ -1,0 +1,66 @@
+{
+ "id": "s49--112",
+ "base": "green-d49",
+ "name": "s49--112",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "invigorating_roar",
+    "wild_advance"
+   ],
+   "artifacts": [
+    "dagdas_cauldron",
+    "cupids_arrow",
+    "dreamcatcher",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "heimdalls_horn",
+    "zeuss_thunder",
+    "sun_gods_cloak",
+    "necromancers_codex",
+    "anka_rune"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "pompey",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 6
+   },
+   {
+    "hero": "kurumi-tokisaki",
+    "pos": 7,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_bow"
+    },
+    "star": 19,
+    "awake": 1
+   },
+   {
+    "hero": "poseidon",
+    "pos": 6,
+    "order": 1,
+    "odOff": true
+   },
+   {
+    "hero": "atanith",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ }
+}
