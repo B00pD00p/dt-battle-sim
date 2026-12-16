@@ -56,7 +56,9 @@ function buildHero(h, i, defaults = {}, server = 'global', anyPos = false) {
   const ownNp = c.DF.relics.find(r => r.owner === meta.id);
   // NP not out on global (sim/np-availability.json); a side with server 'tw' (side.server or DT_SERVER) keeps them,
   // and so does a hero with "npOut": true (a forecast: that one hero's NP treated as released on global; round v35)
-  const npOff = server !== 'tw' && !h.npOut && ownNp && npAvailability().notGlobal.includes(ownNp.slug);
+  // "noNp": true plays the hero without its Noble Phantasm (as a player who doesn't own it): the class's generic relic and
+  // the tier's non-NP Divinity, as for an NP not out on global (Godking tier list, round v46)
+  const npOff = !!ownNp && (!!h.noNp || (server !== 'tw' && !h.npOut && npAvailability().notGlobal.includes(ownNp.slug)));
   const hasNp = !!ownNp && !npOff;
   const d = { ...defaults };
   if (hasNp && d.npAwake !== undefined) d.awake = d.npAwake;
@@ -203,7 +205,8 @@ export function resolveSide(side, tier) { return withTier(side, tier); }
 
 export function buildMatch(sc) {
   if (sc.mode === 'ruins') return buildRuinsMatch(sc);
-  if (sc.mode && sc.mode !== 'arena') throw new Error(`unknown mode ${sc.mode} (arena, ruins)`);
+  if (sc.mode === 'godking') return buildGodkingMatch(sc);
+  if (sc.mode && sc.mode !== 'arena') throw new Error(`unknown mode ${sc.mode} (arena, ruins, godking)`);
   return { left: buildSide(withTier(sc.left, sc.tier)), right: buildSide(withTier(sc.right, sc.tier)) };
 }
 
@@ -241,6 +244,44 @@ function buildRuinsMatch(sc) {
   const left = buildSide(withTier({ ...sc.left, power: power === 'theirs' ? undefined : Number(power) }, sc.tier));
   if (power === 'theirs') left.power = 'theirs';
   return { copy: fl.copies[b], serverDay: sc.serverDay ?? 0, left };
+}
+
+// ---------- Godking Clash (1v1 PvP; docs/mechanics-notes.md, "Godking Clash") ----------
+// Copy type 16 ("WorkOnOnePvP" in the engine), the Godking Clash stages (msgId 9530 / 10724 "arenaking"): copy 21
+// (60 s) and copy 22 (120 s), stage site 4100 (formation 242: one slot, the middle one), squad type 42 (no wyrm). Each
+// side is a queue: one hero fights, the next steps in when it falls (list order = entry order); a single hero per
+// side is a plain duel. At the time limit the side with more live heroes wins, then the higher team HP %, then the
+// higher remaining power. Every hit runs through CP formula 901 (both sides' "power" and level; Star Power 0).
+//
+// Scenario: { "mode": "godking", "copy": 22, "tier": "30m", "season": 1,
+//             "left": { "heroes": [{ "hero": "artemis" }], "power": 3500000 }, "right": { ... } }
+// power: the side's CP as the game shows it for this fight, or "equal" (both sides 10M: CP plays no part).
+// season: an ArenaKingGlobalSeason id (1-36): adds that season's faction theme (SeasonThemeType 101-106, BattleSkill
+// 79101-79106) as the engine does for a replay; omit for none. wyrm: optional; the engine drops the wyrm itself in
+// these stages but keeps the account's artifacts, so a side with a wyrm carries its artifact loadout (null = none).
+export const GODKING_COPIES = { 21: 60, 22: 120 };
+const QUEUE_SLOTS = [4, 3, 5, 1, 7, 0, 2, 6, 8];  // the fighter stands in the middle slot; the rest wait (slot is cosmetic)
+function buildGodkingMatch(sc) {
+  const copy = Number(sc.copy ?? 22);
+  if (!(copy in GODKING_COPIES)) throw new Error(`godking: copy must be ${Object.keys(GODKING_COPIES).join(' or ')} (${Object.entries(GODKING_COPIES).map(([c, s]) => `${c} = ${s} s`).join(', ')}), got ${sc.copy}`);
+  const pw = [sc.left?.power, sc.right?.power];
+  if (pw.some(p => p === undefined)) throw new Error('godking: set left.power and right.power (each side\'s CP from the game) or "equal" on both');
+  if (pw.includes('equal') && !pw.every(p => p === 'equal')) throw new Error('godking: "equal" power must be set on both sides');
+  const side = (s, k) => {
+    if (!s?.heroes?.length) throw new Error(`godking: ${k} side needs at least one hero`);
+    if (s.heroes.length > QUEUE_SLOTS.length) throw new Error(`godking: at most ${QUEUE_SLOTS.length} heroes per side`);
+    const power = s.power === 'equal' ? 1e7 : Number(s.power);
+    if (!(power > 0)) throw new Error(`godking: ${k}.power must be a positive number or "equal", got ${JSON.stringify(s.power)}`);
+    const heroes = s.heroes.map((h, i) => ({ ...h, pos: QUEUE_SLOTS[i] }));
+    return buildSide(withTier({ ...s, heroes, anyPos: true, wyrm: s.wyrm === undefined ? null : s.wyrm, power }, sc.tier));
+  };
+  const out = { mode: 'godking', copy, left: side(sc.left, 'left'), right: side(sc.right, 'right') };
+  if (sc.season !== undefined && sc.season !== null) {
+    const id = Number(sc.season);
+    if (!tables().rows('ArenaKingGlobalSeason').some(r => r.id === id)) throw new Error(`godking: no ArenaKingGlobalSeason ${sc.season}`);
+    out.addition = { msgId: 9530, msg: { SeasonId: id } };
+  }
+  return out;
 }
 
 // ---------- account patches (engine hook) ----------

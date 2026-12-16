@@ -121,6 +121,8 @@ The short version for new chats. Details, numbers and methods for every round ar
 - Otherworld (Lupin version, −0.29, 38% wins): **Gaia in any of Kotori's, Faust's, Asmodeus's or Lupin's slot is +0.63 to +0.79 (+38 to +42 pts)**, about twice her gain in the Dark: the whole team lives about twice as long. Hypnos for Loki +0.39. With Hera for Loki: Urd for Asmodeus +0.48, Urd for Faust +0.31, Catherine for Asmodeus +0.31. Confirmed in round v42 (below).
 - Gear, substats, relics, subclasses: every option within about ±5 pts of the site default. Leads: Spimo Attack Speed substats (+0.08), Loki ATK / Attack Speed / Haste substats (~+0.045), Crassus Grand Archmage or Rune Mage (+0.035). Worse: Asmodeus Haste substats, Lord / Vanguard; Poseidon Grand Archmage; Atanith Dwarven Codex. Arachne's default build is as good as anything tried. Sim builds per unit: `docs/builds.md`.
 
+- **Lilith in Crit Resist armor** (cloud check 2026-12-15, `reports/lilith-cr.md`; contested battles of floors 1980-2005, 2 seeds, paired): -26 pts (±6) in the Dark (her damage share 19% -> 14%: she loses 20 Haste and isn't dying anyway), no effect in either Green (-2 / +2 ±7). Keep Haste armor.
+
 **Round v42** (fresh seeds, 2026-12-14; report `reports/v42.md`):
 - **Gaia goes to the Dark**: without her the Gaia + Hypnos Dark loses -52 pts (global) / -12 (TW); in the Lupin Otherworld she adds +36 / +9 (Kotori's slot) or +35 / +15 (Faust's slot, her best). Plan B (Gaia to the Otherworld, Pompey stays) is -16 pts (±14) worse on global and level on TW.
 - Otherworld swaps held on fresh seeds: Lupin version Gaia for Faust / Kotori / Asmodeus / Lupin +31 to +35 pts global (TW +15 / +7 / +4 / +4); Hera version **Urd for Asmodeus +24 / +15** (to +0.75 margin, 72% -> 96% alive for Spimo / Kotori), Urd for Faust +11 / +19, Lupin +17 / +7, Kotori +11 / +10, Gaia for Kotori +15 / +7, Catherine for Asmodeus +8 (unclear) / +12. Hypnos for Loki unclear.
@@ -137,6 +139,16 @@ The short version for new chats. Details, numbers and methods for every round ar
 **Kotori cross-faction** (round v28 block B): no host gains clearly. In Red, for Salome, the user's build was +0.28 on the first seeds but +0.09 ±0.08 on fresh seeds (+0.15 ±0.07 over all 12): a small plausible gain, not a promotion. Neutral in Blue / Green, worse in Dark (-0.21) and Otherworld (-0.25). Her shred stays at about 5 of 50 stacks per enemy at 30M fight lengths.
 
 **Lessons that shape how tests are run:** reports follow `docs/reporting.md` (verdicts, team summaries, win-rate points with ranges and labels, who lives / dies; a kept `reports/vNN.md` per round); win rate is blunt for gear, so gear leads get drills as well as battles; one-at-a-time screens with fresh-seed confirms are the reliable method (a multi-change screen's leaders go to `analysis/screen_confirm.py`, which writes the one-change confirmation teams); multi-change screens miss interactions for unit swaps (round v27 block D, v30); practice-dummy drills only rank small stat changes or find inert items; formation (lanes) can matter more than any item (round v29, v30).
+
+**Godking Clash 1v1** (round v46, 2026-12-15, `reports/v46.md`; archive "Round v46"): every unit in the data (106; each
+of the 47 NP owners with and without its own NP, global or not), every one against every other, both sides, six season
+themes, equal CP, site builds, copy 22. Six-theme average: S = Kurumi 98%, Loki (NP) 98, Urd 97, Aibell 96, Himiko (NP) 95,
+Hercules 94, Gaia 94, Ares (NP) 91, Ningrose (NP) 89, Rin (NP) 89, Artemis 88, Hera / Tohka / Kasumi / Loki (no NP) 87,
+Marie Rose / Zeus 86; healers and supports at the bottom (Chiron 0%, Scheherazade 2-3%). Themes move units little (at
+most 11 points; elemental units most, in the elemental theme). NP-dependent: Morgana +49, Catherine +42, Thor +33, Biqisi +29, Ningrose +27. Counters at the
+top: Aibell > Kurumi 83%, Gaia > Loki (NP) 79% / Himiko (NP) 88%, Hercules > Urd 75%. Asmodeus: +22 against guardians and
+in long fights (user's read confirmed). Not yet: real CP per unit, 3-unit queues, Godking builds, a check against a game
+fight.
 
 ## Where the details are
 
