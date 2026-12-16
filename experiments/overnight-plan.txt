@@ -17,13 +17,13 @@
 # Pace: ~510 fights a minute on one worker (measured 2026-12-15, wild), ~1,000 assumed on two; each line first spends
 # ~8 min checking which fights it already has. Fights from earlier runs are reused where names and builds match.
 # Wild (current season), as of 15:05 EST: ~10,400 fights left plus ~4,750 for the new units, ~25 min.
-node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 2 --power equal --seeds 2 --out results\godking\v46-wild.jsonl > results\v46-godking-wild.txt
+# (done 2026-12-15) node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 2 --power equal --seeds 2 --out results\godking\v46-wild.jsonl > results\v46-godking-wild.txt
 # The other five seasons: about 31,500 new fights each, ~40 min each on two workers, ~3.3 h in all.
-node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 1 --power equal --seeds 2 --out results\godking\v46-elemental.jsonl > results\v46-godking-elemental.txt
-node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 3 --power equal --seeds 2 --out results\godking\v46-arcane.jsonl > results\v46-godking-arcane.txt
-node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 4 --power equal --seeds 2 --out results\godking\v46-sanctum.jsonl > results\v46-godking-sanctum.txt
-node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 5 --power equal --seeds 2 --out results\godking\v46-otherworld.jsonl > results\v46-godking-otherworld.txt
-node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 6 --power equal --seeds 2 --out results\godking\v46-illusion.jsonl > results\v46-godking-illusion.txt
+# (done 2026-12-15) node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 1 --power equal --seeds 2 --out results\godking\v46-elemental.jsonl > results\v46-godking-elemental.txt
+# (done 2026-12-15) node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 3 --power equal --seeds 2 --out results\godking\v46-arcane.jsonl > results\v46-godking-arcane.txt
+# (done 2026-12-15) node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 4 --power equal --seeds 2 --out results\godking\v46-sanctum.jsonl > results\v46-godking-sanctum.txt
+# (done 2026-12-15) node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 5 --power equal --seeds 2 --out results\godking\v46-otherworld.jsonl > results\v46-godking-otherworld.txt
+# (done 2026-12-15) node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 6 --power equal --seeds 2 --out results\godking\v46-illusion.jsonl > results\v46-godking-illusion.txt
 #
 # ===== Round v47 (planned 2026-12-15): wyrmspells for the user's teams. See experiments\v47\README.md.
 # Status 2026-12-15 14:40 EST: Green, Dark and Otherworld finished; Blue was stopped early (~650 battles left, ~35 min on one core).
