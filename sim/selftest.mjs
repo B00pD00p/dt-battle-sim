@@ -190,6 +190,23 @@ section('determinism and provenance');
   else say('ok', `input hash ${a0.prov.input} stable across seeds and probe; env ${envInfo().env}`);
 }
 
+section('Godking Clash 1v1 path (sim/godking.mjs)');
+{
+  // A duel on the Godking stage builds, has one hero a side and no wyrm, is deterministic, and is labelled apart from
+  // the arena (its rows must never mix with arena rows).
+  const duel = { mode: 'godking', copy: 22, tier, season: 1, left: { heroes: [{ hero: 'artemis' }], power: 'equal' }, right: { heroes: [{ hero: 'loki' }], power: 'equal' } };
+  const cases = [{ name: 'gk', scenario: duel }];
+  try {
+    const a = await runAll(cases, { seeds: 1, seconds: 20, workers: 1, quiet: true });
+    const b = await runAll(cases, { seeds: 1, seconds: 20, workers: 1, quiet: true });
+    const units = a[0].units.map(u => `${u.side}:${u.formate}`).sort().join(',');
+    if (units !== 'left:4,right:4') say('FAIL', `a Godking duel should have one hero a side in slot 4 and no wyrm, got ${units}`);
+    else if (JSON.stringify(strip(a[0])) !== JSON.stringify(strip(b[0]))) say('FAIL', 'the same Godking duel run twice gave different results');
+    else if (a[0].prov.env === envInfo().env) say('FAIL', 'Godking rows carry the arena label (sim/provenance.mjs mode)');
+    else say('ok', `Artemis vs Loki on copy 22, season 1: deterministic, own label (env ${a[0].prov.env})`);
+  } catch (e) { say('FAIL', `Godking duel: ${e.message.split('\n')[0]}`); }
+}
+
 section('engine speed patches');
 try {
   const out = execFileSync(process.execPath, [path.join(HERE, 'check_speedups.mjs'), 'scenarios/tohka-vs-kurumi.json', '1', '20'], { cwd: REPO, encoding: 'utf8' });

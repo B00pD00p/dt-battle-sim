@@ -1,5 +1,5 @@
 {
- "_about": "Noble Phantasms not yet obtainable on the global server. A hero whose own NP is listed here is simulated without it: Divinity as for heroes without an NP (tier 'awake', not 'npAwake') and a generic SSR relic (the site's default if that isn't the NP, else a class default). Edit as NPs reach global. confirmedGlobal records evidence and changes nothing. Sides with \"server\": \"tw\" (or DT_SERVER=tw) ignore this list (TW-field teams); so does a hero with \"npOut\": true in its team file (a forecast of that NP reaching global). Crassus's Molten Gold Crown and Lilith's Embrace of Rebirth added 2026-12-12 (user: TW meta, not global; dtwiki marks the Crown global, the Embrace not).",
+ "_about": "Noble Phantasms not yet obtainable on the global server. A hero whose own NP is listed here is simulated without it: Divinity as for heroes without an NP (tier 'awake', not 'npAwake') and a generic SSR relic (the site's default if that isn't the NP, else a class default). Edit as NPs reach global. confirmedGlobal records evidence and changes nothing. Sides with \"server\": \"tw\" (or DT_SERVER=tw) ignore this list (TW-field teams); so does a hero with \"npOut\": true in its team file (a forecast of that NP reaching global). Crassus's Molten Gold Crown and Lilith's Embrace of Rebirth added 2026-12-12 (user: TW meta, not global; dtwiki marks the Crown global, the Embrace not). Sources (user, 2026-12-15): don't use dtwiki's is_global tags on Noble Phantasms; search online for release evidence (official maintenance notes, Sea Goddess Vault announcements, hideoutgacha news) and ask the user.",
  "notGlobal": [
   "aegis_shield",
   "demonbane_divine_arrow",
@@ -43,5 +43,9 @@
   "archer": "dwarven_musket",
   "mage": "star_crystal_greatsword",
   "priest": "star_crystal_greathammer"
+ },
+ "seenInGlobalVault": {
+  "aegis_shield": "Athena: in the Vault Store of the 12-26 Nov 2026 global Sea Goddess Vault (hideoutgacha news, 12 November update); obtainable in limited numbers. Still listed as not global (user, 2026-12-07) until the user says otherwise.",
+  "fist_of_destruction": "Ares: in an October 2026 global Vault store (see confirmedGlobal). Still listed as not global (user, 2026-12-10) until the user says otherwise."
  }
 }

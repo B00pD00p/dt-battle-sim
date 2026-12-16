@@ -52,6 +52,13 @@ Team files in `teams/` hold one side each (`{ name, notes, side, pool }`). `pool
 
 On Windows: see `PC-SETUP.md` and `overnight.cmd`.
 
+## Godking Clash 1v1 (`sim/godking.mjs`)
+
+    node sim/godking.mjs --roster experiments/godking/roster.json --tier 30m --copy 22 --seeds 8 [--season N] [--power equal]
+    node sim/godking.mjs --heroes artemis,loki,athena --power equal --seeds 4      # quick look, site builds
+
+Runs the Godking Clash stage (copy type 16: copy 21 = 60 s, copy 22 = 120 s; one slot, no wyrm) through the engine. Every fighter of the roster meets every fighter of `--vs` (default: the roster itself) both ways on the same seeds; the report is a win-rate matrix and a ranking. A roster entry is a hero entry as in team files plus `power` (its CP for the fight) and optionally `wyrm` (only its artifacts count here) or `queue` (a tag team: one hero fights at a time, the next steps in when it falls). `--power equal` sets both sides to 10M so CP plays no part; real results need the game's CP figures, since every hit runs through CP formula 901. `--season` adds an `ArenaKingGlobalSeason` theme. Scenario files can use `"mode": "godking"` with `sim/run.mjs` too (`sim/scenario.mjs`). Rows are labelled apart from arena rows. Mechanics: `docs/mechanics-notes.md`, "Godking Clash".
+
 ## Which settings matter most
 
     node sim/sweep.mjs scenarios/tohka-vs-kurumi.json --seeds 8 [--side left] [--budget 540]

@@ -32,15 +32,19 @@ export const isPveData = n => n === 'stages.json.gz' || (/^[A-Za-z]+\.\d+\.json\
 
 const _env = {};
 // Hash of the engine, the game data and the overrides in use. parts: per-component hashes (for messages).
-export function envInfo({ pve = false } = {}) {
-  if (_env[pve]) return _env[pve];
+// mode: a battle mode whose rows must never mix with arena rows although it reads the same files (Godking Clash 1v1,
+// sim/godking.mjs): it enters the hash, so its rows carry their own env.
+export function envInfo({ pve = false, mode = null } = {}) {
+  const key = `${pve}|${mode ?? ''}`;
+  if (_env[key]) return _env[key];
   const site = path.join(LOCAL, 'site');
   const files = fs.existsSync(site) ? fs.readdirSync(site).filter(n => /\.(js|gz)$/.test(n) && (pve || !isPveData(n))).sort() : [];
   const parts = {};
   for (const n of files) parts[n.replace(/\.[0-9a-f]{12,}\./, '.')] = shortHash(fs.readFileSync(path.join(site, n)));
   for (const f of overrideFiles()) parts['override:' + path.basename(f)] = shortHash(fs.readFileSync(f));
+  if (mode) parts.mode = mode;
   const env = shortHash(JSON.stringify(parts));
-  return (_env[pve] = { env, parts });
+  return (_env[key] = { env, parts });
 }
 
 // Stable JSON (sorted keys) so that key order in team files doesn't change a hash.
@@ -67,7 +71,7 @@ export function latestRows(rows) {
 // changed since the rows were made: a rerun of the run command checks that, see runAll).
 export function provWarnings(rows) {
   const out = [];
-  const envOf = r => envInfo({ pve: !!r.pve }).env;
+  const envOf = r => envInfo({ pve: !!r.pve, mode: r.mode ?? null }).env;
   const legacy = rows.filter(r => !r.prov).length;
   if (legacy) out.push(`${legacy} of ${rows.length} rows have no provenance label (made before 2026-12-08); their inputs can't be checked.`);
   const otherEnv = rows.filter(r => r.prov && r.prov.env !== envOf(r));
