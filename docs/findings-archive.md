@@ -1109,3 +1109,13 @@ screenshots, and a searchable public page for Discord (one row per unit, with / 
 Two battle workers: about 47 minutes a theme (31,500 new fights plus an ~8 minute check of the fights already done),
 about 800 fights a minute; one worker about 510 a minute.
 
+## Round v47 results: wyrmspells for the user's teams (2026-12-15)
+
+PC, 30M, env `788f90ecb393`; one change per team file; paired vs each team's base, ±2 SE (`analysis/paired.py`). Full tables: `reports/v47.md`.
+
+- Green (Red 1 Kurumi, Atanith, Poseidon Overdrive off; 16 seeds global, 12 TW): Drain −5 (±5), Physical Resistance −6 (±5), Magic Block −7 (±5, lead worse), Furious Roar −1 (±3), Cleansing Roar −2 (±3), Drain + either roar −6. TW: Green wins 1%, every change within ±2. With Drain hosting, Pompey's damage share falls 5% → 2%, Atanith's 3% → 1%, the wyrm's 3% → 1% (reflected damage). 98-122 of 192 global battles with another roar were identical to the base.
+- Dark (6 seeds global): Physical Resistance +3 (±4), Magic Block 0 (±6), Drain −3 (±6).
+- Otherworld, Lupin version (6 seeds): Reincarnation / Boneclad / Soulbound / Soul Siphon Roar 0 (±0; 48-55 of 72 battles identical); Graveyard Guardian −11 (±12), Deathrattle Resonance −11, Wither −17, Shieldborn Rebirth −17, Whisper of the Deathless −17 (±9-10); Drain −10, Physical Resistance −15, Magic Block −12 (±10).
+- Blue Tohka (6 seeds; global Blue skipped as a mirror): Drain +7 (±8), Arcane Frenzy +7 (±10), Arcane Legacy +5 (±10), Physical Resistance +5, Arcane Blessing +3, Blessed Roar +3, Arcane Roar +2, Magic Block −2.
+- Dragonmight frequency (cast hook, 24 battles per team vs the global field): Green 0.83 a fight (none in 9), Dark 0.67 (11), Otherworld 0.54 (15), Blue 4.96 (0).
+
