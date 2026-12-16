@@ -155,6 +155,18 @@ export async function startEngine({ preload = 'all', siteDir = path.join(LOCAL, 
     if (src.split(a).length !== 2) throw new Error('engine changed: hit hook anchor not found; update sim/engine_host.mjs');
     src = src.replace(a, 'this._isAttack&&nn.CalcAttackAddAnger(t,r),(globalThis.__dtHit&&globalThis.__dtHit(t,e,h,p,g,s)),fn.EventComputeAfter(t,e,h,g,P,d,m)');
   }
+  // Projectile hooks (DT_PRJ_HOOK=1), used by sim/prj_block_probe.mjs:
+  //   __dtPrjNew(world, compProjectile, tableRow)   a projectile is created (tags filled right after)
+  //   __dtPrjDestroy(world, request, compProjectile) Action_Prj_Destroy removes a projectile (request.srcRoleEntity = who)
+  if (process.env.DT_PRJ_HOOK) {
+    for (const [a, b] of [
+      ['this.prjTags.Clear(),_=0,r=o.prj_tags.length', '(globalThis.__dtPrjNew&&globalThis.__dtPrjNew(t,this,o)),this.prjTags.Clear(),_=0,r=o.prj_tags.length'],
+      ['null!=(r=_.GetCompProjectile())&&(r.statusKit.destroyed=!0)', 'null!=(r=_.GetCompProjectile())&&(globalThis.__dtPrjDestroy&&globalThis.__dtPrjDestroy(t,e,r),r.statusKit.destroyed=!0)'],
+    ]) {
+      if (src.split(a).length !== 2) throw new Error('engine changed: projectile hook anchor not found; update sim/engine_host.mjs');
+      src = src.replace(a, b);
+    }
+  }
   // Timing hooks (DT_TIMING_HOOKS=1), used by sim/start_order_test.mjs to check start-of-battle ordering:
   //   __dtSite(world)                         a side enters the site (_SiteEnterBattle)
   //   __dtCast(world, casterUid, askillId)    an active skill starts (NoteASkillPlay)
