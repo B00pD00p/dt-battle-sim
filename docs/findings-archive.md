@@ -1109,3 +1109,7 @@ screenshots, and a searchable public page for Discord (one row per unit, with / 
 Two battle workers: about 47 minutes a theme (31,500 new fights plus an ~8 minute check of the fights already done),
 about 800 fights a minute; one worker about 510 a minute.
 
+
+## Round v48 results (2026-12-15, PC): Haste for Kurumi, Red 1 and Diamond 1
+
+The user's Green (Pompey 1, Lilith 3, Arachne 4, Poseidon 6 Overdrive off, Kurumi 7, Atanith 8; jade), 7 one-change Kurumi variants at Red 1 (star 13, Divinity 0) and Diamond 1 (star 19, Divinity 1), optimized global field, seeds 4-7 (672 battles; planned 8 seeds, but `--seeds 8 --first-seed 4` runs seeds 4-7). Bases: Red 1 35% (-0.29), Kurumi 58% of the damage, 17.6 s alive; Diamond 44% (-0.18), 72%, 21.9 s. Margin / Kurumi's damage per battle (±2 SE), Red 1 then Diamond: no Eagle (Haste 150, Dragonblood Seal +3.7% ATK) -0.19 / -5% (±15), -0.10 / +13% (±10); 6 Haste lines (180) -0.13 / +4%, +0.04 / +9%; Haste armor (182) -0.07 / +3%, +0.01 / +19% (±15); both (200) -0.10 / -12%, -0.07 / +5%; Attack armor -0.02 / -6%, +0.07 / +30% (±15); Attack armor + 6 ATK lines -0.03 / -8%, +0.06 / +31% (±16). Diamond 1 over Red 1: +8 pts (±12) [+0.11], Kurumi +72% (±24), +4.4 s alive. Extra Haste: no measurable value; Eagle's Haste: a lead; ATK at Diamond raises her damage clearly, the team only within noise. Report: `reports/v48.md`.
