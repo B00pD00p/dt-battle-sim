@@ -1110,6 +1110,17 @@ Two battle workers: about 47 minutes a theme (31,500 new fights plus an ~8 minut
 about 800 fights a minute; one worker about 510 a minute.
 
 
+## Round v47 results: wyrmspells for the user's teams (2026-12-15)
+
+PC, 30M, env `788f90ecb393`; one change per team file; paired vs each team's base, ±2 SE (`analysis/paired.py`). Full tables: `reports/v47.md`.
+
+- Green (Red 1 Kurumi, Atanith, Poseidon Overdrive off; 16 seeds global, 12 TW): Drain −5 (±5), Physical Resistance −6 (±5), Magic Block −7 (±5, lead worse), Furious Roar −1 (±3), Cleansing Roar −2 (±3), Drain + either roar −6. TW: Green wins 1%, every change within ±2. With Drain hosting, Pompey's damage share falls 5% → 2%, Atanith's 3% → 1%, the wyrm's 3% → 1% (reflected damage). 98-122 of 192 global battles with another roar were identical to the base.
+- Dark (6 seeds global): Physical Resistance +3 (±4), Magic Block 0 (±6), Drain −3 (±6).
+- Otherworld, Lupin version (6 seeds): Reincarnation / Boneclad / Soulbound / Soul Siphon Roar 0 (±0; 48-55 of 72 battles identical); Graveyard Guardian −11 (±12), Deathrattle Resonance −11, Wither −17, Shieldborn Rebirth −17, Whisper of the Deathless −17 (±9-10); Drain −10, Physical Resistance −15, Magic Block −12 (±10).
+- Blue Tohka (6 seeds; global Blue skipped as a mirror): Drain +7 (±8), Arcane Frenzy +7 (±10), Arcane Legacy +5 (±10), Physical Resistance +5, Arcane Blessing +3, Blessed Roar +3, Arcane Roar +2, Magic Block −2.
+- Dragonmight frequency (cast hook, 24 battles per team vs the global field): Green 0.83 a fight (none in 9), Dark 0.67 (11), Otherworld 0.54 (15), Blue 4.96 (0).
+
+
 ## Round v48 results (2026-12-15, PC): Haste for Kurumi, Red 1 and Diamond 1
 
 The user's Green (Pompey 1, Lilith 3, Arachne 4, Poseidon 6 Overdrive off, Kurumi 7, Atanith 8; jade), 7 one-change Kurumi variants at Red 1 (star 13, Divinity 0) and Diamond 1 (star 19, Divinity 1), optimized global field, seeds 4-7 (672 battles; planned 8 seeds, but `--seeds 8 --first-seed 4` runs seeds 4-7). Bases: Red 1 35% (-0.29), Kurumi 58% of the damage, 17.6 s alive; Diamond 44% (-0.18), 72%, 21.9 s. Margin / Kurumi's damage per battle (±2 SE), Red 1 then Diamond: no Eagle (Haste 150, Dragonblood Seal +3.7% ATK) -0.19 / -5% (±15), -0.10 / +13% (±10); 6 Haste lines (180) -0.13 / +4%, +0.04 / +9%; Haste armor (182) -0.07 / +3%, +0.01 / +19% (±15); both (200) -0.10 / -12%, -0.07 / +5%; Attack armor -0.02 / -6%, +0.07 / +30% (±15); Attack armor + 6 ATK lines -0.03 / -8%, +0.06 / +31% (±16). Diamond 1 over Red 1: +8 pts (±12) [+0.11], Kurumi +72% (±24), +4.4 s alive. Extra Haste: no measurable value; Eagle's Haste: a lead; ATK at Diamond raises her damage clearly, the team only within noise. Report: `reports/v48.md`.

@@ -439,3 +439,15 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | v48 (planned): the user's Green, 7 one-change Kurumi variants (Haste ladder 150-200, Attack armor, Attack armor + ATK lines) at Red 1 and Diamond 1, global, 8 fresh seeds, 1,344 battles, ~7 min with "overnight.cmd full" (~65 min on one core) | Haste is worth little for Kurumi (cloud check: noise in battles; drills mislead); Diamond is worth about +30 pts | | |
 | v48 run 2026-12-15 on the PC: 672 battles (4 seeds, not 8: `--first-seed N` runs seeds N..seeds-1) | as planned | extra Haste no effect (-0.13 to +0.04); no Eagle -0.19 / -0.10 (lead); Diamond Attack armor +30% Kurumi damage; Diamond over Red 1 +8 pts (±12) | Haste isn't worth building on Kurumi; `--seeds` is the last seed + 1, not a count, when `--first-seed` is set |
+
+## 2026-12-15 Round v47: wyrmspells for the user's teams
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v47: wyrmspells for the user's teams, 30M: Green slot 2 (Drain / Physical Resistance / Magic Block for Reflect) and slot 3 (Furious / Cleansing Roar), 16 seeds global + 12 TW; one-change screens of the Dark (slot 2), Otherworld and Blue (slot 2 and every faction roar / special), 6 seeds global; 4,644 battles (shared the PC with round v46) | Reflect and Invigorating Roar are Green's best (never tested on this lineup); the other teams' picks hold | Every current pick holds: Green Drain −5, other auras −6/−7, roars −1/−2; Otherworld roars inert, other specials −11 to −17; Blue Drain +7 / Arcane Frenzy +7 unclear. Dragonmight fires 0.5-0.8 times a fight outside Blue (the wyrm's own energy), ~5 in Blue | Roars only matter for a wyrm that gets to cast; Reflect as host is worth more than in a sub-slot |
+
+## 2026-12-15 Round v49 planned: Blue Tohka wyrmspells, slots 3 and 4
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v49 (planned): the user's Blue, every Arcane roar x special (3 x 4 = 12 files) vs the optimized global field, fresh seeds 6-17, 1,440 battles (~2 h on one core, ~12 min "full"); plus round v48's Kurumi files on seeds 8-11 (672, ~35 min) | Blue's wyrm casts ~5 times a fight, so slots 3-4 can matter; round v47's one-change leads (Arcane Frenzy +7, Arcane Legacy +5, ±10) may hold or may need a different roar with them | | |

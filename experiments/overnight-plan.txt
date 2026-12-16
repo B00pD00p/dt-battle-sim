@@ -8,37 +8,13 @@
 # Since 2026-12-15 overnight.cmd runs on ONE core by default (the PC lagged on all but two): times below are for one core
 # (pace not measured yet: ~350 Godking fights or ~20 arena battles a minute assumed). "overnight.cmd full" is several times faster.
 #
-# ===== Round v46 (planned 2026-12-15, revised the same day): Godking Clash 1v1 tier list with two spots per NP unit.
-# See experiments\v46\README.md. 106 units (every unit in the data; the 8 TW-only ones added 2026-12-15 15:04 at the user's
-# request) = 153 spots (47 units own a Noble Phantasm: with it and without it, global or not), every spot against every
-# other, both ways, 2 seeds: 46,512 fights per theme. 30m tier, site builds, equal CP, copy 22 (120 s).
-# The tier list is the average over the six seasons (user, 2026-12-15); each season's standouts are listed apart.
-# These lines run on 2 battle workers (--workers 2; user, 2026-12-15); the rest of the plan on one core.
-# Pace: ~510 fights a minute on one worker (measured 2026-12-15, wild), ~1,000 assumed on two; each line first spends
-# ~8 min checking which fights it already has. Fights from earlier runs are reused where names and builds match.
-# Wild (current season), as of 15:05 EST: ~10,400 fights left plus ~4,750 for the new units, ~25 min.
-# (done 2026-12-15) node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 2 --power equal --seeds 2 --out results\godking\v46-wild.jsonl > results\v46-godking-wild.txt
-# The other five seasons: about 31,500 new fights each, ~40 min each on two workers, ~3.3 h in all.
-# (done 2026-12-15) node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 1 --power equal --seeds 2 --out results\godking\v46-elemental.jsonl > results\v46-godking-elemental.txt
-# (done 2026-12-15) node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 3 --power equal --seeds 2 --out results\godking\v46-arcane.jsonl > results\v46-godking-arcane.txt
-# (done 2026-12-15) node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 4 --power equal --seeds 2 --out results\godking\v46-sanctum.jsonl > results\v46-godking-sanctum.txt
-# (done 2026-12-15) node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 5 --power equal --seeds 2 --out results\godking\v46-otherworld.jsonl > results\v46-godking-otherworld.txt
-# (done 2026-12-15) node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --season 6 --power equal --seeds 2 --out results\godking\v46-illusion.jsonl > results\v46-godking-illusion.txt
-#
-# ===== Round v47 (planned 2026-12-15): wyrmspells for the user's teams. See experiments\v47\README.md.
-# Status 2026-12-15 14:40 EST: Green, Dark and Otherworld finished; Blue was stopped early (~650 battles left, ~35 min on one core).
-# A: Green slot 2 (Drain / Physical Resistance / Magic Block for Reflect) and slot 3 (Furious / Cleansing Roar), 8 teams;
-#    16 seeds global (1,536 battles, ~8 min at ~190 a minute for ~25 s fights, round v45's Green pace) and 12 seeds TW
-#    (1,344, ~11 min at ~120 a minute). B-D: one-change screens of the Dark (4 teams), Otherworld (13) and Blue (9),
-#    6 seeds global (1,872 battles, ~12 min at ~160 a minute). About 4,750 battles, ~31 min; say ~35.
-node sim\league.mjs compare experiments\v47\green --field experiments\v31\field --tier 30m --seeds 16 --out results\v47-green-global.jsonl > results\v47-green-global.txt
-node sim\league.mjs compare experiments\v47\green --field teams-tw-field --tier 30m --seeds 12 --out results\v47-green-tw.jsonl > results\v47-green-tw.txt
-node sim\league.mjs compare experiments\v47\dark --field experiments\v31\field --tier 30m --seeds 6 --out results\v47-dark-global.jsonl > results\v47-dark-global.txt
-node sim\league.mjs compare experiments\v47\ow --field experiments\v31\field --tier 30m --seeds 6 --out results\v47-ow-global.jsonl > results\v47-ow-global.txt
-node sim\league.mjs compare experiments\v47\blue --field experiments\v31\field --tier 30m --seeds 6 --out results\v47-blue-global.jsonl > results\v47-blue-global.txt
-
-# ===== Round v48 (planned 2026-12-15): Haste for Kurumi, Red 1 and Diamond 1. See experiments\v48\README.md.
-# 14 team files (7 one-change Kurumi variants x Red 1 / Diamond 1) of the user's Green vs the optimized global field,
-# Ran 2026-12-15: seeds 4-7 only (672 battles; --first-seed N runs seeds N..seeds-1). Results in findings (round v48).
-# To add seeds 8-11 (672 more battles, ~34 min on one core, ~4 min with "overnight.cmd full"), change --seeds 8 to --seeds 12.
-# (done 2026-12-15) node sim\league.mjs compare experiments\v48\green --field experiments\v31\field --tier 30m --seeds 8 --first-seed 4 --out results\v48-green-global.jsonl > results\v48-green-global.txt
+# ===== Round v49 (planned 2026-12-15): Blue Tohka, best wyrmspells in slots 3 and 4; round v48's last seeds.
+# See experiments\v49\README.md. Rounds v46-v48 are done and in findings.
+# A: the user's Blue, every Arcane roar (3) x every Arcane special (4) = 12 files vs the optimized global field (its Blue
+#    is the mirror and is skipped), fresh seeds 6-17: 1,440 battles, ~2 h on one core at ~12 a minute for ~40 s fights
+#    (~12 min with "overnight.cmd full").
+node sim\league.mjs compare experiments\v49\blue --field experiments\v31\field --tier 30m --seeds 18 --first-seed 6 --out results\v49-blue-global.jsonl > results\v49-blue-global.txt
+# B: round v48's Kurumi files on seeds 8-11 (v48 ran 4-7; resumes into the same file, report over seeds 4-11):
+#    672 battles, ~35 min on one core at ~20 a minute for ~25 s fights (~4 min with "overnight.cmd full").
+node sim\league.mjs compare experiments\v48\green --field experiments\v31\field --tier 30m --seeds 12 --first-seed 4 --out results\v48-green-global.jsonl > results\v48-green-global.txt
+# Total ~2 h 35 min on one core, ~16 min with "overnight.cmd full".
