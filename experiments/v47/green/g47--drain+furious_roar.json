@@ -1,0 +1,81 @@
+{
+ "id": "g47--drain+furious_roar",
+ "base": "g47",
+ "name": "g47--drain+furious_roar",
+ "notes": "experiments/v47/base/green-user.json; wyrmspells agility_aura, drain_aura, furious_roar, wild_advance. Drain and the roar together.",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "drain_aura",
+    "furious_roar",
+    "wild_advance"
+   ],
+   "artifacts": [
+    "spear_of_longinus",
+    "dagdas_cauldron",
+    "golden_fleece",
+    "cupids_arrow",
+    "eye_of_horus",
+    "dreamcatcher",
+    "the_elysian_cup",
+    "sages_stone",
+    "vajra",
+    "orpheus_lyre"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "pompey",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 6
+   },
+   {
+    "hero": "kurumi-tokisaki",
+    "pos": 7,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_bow"
+    },
+    "star": 13,
+    "awake": 0
+   },
+   {
+    "hero": "poseidon",
+    "pos": 6,
+    "order": 1,
+    "odOff": true
+   },
+   {
+    "hero": "atanith",
+    "pos": 8,
+    "order": 3
+   }
+  ],
+  "account": {
+   "subSpells": {
+    "agility_aura": [
+     "brutality_aura",
+     "crit_aura",
+     "swiftstorm_aura",
+     "master_damage_boost_aura"
+    ],
+    "drain_aura": [
+     "master_damage_reduction_aura",
+     "reflect_aura"
+    ]
+   }
+  }
+ }
+}

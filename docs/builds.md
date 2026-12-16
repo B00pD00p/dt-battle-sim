@@ -6,12 +6,12 @@ Every change here is announced in that round's report ("Builds changed"). Field 
 stay on site defaults. "Site default" means the build `sim/scenario.mjs` gives a hero with no gear / subclass / relic
 set; with an NP not out on global (sim/np-availability.json) the relic falls back to the class's generic one.
 
-Last changed: 2026-12-14 (round v42: Kotori back to Martyr from round v43; Spimo AS lines and Loki ATK lines worth doing).
+Last changed: 2026-12-15 (round v47: no build change; every team's wyrmspells kept. Earlier: round v42, Kotori back to Martyr; Spimo AS lines and Loki ATK lines worth doing).
 
 ## Dark (today): `experiments/v39/base/dark39-user.json`
 
 Formation and Overdrive order: Pompey 1 (4th), Crassus 3 (2nd), Arachne 4 (6th), Lilith 6 (1st), Atanith 7 (3rd),
-Poseidon 8 (5th). Shadowbane: Agility Aura, Reflect Aura, Punishing Roar, Ultimate Punishment (kept: round v41).
+Poseidon 8 (5th). Shadowbane: Agility Aura, Reflect Aura, Punishing Roar, Ultimate Punishment (kept: rounds v41, v42; Reflect over the other auras: round v47).
 Artifacts: Heimdall's Horn, Solomon's Ring, Necromancer's Codex, Spear of Longinus, Midas's Hand, Elysian Cup, Sea
 God's Trident, Holy Grail, Eye of Horus, Orpheus Lyre (round v39 screen; v40 found no confirmed improvement).
 
@@ -33,7 +33,7 @@ Starlight, Star Crystal Greathammer (site default). Screened in round v42 (2 see
 ## Otherworld (Lupin version, forecast for 2026-12-31): `experiments/v39/base/ow39-lupin.json`
 
 Formation and Overdrive order: Kotori 1 (5th), Asmodeus 3 (1st), Faust 4 (Overdrive off), Spimo 6 (first, order -1),
-Lupin 7 (3rd), Loki 8 (4th). Nethercrypt: Agility Aura, Reflect Aura, Soulguard Roar, Summoning March. Artifacts:
+Lupin 7 (3rd), Loki 8 (4th). Nethercrypt: Agility Aura, Reflect Aura, Soulguard Roar, Summoning March (round v47: other specials −11 to −17 pts, roars inert, other auras worse). Artifacts:
 Golden Fleece, Cupid's Arrow, Sealed Magic Bottle, Anubis Scales, Zeus's Thunder, Anka Rune, Elysian Cup, Holy Grail,
 Spear of Longinus, Dreamcatcher (Dreamcatcher confirmed round v32; Zeus's Thunder kept, round v40).
 
@@ -48,7 +48,16 @@ Spear of Longinus, Dreamcatcher (Dreamcatcher confirmed round v32; Zeus's Thunde
 
 Units carry no gear substat lines unless a file sets `lines` (round v41's screens are the first to try them).
 
+## Green Kurumi (Red 1): `experiments/v47/base/green-user.json`
+
+Formation and Overdrive order: Pompey 1 (4th), Lilith 3 (2nd), Arachne 4 (5th), Poseidon 6 (Overdrive off), Kurumi 7
+(1st, Red 1), Atanith 8 (3rd) (round v45 + follow-up). Jade: Agility Aura, Reflect Aura, Invigorating Roar, Wild Advance
+(round v47: Drain / Physical Resistance / Magic Block hosts −5 to −7 pts, Furious / Cleansing Roar no effect).
+Kurumi: Sharpshooter, Crit armor, Last Whisper + Eagle Warrior Portrait, Star Crystal Bow (site default); open leads
+from the Kurumi gear check (PR #67): Attack armor (+10% her damage) and ATK substats (+12%, battles +12 ±10), not yet
+confirmed together. Other units: site defaults.
+
 ## Blue Tohka
 
 The user's Blue Tohka (Xuan Wu, Tohka, Azure Dragon, Artemis, Ophelia, Scheherazade) last ran as
-`experiments/v34/accounts/acct-blue--base.json` (round v34). Its builds haven't been reviewed under this policy yet.
+`experiments/v34/accounts/acct-blue--base.json` (round v34). Its builds haven't been reviewed under this policy yet. Wyrmspells (round v47, 6 seeds): Drain host +7 (±8) and Arcane Frenzy +7 (±10) are unclear leads over Reflect / Efficiency Mastery.

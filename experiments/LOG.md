@@ -431,3 +431,29 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | v46 revised (user): two spots per NP owner (with / without, any server), 145 spots, every theme (41,760 fights a theme, ~250,000 in all, ~2.6 h at the measured ~1,500 a minute; wild reuses ~25,000 from the first plan). Cloud check: Athena / Ares / Asmodeus / Crassus / Poseidon with NPs vs the field: Ares 91%, Athena 74%, Asmodeus 74%, Poseidon 64%, Crassus 53% | the NPs of the units the community rates highest carry them | Queued | dtwiki's NP tags are not a source (user); Athena's and Ares's NPs were seen in global Vault stores |
 | v46 final (user): every unit in the data (106, TW-only added), 153 entries (47 NP owners with / without), six themes, 46,512 fights a theme, 304,944 rows; Godking lines on 2 workers | as above | S: Kurumi 98, Loki (NP) 98, Urd 97, Aibell 96, Himiko (NP) 95, Hercules 94, Gaia 94; healers last; themes move units at most 11 points; NP-dependent Morgana +49, Catherine +42, Thor +33 (`reports/v46.md`) | Pace: ~800 Godking fights a minute on 2 workers (~47 min a theme incl. an ~8 min done-check), ~510 on 1 |
 | v46 theme labels (user spotted elemental units gaining in "wild") | the runs were labelled in faction order | Measured per-faction shift: season 1 sanctum +1.3, 2 elemental +2.0, 3 arcane +0.9, 4 wild +1.0, 5 otherworld +0.6, 6 illusion +0.6; current wild = season 4; files renamed; averages unchanged | Theme names aren't in the data: label themes by what they measurably favour, not by id order |
+
+
+## 2026-12-15 Kurumi's gear (cloud check)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| cloud check 2026-12-15: Kurumi's gear on the user's Green (Red 1, Atanith), 17 one-change variants, 864 battles (4 seeds) + 288 drills (16 seeds), 33 min | Crit armor is wasted at the Crit cap | Attack armor +10% her damage, ATK lines +12% (+12 pts in battles); Last Whisper + Eagle best; Bow = Greatsword; Scout = Sharpshooter | battles can't rank gear at 4 seeds; drills do, and the cap explains the Crit results |
+
+## 2026-12-15 Round v48 planned: Haste for Kurumi
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v48 (planned): the user's Green, 7 one-change Kurumi variants (Haste ladder 150-200, Attack armor, Attack armor + ATK lines) at Red 1 and Diamond 1, global, 8 fresh seeds, 1,344 battles, ~7 min with "overnight.cmd full" (~65 min on one core) | Haste is worth little for Kurumi (cloud check: noise in battles; drills mislead); Diamond is worth about +30 pts | | |
+| v48 run 2026-12-15 on the PC: 672 battles (4 seeds, not 8: `--first-seed N` runs seeds N..seeds-1) | as planned | extra Haste no effect (-0.13 to +0.04); no Eagle -0.19 / -0.10 (lead); Diamond Attack armor +30% Kurumi damage; Diamond over Red 1 +8 pts (±12) | Haste isn't worth building on Kurumi; `--seeds` is the last seed + 1, not a count, when `--first-seed` is set |
+
+## 2026-12-15 Round v47: wyrmspells for the user's teams
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v47: wyrmspells for the user's teams, 30M: Green slot 2 (Drain / Physical Resistance / Magic Block for Reflect) and slot 3 (Furious / Cleansing Roar), 16 seeds global + 12 TW; one-change screens of the Dark (slot 2), Otherworld and Blue (slot 2 and every faction roar / special), 6 seeds global; 4,644 battles (shared the PC with round v46) | Reflect and Invigorating Roar are Green's best (never tested on this lineup); the other teams' picks hold | Every current pick holds: Green Drain −5, other auras −6/−7, roars −1/−2; Otherworld roars inert, other specials −11 to −17; Blue Drain +7 / Arcane Frenzy +7 unclear. Dragonmight fires 0.5-0.8 times a fight outside Blue (the wyrm's own energy), ~5 in Blue | Roars only matter for a wyrm that gets to cast; Reflect as host is worth more than in a sub-slot |
+
+## 2026-12-15 Round v49 planned: Blue Tohka wyrmspells, slots 3 and 4
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v49 (planned): the user's Blue, every Arcane roar x special (3 x 4 = 12 files) vs the optimized global field, fresh seeds 6-17, 1,440 battles (~2 h on one core, ~12 min "full"); plus round v48's Kurumi files on seeds 8-11 (672, ~35 min) | Blue's wyrm casts ~5 times a fight, so slots 3-4 can matter; round v47's one-change leads (Arcane Frenzy +7, Arcane Legacy +5, ±10) may hold or may need a different roar with them | | |
