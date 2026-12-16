@@ -438,3 +438,4 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | v48 (planned): the user's Green, 7 one-change Kurumi variants (Haste ladder 150-200, Attack armor, Attack armor + ATK lines) at Red 1 and Diamond 1, global, 8 fresh seeds, 1,344 battles, ~7 min with "overnight.cmd full" (~65 min on one core) | Haste is worth little for Kurumi (cloud check: noise in battles; drills mislead); Diamond is worth about +30 pts | | |
+| v48 run 2026-12-15 on the PC: 672 battles (4 seeds, not 8: `--first-seed N` runs seeds N..seeds-1) | as planned | extra Haste no effect (-0.13 to +0.04); no Eagle -0.19 / -0.10 (lead); Diamond Attack armor +30% Kurumi damage; Diamond over Red 1 +8 pts (±12) | Haste isn't worth building on Kurumi; `--seeds` is the last seed + 1, not a count, when `--first-seed` is set |

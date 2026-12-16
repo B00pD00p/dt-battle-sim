@@ -11,7 +11,7 @@ user's Green (`reports/green-vs-dark.md`, with Chiron): Diamond +32 pts.
 
 | Teams | Variants (one change to Kurumi; each at Red 1 `r48` and Diamond 1 `d48`) | Kurumi's Haste | Field | Seeds | Battles |
 |---|---|---|---|---|---|
-| The user's Green (`base/green-user.json`: Pompey 1, Lilith 3, Arachne 4, Poseidon 6 Overdrive off, Kurumi 7, Atanith 8; jade) | base (Crit armor, Last Whisper + Eagle) | 162 | optimized global (`experiments/v31/field`) | 4-11 | 1,344 |
+| The user's Green (`base/green-user.json`: Pompey 1, Lilith 3, Arachne 4, Poseidon 6 Overdrive off, Kurumi 7, Atanith 8; jade) | base (Crit armor, Last Whisper + Eagle) | 162 | optimized global (`experiments/v31/field`) | 4-7 (ran; 4-11 planned) | 672 |
 | | no Eagle (Dragonblood Seal; also +3.7% ATK) | 150 | | | |
 | | 6 Haste lines | 180 | | | |
 | | Haste armor | 182 | | | |
