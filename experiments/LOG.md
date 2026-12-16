@@ -437,4 +437,4 @@ One line per round: why it was run, what happened, what it taught. A round that 
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
-| v48 (planned): the user's Green, 7 one-change Kurumi variants (Haste ladder 150-200, Attack armor, Attack armor + ATK lines) at Red 1 and Diamond 1, global, 12 fresh seeds, 2,016 battles, ~11 min | Haste is worth little for Kurumi (cloud check: noise in battles; drills mislead); Diamond is worth about +30 pts | | |
+| v48 (planned): the user's Green, 7 one-change Kurumi variants (Haste ladder 150-200, Attack armor, Attack armor + ATK lines) at Red 1 and Diamond 1, global, 8 fresh seeds, 1,344 battles, ~7 min with "overnight.cmd full" (~65 min on one core) | Haste is worth little for Kurumi (cloud check: noise in battles; drills mislead); Diamond is worth about +30 pts | | |

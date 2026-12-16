@@ -10,8 +10,8 @@ Divinity 1; prefix d48). Haste ladder: no Eagle (Dragonblood Seal, Haste 0), bas
 Haste armor (+20 -> 32), both (+38 -> 50); plus Attack armor and Attack armor + ATK lines (the cloud check's
 suggested build, never run together), as the non-Haste comparison.
 Writes experiments/v48/green/{r48,d48}--*.json. Run (overnight-plan.txt):
-  node sim/league.mjs compare experiments/v48/green --field experiments/v31/field --tier 30m --seeds 12 --first-seed 4
-Seeds 4-15: new for these files and past the cloud check's seeds 0-3.
+  node sim/league.mjs compare experiments/v48/green --field experiments/v31/field --tier 30m --seeds 8 --first-seed 4
+Seeds 4-11: new for these files and past the cloud check's seeds 0-3.
 """
 import copy, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
