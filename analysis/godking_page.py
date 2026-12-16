@@ -38,7 +38,7 @@ def chip(s):
     border = '1px solid #2E3648'
     soon = ''
     return (f'<div style="display: flex; align-items: center; gap: 7px; padding: 8px 9px; border-radius: 8px; background: #1F2633; border: {border}; min-width: 0">'
-            f'<span style="font: 600 {14 if len(name(s["base"])) > 12 else 15}px Inter, sans-serif; color: #F3F4F6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0{"; letter-spacing: -0.3px" if len(name(s["base"])) > 12 else ""}">{e(name(s["base"]))}</span>'
+            f'<span style="font: 600 {13 if len(name(s["base"])) > 14 else 14 if len(name(s["base"])) > 12 else 15}px Inter, sans-serif; color: #F3F4F6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0{"; letter-spacing: -0.3px" if len(name(s["base"])) > 12 else ""}">{e(name(s["base"]))}</span>'
             f'{np_badge}{flag}{soon}'
             f'<span style="margin-left: auto; flex-shrink: 0; font: 500 13px Inter, sans-serif; color: #B8C0CC">{pct(s["m"])}</span></div>')
 
@@ -147,7 +147,7 @@ def main():
     stand = ''
     if len(seasons) > 1:
         for t in seasons:
-            ups = sorted(d['standouts'].get(t, []), key=lambda r: -r[1])
+            ups = sorted(d['standouts'].get(t, []), key=lambda r: -abs(r[1]))
             items = ', '.join(f'{e(disp(x))} <span style="color: {"#4ADE80" if v > 0 else "#F87171"}">{round(100 * v):+d}</span>' for x, v in ups[:6]) or '<span style="color: #9AA4B2">none</span>'
             stand += f'<div style="padding: 8px 12px; border-radius: 6px; background: #1F2633; font: 500 14px Inter, sans-serif; color: #E5E7EB; line-height: 1.45"><b style="color: #F9FAFB">{e(t.capitalize())}</b>: {items}</div>'
     dep = d.get('dep', {})

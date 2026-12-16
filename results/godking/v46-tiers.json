@@ -1,0 +1,7810 @@
+{
+"seasons": [
+"wild",
+"elemental",
+"arcane",
+"sanctum",
+"otherworld",
+"illusion"
+],
+"tiers": [
+[
+"S",
+0.85
+],
+[
+"A",
+0.7
+],
+[
+"B",
+0.55
+],
+[
+"C",
+0.4
+],
+[
+"D",
+0.25
+],
+[
+"E",
+-1
+]
+],
+"dep_heavy": 0.15,
+"dep_some": 0.08,
+"spots": {
+"aibell": {
+"label": "aibell",
+"base": "aibell",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "mage",
+"factions": [
+"otherworld",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.959920634920635,
+"lo": 0.9535714285714286,
+"hi": 0.9630952380952381,
+"elo": 2732.289871506303,
+"erank": 4,
+"tier": "S",
+"into_tanks": -0.022420634920634952,
+"into_slow": 0.027007469654528493,
+"hp": 0.3794091316046979,
+"worst": [
+[
+"loki",
+0.0
+],
+[
+"tohka-yatogami",
+0.0
+],
+[
+"gaia",
+0.041666666666666664
+]
+],
+"seasons": {
+"wild": 0.9630952380952381,
+"elemental": 0.9607142857142857,
+"arcane": 0.9607142857142857,
+"sanctum": 0.9583333333333334,
+"otherworld": 0.9630952380952381,
+"illusion": 0.9535714285714286
+}
+},
+"andvari": {
+"label": "andvari",
+"base": "andvari",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "warrior",
+"factions": [
+"arcane",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.47440476190476194,
+"lo": 0.444047619047619,
+"hi": 0.5059523809523809,
+"elo": 1468.633296470382,
+"erank": 84,
+"tier": "C",
+"into_tanks": -0.07696886446886447,
+"into_slow": 0.16121615312791776,
+"hp": 0.6378411781079133,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.444047619047619,
+"elemental": 0.4666666666666667,
+"arcane": 0.49166666666666664,
+"sanctum": 0.47023809523809523,
+"otherworld": 0.46785714285714286,
+"illusion": 0.5059523809523809
+}
+},
+"anubis": {
+"label": "anubis (NP)",
+"base": "anubis",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "guardian",
+"factions": [
+"otherworld",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.11369047619047619,
+"lo": 0.10952380952380952,
+"hi": 0.12142857142857143,
+"elo": 554.3398314684049,
+"erank": 138,
+"tier": "E",
+"into_tanks": -0.0841765873015873,
+"into_slow": 0.17287414965986397,
+"hp": 0.81684194412474,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.11071428571428571,
+"elemental": 0.11428571428571428,
+"arcane": 0.11190476190476191,
+"sanctum": 0.11428571428571428,
+"otherworld": 0.10952380952380952,
+"illusion": 0.12142857142857143
+}
+},
+"anubis (no NP)": {
+"label": "anubis (no NP)",
+"base": "anubis",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "guardian",
+"factions": [
+"otherworld",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.08928571428571429,
+"lo": 0.0869047619047619,
+"hi": 0.09047619047619047,
+"elo": 451.3213747601021,
+"erank": 142,
+"tier": "E",
+"into_tanks": -0.07886904761904762,
+"into_slow": 0.1615646258503401,
+"hp": 0.8646329798513411,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.09047619047619047,
+"elemental": 0.08928571428571429,
+"arcane": 0.0869047619047619,
+"sanctum": 0.09047619047619047,
+"otherworld": 0.08928571428571429,
+"illusion": 0.08928571428571429
+}
+},
+"apollo": {
+"label": "apollo (NP)",
+"base": "apollo",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"otherworld",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.6265873015873016,
+"lo": 0.6178571428571429,
+"hi": 0.6392857142857142,
+"elo": 1788.3607457811265,
+"erank": 54,
+"tier": "B",
+"into_tanks": -0.014407814407814468,
+"into_slow": 0.1569094304388422,
+"hp": 0.7804830730822698,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"ares",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6178571428571429,
+"elemental": 0.6345238095238095,
+"arcane": 0.6238095238095238,
+"sanctum": 0.6238095238095238,
+"otherworld": 0.6392857142857142,
+"illusion": 0.6202380952380953
+}
+},
+"apollo (no NP)": {
+"label": "apollo (no NP)",
+"base": "apollo",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"otherworld",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5511904761904762,
+"lo": 0.530952380952381,
+"hi": 0.5642857142857143,
+"elo": 1628.8999468906693,
+"erank": 68,
+"tier": "B",
+"into_tanks": -0.014331501831501892,
+"into_slow": 0.1914565826330532,
+"hp": 0.724603494627161,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"ares",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.530952380952381,
+"elemental": 0.5595238095238095,
+"arcane": 0.5523809523809524,
+"sanctum": 0.5488095238095239,
+"otherworld": 0.5642857142857143,
+"illusion": 0.5511904761904762
+}
+},
+"arachne": {
+"label": "arachne",
+"base": "arachne",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "mage",
+"factions": [
+"illusion",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7452380952380953,
+"lo": 0.7392857142857143,
+"hi": 0.7535714285714286,
+"elo": 2078.014022028742,
+"erank": 39,
+"tier": "A",
+"into_tanks": 0.20027472527472523,
+"into_slow": 0.23270308123249295,
+"hp": 0.8711046512172476,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"gaia",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7535714285714286,
+"elemental": 0.7440476190476191,
+"arcane": 0.7392857142857143,
+"sanctum": 0.7404761904761905,
+"otherworld": 0.7476190476190476,
+"illusion": 0.7464285714285714
+}
+},
+"ares": {
+"label": "ares (NP)",
+"base": "ares",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP in a global Vault store (limited)",
+"cls": "warrior",
+"factions": [
+"illusion",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.9130952380952381,
+"lo": 0.9023809523809524,
+"hi": 0.9178571428571428,
+"elo": 2542.1756751863195,
+"erank": 8,
+"tier": "S",
+"into_tanks": 0.053250915750915784,
+"into_slow": 0.06974789915966384,
+"hp": 0.8540408519317939,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"hera",
+0.0
+],
+[
+"himiko",
+0.0
+]
+],
+"seasons": {
+"wild": 0.9154761904761904,
+"elemental": 0.9119047619047619,
+"arcane": 0.9178571428571428,
+"sanctum": 0.9142857142857143,
+"otherworld": 0.9166666666666666,
+"illusion": 0.9023809523809524
+}
+},
+"ares (no NP)": {
+"label": "ares (no NP)",
+"base": "ares",
+"noNp": true,
+"flag": "",
+"np": "NP in a global Vault store (limited)",
+"cls": "warrior",
+"factions": [
+"illusion",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7617063492063493,
+"lo": 0.7345238095238096,
+"hi": 0.7833333333333333,
+"elo": 2124.661499233059,
+"erank": 31,
+"tier": "A",
+"into_tanks": -0.008501221001221082,
+"into_slow": 0.1369864612511671,
+"hp": 0.8186741374750811,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7607142857142857,
+"elemental": 0.7523809523809524,
+"arcane": 0.7833333333333333,
+"sanctum": 0.7642857142857142,
+"otherworld": 0.775,
+"illusion": 0.7345238095238096
+}
+},
+"artemis": {
+"label": "artemis",
+"base": "artemis",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "archer",
+"factions": [
+"arcane",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.8835317460317461,
+"lo": 0.8714285714285714,
+"hi": 0.9119047619047619,
+"elo": 2429.963235010212,
+"erank": 11,
+"tier": "S",
+"into_tanks": -0.008531746031746112,
+"into_slow": 0.06826563958916887,
+"hp": 0.9023060874192858,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"hercules",
+0.0
+],
+[
+"kurumi-tokisaki",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8773809523809524,
+"elemental": 0.875,
+"arcane": 0.8904761904761904,
+"sanctum": 0.8714285714285714,
+"otherworld": 0.875,
+"illusion": 0.9119047619047619
+}
+},
+"arthur": {
+"label": "arthur (NP)",
+"base": "arthur",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "warrior",
+"factions": [
+"sanctum",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.20714285714285716,
+"lo": 0.19642857142857142,
+"hi": 0.21428571428571427,
+"elo": 818.5291558785448,
+"erank": 122,
+"tier": "E",
+"into_tanks": -0.003617216117216132,
+"into_slow": 0.21887755102040815,
+"hp": 0.5954936800939792,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.20238095238095238,
+"elemental": 0.21428571428571427,
+"arcane": 0.20714285714285716,
+"sanctum": 0.2130952380952381,
+"otherworld": 0.20952380952380953,
+"illusion": 0.19642857142857142
+}
+},
+"arthur (no NP)": {
+"label": "arthur (no NP)",
+"base": "arthur",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "warrior",
+"factions": [
+"sanctum",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.19662698412698412,
+"lo": 0.17142857142857143,
+"hi": 0.21785714285714286,
+"elo": 790.6684428362988,
+"erank": 124,
+"tier": "E",
+"into_tanks": 0.010103785103785096,
+"into_slow": 0.22769274376417234,
+"hp": 0.6132844091961343,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.1976190476190476,
+"elemental": 0.21785714285714286,
+"arcane": 0.19404761904761905,
+"sanctum": 0.20238095238095238,
+"otherworld": 0.19642857142857142,
+"illusion": 0.17142857142857143
+}
+},
+"asmodeus": {
+"label": "asmodeus (NP)",
+"base": "asmodeus",
+"noNp": false,
+"flag": "",
+"np": "NP not on global",
+"cls": "warrior",
+"factions": [
+"otherworld",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7180555555555556,
+"lo": 0.705952380952381,
+"hi": 0.7309523809523809,
+"elo": 2060.6203208363195,
+"erank": 40,
+"tier": "A",
+"into_tanks": 0.20662393162393167,
+"into_slow": 0.21658496732026133,
+"hp": 0.8891673254887505,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"drake",
+0.0
+],
+[
+"gaia",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7154761904761905,
+"elemental": 0.719047619047619,
+"arcane": 0.7142857142857143,
+"sanctum": 0.7309523809523809,
+"otherworld": 0.7226190476190476,
+"illusion": 0.705952380952381
+}
+},
+"asmodeus (no NP)": {
+"label": "asmodeus (no NP)",
+"base": "asmodeus",
+"noNp": true,
+"flag": "",
+"np": "NP not on global",
+"cls": "warrior",
+"factions": [
+"otherworld",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7113095238095237,
+"lo": 0.7023809523809523,
+"hi": 0.7226190476190476,
+"elo": 2031.6703485076032,
+"erank": 42,
+"tier": "A",
+"into_tanks": 0.22458791208791218,
+"into_slow": 0.22496498599439785,
+"hp": 0.8959024633878299,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"drake",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7023809523809523,
+"elemental": 0.7154761904761905,
+"arcane": 0.7142857142857143,
+"sanctum": 0.7107142857142857,
+"otherworld": 0.7226190476190476,
+"illusion": 0.7023809523809523
+}
+},
+"asteros": {
+"label": "asteros",
+"base": "asteros",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "warrior",
+"factions": [
+"wild",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.34920634920634924,
+"lo": 0.3261904761904762,
+"hi": 0.40595238095238095,
+"elo": 1171.8373349541428,
+"erank": 103,
+"tier": "D",
+"into_tanks": -0.12644993894993897,
+"into_slow": 0.12056489262371611,
+"hp": 0.345028115936388,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.3345238095238095,
+"elemental": 0.3273809523809524,
+"arcane": 0.35,
+"sanctum": 0.40595238095238095,
+"otherworld": 0.35119047619047616,
+"illusion": 0.3261904761904762
+}
+},
+"atanith": {
+"label": "atanith",
+"base": "atanith",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "priest",
+"factions": [
+"illusion",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.05992063492063492,
+"lo": 0.05714285714285714,
+"hi": 0.07023809523809524,
+"elo": 353.17606035446147,
+"erank": 146,
+"tier": "E",
+"into_tanks": -0.056715506715506715,
+"into_slow": 0.11841269841269839,
+"hp": 0.5954957867254884,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"anubis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.05714285714285714,
+"elemental": 0.058333333333333334,
+"arcane": 0.07023809523809524,
+"sanctum": 0.058333333333333334,
+"otherworld": 0.058333333333333334,
+"illusion": 0.05714285714285714
+}
+},
+"athena": {
+"label": "athena (NP)",
+"base": "athena",
+"noNp": false,
+"flag": "\u2020",
+"np": "NP in a global Vault store (limited)",
+"cls": "guardian",
+"factions": [
+"sanctum",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7279761904761904,
+"lo": 0.7107142857142857,
+"hi": 0.7583333333333333,
+"elo": 2057.5266252759566,
+"erank": 41,
+"tier": "A",
+"into_tanks": 0.013343253968254087,
+"into_slow": 0.11641156462585034,
+"hp": 0.5389656968046407,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7107142857142857,
+"elemental": 0.7392857142857143,
+"arcane": 0.7119047619047619,
+"sanctum": 0.7583333333333333,
+"otherworld": 0.7226190476190476,
+"illusion": 0.725
+}
+},
+"athena (no NP)": {
+"label": "athena (no NP)",
+"base": "athena",
+"noNp": true,
+"flag": "",
+"np": "NP in a global Vault store (limited)",
+"cls": "guardian",
+"factions": [
+"sanctum",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.578968253968254,
+"lo": 0.5607142857142857,
+"hi": 0.611904761904762,
+"elo": 1681.8276861332986,
+"erank": 61,
+"tier": "B",
+"into_tanks": -0.05119047619047623,
+"into_slow": 0.13956916099773242,
+"hp": 0.4932773174309761,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5607142857142857,
+"elemental": 0.5928571428571429,
+"arcane": 0.569047619047619,
+"sanctum": 0.611904761904762,
+"otherworld": 0.5714285714285714,
+"illusion": 0.5678571428571428
+}
+},
+"azure-dragon": {
+"label": "azure-dragon (NP)",
+"base": "azure-dragon",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "warrior",
+"factions": [
+"otherworld",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.6601190476190476,
+"lo": 0.6440476190476191,
+"hi": 0.6964285714285714,
+"elo": 1899.7047164344576,
+"erank": 49,
+"tier": "B",
+"into_tanks": -0.039926739926739896,
+"into_slow": 0.1366496598639455,
+"hp": 0.8838857333818625,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6464285714285715,
+"elemental": 0.6440476190476191,
+"arcane": 0.6678571428571428,
+"sanctum": 0.6511904761904762,
+"otherworld": 0.6964285714285714,
+"illusion": 0.6547619047619048
+}
+},
+"azure-dragon (no NP)": {
+"label": "azure-dragon (no NP)",
+"base": "azure-dragon",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "warrior",
+"factions": [
+"otherworld",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.6251984126984127,
+"lo": 0.6107142857142858,
+"hi": 0.65,
+"elo": 1817.1140126111322,
+"erank": 52,
+"tier": "B",
+"into_tanks": -0.01942918192918197,
+"into_slow": 0.16136621315192734,
+"hp": 0.8522355400911849,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6190476190476191,
+"elemental": 0.6130952380952381,
+"arcane": 0.6369047619047619,
+"sanctum": 0.6107142857142858,
+"otherworld": 0.65,
+"illusion": 0.6214285714285714
+}
+},
+"beowulf": {
+"label": "beowulf",
+"base": "beowulf",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "warrior",
+"factions": [
+"otherworld",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.325,
+"lo": 0.30238095238095236,
+"hi": 0.34523809523809523,
+"elo": 1102.0618672806881,
+"erank": 111,
+"tier": "D",
+"into_tanks": -0.010897435897435914,
+"into_slow": 0.21500000000000002,
+"hp": 0.6434959618050081,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.30238095238095236,
+"elemental": 0.31785714285714284,
+"arcane": 0.34523809523809523,
+"sanctum": 0.33095238095238094,
+"otherworld": 0.3345238095238095,
+"illusion": 0.319047619047619
+}
+},
+"biqisi": {
+"label": "biqisi (NP)",
+"base": "biqisi",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP not on global",
+"cls": "priest",
+"factions": [
+"wild",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.4875,
+"lo": 0.46785714285714286,
+"hi": 0.5059523809523809,
+"elo": 1489.1335965979902,
+"erank": 80,
+"tier": "C",
+"into_tanks": 0.16314102564102567,
+"into_slow": 0.048333333333333395,
+"hp": 0.6002485397640299,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.46785714285714286,
+"elemental": 0.4845238095238095,
+"arcane": 0.5059523809523809,
+"sanctum": 0.4845238095238095,
+"otherworld": 0.49642857142857144,
+"illusion": 0.4857142857142857
+}
+},
+"biqisi (no NP)": {
+"label": "biqisi (no NP)",
+"base": "biqisi",
+"noNp": true,
+"flag": "",
+"np": "NP not on global",
+"cls": "priest",
+"factions": [
+"wild",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.19583333333333333,
+"lo": 0.1880952380952381,
+"hi": 0.20952380952380953,
+"elo": 781.5412002548356,
+"erank": 125,
+"tier": "E",
+"into_tanks": 0.020512820512820523,
+"into_slow": 0.03,
+"hp": 0.2860390704708909,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.1880952380952381,
+"elemental": 0.19404761904761905,
+"arcane": 0.20952380952380953,
+"sanctum": 0.19285714285714287,
+"otherworld": 0.19404761904761905,
+"illusion": 0.19642857142857142
+}
+},
+"brynhild": {
+"label": "brynhild (NP)",
+"base": "brynhild",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP out on global",
+"cls": "warrior",
+"factions": [
+"sanctum",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.4880952380952381,
+"lo": 0.4607142857142857,
+"hi": 0.5214285714285715,
+"elo": 1483.207635879488,
+"erank": 82,
+"tier": "C",
+"into_tanks": -0.0954670329670329,
+"into_slow": 0.12940476190476197,
+"hp": 0.6966592827705315,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.4607142857142857,
+"elemental": 0.5214285714285715,
+"arcane": 0.48928571428571427,
+"sanctum": 0.475,
+"otherworld": 0.49166666666666664,
+"illusion": 0.49047619047619045
+}
+},
+"brynhild (no NP)": {
+"label": "brynhild (no NP)",
+"base": "brynhild",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "warrior",
+"factions": [
+"sanctum",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.29603174603174603,
+"lo": 0.26071428571428573,
+"hi": 0.34404761904761905,
+"elo": 1029.9048353105009,
+"erank": 115,
+"tier": "D",
+"into_tanks": 0.00044261294261294104,
+"into_slow": 0.24480158730158735,
+"hp": 0.6421866900540588,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.2857142857142857,
+"elemental": 0.34404761904761905,
+"arcane": 0.29404761904761906,
+"sanctum": 0.2869047619047619,
+"otherworld": 0.3047619047619048,
+"illusion": 0.26071428571428573
+}
+},
+"caesar": {
+"label": "caesar (NP)",
+"base": "caesar",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "guardian",
+"factions": [
+"sanctum",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5992063492063492,
+"lo": 0.5952380952380952,
+"hi": 0.6023809523809524,
+"elo": 1730.0848751653255,
+"erank": 57,
+"tier": "B",
+"into_tanks": -0.20684523809523808,
+"into_slow": 0.04960317460317465,
+"hp": 0.5894557013496973,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5952380952380952,
+"elemental": 0.5952380952380952,
+"arcane": 0.6023809523809524,
+"sanctum": 0.6,
+"otherworld": 0.6023809523809524,
+"illusion": 0.6
+}
+},
+"caesar (no NP)": {
+"label": "caesar (no NP)",
+"base": "caesar",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "guardian",
+"factions": [
+"sanctum",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5547619047619048,
+"lo": 0.55,
+"hi": 0.5607142857142857,
+"elo": 1635.406227970953,
+"erank": 67,
+"tier": "B",
+"into_tanks": -0.1797619047619048,
+"into_slow": 0.06258503401360538,
+"hp": 0.6342862715169595,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5571428571428572,
+"elemental": 0.55,
+"arcane": 0.5607142857142857,
+"sanctum": 0.5583333333333333,
+"otherworld": 0.5511904761904762,
+"illusion": 0.5511904761904762
+}
+},
+"caligula": {
+"label": "caligula",
+"base": "caligula",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "priest",
+"factions": [
+"wild",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.022023809523809525,
+"lo": 0.01904761904761905,
+"hi": 0.02261904761904762,
+"elo": 43.88864212504495,
+"erank": 152,
+"tier": "E",
+"into_tanks": -0.022023809523809525,
+"into_slow": 0.030476190476190473,
+"hp": 0.617049854844487,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"anubis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.02261904761904762,
+"elemental": 0.02261904761904762,
+"arcane": 0.01904761904761905,
+"sanctum": 0.02261904761904762,
+"otherworld": 0.02261904761904762,
+"illusion": 0.02261904761904762
+}
+},
+"catherine": {
+"label": "catherine (NP)",
+"base": "catherine",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP out on global",
+"cls": "mage",
+"factions": [
+"elemental",
+"arcane"
+],
+"forecast": "2027-01-14",
+"tw": false,
+"m": 0.5349206349206349,
+"lo": 0.5202380952380953,
+"hi": 0.5845238095238096,
+"elo": 1590.0462313225696,
+"erank": 71,
+"tier": "C",
+"into_tanks": 0.027579365079365092,
+"into_slow": 0.2355042016806722,
+"hp": 0.796479199018962,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"asmodeus",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5845238095238096,
+"elemental": 0.5238095238095238,
+"arcane": 0.5261904761904762,
+"sanctum": 0.5202380952380953,
+"otherworld": 0.5238095238095238,
+"illusion": 0.530952380952381
+}
+},
+"catherine (no NP)": {
+"label": "catherine (no NP)",
+"base": "catherine",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "mage",
+"factions": [
+"elemental",
+"arcane"
+],
+"forecast": "2027-01-14",
+"tw": false,
+"m": 0.11369047619047619,
+"lo": 0.10833333333333334,
+"hi": 0.11904761904761904,
+"elo": 563.5970343059263,
+"erank": 137,
+"tier": "E",
+"into_tanks": 9.157509157510513e-05,
+"into_slow": 0.21555788982259572,
+"hp": 0.6612402271345539,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.11785714285714285,
+"elemental": 0.10833333333333334,
+"arcane": 0.11904761904761904,
+"sanctum": 0.1130952380952381,
+"otherworld": 0.10833333333333334,
+"illusion": 0.11547619047619048
+}
+},
+"cerberus": {
+"label": "cerberus",
+"base": "cerberus",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "mage",
+"factions": [
+"illusion",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.18174603174603177,
+"lo": 0.16547619047619047,
+"hi": 0.20595238095238094,
+"elo": 757.1931389010535,
+"erank": 127,
+"tier": "E",
+"into_tanks": 0.018574481074481036,
+"into_slow": 0.2193977591036414,
+"hp": 0.5470167582858455,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.20595238095238094,
+"elemental": 0.17976190476190476,
+"arcane": 0.18452380952380953,
+"sanctum": 0.18452380952380953,
+"otherworld": 0.17023809523809524,
+"illusion": 0.16547619047619047
+}
+},
+"chiron": {
+"label": "chiron",
+"base": "chiron",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "priest",
+"factions": [
+"sanctum",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.004761904761904762,
+"lo": 0.004761904761904762,
+"hi": 0.004761904761904762,
+"elo": -208.56459442290793,
+"erank": 153,
+"tier": "E",
+"into_tanks": -0.004761904761904762,
+"into_slow": -0.004761904761904762,
+"hp": 0.2869307237159174,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"anubis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.004761904761904762,
+"elemental": 0.004761904761904762,
+"arcane": 0.004761904761904762,
+"sanctum": 0.004761904761904762,
+"otherworld": 0.004761904761904762,
+"illusion": 0.004761904761904762
+}
+},
+"cleopatra": {
+"label": "cleopatra",
+"base": "cleopatra",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "mage",
+"factions": [
+"otherworld",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.1984126984126984,
+"lo": 0.18214285714285713,
+"hi": 0.21666666666666667,
+"elo": 807.1195895373532,
+"erank": 123,
+"tier": "E",
+"into_tanks": 0.013125763125763135,
+"into_slow": 0.24439775910364145,
+"hp": 0.6755448555497404,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.19285714285714287,
+"elemental": 0.18214285714285713,
+"arcane": 0.1976190476190476,
+"sanctum": 0.19523809523809524,
+"otherworld": 0.21666666666666667,
+"illusion": 0.20595238095238094
+}
+},
+"cleopatra-6503": {
+"label": "cleopatra-6503",
+"base": "cleopatra-6503",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "mage",
+"factions": [
+"otherworld",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.1708333333333333,
+"lo": 0.15833333333333333,
+"hi": 0.18452380952380953,
+"elo": 733.2616831599074,
+"erank": 128,
+"tier": "E",
+"into_tanks": 0.02147435897435901,
+"into_slow": 0.2266666666666667,
+"hp": 0.6440494807278322,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.15833333333333333,
+"elemental": 0.1595238095238095,
+"arcane": 0.1773809523809524,
+"sanctum": 0.16904761904761906,
+"otherworld": 0.18452380952380953,
+"illusion": 0.1761904761904762
+}
+},
+"crassus": {
+"label": "crassus (NP)",
+"base": "crassus",
+"noNp": false,
+"flag": "",
+"np": "NP not on global",
+"cls": "mage",
+"factions": [
+"illusion",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5376984126984127,
+"lo": 0.5214285714285715,
+"hi": 0.5535714285714286,
+"elo": 1644.641608466877,
+"erank": 66,
+"tier": "C",
+"into_tanks": 0.04723748473748479,
+"into_slow": 0.19351073762838467,
+"hp": 0.7309515798044238,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5214285714285715,
+"elemental": 0.5369047619047619,
+"arcane": 0.5404761904761904,
+"sanctum": 0.5357142857142857,
+"otherworld": 0.5380952380952381,
+"illusion": 0.5535714285714286
+}
+},
+"crassus (no NP)": {
+"label": "crassus (no NP)",
+"base": "crassus",
+"noNp": true,
+"flag": "",
+"np": "NP not on global",
+"cls": "mage",
+"factions": [
+"illusion",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.4863095238095238,
+"lo": 0.4738095238095238,
+"hi": 0.5011904761904762,
+"elo": 1512.7857768247366,
+"erank": 75,
+"tier": "C",
+"into_tanks": 0.04894688644688644,
+"into_slow": 0.21303688141923433,
+"hp": 0.6614012855979347,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.4738095238095238,
+"elemental": 0.4797619047619048,
+"arcane": 0.4988095238095238,
+"sanctum": 0.48095238095238096,
+"otherworld": 0.48333333333333334,
+"illusion": 0.5011904761904762
+}
+},
+"dartagnan": {
+"label": "dartagnan",
+"base": "dartagnan",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "archer",
+"factions": [
+"otherworld",
+"arcane"
+],
+"forecast": null,
+"tw": true,
+"m": 0.7200396825396825,
+"lo": 0.7107142857142857,
+"hi": 0.7285714285714285,
+"elo": 2004.8024214820857,
+"erank": 44,
+"tier": "A",
+"into_tanks": 0.028357753357753368,
+"into_slow": 0.18355508870214754,
+"hp": 0.7655692243021598,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7107142857142857,
+"elemental": 0.719047619047619,
+"arcane": 0.7261904761904762,
+"sanctum": 0.7166666666666667,
+"otherworld": 0.719047619047619,
+"illusion": 0.7285714285714285
+}
+},
+"drake": {
+"label": "drake",
+"base": "drake",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "warrior",
+"factions": [
+"otherworld",
+"arcane"
+],
+"forecast": null,
+"tw": true,
+"m": 0.7728174603174603,
+"lo": 0.7678571428571429,
+"hi": 0.7761904761904762,
+"elo": 2169.3468356187905,
+"erank": 26,
+"tier": "A",
+"into_tanks": 0.10378510378510375,
+"into_slow": 0.18960084033613445,
+"hp": 0.9198755229970675,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"gaia",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7761904761904762,
+"elemental": 0.7738095238095238,
+"arcane": 0.7738095238095238,
+"sanctum": 0.7678571428571429,
+"otherworld": 0.775,
+"illusion": 0.7702380952380953
+}
+},
+"drasill": {
+"label": "drasill",
+"base": "drasill",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "guardian",
+"factions": [
+"wild",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.16706349206349205,
+"lo": 0.15476190476190477,
+"hi": 0.17976190476190476,
+"elo": 722.8673463125198,
+"erank": 129,
+"tier": "E",
+"into_tanks": -0.08706349206349205,
+"into_slow": 0.17876984126984133,
+"hp": 0.7855393213628749,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.15476190476190477,
+"elemental": 0.1619047619047619,
+"arcane": 0.15714285714285714,
+"sanctum": 0.17976190476190476,
+"otherworld": 0.17023809523809524,
+"illusion": 0.17857142857142858
+}
+},
+"dvalin": {
+"label": "dvalin (NP)",
+"base": "dvalin",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP out on global",
+"cls": "guardian",
+"factions": [
+"wild",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7496031746031746,
+"lo": 0.736904761904762,
+"hi": 0.7559523809523809,
+"elo": 2115.7488842383264,
+"erank": 33,
+"tier": "A",
+"into_tanks": 0.054216269841269926,
+"into_slow": 0.14835600907029478,
+"hp": 0.887802064314947,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"asmodeus",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7488095238095238,
+"elemental": 0.7511904761904762,
+"arcane": 0.7559523809523809,
+"sanctum": 0.7547619047619047,
+"otherworld": 0.75,
+"illusion": 0.736904761904762
+}
+},
+"dvalin (no NP)": {
+"label": "dvalin (no NP)",
+"base": "dvalin",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "guardian",
+"factions": [
+"wild",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5904761904761905,
+"lo": 0.5797619047619048,
+"hi": 0.6142857142857143,
+"elo": 1725.0533797241699,
+"erank": 58,
+"tier": "B",
+"into_tanks": -0.005406746031746068,
+"into_slow": 0.16037414965986385,
+"hp": 0.8276927262287094,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6142857142857143,
+"elemental": 0.5833333333333334,
+"arcane": 0.5869047619047619,
+"sanctum": 0.5797619047619048,
+"otherworld": 0.5916666666666667,
+"illusion": 0.5869047619047619
+}
+},
+"erato": {
+"label": "erato",
+"base": "erato",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "priest",
+"factions": [
+"sanctum",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.06785714285714285,
+"lo": 0.06666666666666667,
+"hi": 0.06904761904761905,
+"elo": 373.8860112405903,
+"erank": 145,
+"tier": "E",
+"into_tanks": -0.06785714285714285,
+"into_slow": 0.09797619047619048,
+"hp": 1.0441704916113046,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"anubis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.06904761904761905,
+"elemental": 0.06785714285714285,
+"arcane": 0.06785714285714285,
+"sanctum": 0.06666666666666667,
+"otherworld": 0.06785714285714285,
+"illusion": 0.06785714285714285
+}
+},
+"faust": {
+"label": "faust (NP)",
+"base": "faust",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "mage",
+"factions": [
+"otherworld",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.3599206349206349,
+"lo": 0.3547619047619048,
+"hi": 0.36547619047619045,
+"elo": 1202.6442842932013,
+"erank": 100,
+"tier": "D",
+"into_tanks": -0.04101037851037853,
+"into_slow": 0.21034080298786179,
+"hp": 0.6024134657926191,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.3547619047619048,
+"elemental": 0.35714285714285715,
+"arcane": 0.3595238095238095,
+"sanctum": 0.3595238095238095,
+"otherworld": 0.3630952380952381,
+"illusion": 0.36547619047619045
+}
+},
+"faust (no NP)": {
+"label": "faust (no NP)",
+"base": "faust",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "mage",
+"factions": [
+"otherworld",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.3244047619047619,
+"lo": 0.3202380952380952,
+"hi": 0.3380952380952381,
+"elo": 1134.460618416812,
+"erank": 109,
+"tier": "D",
+"into_tanks": -0.0006868131868132399,
+"into_slow": 0.2515756302521008,
+"hp": 0.6126465439901841,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.3202380952380952,
+"elemental": 0.3238095238095238,
+"arcane": 0.32142857142857145,
+"sanctum": 0.3202380952380952,
+"otherworld": 0.32261904761904764,
+"illusion": 0.3380952380952381
+}
+},
+"fenrir": {
+"label": "fenrir",
+"base": "fenrir",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "assassin",
+"factions": [
+"elemental",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.45654761904761904,
+"lo": 0.4369047619047619,
+"hi": 0.48214285714285715,
+"elo": 1410.852566579984,
+"erank": 90,
+"tier": "C",
+"into_tanks": -0.12161172161172157,
+"into_slow": 0.1504785247432306,
+"hp": 0.7870161577170087,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.48214285714285715,
+"elemental": 0.44761904761904764,
+"arcane": 0.47619047619047616,
+"sanctum": 0.4369047619047619,
+"otherworld": 0.44285714285714284,
+"illusion": 0.45357142857142857
+}
+},
+"gabriell": {
+"label": "gabriell (NP)",
+"base": "gabriell",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "mage",
+"factions": [
+"sanctum",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.4577380952380952,
+"lo": 0.4392857142857143,
+"hi": 0.4785714285714286,
+"elo": 1431.6897982704056,
+"erank": 86,
+"tier": "C",
+"into_tanks": -0.0378663003663004,
+"into_slow": 0.21628151260504208,
+"hp": 0.8933863702216605,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.44642857142857145,
+"elemental": 0.4785714285714286,
+"arcane": 0.46190476190476193,
+"sanctum": 0.45714285714285713,
+"otherworld": 0.4630952380952381,
+"illusion": 0.4392857142857143
+}
+},
+"gabriell (no NP)": {
+"label": "gabriell (no NP)",
+"base": "gabriell",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "mage",
+"factions": [
+"sanctum",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.44285714285714284,
+"lo": 0.425,
+"hi": 0.4583333333333333,
+"elo": 1379.2662754239882,
+"erank": 93,
+"tier": "C",
+"into_tanks": -0.016575091575091516,
+"into_slow": 0.2344304388422035,
+"hp": 0.8124225288985363,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.425,
+"elemental": 0.4583333333333333,
+"arcane": 0.4511904761904762,
+"sanctum": 0.44761904761904764,
+"otherworld": 0.45,
+"illusion": 0.425
+}
+},
+"gaia": {
+"label": "gaia",
+"base": "gaia",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "guardian",
+"factions": [
+"illusion",
+"otherworld"
+],
+"forecast": null,
+"tw": true,
+"m": 0.9404761904761904,
+"lo": 0.9285714285714286,
+"hi": 0.9476190476190476,
+"elo": 2692.8124124967,
+"erank": 6,
+"tier": "S",
+"into_tanks": 0.05452380952380964,
+"into_slow": 0.05707282913165279,
+"hp": 0.9396184851100015,
+"worst": [
+[
+"hercules",
+0.0
+],
+[
+"urd",
+0.0
+],
+[
+"saad",
+0.041666666666666664
+]
+],
+"seasons": {
+"wild": 0.9285714285714286,
+"elemental": 0.9476190476190476,
+"arcane": 0.9428571428571428,
+"sanctum": 0.9380952380952381,
+"otherworld": 0.9428571428571428,
+"illusion": 0.9428571428571428
+}
+},
+"galahad": {
+"label": "galahad",
+"base": "galahad",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "guardian",
+"factions": [
+"arcane",
+"elemental"
+],
+"forecast": null,
+"tw": true,
+"m": 0.6956349206349207,
+"lo": 0.6821428571428572,
+"hi": 0.7130952380952381,
+"elo": 1989.017406060581,
+"erank": 46,
+"tier": "B",
+"into_tanks": 0.027698412698412556,
+"into_slow": 0.20019841269841254,
+"hp": 0.7914743382052959,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6964285714285714,
+"elemental": 0.6928571428571428,
+"arcane": 0.7130952380952381,
+"sanctum": 0.6821428571428572,
+"otherworld": 0.6904761904761905,
+"illusion": 0.6988095238095238
+}
+},
+"goren": {
+"label": "goren",
+"base": "goren",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "guardian",
+"factions": [
+"sanctum",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.16646825396825396,
+"lo": 0.15476190476190477,
+"hi": 0.20357142857142857,
+"elo": 716.7634282888026,
+"erank": 131,
+"tier": "E",
+"into_tanks": 0.03353174603174605,
+"into_slow": 0.2176984126984127,
+"hp": 0.7296376177608943,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.15476190476190477,
+"elemental": 0.20357142857142857,
+"arcane": 0.15714285714285714,
+"sanctum": 0.16428571428571428,
+"otherworld": 0.15714285714285714,
+"illusion": 0.1619047619047619
+}
+},
+"gudong": {
+"label": "gudong",
+"base": "gudong",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "guardian",
+"factions": [
+"otherworld",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.2908730158730159,
+"lo": 0.28095238095238095,
+"hi": 0.30357142857142855,
+"elo": 1018.5670253061608,
+"erank": 116,
+"tier": "D",
+"into_tanks": -0.03420634920634924,
+"into_slow": 0.22329365079365077,
+"hp": 0.7464944594633615,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.28095238095238095,
+"elemental": 0.2857142857142857,
+"arcane": 0.2869047619047619,
+"sanctum": 0.2892857142857143,
+"otherworld": 0.2988095238095238,
+"illusion": 0.30357142857142855
+}
+},
+"gullveig": {
+"label": "gullveig (NP)",
+"base": "gullveig",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "mage",
+"factions": [
+"otherworld",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.3357142857142857,
+"lo": 0.3273809523809524,
+"hi": 0.375,
+"elo": 1151.3422167269555,
+"erank": 106,
+"tier": "D",
+"into_tanks": -0.02962454212454213,
+"into_slow": 0.23699813258636787,
+"hp": 0.6885036617316392,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.375,
+"elemental": 0.3273809523809524,
+"arcane": 0.3273809523809524,
+"sanctum": 0.3273809523809524,
+"otherworld": 0.3273809523809524,
+"illusion": 0.32976190476190476
+}
+},
+"gullveig (no NP)": {
+"label": "gullveig (no NP)",
+"base": "gullveig",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "mage",
+"factions": [
+"otherworld",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.3444444444444444,
+"lo": 0.33095238095238094,
+"hi": 0.375,
+"elo": 1168.01770338677,
+"erank": 105,
+"tier": "D",
+"into_tanks": -0.03995726495726487,
+"into_slow": 0.23970588235294127,
+"hp": 0.6938534824244372,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.375,
+"elemental": 0.3416666666666667,
+"arcane": 0.3404761904761905,
+"sanctum": 0.3357142857142857,
+"otherworld": 0.34285714285714286,
+"illusion": 0.33095238095238094
+}
+},
+"guna": {
+"label": "guna",
+"base": "guna",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "warrior",
+"factions": [
+"sanctum",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.25,
+"lo": 0.23809523809523808,
+"hi": 0.2773809523809524,
+"elo": 936.5710600270069,
+"erank": 119,
+"tier": "D",
+"into_tanks": 0.02564102564102566,
+"into_slow": 0.28,
+"hp": 0.7709246326863594,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.23809523809523808,
+"elemental": 0.2773809523809524,
+"arcane": 0.2488095238095238,
+"sanctum": 0.24642857142857144,
+"otherworld": 0.2488095238095238,
+"illusion": 0.24047619047619048
+}
+},
+"hades": {
+"label": "hades (NP)",
+"base": "hades",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "assassin",
+"factions": [
+"arcane",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.611904761904762,
+"lo": 0.6,
+"hi": 0.6178571428571429,
+"elo": 1763.308360949113,
+"erank": 55,
+"tier": "B",
+"into_tanks": 0.0002747252747251627,
+"into_slow": 0.17485994397759097,
+"hp": 0.5440325440113066,
+"worst": [
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6023809523809524,
+"elemental": 0.6178571428571429,
+"arcane": 0.6178571428571429,
+"sanctum": 0.6154761904761905,
+"otherworld": 0.6178571428571429,
+"illusion": 0.6
+}
+},
+"hades (no NP)": {
+"label": "hades (no NP)",
+"base": "hades",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "assassin",
+"factions": [
+"arcane",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5740079365079365,
+"lo": 0.5595238095238095,
+"hi": 0.5869047619047619,
+"elo": 1680.1780358761246,
+"erank": 62,
+"tier": "B",
+"into_tanks": -0.013110500610500564,
+"into_slow": 0.16537114845938383,
+"hp": 0.5520036993502703,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.575,
+"elemental": 0.575,
+"arcane": 0.5726190476190476,
+"sanctum": 0.575,
+"otherworld": 0.5869047619047619,
+"illusion": 0.5595238095238095
+}
+},
+"heidren": {
+"label": "heidren",
+"base": "heidren",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "guardian",
+"factions": [
+"otherworld",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5498015873015873,
+"lo": 0.5345238095238095,
+"hi": 0.5666666666666667,
+"elo": 1625.6505517022513,
+"erank": 69,
+"tier": "C",
+"into_tanks": -0.126468253968254,
+"into_slow": 0.11936507936507934,
+"hp": 0.5211294520694846,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5428571428571428,
+"elemental": 0.5345238095238095,
+"arcane": 0.5535714285714286,
+"sanctum": 0.5666666666666667,
+"otherworld": 0.5511904761904762,
+"illusion": 0.55
+}
+},
+"hel": {
+"label": "hel",
+"base": "hel",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "priest",
+"factions": [
+"sanctum",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.41984126984126985,
+"lo": 0.3880952380952381,
+"hi": 0.44642857142857145,
+"elo": 1324.9504536413237,
+"erank": 97,
+"tier": "C",
+"into_tanks": 0.0497100122100122,
+"into_slow": 0.2651587301587302,
+"hp": 0.7043506501249116,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.3880952380952381,
+"elemental": 0.41904761904761906,
+"arcane": 0.4154761904761905,
+"sanctum": 0.4166666666666667,
+"otherworld": 0.44642857142857145,
+"illusion": 0.43333333333333335
+}
+},
+"helveil": {
+"label": "helveil (NP)",
+"base": "helveil",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP out on global",
+"cls": "guardian",
+"factions": [
+"otherworld",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5160714285714286,
+"lo": 0.5095238095238095,
+"hi": 0.530952380952381,
+"elo": 1511.175232591639,
+"erank": 77,
+"tier": "C",
+"into_tanks": 0.039484126984126955,
+"into_slow": 0.26794217687074817,
+"hp": 0.9124943184613202,
+"worst": [
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5107142857142857,
+"elemental": 0.5178571428571429,
+"arcane": 0.513095238095238,
+"sanctum": 0.530952380952381,
+"otherworld": 0.5095238095238095,
+"illusion": 0.5142857142857142
+}
+},
+"helveil (no NP)": {
+"label": "helveil (no NP)",
+"base": "helveil",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "guardian",
+"factions": [
+"otherworld",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.25416666666666665,
+"lo": 0.24523809523809523,
+"hi": 0.26071428571428573,
+"elo": 945.5786949526897,
+"erank": 118,
+"tier": "D",
+"into_tanks": -0.002430555555555547,
+"into_slow": 0.23052721088435374,
+"hp": 0.775045491382587,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.24523809523809523,
+"elemental": 0.26071428571428573,
+"arcane": 0.2523809523809524,
+"sanctum": 0.25357142857142856,
+"otherworld": 0.25476190476190474,
+"illusion": 0.25833333333333336
+}
+},
+"hera": {
+"label": "hera",
+"base": "hera",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "archer",
+"factions": [
+"elemental",
+"wild"
+],
+"forecast": "2027-02-04",
+"tw": false,
+"m": 0.8728174603174604,
+"lo": 0.8666666666666667,
+"hi": 0.8797619047619047,
+"elo": 2396.117474025033,
+"erank": 12,
+"tier": "S",
+"into_tanks": 0.04545177045177029,
+"into_slow": 0.10430672268907559,
+"hp": 0.8769625639181258,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"kurumi-tokisaki",
+0.0
+],
+[
+"urd",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8797619047619047,
+"elemental": 0.8726190476190476,
+"arcane": 0.8666666666666667,
+"sanctum": 0.8785714285714286,
+"otherworld": 0.8702380952380953,
+"illusion": 0.8690476190476191
+}
+},
+"hercules": {
+"label": "hercules",
+"base": "hercules",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "warrior",
+"factions": [
+"wild",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.940873015873016,
+"lo": 0.9321428571428572,
+"hi": 0.9476190476190476,
+"elo": 2629.5041644953853,
+"erank": 7,
+"tier": "S",
+"into_tanks": 0.05912698412698403,
+"into_slow": 0.05912698412698403,
+"hp": 0.5813719248126935,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"kurumi-tokisaki",
+0.0
+],
+[
+"hera",
+0.20833333333333334
+]
+],
+"seasons": {
+"wild": 0.9321428571428572,
+"elemental": 0.944047619047619,
+"arcane": 0.9392857142857143,
+"sanctum": 0.9476190476190476,
+"otherworld": 0.9416666666666667,
+"illusion": 0.9404761904761905
+}
+},
+"herman": {
+"label": "herman",
+"base": "herman",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "guardian",
+"factions": [
+"arcane",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.4154761904761905,
+"lo": 0.3964285714285714,
+"hi": 0.44166666666666665,
+"elo": 1328.392365989276,
+"erank": 96,
+"tier": "C",
+"into_tanks": -0.06547619047619052,
+"into_slow": 0.18535714285714283,
+"hp": 0.7548026804959367,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.3964285714285714,
+"elemental": 0.4095238095238095,
+"arcane": 0.4261904761904762,
+"sanctum": 0.40595238095238095,
+"otherworld": 0.41309523809523807,
+"illusion": 0.44166666666666665
+}
+},
+"hermes": {
+"label": "hermes",
+"base": "hermes",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "assassin",
+"factions": [
+"illusion",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7811507936507937,
+"lo": 0.7678571428571429,
+"hi": 0.7857142857142857,
+"elo": 2168.0313299843124,
+"erank": 27,
+"tier": "A",
+"into_tanks": -0.066407203907204,
+"into_slow": 0.05054855275443504,
+"hp": 0.8902046740071169,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"gaia",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7845238095238095,
+"elemental": 0.7833333333333333,
+"arcane": 0.7833333333333333,
+"sanctum": 0.7857142857142857,
+"otherworld": 0.7821428571428571,
+"illusion": 0.7678571428571429
+}
+},
+"himiko": {
+"label": "himiko (NP)",
+"base": "himiko",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP not on global",
+"cls": "archer",
+"factions": [
+"arcane",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.9507936507936509,
+"lo": 0.9476190476190476,
+"hi": 0.9583333333333334,
+"elo": 2726.6750275472477,
+"erank": 5,
+"tier": "S",
+"into_tanks": -0.0020757020757020683,
+"into_slow": 0.039402427637721726,
+"hp": 0.9300980309607844,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"kurumi-tokisaki",
+0.0
+],
+[
+"urd",
+0.0
+]
+],
+"seasons": {
+"wild": 0.9488095238095238,
+"elemental": 0.95,
+"arcane": 0.9476190476190476,
+"sanctum": 0.9583333333333334,
+"otherworld": 0.95,
+"illusion": 0.95
+}
+},
+"himiko (no NP)": {
+"label": "himiko (no NP)",
+"base": "himiko",
+"noNp": true,
+"flag": "",
+"np": "NP not on global",
+"cls": "archer",
+"factions": [
+"arcane",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7593253968253969,
+"lo": 0.7488095238095238,
+"hi": 0.7702380952380953,
+"elo": 2103.7229623186668,
+"erank": 36,
+"tier": "A",
+"into_tanks": -0.2032356532356533,
+"into_slow": -0.006874416433240049,
+"hp": 0.5785185906487019,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"caesar",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7535714285714286,
+"elemental": 0.7559523809523809,
+"arcane": 0.7702380952380953,
+"sanctum": 0.7678571428571429,
+"otherworld": 0.7488095238095238,
+"illusion": 0.7595238095238095
+}
+},
+"hitomi": {
+"label": "hitomi",
+"base": "hitomi",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "warrior",
+"factions": [
+"wild",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.6785714285714285,
+"lo": 0.6714285714285714,
+"hi": 0.6904761904761905,
+"elo": 1945.6205175467,
+"erank": 48,
+"tier": "B",
+"into_tanks": -0.03914835164835162,
+"into_slow": 0.09838935574229701,
+"hp": 0.8585946860889736,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"ares",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6761904761904762,
+"elemental": 0.6821428571428572,
+"arcane": 0.6726190476190477,
+"sanctum": 0.6904761904761905,
+"otherworld": 0.6714285714285714,
+"illusion": 0.6785714285714286
+}
+},
+"honoka": {
+"label": "honoka",
+"base": "honoka",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "priest",
+"factions": [
+"illusion",
+"arcane"
+],
+"forecast": null,
+"tw": true,
+"m": 0.07857142857142857,
+"lo": 0.07857142857142857,
+"hi": 0.07857142857142857,
+"elo": 428.2304426872456,
+"erank": 144,
+"tier": "E",
+"into_tanks": -0.07857142857142857,
+"into_slow": 0.15642857142857142,
+"hp": 0.8171044206304591,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"anubis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.07857142857142857,
+"elemental": 0.07857142857142857,
+"arcane": 0.07857142857142857,
+"sanctum": 0.07857142857142857,
+"otherworld": 0.07857142857142857,
+"illusion": 0.07857142857142857
+}
+},
+"huginn-and-muninn": {
+"label": "huginn-and-muninn (NP)",
+"base": "huginn-and-muninn",
+"noNp": false,
+"flag": "\u2020",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"wild",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.3333333333333333,
+"lo": 0.3130952380952381,
+"hi": 0.3547619047619048,
+"elo": 1169.292089367083,
+"erank": 104,
+"tier": "D",
+"into_tanks": -0.18589743589743588,
+"into_slow": 0.1470588235294118,
+"hp": 0.25321667873903936,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.3130952380952381,
+"elemental": 0.32976190476190476,
+"arcane": 0.3202380952380952,
+"sanctum": 0.3547619047619048,
+"otherworld": 0.3345238095238095,
+"illusion": 0.3476190476190476
+}
+},
+"huginn-and-muninn (no NP)": {
+"label": "huginn-and-muninn (no NP)",
+"base": "huginn-and-muninn",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"wild",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.203968253968254,
+"lo": 0.1880952380952381,
+"hi": 0.21904761904761905,
+"elo": 825.010891947513,
+"erank": 121,
+"tier": "E",
+"into_tanks": -0.19595543345543348,
+"into_slow": 0.05583566760037348,
+"hp": 0.24175963242599116,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.1880952380952381,
+"elemental": 0.20357142857142857,
+"arcane": 0.19404761904761905,
+"sanctum": 0.21904761904761905,
+"otherworld": 0.20714285714285716,
+"illusion": 0.2119047619047619
+}
+},
+"hypnos": {
+"label": "hypnos",
+"base": "hypnos",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "priest",
+"factions": [
+"arcane",
+"illusion"
+],
+"forecast": null,
+"tw": true,
+"m": 0.7803571428571429,
+"lo": 0.7738095238095238,
+"hi": 0.7869047619047619,
+"elo": 2199.329986634556,
+"erank": 23,
+"tier": "A",
+"into_tanks": 0.049771062271062205,
+"into_slow": 0.13464285714285718,
+"hp": 0.8898480009457157,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7785714285714286,
+"elemental": 0.7785714285714286,
+"arcane": 0.7797619047619048,
+"sanctum": 0.7738095238095238,
+"otherworld": 0.7845238095238095,
+"illusion": 0.7869047619047619
+}
+},
+"ifrit": {
+"label": "ifrit (NP)",
+"base": "ifrit",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"arcane",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.4311507936507937,
+"lo": 0.4226190476190476,
+"hi": 0.44642857142857145,
+"elo": 1357.950186737627,
+"erank": 94,
+"tier": "C",
+"into_tanks": -0.08018925518925524,
+"into_slow": 0.21427404295051344,
+"hp": 0.6058564804897968,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.44642857142857145,
+"elemental": 0.4297619047619048,
+"arcane": 0.42857142857142855,
+"sanctum": 0.4238095238095238,
+"otherworld": 0.4357142857142857,
+"illusion": 0.4226190476190476
+}
+},
+"ifrit (no NP)": {
+"label": "ifrit (no NP)",
+"base": "ifrit",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"arcane",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.4226190476190476,
+"lo": 0.3964285714285714,
+"hi": 0.43452380952380953,
+"elo": 1334.6851016896815,
+"erank": 95,
+"tier": "C",
+"into_tanks": -0.08287545787545786,
+"into_slow": 0.20646591970121392,
+"hp": 0.5835315217842765,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.43333333333333335,
+"elemental": 0.4297619047619048,
+"arcane": 0.42142857142857143,
+"sanctum": 0.42023809523809524,
+"otherworld": 0.43452380952380953,
+"illusion": 0.3964285714285714
+}
+},
+"jing": {
+"label": "jing (NP)",
+"base": "jing",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"wild",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7791666666666667,
+"lo": 0.7690476190476191,
+"hi": 0.7892857142857143,
+"elo": 2135.547764800719,
+"erank": 30,
+"tier": "A",
+"into_tanks": -0.16698717948717956,
+"into_slow": 0.020669934640522802,
+"hp": 0.6823473156869001,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"ares",
+0.0
+],
+[
+"gaia",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7690476190476191,
+"elemental": 0.780952380952381,
+"arcane": 0.7761904761904762,
+"sanctum": 0.7761904761904762,
+"otherworld": 0.7892857142857143,
+"illusion": 0.7833333333333333
+}
+},
+"jing (no NP)": {
+"label": "jing (no NP)",
+"base": "jing",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"wild",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.596031746031746,
+"lo": 0.5785714285714286,
+"hi": 0.6142857142857143,
+"elo": 1718.359350050135,
+"erank": 59,
+"tier": "B",
+"into_tanks": -0.2322496947496947,
+"into_slow": 0.06246498599439776,
+"hp": 0.5045219804298428,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"ares",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5785714285714286,
+"elemental": 0.5988095238095238,
+"arcane": 0.594047619047619,
+"sanctum": 0.6142857142857143,
+"otherworld": 0.5880952380952381,
+"illusion": 0.6023809523809524
+}
+},
+"jormungandr": {
+"label": "jormungandr (NP)",
+"base": "jormungandr",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "assassin",
+"factions": [
+"sanctum",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.47420634920634924,
+"lo": 0.45714285714285713,
+"hi": 0.5059523809523809,
+"elo": 1493.9777523314262,
+"erank": 79,
+"tier": "C",
+"into_tanks": -0.11523199023199027,
+"into_slow": 0.14589169000933705,
+"hp": 0.6572369791628789,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.4642857142857143,
+"elemental": 0.5059523809523809,
+"arcane": 0.45714285714285713,
+"sanctum": 0.4714285714285714,
+"otherworld": 0.4726190476190476,
+"illusion": 0.4738095238095238
+}
+},
+"jormungandr (no NP)": {
+"label": "jormungandr (no NP)",
+"base": "jormungandr",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "assassin",
+"factions": [
+"sanctum",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.45476190476190476,
+"lo": 0.43214285714285716,
+"hi": 0.4976190476190476,
+"elo": 1428.4100421668695,
+"erank": 87,
+"tier": "C",
+"into_tanks": -0.07174908424908422,
+"into_slow": 0.17677404295051363,
+"hp": 0.64110155719019,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.43214285714285716,
+"elemental": 0.4976190476190476,
+"arcane": 0.444047619047619,
+"sanctum": 0.45714285714285713,
+"otherworld": 0.46190476190476193,
+"illusion": 0.4357142857142857
+}
+},
+"kasumi": {
+"label": "kasumi",
+"base": "kasumi",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "assassin",
+"factions": [
+"wild",
+"sanctum"
+],
+"forecast": null,
+"tw": true,
+"m": 0.869642857142857,
+"lo": 0.8547619047619047,
+"hi": 0.8916666666666667,
+"elo": 2383.843616484209,
+"erank": 14,
+"tier": "S",
+"into_tanks": 0.08548534798534801,
+"into_slow": 0.12545518207282924,
+"hp": 0.9184333075180743,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"hercules",
+0.0
+],
+[
+"hermes",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8583333333333333,
+"elemental": 0.8702380952380953,
+"arcane": 0.8714285714285714,
+"sanctum": 0.8916666666666667,
+"otherworld": 0.8714285714285714,
+"illusion": 0.8547619047619047
+}
+},
+"kotori-itsuka": {
+"label": "kotori-itsuka",
+"base": "kotori-itsuka",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "guardian",
+"factions": [
+"elemental",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.8319444444444445,
+"lo": 0.8178571428571428,
+"hi": 0.861904761904762,
+"elo": 2284.01462681151,
+"erank": 20,
+"tier": "A",
+"into_tanks": 0.023055555555555496,
+"into_slow": 0.0922222222222222,
+"hp": 0.6664011934824781,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"hercules",
+0.0
+],
+[
+"kurumi-tokisaki",
+0.0
+]
+],
+"seasons": {
+"wild": 0.861904761904762,
+"elemental": 0.8202380952380952,
+"arcane": 0.830952380952381,
+"sanctum": 0.8345238095238096,
+"otherworld": 0.8178571428571428,
+"illusion": 0.8261904761904761
+}
+},
+"kurumi-tokisaki": {
+"label": "kurumi-tokisaki",
+"base": "kurumi-tokisaki",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "archer",
+"factions": [
+"illusion",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.9781746031746031,
+"lo": 0.9702380952380952,
+"hi": 0.9952380952380953,
+"elo": 2950.046255596493,
+"erank": 1,
+"tier": "S",
+"into_tanks": 0.007402319902319987,
+"into_slow": 0.02182539682539686,
+"hp": 0.8577502626180179,
+"worst": [
+[
+"aibell",
+0.16666666666666666
+],
+[
+"tohka-yatogami",
+0.4166666666666667
+],
+[
+"urd",
+0.5833333333333334
+]
+],
+"seasons": {
+"wild": 0.975,
+"elemental": 0.975,
+"arcane": 0.975,
+"sanctum": 0.9785714285714285,
+"otherworld": 0.9702380952380952,
+"illusion": 0.9952380952380953
+}
+},
+"lancelot": {
+"label": "lancelot",
+"base": "lancelot",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "assassin",
+"factions": [
+"sanctum",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.2765873015873016,
+"lo": 0.2654761904761905,
+"hi": 0.29523809523809524,
+"elo": 995.6117283563076,
+"erank": 117,
+"tier": "D",
+"into_tanks": 0.024694749694749663,
+"into_slow": 0.24873949579831933,
+"hp": 0.6018960284677183,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.2785714285714286,
+"elemental": 0.29523809523809524,
+"arcane": 0.2714285714285714,
+"sanctum": 0.27380952380952384,
+"otherworld": 0.275,
+"illusion": 0.2654761904761905
+}
+},
+"lilith": {
+"label": "lilith (NP)",
+"base": "lilith",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP not on global",
+"cls": "assassin",
+"factions": [
+"illusion",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.6450396825396826,
+"lo": 0.6285714285714286,
+"hi": 0.6821428571428572,
+"elo": 1862.544768816541,
+"erank": 51,
+"tier": "B",
+"into_tanks": 0.018421855921855856,
+"into_slow": 0.16786881419234356,
+"hp": 0.8406410910520647,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"dartagnan",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6333333333333333,
+"elemental": 0.638095238095238,
+"arcane": 0.6357142857142857,
+"sanctum": 0.6523809523809524,
+"otherworld": 0.6285714285714286,
+"illusion": 0.6821428571428572
+}
+},
+"lilith (no NP)": {
+"label": "lilith (no NP)",
+"base": "lilith",
+"noNp": true,
+"flag": "",
+"np": "NP not on global",
+"cls": "assassin",
+"factions": [
+"illusion",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.4529761904761905,
+"lo": 0.44285714285714284,
+"hi": 0.46904761904761905,
+"elo": 1394.282061004483,
+"erank": 92,
+"tier": "C",
+"into_tanks": -0.01387362637362638,
+"into_slow": 0.19898459383753503,
+"hp": 0.7564366665492684,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.4452380952380952,
+"elemental": 0.4488095238095238,
+"arcane": 0.45714285714285713,
+"sanctum": 0.46904761904761905,
+"otherworld": 0.45476190476190476,
+"illusion": 0.44285714285714284
+}
+},
+"loki": {
+"label": "loki (NP)",
+"base": "loki",
+"noNp": false,
+"flag": "\u2020",
+"np": "NP not on global",
+"cls": "mage",
+"factions": [
+"otherworld",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.9751984126984127,
+"lo": 0.9726190476190476,
+"hi": 0.9809523809523809,
+"elo": 2917.466647614956,
+"erank": 2,
+"tier": "S",
+"into_tanks": -0.007249694749694724,
+"into_slow": 0.024801587301587324,
+"hp": 0.7992586296993546,
+"worst": [
+[
+"kurumi-tokisaki",
+0.16666666666666666
+],
+[
+"gaia",
+0.20833333333333334
+],
+[
+"hercules",
+0.2916666666666667
+]
+],
+"seasons": {
+"wild": 0.975,
+"elemental": 0.9738095238095238,
+"arcane": 0.975,
+"sanctum": 0.9738095238095238,
+"otherworld": 0.9809523809523809,
+"illusion": 0.9726190476190476
+}
+},
+"loki (no NP)": {
+"label": "loki (no NP)",
+"base": "loki",
+"noNp": true,
+"flag": "",
+"np": "NP not on global",
+"cls": "mage",
+"factions": [
+"otherworld",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.8664682539682541,
+"lo": 0.8595238095238096,
+"hi": 0.8845238095238095,
+"elo": 2347.7038616528407,
+"erank": 16,
+"tier": "S",
+"into_tanks": -0.20460927960927977,
+"into_slow": -0.042938842203548266,
+"hp": 0.7936229827658821,
+"worst": [
+[
+"gaia",
+0.0
+],
+[
+"hypnos",
+0.0
+],
+[
+"kurumi-tokisaki",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8630952380952381,
+"elemental": 0.861904761904762,
+"arcane": 0.8654761904761905,
+"sanctum": 0.8642857142857143,
+"otherworld": 0.8845238095238095,
+"illusion": 0.8595238095238096
+}
+},
+"lorillin": {
+"label": "lorillin",
+"base": "lorillin",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "archer",
+"factions": [
+"sanctum",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.45436507936507936,
+"lo": 0.4357142857142857,
+"hi": 0.48333333333333334,
+"elo": 1415.802236230071,
+"erank": 89,
+"tier": "C",
+"into_tanks": -0.061736874236874184,
+"into_slow": 0.18043884220354806,
+"hp": 0.6311994519720905,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.47619047619047616,
+"elemental": 0.48333333333333334,
+"arcane": 0.44285714285714284,
+"sanctum": 0.4357142857142857,
+"otherworld": 0.44642857142857145,
+"illusion": 0.44166666666666665
+}
+},
+"lupin": {
+"label": "lupin",
+"base": "lupin",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "archer",
+"factions": [
+"elemental",
+"otherworld"
+],
+"forecast": "2026-12-31",
+"tw": false,
+"m": 0.8154761904761906,
+"lo": 0.8,
+"hi": 0.8571428571428571,
+"elo": 2241.371988641099,
+"erank": 22,
+"tier": "A",
+"into_tanks": -0.019001831501831656,
+"into_slow": 0.07831465919701208,
+"hp": 0.8223372906870697,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"hermes",
+0.0
+],
+[
+"himiko",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8571428571428571,
+"elemental": 0.8095238095238095,
+"arcane": 0.8035714285714286,
+"sanctum": 0.8,
+"otherworld": 0.8119047619047619,
+"illusion": 0.8107142857142857
+}
+},
+"marie-rose": {
+"label": "marie-rose",
+"base": "marie-rose",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "warrior",
+"factions": [
+"elemental",
+"otherworld"
+],
+"forecast": null,
+"tw": true,
+"m": 0.8646825396825397,
+"lo": 0.8571428571428571,
+"hi": 0.8773809523809524,
+"elo": 2372.6807890619666,
+"erank": 15,
+"tier": "S",
+"into_tanks": 0.05839438339438341,
+"into_slow": 0.07077497665732957,
+"hp": 0.8970909073326961,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"gaia",
+0.0
+],
+[
+"hera",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8595238095238096,
+"elemental": 0.8642857142857143,
+"arcane": 0.8654761904761905,
+"sanctum": 0.8571428571428571,
+"otherworld": 0.8642857142857143,
+"illusion": 0.8773809523809524
+}
+},
+"marylis": {
+"label": "marylis (NP)",
+"base": "marylis",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "warrior",
+"factions": [
+"arcane",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5632936507936508,
+"lo": 0.55,
+"hi": 0.5821428571428572,
+"elo": 1670.8466663154738,
+"erank": 65,
+"tier": "B",
+"into_tanks": 0.005616605616605597,
+"into_slow": 0.17200046685340808,
+"hp": 0.7183125343479029,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.55,
+"elemental": 0.5547619047619048,
+"arcane": 0.5821428571428572,
+"sanctum": 0.5738095238095238,
+"otherworld": 0.5571428571428572,
+"illusion": 0.5619047619047619
+}
+},
+"marylis (no NP)": {
+"label": "marylis (no NP)",
+"base": "marylis",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "warrior",
+"factions": [
+"arcane",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5033730158730159,
+"lo": 0.4857142857142857,
+"hi": 0.5261904761904762,
+"elo": 1512.2489559878259,
+"erank": 76,
+"tier": "C",
+"into_tanks": -0.01779609279609279,
+"into_slow": 0.18208450046685343,
+"hp": 0.6395056236331155,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.4857142857142857,
+"elemental": 0.5,
+"arcane": 0.5178571428571429,
+"sanctum": 0.5261904761904762,
+"otherworld": 0.5011904761904762,
+"illusion": 0.48928571428571427
+}
+},
+"medusa": {
+"label": "medusa",
+"base": "medusa",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "archer",
+"factions": [
+"illusion",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.3003968253968254,
+"lo": 0.29404761904761906,
+"hi": 0.31785714285714284,
+"elo": 1047.4356427012071,
+"erank": 114,
+"tier": "D",
+"into_tanks": -0.015140415140415142,
+"into_slow": 0.26904761904761904,
+"hp": 0.6434576241994578,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.29404761904761906,
+"elemental": 0.29523809523809524,
+"arcane": 0.29404761904761906,
+"sanctum": 0.30238095238095236,
+"otherworld": 0.2988095238095238,
+"illusion": 0.31785714285714284
+}
+},
+"medusa-5503": {
+"label": "medusa-5503",
+"base": "medusa-5503",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "archer",
+"factions": [
+"illusion",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.2396825396825397,
+"lo": 0.23095238095238096,
+"hi": 0.2523809523809524,
+"elo": 909.2249619952137,
+"erank": 120,
+"tier": "E",
+"into_tanks": -0.005708180708180716,
+"into_slow": 0.24969654528478055,
+"hp": 0.59120383359882,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.23095238095238096,
+"elemental": 0.23809523809523808,
+"arcane": 0.2369047619047619,
+"sanctum": 0.2392857142857143,
+"otherworld": 0.24047619047619048,
+"illusion": 0.2523809523809524
+}
+},
+"melina": {
+"label": "melina",
+"base": "melina",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "mage",
+"factions": [
+"elemental",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.16865079365079363,
+"lo": 0.15119047619047618,
+"hi": 0.21428571428571427,
+"elo": 717.6372892168849,
+"erank": 130,
+"tier": "E",
+"into_tanks": 0.054105616605616635,
+"into_slow": 0.2284080298786181,
+"hp": 0.5814611638905617,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.1761904761904762,
+"elemental": 0.21428571428571427,
+"arcane": 0.15357142857142858,
+"sanctum": 0.16071428571428573,
+"otherworld": 0.15595238095238095,
+"illusion": 0.15119047619047618
+}
+},
+"mimir": {
+"label": "mimir (NP)",
+"base": "mimir",
+"noNp": false,
+"flag": "\u2020",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"sanctum",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5636904761904762,
+"lo": 0.5452380952380952,
+"hi": 0.5904761904761905,
+"elo": 1675.2344134582122,
+"erank": 64,
+"tier": "B",
+"into_tanks": -0.04606227106227101,
+"into_slow": 0.1814075630252101,
+"hp": 0.7130155668252907,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5452380952380952,
+"elemental": 0.5904761904761905,
+"arcane": 0.5821428571428572,
+"sanctum": 0.5523809523809524,
+"otherworld": 0.5535714285714286,
+"illusion": 0.5583333333333333
+}
+},
+"mimir (no NP)": {
+"label": "mimir (no NP)",
+"base": "mimir",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"sanctum",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.46349206349206346,
+"lo": 0.42857142857142855,
+"hi": 0.4988095238095238,
+"elo": 1422.9354582666376,
+"erank": 88,
+"tier": "C",
+"into_tanks": -0.04682539682539677,
+"into_slow": 0.202357609710551,
+"hp": 0.6513483663723493,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.42857142857142855,
+"elemental": 0.4714285714285714,
+"arcane": 0.4988095238095238,
+"sanctum": 0.45595238095238094,
+"otherworld": 0.4595238095238095,
+"illusion": 0.4666666666666667
+}
+},
+"mordred": {
+"label": "mordred (NP)",
+"base": "mordred",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP out on global",
+"cls": "assassin",
+"factions": [
+"otherworld",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.4986111111111111,
+"lo": 0.4523809523809524,
+"hi": 0.5571428571428572,
+"elo": 1540.139011692629,
+"erank": 74,
+"tier": "C",
+"into_tanks": -0.01944444444444443,
+"into_slow": 0.2121732026143791,
+"hp": 0.5912493899026184,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5571428571428572,
+"elemental": 0.4738095238095238,
+"arcane": 0.4785714285714286,
+"sanctum": 0.48095238095238096,
+"otherworld": 0.5488095238095239,
+"illusion": 0.4523809523809524
+}
+},
+"mordred (no NP)": {
+"label": "mordred (no NP)",
+"base": "mordred",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "assassin",
+"factions": [
+"otherworld",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.31746031746031744,
+"lo": 0.30238095238095236,
+"hi": 0.3273809523809524,
+"elo": 1098.7117083464518,
+"erank": 112,
+"tier": "D",
+"into_tanks": 0.03189865689865695,
+"into_slow": 0.25443510737628394,
+"hp": 0.6876429520606128,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.31785714285714284,
+"elemental": 0.319047619047619,
+"arcane": 0.32142857142857145,
+"sanctum": 0.31666666666666665,
+"otherworld": 0.3273809523809524,
+"illusion": 0.30238095238095236
+}
+},
+"morgana": {
+"label": "morgana (NP)",
+"base": "morgana",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP not on global",
+"cls": "priest",
+"factions": [
+"elemental",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.6486111111111111,
+"lo": 0.6321428571428571,
+"hi": 0.6988095238095238,
+"elo": 1867.2415744191642,
+"erank": 50,
+"tier": "B",
+"into_tanks": -0.12457264957264957,
+"into_slow": 0.12638888888888888,
+"hp": 0.8137190912798647,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6988095238095238,
+"elemental": 0.6392857142857142,
+"arcane": 0.6321428571428571,
+"sanctum": 0.638095238095238,
+"otherworld": 0.638095238095238,
+"illusion": 0.6452380952380953
+}
+},
+"morgana (no NP)": {
+"label": "morgana (no NP)",
+"base": "morgana",
+"noNp": true,
+"flag": "",
+"np": "NP not on global",
+"cls": "priest",
+"factions": [
+"elemental",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.15734126984126984,
+"lo": 0.14761904761904762,
+"hi": 0.1773809523809524,
+"elo": 682.1646727464317,
+"erank": 136,
+"tier": "E",
+"into_tanks": -0.04035409035409035,
+"into_slow": 0.21015873015873016,
+"hp": 0.7112267733937819,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.1773809523809524,
+"elemental": 0.14761904761904762,
+"arcane": 0.15,
+"sanctum": 0.1523809523809524,
+"otherworld": 0.15119047619047618,
+"illusion": 0.16547619047619047
+}
+},
+"nanalie": {
+"label": "nanalie",
+"base": "nanalie",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "mage",
+"factions": [
+"wild",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.09841269841269841,
+"lo": 0.09523809523809523,
+"hi": 0.10238095238095238,
+"elo": 500.7928649036121,
+"erank": 139,
+"tier": "E",
+"into_tanks": -0.05193833943833944,
+"into_slow": 0.1605742296918768,
+"hp": 0.23661545183795943,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.0988095238095238,
+"elemental": 0.09642857142857143,
+"arcane": 0.10238095238095238,
+"sanctum": 0.0988095238095238,
+"otherworld": 0.0988095238095238,
+"illusion": 0.09523809523809523
+}
+},
+"nemesis": {
+"label": "nemesis",
+"base": "nemesis",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "assassin",
+"factions": [
+"arcane",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.38035714285714284,
+"lo": 0.36904761904761907,
+"hi": 0.4035714285714286,
+"elo": 1270.0759319306476,
+"erank": 99,
+"tier": "D",
+"into_tanks": -0.08388278388278386,
+"into_slow": 0.16866246498599446,
+"hp": 0.5773644214999837,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.375,
+"elemental": 0.36904761904761907,
+"arcane": 0.4035714285714286,
+"sanctum": 0.3773809523809524,
+"otherworld": 0.375,
+"illusion": 0.3821428571428571
+}
+},
+"ningrose": {
+"label": "ningrose (NP)",
+"base": "ningrose",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"illusion",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.8896825396825396,
+"lo": 0.8833333333333333,
+"hi": 0.9,
+"elo": 2463.161294647984,
+"erank": 10,
+"tier": "S",
+"into_tanks": -0.049938949938949984,
+"into_slow": 0.04495798319327726,
+"hp": 0.9050025434731402,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"gaia",
+0.0
+],
+[
+"hypnos",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8928571428571429,
+"elemental": 0.8833333333333333,
+"arcane": 0.8833333333333333,
+"sanctum": 0.888095238095238,
+"otherworld": 0.8904761904761904,
+"illusion": 0.9
+}
+},
+"ningrose (no NP)": {
+"label": "ningrose (no NP)",
+"base": "ningrose",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"illusion",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.6206349206349207,
+"lo": 0.6011904761904762,
+"hi": 0.6845238095238095,
+"elo": 1791.7952734932176,
+"erank": 53,
+"tier": "B",
+"into_tanks": -0.06614774114774113,
+"into_slow": 0.1693977591036414,
+"hp": 0.7285296627854677,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"ares",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6023809523809524,
+"elemental": 0.6083333333333333,
+"arcane": 0.6095238095238096,
+"sanctum": 0.6011904761904762,
+"otherworld": 0.6178571428571429,
+"illusion": 0.6845238095238095
+}
+},
+"oberonnie": {
+"label": "oberonnie",
+"base": "oberonnie",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "guardian",
+"factions": [
+"elemental",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.15198412698412697,
+"lo": 0.14761904761904762,
+"hi": 0.16547619047619047,
+"elo": 700.9235793026822,
+"erank": 132,
+"tier": "E",
+"into_tanks": -0.03865079365079363,
+"into_slow": 0.18718253968253964,
+"hp": 0.7588615710889526,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.16547619047619047,
+"elemental": 0.14761904761904762,
+"arcane": 0.14761904761904762,
+"sanctum": 0.1488095238095238,
+"otherworld": 0.14761904761904762,
+"illusion": 0.15476190476190477
+}
+},
+"oberonnie-1403": {
+"label": "oberonnie-1403",
+"base": "oberonnie-1403",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "guardian",
+"factions": [
+"elemental",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.15873015873015872,
+"lo": 0.15357142857142858,
+"hi": 0.16904761904761906,
+"elo": 698.262665925618,
+"erank": 135,
+"tier": "E",
+"into_tanks": 0.01126984126984129,
+"into_slow": 0.21460317460317463,
+"hp": 0.7787138425694035,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.16904761904761906,
+"elemental": 0.1595238095238095,
+"arcane": 0.15357142857142858,
+"sanctum": 0.15357142857142858,
+"otherworld": 0.15714285714285714,
+"illusion": 0.1595238095238095
+}
+},
+"ophelia": {
+"label": "ophelia (NP)",
+"base": "ophelia",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "priest",
+"factions": [
+"sanctum",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.0861111111111111,
+"lo": 0.07857142857142857,
+"hi": 0.09761904761904762,
+"elo": 465.49344549638454,
+"erank": 140,
+"tier": "E",
+"into_tanks": -0.0861111111111111,
+"into_slow": 0.14263038548752838,
+"hp": 0.8155189987533343,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"anubis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.08571428571428572,
+"elemental": 0.08571428571428572,
+"arcane": 0.08333333333333333,
+"sanctum": 0.07857142857142857,
+"otherworld": 0.08571428571428572,
+"illusion": 0.09761904761904762
+}
+},
+"ophelia (no NP)": {
+"label": "ophelia (no NP)",
+"base": "ophelia",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "priest",
+"factions": [
+"sanctum",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.06388888888888888,
+"lo": 0.06190476190476191,
+"hi": 0.06428571428571428,
+"elo": 347.52045990407237,
+"erank": 147,
+"tier": "E",
+"into_tanks": -0.06388888888888888,
+"into_slow": 0.11978458049886623,
+"hp": 0.8222643763318521,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"anubis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.06428571428571428,
+"elemental": 0.06428571428571428,
+"arcane": 0.06190476190476191,
+"sanctum": 0.06428571428571428,
+"otherworld": 0.06428571428571428,
+"illusion": 0.06428571428571428
+}
+},
+"orion": {
+"label": "orion (NP)",
+"base": "orion",
+"noNp": false,
+"flag": "\u2020",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"elemental",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7474206349206348,
+"lo": 0.7416666666666667,
+"hi": 0.7595238095238095,
+"elo": 2086.7583735541025,
+"erank": 37,
+"tier": "A",
+"into_tanks": 0.004181929181929278,
+"into_slow": 0.11532446311858091,
+"hp": 0.7948846168091311,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"ares",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7595238095238095,
+"elemental": 0.7452380952380953,
+"arcane": 0.7416666666666667,
+"sanctum": 0.7428571428571429,
+"otherworld": 0.7452380952380953,
+"illusion": 0.75
+}
+},
+"orion (no NP)": {
+"label": "orion (no NP)",
+"base": "orion",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "archer",
+"factions": [
+"elemental",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.6023809523809524,
+"lo": 0.5892857142857143,
+"hi": 0.6214285714285714,
+"elo": 1737.3694193632086,
+"erank": 56,
+"tier": "B",
+"into_tanks": -0.12161172161172157,
+"into_slow": 0.10431839402427634,
+"hp": 0.718856578416148,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"ares",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6214285714285714,
+"elemental": 0.5952380952380952,
+"arcane": 0.5892857142857143,
+"sanctum": 0.5988095238095238,
+"otherworld": 0.594047619047619,
+"illusion": 0.6154761904761905
+}
+},
+"pan-junbao": {
+"label": "pan-junbao",
+"base": "pan-junbao",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "assassin",
+"factions": [
+"wild",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.33730158730158727,
+"lo": 0.3261904761904762,
+"hi": 0.35595238095238096,
+"elo": 1185.753178554978,
+"erank": 101,
+"tier": "D",
+"into_tanks": -0.17223748473748468,
+"into_slow": 0.1341036414565827,
+"hp": 0.31666493602153967,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.3261904761904762,
+"elemental": 0.3345238095238095,
+"arcane": 0.33214285714285713,
+"sanctum": 0.35595238095238096,
+"otherworld": 0.33214285714285713,
+"illusion": 0.34285714285714286
+}
+},
+"pinocchio": {
+"label": "pinocchio",
+"base": "pinocchio",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "assassin",
+"factions": [
+"illusion",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.8436507936507937,
+"lo": 0.8333333333333334,
+"hi": 0.8738095238095238,
+"elo": 2308.168231688847,
+"erank": 19,
+"tier": "A",
+"into_tanks": 0.07942612942612948,
+"into_slow": 0.10324463118580762,
+"hp": 0.9176710222369961,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"hera",
+0.0
+],
+[
+"hercules",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8333333333333334,
+"elemental": 0.8392857142857143,
+"arcane": 0.8345238095238096,
+"sanctum": 0.8357142857142857,
+"otherworld": 0.8452380952380952,
+"illusion": 0.8738095238095238
+}
+},
+"pompey": {
+"label": "pompey (NP)",
+"base": "pompey",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP out on global",
+"cls": "guardian",
+"factions": [
+"arcane",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7071428571428572,
+"lo": 0.6988095238095238,
+"hi": 0.7166666666666667,
+"elo": 2006.6279464151871,
+"erank": 43,
+"tier": "A",
+"into_tanks": 0.035912698412698285,
+"into_slow": 0.17040816326530606,
+"hp": 0.9414515435664464,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"asmodeus",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6988095238095238,
+"elemental": 0.7083333333333334,
+"arcane": 0.7166666666666667,
+"sanctum": 0.7095238095238096,
+"otherworld": 0.7095238095238096,
+"illusion": 0.7
+}
+},
+"pompey (no NP)": {
+"label": "pompey (no NP)",
+"base": "pompey",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "guardian",
+"factions": [
+"arcane",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5275793650793651,
+"lo": 0.5178571428571429,
+"hi": 0.5345238095238095,
+"elo": 1583.0574025596602,
+"erank": 72,
+"tier": "C",
+"into_tanks": 0.05401785714285712,
+"into_slow": 0.23177437641723364,
+"hp": 0.8481578038112704,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5178571428571429,
+"elemental": 0.5345238095238095,
+"arcane": 0.5321428571428571,
+"sanctum": 0.5297619047619048,
+"otherworld": 0.5273809523809524,
+"illusion": 0.5238095238095238
+}
+},
+"poseidon": {
+"label": "poseidon (NP)",
+"base": "poseidon",
+"noNp": false,
+"flag": "\u2020",
+"np": "NP not on global",
+"cls": "mage",
+"factions": [
+"elemental",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5434523809523809,
+"lo": 0.5178571428571429,
+"hi": 0.6154761904761905,
+"elo": 1621.321726596969,
+"erank": 70,
+"tier": "C",
+"into_tanks": -0.18608058608058609,
+"into_slow": 0.06602474323062557,
+"hp": 0.6378851657131048,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6154761904761905,
+"elemental": 0.5214285714285715,
+"arcane": 0.5297619047619048,
+"sanctum": 0.5178571428571429,
+"otherworld": 0.5333333333333333,
+"illusion": 0.5428571428571428
+}
+},
+"poseidon (no NP)": {
+"label": "poseidon (no NP)",
+"base": "poseidon",
+"noNp": true,
+"flag": "",
+"np": "NP not on global",
+"cls": "mage",
+"factions": [
+"elemental",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.44801587301587303,
+"lo": 0.43214285714285716,
+"hi": 0.5107142857142857,
+"elo": 1406.4447779610766,
+"erank": 91,
+"tier": "C",
+"into_tanks": -0.14032356532356532,
+"into_slow": 0.11489262371615311,
+"hp": 0.5490766210350936,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5107142857142857,
+"elemental": 0.43214285714285716,
+"arcane": 0.44166666666666665,
+"sanctum": 0.4357142857142857,
+"otherworld": 0.43333333333333335,
+"illusion": 0.43452380952380953
+}
+},
+"prometheus": {
+"label": "prometheus",
+"base": "prometheus",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "guardian",
+"factions": [
+"wild",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.765079365079365,
+"lo": 0.7404761904761905,
+"hi": 0.7797619047619048,
+"elo": 2145.862827858087,
+"erank": 28,
+"tier": "A",
+"into_tanks": -0.056746031746031766,
+"into_slow": 0.10910364145658269,
+"hp": 0.9339797326789624,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"asmodeus",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7404761904761905,
+"elemental": 0.763095238095238,
+"arcane": 0.7726190476190476,
+"sanctum": 0.7797619047619048,
+"otherworld": 0.7702380952380953,
+"illusion": 0.7642857142857142
+}
+},
+"quetzal": {
+"label": "quetzal",
+"base": "quetzal",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "priest",
+"factions": [
+"arcane",
+"otherworld"
+],
+"forecast": "2027-02-25",
+"tw": false,
+"m": 0.18373015873015874,
+"lo": 0.16547619047619047,
+"hi": 0.22380952380952382,
+"elo": 766.4787983553534,
+"erank": 126,
+"tier": "E",
+"into_tanks": -0.0058455433455433525,
+"into_slow": 0.22293650793650788,
+"hp": 0.6697178664633047,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.16547619047619047,
+"elemental": 0.16904761904761906,
+"arcane": 0.22380952380952382,
+"sanctum": 0.1738095238095238,
+"otherworld": 0.19166666666666668,
+"illusion": 0.17857142857142858
+}
+},
+"rin": {
+"label": "rin (NP)",
+"base": "rin",
+"noNp": false,
+"flag": "\u2020",
+"np": "NP out on global",
+"cls": "assassin",
+"factions": [
+"sanctum",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.889484126984127,
+"lo": 0.8785714285714286,
+"hi": 0.9107142857142857,
+"elo": 2470.28312460931,
+"erank": 9,
+"tier": "S",
+"into_tanks": 0.03199023199023188,
+"into_slow": 0.08437208216619974,
+"hp": 0.9273314955035903,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"hera",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8785714285714286,
+"elemental": 0.8988095238095238,
+"arcane": 0.8809523809523809,
+"sanctum": 0.8845238095238095,
+"otherworld": 0.9107142857142857,
+"illusion": 0.8833333333333333
+}
+},
+"rin (no NP)": {
+"label": "rin (no NP)",
+"base": "rin",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "assassin",
+"factions": [
+"sanctum",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7662698412698413,
+"lo": 0.7595238095238095,
+"hi": 0.7690476190476191,
+"elo": 2143.2774660489126,
+"erank": 29,
+"tier": "A",
+"into_tanks": 0.06385836385836374,
+"into_slow": 0.14140989729225018,
+"hp": 0.8792050454846212,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"drake",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7654761904761904,
+"elemental": 0.7678571428571429,
+"arcane": 0.7678571428571429,
+"sanctum": 0.7595238095238095,
+"otherworld": 0.7678571428571429,
+"illusion": 0.7690476190476191
+}
+},
+"saad": {
+"label": "saad",
+"base": "saad",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "warrior",
+"factions": [
+"illusion",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.8154761904761904,
+"lo": 0.8107142857142857,
+"hi": 0.8261904761904761,
+"elo": 2271.4950929348315,
+"erank": 21,
+"tier": "A",
+"into_tanks": 0.10760073260073277,
+"into_slow": 0.14612511671335204,
+"hp": 0.86772103891278,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"hercules",
+0.0
+],
+[
+"kasumi",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8130952380952381,
+"elemental": 0.8107142857142857,
+"arcane": 0.8107142857142857,
+"sanctum": 0.8178571428571428,
+"otherworld": 0.8142857142857143,
+"illusion": 0.8261904761904761
+}
+},
+"salome": {
+"label": "salome (NP)",
+"base": "salome",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "guardian",
+"factions": [
+"elemental",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7722222222222221,
+"lo": 0.7607142857142857,
+"hi": 0.7952380952380952,
+"elo": 2187.912335159579,
+"erank": 25,
+"tier": "A",
+"into_tanks": 0.08194444444444449,
+"into_slow": 0.13339002267573707,
+"hp": 0.9456978318283399,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"gaia",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7952380952380952,
+"elemental": 0.7678571428571429,
+"arcane": 0.7654761904761904,
+"sanctum": 0.7690476190476191,
+"otherworld": 0.775,
+"illusion": 0.7607142857142857
+}
+},
+"salome (no NP)": {
+"label": "salome (no NP)",
+"base": "salome",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "guardian",
+"factions": [
+"elemental",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7426587301587301,
+"lo": 0.7309523809523809,
+"hi": 0.7571428571428571,
+"elo": 2106.880253460825,
+"erank": 35,
+"tier": "A",
+"into_tanks": 0.1219246031746033,
+"into_slow": 0.15274943310657607,
+"hp": 0.9407693601420091,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"gaia",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7571428571428571,
+"elemental": 0.7392857142857143,
+"arcane": 0.7416666666666667,
+"sanctum": 0.7511904761904762,
+"otherworld": 0.7309523809523809,
+"illusion": 0.7357142857142858
+}
+},
+"scheherazade": {
+"label": "scheherazade (NP)",
+"base": "scheherazade",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "priest",
+"factions": [
+"arcane",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.02619047619047619,
+"lo": 0.02619047619047619,
+"hi": 0.02619047619047619,
+"elo": 83.9658369149488,
+"erank": 150,
+"tier": "E",
+"into_tanks": -0.02619047619047619,
+"into_slow": 0.029931972789115645,
+"hp": 0.8206577460615563,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"anubis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.02619047619047619,
+"elemental": 0.02619047619047619,
+"arcane": 0.02619047619047619,
+"sanctum": 0.02619047619047619,
+"otherworld": 0.02619047619047619,
+"illusion": 0.02619047619047619
+}
+},
+"scheherazade (no NP)": {
+"label": "scheherazade (no NP)",
+"base": "scheherazade",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "priest",
+"factions": [
+"arcane",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.023809523809523808,
+"lo": 0.023809523809523808,
+"hi": 0.023809523809523808,
+"elo": 68.43775414946549,
+"erank": 151,
+"tier": "E",
+"into_tanks": -0.023809523809523808,
+"into_slow": 0.0272108843537415,
+"hp": 0.733230796619142,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"anubis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.023809523809523808,
+"elemental": 0.023809523809523808,
+"arcane": 0.023809523809523808,
+"sanctum": 0.023809523809523808,
+"otherworld": 0.023809523809523808,
+"illusion": 0.023809523809523808
+}
+},
+"siegfried": {
+"label": "siegfried",
+"base": "siegfried",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "warrior",
+"factions": [
+"elemental",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.4140873015873016,
+"lo": 0.4,
+"hi": 0.4452380952380952,
+"elo": 1315.7383528515181,
+"erank": 98,
+"tier": "C",
+"into_tanks": -0.07113858363858366,
+"into_slow": 0.1561741363211951,
+"hp": 0.5458520904886061,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.41309523809523807,
+"elemental": 0.4,
+"arcane": 0.40595238095238095,
+"sanctum": 0.4452380952380952,
+"otherworld": 0.4095238095238095,
+"illusion": 0.4107142857142857
+}
+},
+"sigurd": {
+"label": "sigurd",
+"base": "sigurd",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "assassin",
+"factions": [
+"sanctum",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7878968253968254,
+"lo": 0.7785714285714286,
+"hi": 0.7952380952380952,
+"elo": 2194.6144497601445,
+"erank": 24,
+"tier": "A",
+"into_tanks": 0.1576159951159951,
+"into_slow": 0.18514239028944912,
+"hp": 0.8145040289331926,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"dartagnan",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7785714285714286,
+"elemental": 0.7952380952380952,
+"arcane": 0.7892857142857143,
+"sanctum": 0.7880952380952381,
+"otherworld": 0.7880952380952381,
+"illusion": 0.7880952380952381
+}
+},
+"spimo": {
+"label": "spimo (NP)",
+"base": "spimo",
+"noNp": false,
+"flag": "\u2020",
+"np": "NP out on global",
+"cls": "priest",
+"factions": [
+"otherworld",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5734126984126985,
+"lo": 0.555952380952381,
+"hi": 0.6130952380952381,
+"elo": 1700.0347656385943,
+"erank": 60,
+"tier": "B",
+"into_tanks": -0.05418192918192921,
+"into_slow": 0.16841736694677867,
+"hp": 0.8583132550230239,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5595238095238095,
+"elemental": 0.5702380952380952,
+"arcane": 0.5714285714285714,
+"sanctum": 0.555952380952381,
+"otherworld": 0.6130952380952381,
+"illusion": 0.5702380952380952
+}
+},
+"spimo (no NP)": {
+"label": "spimo (no NP)",
+"base": "spimo",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "priest",
+"factions": [
+"otherworld",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.4926587301587302,
+"lo": 0.4785714285714286,
+"hi": 0.5107142857142857,
+"elo": 1489.1335965979902,
+"erank": 81,
+"tier": "C",
+"into_tanks": -0.059966422466422475,
+"into_slow": 0.17890989729225015,
+"hp": 0.7997743539748904,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.48095238095238096,
+"elemental": 0.49166666666666664,
+"arcane": 0.4928571428571429,
+"sanctum": 0.4785714285714286,
+"otherworld": 0.5107142857142857,
+"illusion": 0.5011904761904762
+}
+},
+"talos": {
+"label": "talos (NP)",
+"base": "talos",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "mage",
+"factions": [
+"arcane",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.48154761904761906,
+"lo": 0.44761904761904764,
+"hi": 0.5226190476190476,
+"elo": 1475.6560540231303,
+"erank": 83,
+"tier": "C",
+"into_tanks": -0.07449633699633701,
+"into_slow": 0.19165499533146596,
+"hp": 0.6044052435438414,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.44761904761904764,
+"elemental": 0.47023809523809523,
+"arcane": 0.48214285714285715,
+"sanctum": 0.5226190476190476,
+"otherworld": 0.47619047619047616,
+"illusion": 0.49047619047619045
+}
+},
+"talos (no NP)": {
+"label": "talos (no NP)",
+"base": "talos",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "mage",
+"factions": [
+"arcane",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.47480158730158734,
+"lo": 0.4357142857142857,
+"hi": 0.4928571428571429,
+"elo": 1452.9248286462794,
+"erank": 85,
+"tier": "C",
+"into_tanks": -0.09499389499389504,
+"into_slow": 0.17797619047619034,
+"hp": 0.5655907390025682,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.4357142857142857,
+"elemental": 0.4785714285714286,
+"arcane": 0.47023809523809523,
+"sanctum": 0.4928571428571429,
+"otherworld": 0.4845238095238095,
+"illusion": 0.4869047619047619
+}
+},
+"tamamo": {
+"label": "tamamo",
+"base": "tamamo",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "mage",
+"factions": [
+"wild",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7696428571428572,
+"lo": 0.763095238095238,
+"hi": 0.7785714285714286,
+"elo": 2122.1103650594,
+"erank": 32,
+"tier": "A",
+"into_tanks": -0.05169413919413923,
+"into_slow": 0.06369047619047619,
+"hp": 0.7705826959538475,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"gaia",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7726190476190476,
+"elemental": 0.7785714285714286,
+"arcane": 0.7678571428571429,
+"sanctum": 0.7690476190476191,
+"otherworld": 0.763095238095238,
+"illusion": 0.7666666666666667
+}
+},
+"telperion": {
+"label": "telperion",
+"base": "telperion",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "mage",
+"factions": [
+"elemental",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.32876984126984127,
+"lo": 0.2845238095238095,
+"hi": 0.44166666666666665,
+"elo": 1145.522251633768,
+"erank": 108,
+"tier": "D",
+"into_tanks": -0.00024420024420024333,
+"into_slow": 0.22106676003734832,
+"hp": 0.5890639077236347,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"ares",
+0.0
+]
+],
+"seasons": {
+"wild": 0.44166666666666665,
+"elemental": 0.2845238095238095,
+"arcane": 0.2916666666666667,
+"sanctum": 0.2904761904761905,
+"otherworld": 0.29285714285714287,
+"illusion": 0.37142857142857144
+}
+},
+"thor": {
+"label": "thor (NP)",
+"base": "thor",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP not on global",
+"cls": "warrior",
+"factions": [
+"elemental",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.8259920634920634,
+"lo": 0.8154761904761905,
+"hi": 0.8428571428571429,
+"elo": 2315.1126233011228,
+"erank": 18,
+"tier": "A",
+"into_tanks": 0.06663614163614162,
+"into_slow": 0.14509637188208624,
+"hp": 0.8360295369807137,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"gaia",
+0.0
+],
+[
+"hera",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8428571428571429,
+"elemental": 0.8345238095238096,
+"arcane": 0.8202380952380952,
+"sanctum": 0.8202380952380952,
+"otherworld": 0.8154761904761905,
+"illusion": 0.8226190476190476
+}
+},
+"thor (no NP)": {
+"label": "thor (no NP)",
+"base": "thor",
+"noNp": true,
+"flag": "",
+"np": "NP not on global",
+"cls": "warrior",
+"factions": [
+"elemental",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5013888888888889,
+"lo": 0.4630952380952381,
+"hi": 0.5714285714285714,
+"elo": 1508.4904247517752,
+"erank": 78,
+"tier": "C",
+"into_tanks": -0.06709401709401713,
+"into_slow": 0.17037981859410423,
+"hp": 0.7314329650490582,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5714285714285714,
+"elemental": 0.5464285714285714,
+"arcane": 0.4630952380952381,
+"sanctum": 0.4642857142857143,
+"otherworld": 0.48214285714285715,
+"illusion": 0.48095238095238096
+}
+},
+"titania": {
+"label": "titania (NP)",
+"base": "titania",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "priest",
+"factions": [
+"wild",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.04285714285714285,
+"lo": 0.04047619047619048,
+"hi": 0.04523809523809524,
+"elo": 235.24264117678467,
+"erank": 148,
+"tier": "E",
+"into_tanks": -0.04285714285714285,
+"into_slow": 0.06938775510204082,
+"hp": 0.8613181464264247,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"anubis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.04523809523809524,
+"elemental": 0.04285714285714286,
+"arcane": 0.04047619047619048,
+"sanctum": 0.04285714285714286,
+"otherworld": 0.04285714285714286,
+"illusion": 0.04285714285714286
+}
+},
+"titania (no NP)": {
+"label": "titania (no NP)",
+"base": "titania",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "priest",
+"factions": [
+"wild",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.04047619047619048,
+"lo": 0.04047619047619048,
+"hi": 0.04047619047619048,
+"elo": 202.0828612139544,
+"erank": 149,
+"tier": "E",
+"into_tanks": -0.04047619047619048,
+"into_slow": 0.06666666666666665,
+"hp": 0.8549626109378311,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"anubis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.04047619047619048,
+"elemental": 0.04047619047619048,
+"arcane": 0.04047619047619048,
+"sanctum": 0.04047619047619048,
+"otherworld": 0.04047619047619048,
+"illusion": 0.04047619047619048
+}
+},
+"tohka-yatogami": {
+"label": "tohka-yatogami",
+"base": "tohka-yatogami",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "warrior",
+"factions": [
+"arcane",
+"sanctum"
+],
+"forecast": "2026-12-17",
+"tw": false,
+"m": 0.8720238095238096,
+"lo": 0.8523809523809524,
+"hi": 0.8940476190476191,
+"elo": 2385.580595107426,
+"erank": 13,
+"tier": "S",
+"into_tanks": 0.07669413919413914,
+"into_slow": 0.092845471521942,
+"hp": 0.6850241282628788,
+"worst": [
+[
+"gaia",
+0.0
+],
+[
+"hercules",
+0.0
+],
+[
+"himiko",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8630952380952381,
+"elemental": 0.8821428571428571,
+"arcane": 0.8940476190476191,
+"sanctum": 0.8678571428571429,
+"otherworld": 0.8726190476190476,
+"illusion": 0.8523809523809524
+}
+},
+"tyrfing": {
+"label": "tyrfing (NP)",
+"base": "tyrfing",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP out on global",
+"cls": "warrior",
+"factions": [
+"illusion",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.6976190476190477,
+"lo": 0.6880952380952381,
+"hi": 0.705952380952381,
+"elo": 1995.6878944455293,
+"erank": 45,
+"tier": "B",
+"into_tanks": 0.08443223443223435,
+"into_slow": 0.20924369747899152,
+"hp": 0.9170286686616582,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"dartagnan",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6916666666666667,
+"elemental": 0.7011904761904761,
+"arcane": 0.6880952380952381,
+"sanctum": 0.705952380952381,
+"otherworld": 0.6928571428571428,
+"illusion": 0.705952380952381
+}
+},
+"tyrfing (no NP)": {
+"label": "tyrfing (no NP)",
+"base": "tyrfing",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "warrior",
+"factions": [
+"illusion",
+"wild"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5244047619047619,
+"lo": 0.49642857142857144,
+"hi": 0.5607142857142857,
+"elo": 1577.1483135252652,
+"erank": 73,
+"tier": "C",
+"into_tanks": 0.03809523809523807,
+"into_slow": 0.21415732959850597,
+"hp": 0.8004243736725508,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.49642857142857144,
+"elemental": 0.5297619047619048,
+"arcane": 0.5035714285714286,
+"sanctum": 0.5607142857142857,
+"otherworld": 0.5226190476190476,
+"illusion": 0.5333333333333333
+}
+},
+"urd": {
+"label": "urd",
+"base": "urd",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "assassin",
+"factions": [
+"otherworld",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.973015873015873,
+"lo": 0.9678571428571429,
+"hi": 0.975,
+"elo": 2871.145441648676,
+"erank": 3,
+"tier": "S",
+"into_tanks": 0.026984126984127,
+"into_slow": 0.02208216619981329,
+"hp": 0.9513725660194318,
+"worst": [
+[
+"aibell",
+0.25
+],
+[
+"hercules",
+0.25
+],
+[
+"kurumi-tokisaki",
+0.4166666666666667
+]
+],
+"seasons": {
+"wild": 0.975,
+"elemental": 0.975,
+"arcane": 0.9726190476190476,
+"sanctum": 0.9726190476190476,
+"otherworld": 0.975,
+"illusion": 0.9678571428571429
+}
+},
+"van-helsing": {
+"label": "van-helsing",
+"base": "van-helsing",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "archer",
+"factions": [
+"arcane",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.32023809523809527,
+"lo": 0.305952380952381,
+"hi": 0.3464285714285714,
+"elo": 1147.4650013923501,
+"erank": 107,
+"tier": "D",
+"into_tanks": -0.06382783882783882,
+"into_slow": 0.20100373482726414,
+"hp": 0.5821560909870829,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.305952380952381,
+"elemental": 0.3119047619047619,
+"arcane": 0.3464285714285714,
+"sanctum": 0.30952380952380953,
+"otherworld": 0.3238095238095238,
+"illusion": 0.3238095238095238
+}
+},
+"venus": {
+"label": "venus (NP)",
+"base": "venus",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "priest",
+"factions": [
+"wild",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.08194444444444444,
+"lo": 0.07976190476190476,
+"hi": 0.0880952380952381,
+"elo": 457.2633421371863,
+"erank": 141,
+"tier": "E",
+"into_tanks": -0.04668803418803419,
+"into_slow": 0.11363378684807258,
+"hp": 0.8608537451596888,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.07976190476190476,
+"elemental": 0.08095238095238096,
+"arcane": 0.08095238095238096,
+"sanctum": 0.08095238095238096,
+"otherworld": 0.08095238095238096,
+"illusion": 0.0880952380952381
+}
+},
+"venus (no NP)": {
+"label": "venus (no NP)",
+"base": "venus",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "priest",
+"factions": [
+"wild",
+"elemental"
+],
+"forecast": null,
+"tw": false,
+"m": 0.07936507936507936,
+"lo": 0.07738095238095238,
+"hi": 0.07976190476190476,
+"elo": 434.38852426991434,
+"erank": 143,
+"tier": "E",
+"into_tanks": -0.05051892551892551,
+"into_slow": 0.10941043083900226,
+"hp": 0.8512100863511515,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.07738095238095238,
+"elemental": 0.07976190476190476,
+"arcane": 0.07976190476190476,
+"sanctum": 0.07976190476190476,
+"otherworld": 0.07976190476190476,
+"illusion": 0.07976190476190476
+}
+},
+"vermilion-bird": {
+"label": "vermilion-bird (NP)",
+"base": "vermilion-bird",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "mage",
+"factions": [
+"elemental",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.3011904761904762,
+"lo": 0.2773809523809524,
+"hi": 0.3892857142857143,
+"elo": 1082.514012060934,
+"erank": 113,
+"tier": "D",
+"into_tanks": 0.014514652014652074,
+"into_slow": 0.26335200746965454,
+"hp": 0.6203898852598613,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.3892857142857143,
+"elemental": 0.2773809523809524,
+"arcane": 0.2773809523809524,
+"sanctum": 0.2845238095238095,
+"otherworld": 0.27976190476190477,
+"illusion": 0.2988095238095238
+}
+},
+"vermilion-bird (no NP)": {
+"label": "vermilion-bird (no NP)",
+"base": "vermilion-bird",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "mage",
+"factions": [
+"elemental",
+"illusion"
+],
+"forecast": null,
+"tw": false,
+"m": 0.31865079365079363,
+"lo": 0.3,
+"hi": 0.3869047619047619,
+"elo": 1129.2237828095035,
+"erank": 110,
+"tier": "D",
+"into_tanks": 0.017887667887667935,
+"into_slow": 0.26304855275443517,
+"hp": 0.6152767866709943,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"apollo",
+0.0
+],
+[
+"arachne",
+0.0
+]
+],
+"seasons": {
+"wild": 0.3869047619047619,
+"elemental": 0.3011904761904762,
+"arcane": 0.3011904761904762,
+"sanctum": 0.30357142857142855,
+"otherworld": 0.3,
+"illusion": 0.319047619047619
+}
+},
+"vivian": {
+"label": "vivian (NP)",
+"base": "vivian",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "priest",
+"factions": [
+"elemental",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.15555555555555556,
+"lo": 0.14761904761904762,
+"hi": 0.16547619047619047,
+"elo": 700.9235793026822,
+"erank": 133,
+"tier": "E",
+"into_tanks": -0.006517094017094022,
+"into_slow": 0.20964052287581697,
+"hp": 0.5575509207158389,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.15476190476190477,
+"elemental": 0.15119047619047618,
+"arcane": 0.14761904761904762,
+"sanctum": 0.15595238095238095,
+"otherworld": 0.15833333333333333,
+"illusion": 0.16547619047619047
+}
+},
+"vivian (no NP)": {
+"label": "vivian (no NP)",
+"base": "vivian",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "priest",
+"factions": [
+"elemental",
+"sanctum"
+],
+"forecast": null,
+"tw": false,
+"m": 0.1638888888888889,
+"lo": 0.15595238095238095,
+"hi": 0.175,
+"elo": 700.0372901261001,
+"erank": 134,
+"tier": "E",
+"into_tanks": -0.0036324786324786196,
+"into_slow": 0.20784313725490192,
+"hp": 0.5765460032346796,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.16428571428571428,
+"elemental": 0.15595238095238095,
+"arcane": 0.15714285714285714,
+"sanctum": 0.16547619047619047,
+"otherworld": 0.16547619047619047,
+"illusion": 0.175
+}
+},
+"white-tiger": {
+"label": "white-tiger (NP)",
+"base": "white-tiger",
+"noNp": false,
+"flag": "\u2021",
+"np": "NP out on global",
+"cls": "assassin",
+"factions": [
+"wild",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.5672619047619047,
+"lo": 0.5547619047619048,
+"hi": 0.6023809523809524,
+"elo": 1678.5292785936283,
+"erank": 63,
+"tier": "B",
+"into_tanks": -0.0993131868131868,
+"into_slow": 0.11656162464985997,
+"hp": 0.7238798404951172,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"ares",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.5583333333333333,
+"elemental": 0.5619047619047619,
+"arcane": 0.5583333333333333,
+"sanctum": 0.6023809523809524,
+"otherworld": 0.5678571428571428,
+"illusion": 0.5547619047619048
+}
+},
+"white-tiger (no NP)": {
+"label": "white-tiger (no NP)",
+"base": "white-tiger",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "assassin",
+"factions": [
+"wild",
+"otherworld"
+],
+"forecast": null,
+"tw": false,
+"m": 0.3543650793650794,
+"lo": 0.3476190476190476,
+"hi": 0.3726190476190476,
+"elo": 1173.108200773509,
+"erank": 102,
+"tier": "D",
+"into_tanks": -0.03705738705738709,
+"into_slow": 0.20200746965452848,
+"hp": 0.44643343106438443,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"andvari",
+0.0
+],
+[
+"apollo",
+0.0
+]
+],
+"seasons": {
+"wild": 0.3476190476190476,
+"elemental": 0.3535714285714286,
+"arcane": 0.3535714285714286,
+"sanctum": 0.3726190476190476,
+"otherworld": 0.35119047619047616,
+"illusion": 0.3476190476190476
+}
+},
+"xuanwu": {
+"label": "xuanwu",
+"base": "xuanwu",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "guardian",
+"factions": [
+"sanctum",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.6984126984126985,
+"lo": 0.6880952380952381,
+"hi": 0.705952380952381,
+"elo": 1986.5945335799233,
+"erank": 47,
+"tier": "B",
+"into_tanks": 0.12325396825396828,
+"into_slow": 0.17903828197945837,
+"hp": 0.9219754859682223,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"arachne",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.6928571428571428,
+"elemental": 0.7023809523809523,
+"arcane": 0.705952380952381,
+"sanctum": 0.7,
+"otherworld": 0.7011904761904761,
+"illusion": 0.6880952380952381
+}
+},
+"zagrus": {
+"label": "zagrus (NP)",
+"base": "zagrus",
+"noNp": false,
+"flag": "",
+"np": "NP out on global",
+"cls": "assassin",
+"factions": [
+"elemental",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7660714285714286,
+"lo": 0.7642857142857142,
+"hi": 0.7702380952380953,
+"elo": 2108.777126322526,
+"erank": 34,
+"tier": "A",
+"into_tanks": 0.08649267399267402,
+"into_slow": 0.12608543417366946,
+"hp": 0.828764590991108,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"ares",
+0.0
+],
+[
+"artemis",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7702380952380953,
+"elemental": 0.7654761904761904,
+"arcane": 0.7666666666666667,
+"sanctum": 0.7654761904761904,
+"otherworld": 0.7642857142857142,
+"illusion": 0.7642857142857142
+}
+},
+"zagrus (no NP)": {
+"label": "zagrus (no NP)",
+"base": "zagrus",
+"noNp": true,
+"flag": "",
+"np": "NP out on global",
+"cls": "assassin",
+"factions": [
+"elemental",
+"arcane"
+],
+"forecast": null,
+"tw": false,
+"m": 0.7543650793650793,
+"lo": 0.7416666666666667,
+"hi": 0.7702380952380953,
+"elo": 2079.8850056270276,
+"erank": 38,
+"tier": "A",
+"into_tanks": 0.04691697191697186,
+"into_slow": 0.10919701213818855,
+"hp": 0.8315587221788073,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"artemis",
+0.0
+],
+[
+"gaia",
+0.0
+]
+],
+"seasons": {
+"wild": 0.7416666666666667,
+"elemental": 0.7571428571428571,
+"arcane": 0.7702380952380953,
+"sanctum": 0.7571428571428571,
+"otherworld": 0.7511904761904762,
+"illusion": 0.7488095238095238
+}
+},
+"zeus": {
+"label": "zeus",
+"base": "zeus",
+"noNp": false,
+"flag": "",
+"np": "",
+"cls": "mage",
+"factions": [
+"sanctum",
+"elemental"
+],
+"forecast": "2027-01-07",
+"tw": false,
+"m": 0.8553571428571428,
+"lo": 0.8464285714285714,
+"hi": 0.8726190476190476,
+"elo": 2347.7038616528407,
+"erank": 17,
+"tier": "S",
+"into_tanks": -0.005998168498168477,
+"into_slow": 0.08091736694677876,
+"hp": 0.8765066353460483,
+"worst": [
+[
+"aibell",
+0.0
+],
+[
+"gaia",
+0.0
+],
+[
+"kasumi",
+0.0
+]
+],
+"seasons": {
+"wild": 0.8726190476190476,
+"elemental": 0.8654761904761905,
+"arcane": 0.8488095238095238,
+"sanctum": 0.8464285714285714,
+"otherworld": 0.8488095238095238,
+"illusion": 0.85
+}
+}
+},
+"dep": {
+"anubis": {
+"w": 0.11369047619047619,
+"wo": 0.08928571428571429,
+"d": 0.0244047619047619
+},
+"apollo": {
+"w": 0.6265873015873016,
+"wo": 0.5511904761904762,
+"d": 0.07539682539682535
+},
+"ares": {
+"w": 0.9130952380952381,
+"wo": 0.7617063492063493,
+"d": 0.1513888888888888
+},
+"arthur": {
+"w": 0.20714285714285716,
+"wo": 0.19662698412698412,
+"d": 0.010515873015873034
+},
+"asmodeus": {
+"w": 0.7180555555555556,
+"wo": 0.7113095238095237,
+"d": 0.006746031746031833
+},
+"athena": {
+"w": 0.7279761904761904,
+"wo": 0.578968253968254,
+"d": 0.14900793650793642
+},
+"azure-dragon": {
+"w": 0.6601190476190476,
+"wo": 0.6251984126984127,
+"d": 0.03492063492063491
+},
+"biqisi": {
+"w": 0.4875,
+"wo": 0.19583333333333333,
+"d": 0.29166666666666663
+},
+"brynhild": {
+"w": 0.4880952380952381,
+"wo": 0.29603174603174603,
+"d": 0.19206349206349205
+},
+"caesar": {
+"w": 0.5992063492063492,
+"wo": 0.5547619047619048,
+"d": 0.0444444444444444
+},
+"catherine": {
+"w": 0.5349206349206349,
+"wo": 0.11369047619047619,
+"d": 0.42123015873015873
+},
+"crassus": {
+"w": 0.5376984126984127,
+"wo": 0.4863095238095238,
+"d": 0.05138888888888887
+},
+"dvalin": {
+"w": 0.7496031746031746,
+"wo": 0.5904761904761905,
+"d": 0.15912698412698412
+},
+"faust": {
+"w": 0.3599206349206349,
+"wo": 0.3244047619047619,
+"d": 0.035515873015873
+},
+"gabriell": {
+"w": 0.4577380952380952,
+"wo": 0.44285714285714284,
+"d": 0.014880952380952384
+},
+"gullveig": {
+"w": 0.3357142857142857,
+"wo": 0.3444444444444444,
+"d": -0.0087301587301587
+},
+"hades": {
+"w": 0.611904761904762,
+"wo": 0.5740079365079365,
+"d": 0.037896825396825484
+},
+"helveil": {
+"w": 0.5160714285714286,
+"wo": 0.25416666666666665,
+"d": 0.261904761904762
+},
+"himiko": {
+"w": 0.9507936507936509,
+"wo": 0.7593253968253969,
+"d": 0.19146825396825395
+},
+"huginn-and-muninn": {
+"w": 0.3333333333333333,
+"wo": 0.203968253968254,
+"d": 0.12936507936507932
+},
+"ifrit": {
+"w": 0.4311507936507937,
+"wo": 0.4226190476190476,
+"d": 0.008531746031746057
+},
+"jing": {
+"w": 0.7791666666666667,
+"wo": 0.596031746031746,
+"d": 0.18313492063492065
+},
+"jormungandr": {
+"w": 0.47420634920634924,
+"wo": 0.45476190476190476,
+"d": 0.019444444444444486
+},
+"lilith": {
+"w": 0.6450396825396826,
+"wo": 0.4529761904761905,
+"d": 0.1920634920634921
+},
+"loki": {
+"w": 0.9751984126984127,
+"wo": 0.8664682539682541,
+"d": 0.10873015873015857
+},
+"marylis": {
+"w": 0.5632936507936508,
+"wo": 0.5033730158730159,
+"d": 0.05992063492063493
+},
+"mimir": {
+"w": 0.5636904761904762,
+"wo": 0.46349206349206346,
+"d": 0.10019841269841273
+},
+"mordred": {
+"w": 0.4986111111111111,
+"wo": 0.31746031746031744,
+"d": 0.18115079365079367
+},
+"morgana": {
+"w": 0.6486111111111111,
+"wo": 0.15734126984126984,
+"d": 0.4912698412698413
+},
+"ningrose": {
+"w": 0.8896825396825396,
+"wo": 0.6206349206349207,
+"d": 0.269047619047619
+},
+"ophelia": {
+"w": 0.0861111111111111,
+"wo": 0.06388888888888888,
+"d": 0.022222222222222213
+},
+"orion": {
+"w": 0.7474206349206348,
+"wo": 0.6023809523809524,
+"d": 0.14503968253968247
+},
+"pompey": {
+"w": 0.7071428571428572,
+"wo": 0.5275793650793651,
+"d": 0.1795634920634921
+},
+"poseidon": {
+"w": 0.5434523809523809,
+"wo": 0.44801587301587303,
+"d": 0.09543650793650788
+},
+"rin": {
+"w": 0.889484126984127,
+"wo": 0.7662698412698413,
+"d": 0.12321428571428572
+},
+"salome": {
+"w": 0.7722222222222221,
+"wo": 0.7426587301587301,
+"d": 0.02956349206349207
+},
+"scheherazade": {
+"w": 0.02619047619047619,
+"wo": 0.023809523809523808,
+"d": 0.002380952380952383
+},
+"spimo": {
+"w": 0.5734126984126985,
+"wo": 0.4926587301587302,
+"d": 0.0807539682539683
+},
+"talos": {
+"w": 0.48154761904761906,
+"wo": 0.47480158730158734,
+"d": 0.006746031746031722
+},
+"thor": {
+"w": 0.8259920634920634,
+"wo": 0.5013888888888889,
+"d": 0.32460317460317456
+},
+"titania": {
+"w": 0.04285714285714285,
+"wo": 0.04047619047619048,
+"d": 0.0023809523809523725
+},
+"tyrfing": {
+"w": 0.6976190476190477,
+"wo": 0.5244047619047619,
+"d": 0.17321428571428577
+},
+"venus": {
+"w": 0.08194444444444444,
+"wo": 0.07936507936507936,
+"d": 0.002579365079365084
+},
+"vermilion-bird": {
+"w": 0.3011904761904762,
+"wo": 0.31865079365079363,
+"d": -0.017460317460317454
+},
+"vivian": {
+"w": 0.15555555555555556,
+"wo": 0.1638888888888889,
+"d": -0.008333333333333331
+},
+"white-tiger": {
+"w": 0.5672619047619047,
+"wo": 0.3543650793650794,
+"d": 0.21289682539682536
+},
+"zagrus": {
+"w": 0.7660714285714286,
+"wo": 0.7543650793650793,
+"d": 0.011706349206349276
+}
+},
+"standouts": {
+"wild": [
+[
+"mordred",
+0.058531746031746046
+],
+[
+"morgana",
+0.05019841269841263
+],
+[
+"poseidon",
+0.0720238095238096
+],
+[
+"poseidon (no NP)",
+0.06269841269841264
+],
+[
+"telperion",
+0.11289682539682538
+],
+[
+"thor (no NP)",
+0.07003968253968251
+],
+[
+"vermilion-bird",
+0.08809523809523812
+],
+[
+"vermilion-bird (no NP)",
+0.06825396825396829
+]
+],
+"elemental": [],
+"arcane": [],
+"sanctum": [
+[
+"asteros",
+0.05674603174603171
+]
+],
+"otherworld": [
+[
+"mordred",
+0.05019841269841274
+]
+],
+"illusion": [
+[
+"ningrose (no NP)",
+0.06388888888888888
+]
+]
+},
+"counters": {
+"kurumi-tokisaki": [
+[
+"aibell",
+0.8333333333333334,
+0.22209373545795563
+]
+],
+"loki": [
+[
+"gaia",
+0.7916666666666666,
+0.21530935005491225
+]
+],
+"urd": [
+[
+"hercules",
+0.75,
+0.19924831903328477
+],
+[
+"aibell",
+0.75,
+0.31017165639519034
+]
+],
+"aibell": [
+[
+"hades",
+1.0,
+0.003766235567154941
+],
+[
+"loki (no NP)",
+1.0,
+0.09851318381600283
+],
+[
+"tohka-yatogami",
+1.0,
+0.11964259656629439
+],
+[
+"gaia",
+0.9583333333333334,
+0.44343061046308707
+]
+],
+"himiko": [
+[
+"gaia",
+0.875,
+0.45142150313497925
+]
+],
+"gaia": [
+[
+"saad",
+0.9583333333333334,
+0.08126386931856133
+],
+[
+"ares",
+1.0,
+0.2958508474683875
+],
+[
+"hercules",
+1.0,
+0.40988723262811977
+]
+],
+"hercules": [
+[
+"ningrose",
+1.0,
+0.27736968903450965
+],
+[
+"hera",
+0.7916666666666666,
+0.20693806322452024
+],
+[
+"rin",
+0.7916666666666666,
+0.28566138039702105
+],
+[
+"ares",
+0.875,
+0.3769056187364433
+]
+],
+"ares": [
+[
+"himiko (no NP)",
+1.0,
+0.07419707208272985
+],
+[
+"hera",
+1.0,
+0.3013708289172501
+],
+[
+"kotori-itsuka",
+0.875,
+0.18450865228946933
+],
+[
+"loki (no NP)",
+0.8333333333333334,
+0.24610965326077527
+]
+],
+"rin": [
+[
+"hera",
+1.0,
+0.3948592260327177
+],
+[
+"artemis",
+1.0,
+0.44223410458027135
+],
+[
+"marie-rose",
+0.875,
+0.3631208532369744
+],
+[
+"ningrose",
+1.0,
+0.48975229806050935
+]
+],
+"ningrose": [
+[
+"hypnos",
+1.0,
+0.17964785903037506
+],
+[
+"prometheus",
+0.8333333333333334,
+0.1386537446119912
+],
+[
+"loki (no NP)",
+1.0,
+0.3397011196831834
+],
+[
+"tohka-yatogami",
+1.0,
+0.39017173279281925
+]
+],
+"artemis": [
+[
+"loki (no NP)",
+1.0,
+0.38378273238588134
+],
+[
+"dvalin",
+0.75,
+0.14078767061853525
+],
+[
+"kotori-itsuka",
+0.875,
+0.3015036725375555
+],
+[
+"kasumi",
+0.8333333333333334,
+0.43401564238614376
+]
+],
+"hera": [
+[
+"morgana",
+0.7916666666666666,
+0.04545749732720383
+],
+[
+"jing",
+0.9166666666666666,
+0.18243151653294098
+],
+[
+"zeus",
+1.0,
+0.43077468592538193
+],
+[
+"loki (no NP)",
+0.875,
+0.43077468592538193
+]
+],
+"tohka-yatogami": [
+[
+"zagrus (no NP)",
+1.0,
+0.14682475134146367
+],
+[
+"himiko (no NP)",
+1.0,
+0.16485997075201952
+],
+[
+"zagrus",
+1.0,
+0.16890483568192505
+],
+[
+"hypnos",
+1.0,
+0.2549954380896058
+]
+],
+"kasumi": [
+[
+"orion",
+1.0,
+0.1531429474132645
+],
+[
+"himiko (no NP)",
+1.0,
+0.16624124155231967
+],
+[
+"tamamo",
+1.0,
+0.18143464901159145
+],
+[
+"hermes",
+1.0,
+0.2240332167159249
+]
+],
+"marie-rose": [
+[
+"venus (no NP)",
+1.0,
+1.4264716436618308e-05
+],
+[
+"venus",
+1.0,
+1.6272313984933007e-05
+],
+[
+"pinocchio",
+0.9166666666666666,
+0.40821144028211853
+],
+[
+"loki (no NP)",
+0.7916666666666666,
+0.46411710601263884
+]
+],
+"loki (no NP)": [
+[
+"caesar (no NP)",
+0.9166666666666666,
+0.01629745205504718
+],
+[
+"salome (no NP)",
+1.0,
+0.20000035767383262
+],
+[
+"dvalin",
+0.9583333333333334,
+0.20829389848825863
+],
+[
+"prometheus",
+0.9583333333333334,
+0.2383239613475121
+]
+],
+"zeus": [
+[
+"pompey",
+0.7916666666666666,
+0.12310055404467268
+],
+[
+"rin (no NP)",
+0.875,
+0.23563292842584227
+],
+[
+"kotori-itsuka",
+0.875,
+0.4093568624714931
+],
+[
+"pinocchio",
+0.7916666666666666,
+0.4433479688772234
+]
+],
+"thor": [
+[
+"sigurd",
+0.9166666666666666,
+0.3332231058353189
+],
+[
+"saad",
+1.0,
+0.4375570306515122
+],
+[
+"lupin",
+0.7916666666666666,
+0.39544397723021707
+]
+],
+"pinocchio": [
+[
+"orion",
+1.0,
+0.21848147990130196
+],
+[
+"jing",
+1.0,
+0.270185174175654
+],
+[
+"lupin",
+1.0,
+0.4050395818853836
+],
+[
+"hermes",
+0.8333333333333334,
+0.3085956762500659
+]
+],
+"kotori-itsuka": [
+[
+"helveil",
+1.0,
+0.011557211253286792
+],
+[
+"hades",
+1.0,
+0.04754228376569125
+],
+[
+"pompey",
+0.9166666666666666,
+0.16843408407361005
+],
+[
+"arachne",
+0.9583333333333334,
+0.23400470520246086
+]
+],
+"saad": [
+[
+"tamamo",
+1.0,
+0.29735446838053503
+],
+[
+"jing",
+1.0,
+0.3137650233851579
+],
+[
+"sigurd",
+1.0,
+0.3911310091254536
+],
+[
+"orion",
+0.75,
+0.2566545153522492
+]
+],
+"lupin": [
+[
+"himiko (no NP)",
+1.0,
+0.31165969144541283
+],
+[
+"salome (no NP)",
+0.9583333333333334,
+0.31557198410317344
+],
+[
+"tamamo",
+0.9583333333333334,
+0.33480652922132215
+],
+[
+"hermes",
+1.0,
+0.39599455100593084
+]
+],
+"hypnos": [
+[
+"morgana",
+1.0,
+0.12879508403886175
+],
+[
+"galahad",
+1.0,
+0.22958490575208257
+],
+[
+"dartagnan",
+1.0,
+0.24605011246667607
+],
+[
+"arachne",
+1.0,
+0.3321779716122579
+]
+],
+"sigurd": [
+[
+"dartagnan",
+1.0,
+0.2511203718994668
+],
+[
+"biqisi",
+0.75,
+0.016938638284889285
+],
+[
+"zagrus (no NP)",
+1.0,
+0.340641728776345
+],
+[
+"orion",
+1.0,
+0.34958372689562944
+]
+],
+"salome": [
+[
+"hel",
+0.9166666666666666,
+0.006911672848081141
+],
+[
+"arachne",
+1.0,
+0.3469154422980687
+],
+[
+"asmodeus",
+0.9166666666666666,
+0.3245911684666546
+],
+[
+"galahad",
+0.8333333333333334,
+0.24141612892827669
+]
+],
+"drake": [
+[
+"lilith",
+0.75,
+0.146028668217551
+],
+[
+"himiko (no NP)",
+1.0,
+0.40666693800699116
+],
+[
+"jing",
+1.0,
+0.4515120890281741
+],
+[
+"prometheus",
+1.0,
+0.4662551708613022
+]
+],
+"hermes": [
+[
+"biqisi",
+0.9583333333333334,
+0.01968437328071926
+],
+[
+"hitomi",
+1.0,
+0.21749923732647236
+],
+[
+"athena (no NP)",
+0.8333333333333334,
+0.05738834440465079
+],
+[
+"galahad",
+1.0,
+0.2629897035068378
+]
+],
+"prometheus": [
+[
+"xuanwu",
+1.0,
+0.28560587589436737
+],
+[
+"asmodeus (no NP)",
+1.0,
+0.3413363282313844
+],
+[
+"athena",
+1.0,
+0.3755442746562545
+],
+[
+"asmodeus",
+1.0,
+0.3797297829211783
+]
+],
+"rin (no NP)": [
+[
+"biqisi",
+0.75,
+0.022630752570201307
+],
+[
+"tyrfing",
+0.875,
+0.2995180597867254
+],
+[
+"athena",
+0.75,
+0.37904080214180813
+]
+],
+"jing": [
+[
+"galahad",
+1.0,
+0.3007988817332232
+],
+[
+"caesar (no NP)",
+0.75,
+0.053199162032932734
+],
+[
+"pompey",
+1.0,
+0.32254026676615355
+],
+[
+"athena",
+1.0,
+0.38956863930120855
+]
+]
+}
+}
