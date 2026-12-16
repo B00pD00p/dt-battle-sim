@@ -143,7 +143,7 @@ of the 47 NP owners with and without its own NP, global or not), every one again
 themes, equal CP, site builds, copy 22. Six-theme average: S = Kurumi 98%, Loki (NP) 98, Urd 97, Aibell 96, Himiko (NP) 95,
 Hercules 94, Gaia 94, Ares (NP) 91, Ningrose (NP) 89, Rin (NP) 89, Artemis 88, Hera / Tohka / Kasumi / Loki (no NP) 87,
 Marie Rose / Zeus 86; healers and supports at the bottom (Chiron 0%, Scheherazade 2-3%). Themes move units little (at
-most 11 points; wild most). NP-dependent: Morgana +49, Catherine +42, Thor +33, Biqisi +29, Ningrose +27. Counters at the
+most 11 points; elemental units most, in the elemental theme). NP-dependent: Morgana +49, Catherine +42, Thor +33, Biqisi +29, Ningrose +27. Counters at the
 top: Aibell > Kurumi 83%, Gaia > Loki (NP) 79% / Himiko (NP) 88%, Hercules > Urd 75%. Asmodeus: +22 against guardians and
 in long fights (user's read confirmed). Not yet: real CP per unit, 3-unit queues, Godking builds, a check against a game
 fight.

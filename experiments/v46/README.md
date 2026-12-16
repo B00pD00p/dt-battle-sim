@@ -16,6 +16,12 @@ User (2026-12-15): a tier list of which units are strongest / weakest in Godking
 Phantasms, on hideoutgacha's default builds (most players don't regear for Godking); test every faction theme (the
 current season is wild). Godking specialised builds come after the tier list.
 
+**Theme labels (corrected 2026-12-15)**: the data doesn't name the season themes. This round first labelled them in
+faction order (season 1 elemental, 2 wild, 4 sanctum); measured from the grids, season 1 favours sanctum, 2 elemental,
+3 arcane, 4 wild, 5 otherworld, 6 illusion. Where this README says "wild" for the first plan (blocks A and B, the
+pilot, the NP check) it means season 2, the elemental theme. The result files were renamed by theme on 2026-12-15
+(`v46-elemental.jsonl.gz` = season 2, `v46-sanctum` = season 1, `v46-wild` = season 4); the PC's copies keep the old names.
+
 Format (user): 10 registered units fight a 10-round Swiss of single 1v1s in the order set (each unit once); the top 8
 play single-elimination rounds where each side brings 3 units that enter one at a time (a strong first unit can sweep
 all 3; screenshot: quarterfinal / semifinal / final lineups of 3 plus a substitute). Units can't be reused. The

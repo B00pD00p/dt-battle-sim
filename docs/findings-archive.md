@@ -1064,9 +1064,12 @@ their NP flagged; counterpicks; an Elo-type rating.
 | Counterpicks to the top | Aibell beats Kurumi 83%; Gaia beats Loki (NP) 79% and Himiko (NP) 88%; Hercules beats Urd 75%; Hades (NP), Loki (no NP) and Tohka beat Aibell 100% | confirmed (24 fights a pair) |
 | Asmodeus into tanks / long fights (user's read) | +21-22 points against guardians, +22 against the slowest third of the field: the biggest tank specialist | confirmed |
 
-Season standouts (5+ points off a unit's average): wild: Telperion +11, Vermilion Bird +7-9, Poseidon +6-7, Thor
-(no NP) +7; sanctum: Asteros +6; otherworld: Mordred (NP) +5; illusion: Ningrose (no NP) +6. Elemental and arcane:
-none.
+Season standouts (5+ points off a unit's average): elemental: Telperion +11, Vermilion Bird +7-9, Poseidon +6-7, Thor
+(no NP) +7; wild: Asteros +6; otherworld: Mordred (NP) +5; illusion: Ningrose (no NP) +6. Arcane and sanctum: none.
+
+Theme labels corrected 2026-12-15: season 1 favours sanctum, 2 elemental, 3 arcane, 4 wild, 5 otherworld, 6 illusion
+(measured; the runs were first labelled in faction order, wrong for seasons 1, 2 and 4). The current wild season is
+season 4; the "wild season" preview list was the elemental theme. Averages unchanged.
 
 ## Tier list (six-theme average; "no NP" = the unit without its own NP)
 
