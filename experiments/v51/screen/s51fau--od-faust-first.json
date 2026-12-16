@@ -1,0 +1,79 @@
+{
+ "id": "s51fau--od-faust-first",
+ "base": "s51fau",
+ "name": "s51fau--od-faust-first",
+ "notes": "Overdrive order: faust first (Overdrive on).",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ],
+   "artifacts": [
+    "golden_fleece",
+    "cupids_arrow",
+    "sealed_magic_bottle",
+    "anubis_scales",
+    "zeuss_thunder",
+    "anka_rune",
+    "the_elysian_cup",
+    "holy_grail",
+    "spear_of_longinus",
+    "dreamcatcher"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "kotori-itsuka",
+    "pos": 1,
+    "order": 4,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Invincible Meow-Meow Fist",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "subclass": "Martyr",
+    "np": {
+     "id": "star_crystal_greathammer"
+    }
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 0,
+    "npOut": true
+   },
+   {
+    "hero": "gaia",
+    "pos": 0,
+    "order": 5
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": -1,
+    "lines": {
+     "as": 6
+    }
+   },
+   {
+    "hero": "faust",
+    "pos": 7,
+    "order": -2,
+    "subclass": "Elementalist"
+   },
+   {
+    "hero": "loki",
+    "pos": 8,
+    "order": 3,
+    "npOut": true,
+    "lines": {
+     "atk": 6
+    }
+   }
+  ]
+ }
+}

@@ -27,3 +27,13 @@ node sim\league.mjs compare experiments\v48\green --field experiments\v31\field 
 # ~5.2 h on one core at ~20 a minute (~2 h 10 min if round v48's ~49 a minute holds), ~45 min with "overnight.cmd full".
 node sim\league.mjs compare experiments\v50\screen --field teams-global --tier 30m --seeds 2 --out results\v50-screen-global.jsonl > results\v50-screen-global.txt
 node sim\league.mjs compare experiments\v50\screen --field teams-tw-field --tier 30m --seeds 2 --out results\v50-screen-tw.jsonl > results\v50-screen-tw.txt
+
+# ===== Round v51 (planned 2026-12-15): a new Otherworld (Gaia, Kotori, Asmodeus NP, Spimo, Loki NP + flex). See experiments\v51\README.md.
+# A: the flex question: Poseidon (NP) / Faust / Gullveig / Drake, plus the Lupin version as reference; 5 teams, seeds 0-5,
+#    global (360 battles) and TW (420). B: quick one-change screen per flex (Overdrive order, positions, artifacts), 96 files,
+#    seeds 0-1, global (2,304) and TW (2,688). 5,772 battles: ~3 h 50 min on one core at tonight's pace (round v49 ~32 a
+#    minute; ~30 assumed vs global, ~22 vs TW), ~45 min with "overnight.cmd full".
+node sim\league.mjs compare experiments\v51\flex --field teams-global --tier 30m --seeds 6 --out results\v51-flex-global.jsonl > results\v51-flex-global.txt
+node sim\league.mjs compare experiments\v51\flex --field teams-tw-field --tier 30m --seeds 6 --out results\v51-flex-tw.jsonl > results\v51-flex-tw.txt
+node sim\league.mjs compare experiments\v51\screen --field teams-global --tier 30m --seeds 2 --out results\v51-screen-global.jsonl > results\v51-screen-global.txt
+node sim\league.mjs compare experiments\v51\screen --field teams-tw-field --tier 30m --seeds 2 --out results\v51-screen-tw.jsonl > results\v51-screen-tw.txt

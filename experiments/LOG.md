@@ -463,3 +463,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | v50 (planned; first pushed as a second "v49", PR #74, closed): multi-change artifact screen of the user's Green (Pompey, Lilith, Arachne, Poseidon Overdrive off, Kurumi Diamond 1, Atanith; jade), 120 combinations + base, each unused artifact in one same-size slot (Trident, Damocles; Holy Grail, Anubis, Trader's Scepter, Heimdall, Solomon, Midas, Zeus, Aladdin, Flame; Bottle, Sun God's Cloak, Codex, Anka Rune), 2 seeds vs `teams-global` (2,904) and `teams-tw-field` (3,388); ~5.2 h on one core at ~20 a minute (~2 h 10 min at v48's ~49), ~45 min with "overnight.cmd full" | The current loadout is close to right (Dreamcatcher, Sage's Stone, Cupid's Arrow and Golden Fleece carried Green in rounds v16 / v30); Sealed Magic Bottle (+0.05 in round v17) and Solomon's Ring (energy denial) are the likeliest gains; Aladdin's Lamp and Flame of Olympus (inert in Green) won't help | | |
+
+## 2026-12-15 Round v51 planned: a new Otherworld with Gaia
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v51 (planned): Gaia 0, Kotori 1 (Martyr), Asmodeus 3 (NP), Spimo 6, flex, Loki 8 (NP); flex Poseidon (NP) / Faust / Gullveig / Drake + Lupin reference, 6 seeds global + TW (780); per flex a one-change screen of Overdrive order, positions and 10 artifact swaps, 2 seeds (4,992); ~3 h 50 min on one core, ~45 min "full" | Round v42's Gaia-for-Faust Otherworld (+35 pts global) gains again from the Asmodeus / Loki NPs; the flex decides the TW result (Drake strong in the Dark, round v40) | | |
