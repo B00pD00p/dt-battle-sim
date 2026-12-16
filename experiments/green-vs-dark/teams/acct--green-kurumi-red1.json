@@ -1,0 +1,66 @@
+{
+ "id": "acct--green-kurumi-red1",
+ "base": "acct",
+ "name": "acct--green-kurumi-red1",
+ "notes": "Green Kurumi with Poseidon, Kurumi Red 1 (star 13, Divinity 0).",
+ "side": {
+  "wyrm": {
+   "id": "jade_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "invigorating_roar",
+    "wild_advance"
+   ],
+   "artifacts": [
+    "spear_of_longinus",
+    "dagdas_cauldron",
+    "golden_fleece",
+    "cupids_arrow",
+    "eye_of_horus",
+    "dreamcatcher",
+    "the_elysian_cup",
+    "sages_stone",
+    "vajra",
+    "orpheus_lyre"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "pompey",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "lilith",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "arachne",
+    "pos": 4,
+    "order": 6
+   },
+   {
+    "hero": "kurumi-tokisaki",
+    "pos": 7,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_bow"
+    },
+    "star": 13,
+    "awake": 0
+   },
+   {
+    "hero": "poseidon",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "chiron",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ }
+}
