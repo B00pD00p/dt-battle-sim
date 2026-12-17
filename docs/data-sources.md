@@ -20,6 +20,7 @@ None of these files are stored in the repo. They belong to other sites, change w
 3. Build with `tools/build_local.py`, run `node sim/selftest.mjs`; if the engine fails to load, an anchor in `sim/engine_host.mjs` or `sim/catalog.mjs` points at a renamed variable (the minifier renames them on every build).
 4. A stat-snapshot failure for every unit usually means new account content the max preset now owns (howlkins, codex heroes): exclude it in `sim/tiers.json` (`howlkins.exclude` / `excludeRelations`, `codexExclude`). New Noble Phantasms go into `sim/np-availability.json` until they reach global. Check `overrides/live-overrides.json` against the new data (an override whose `old` no longer matches is refused).
 5. `python3 -I tools/mechtests.py`, `node sim/mechtests.mjs`, then `node sim/selftest.mjs --update` with the reasons in the commit.
+6. Pending checks for the next data (user, 2026-12-16): **Lord** (subclass 40304), reportedly fixed in the live game: compare its rows with the description, update `docs/mechanics-notes.md` (Subclasses), and retest it on Tohka and Asmodeus (`docs/builds.md`, Blue Tohka).
 
 ## Getting the files into a Claude session
 
