@@ -15,6 +15,8 @@ None of these files are stored in the repo. They belong to other sites, change w
 
 ## When the site updates
 
+`overnight.cmd` checks this before each run (user, 2026-12-16): `tools/check_site.ps1` compares the size and Last-Modified date of `core.json.gz` on the site with our snapshot and prints "SITE DATA UPDATED" (also in `results\site-check.txt`) when they differ; it never stops the run. After taking in new data, set `$knownBytes` / `$knownDate` in the script to the new file.
+
 1. Save the new files (above) into a new folder; keep the old `local/site/` until the comparison is done (the user's PC copy has one in `Documents\dt-battle-sim\local\site`).
 2. `python3 -I tools/diff_data.py OLD_SITE NEW_SITE` lists every changed table row (added / removed / changed fields, `__BIN__` lists decoded). For the engine, mask the short minified names and diff (2026-12-11 notes in `docs/mechanics-notes.md`, "Site update").
 3. Build with `tools/build_local.py`, run `node sim/selftest.mjs`; if the engine fails to load, an anchor in `sim/engine_host.mjs` or `sim/catalog.mjs` points at a renamed variable (the minifier renames them on every build).

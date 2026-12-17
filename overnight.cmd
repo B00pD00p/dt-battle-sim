@@ -19,6 +19,13 @@ if %DT_WORKERS% LSS 1 set DT_WORKERS=1
 if defined DT_WORKERS (echo Battle workers: %DT_WORKERS% of %NUMBER_OF_PROCESSORS% cores. Run "overnight.cmd full" to use all cores but two.) else (echo Battle workers: all cores but two.)
 where node >nul 2>nul || (echo Node.js is not installed. Install the LTS version from https://nodejs.org and run this again. & pause & exit /b 1)
 if not exist results mkdir results
+rem Site check (user, 2026-12-16): says whether hideoutgacha has new game data (tools\check_site.ps1, results\site-check.txt).
+rem It never stops the run; set DT_SKIP_SITECHECK=1 to skip it.
+if not defined DT_SKIP_SITECHECK (
+  echo === Site check
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools\check_site.ps1
+  echo.
+)
 rem Self-test first (sim\selftest.mjs): team files legal for their server, engine deterministic, start-of-battle stats
 rem equal to sim\selftest-snapshot.json, no equipped item inert, the practice dummy harmless. A failure stops the run
 rem before any battle: a changed stat usually means a config or engine change that would make tonight's results
