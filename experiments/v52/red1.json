@@ -1,0 +1,1014 @@
+[
+ {
+  "name": "aibell (Red 1)",
+  "hero": 6611,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "andvari (Red 1)",
+  "hero": 4609,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "anubis (Red 1)",
+  "hero": 1601,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "anubis (no NP) (Red 1)",
+  "hero": 1601,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "apollo (Red 1)",
+  "hero": 5701,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "apollo (no NP) (Red 1)",
+  "hero": 5701,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "arachne (Red 1)",
+  "hero": 6610,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "ares (Red 1)",
+  "hero": 4701,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "ares (no NP) (Red 1)",
+  "hero": 4701,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "artemis (Red 1)",
+  "hero": 5702,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "arthur (Red 1)",
+  "hero": 4603,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "arthur (no NP) (Red 1)",
+  "hero": 4603,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "asmodeus (Red 1)",
+  "hero": 4608,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "asmodeus (no NP) (Red 1)",
+  "hero": 4608,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "asteros (Red 1)",
+  "hero": 4501,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "atanith (Red 1)",
+  "hero": 2501,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "athena (Red 1)",
+  "hero": 1701,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "athena (no NP) (Red 1)",
+  "hero": 1701,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "azure-dragon (Red 1)",
+  "hero": 4607,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "azure-dragon (no NP) (Red 1)",
+  "hero": 4607,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "beowulf (Red 1)",
+  "hero": 4502,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "biqisi (Red 1)",
+  "hero": 2608,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "biqisi (no NP) (Red 1)",
+  "hero": 2608,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "brynhild (Red 1)",
+  "hero": 4601,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "brynhild (no NP) (Red 1)",
+  "hero": 4601,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "caesar (Red 1)",
+  "hero": 1605,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "caesar (no NP) (Red 1)",
+  "hero": 1605,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "caligula (Red 1)",
+  "hero": 2502,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "catherine (Red 1)",
+  "hero": 6609,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "catherine (no NP) (Red 1)",
+  "hero": 6609,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "cerberus (Red 1)",
+  "hero": 6501,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "chiron (Red 1)",
+  "hero": 2503,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "cleopatra (Red 1)",
+  "hero": 6605,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "cleopatra-6503 (Red 1)",
+  "hero": 6503,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "crassus (Red 1)",
+  "hero": 6606,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "crassus (no NP) (Red 1)",
+  "hero": 6606,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "dartagnan (Red 1)",
+  "hero": 5610,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "drake (Red 1)",
+  "hero": 4613,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "drasill (Red 1)",
+  "hero": 1501,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "dvalin (Red 1)",
+  "hero": 1604,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "dvalin (no NP) (Red 1)",
+  "hero": 1604,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "erato (Red 1)",
+  "hero": 2611,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "faust (Red 1)",
+  "hero": 6603,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "faust (no NP) (Red 1)",
+  "hero": 6603,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "fenrir (Red 1)",
+  "hero": 3501,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "gabriell (Red 1)",
+  "hero": 6601,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "gabriell (no NP) (Red 1)",
+  "hero": 6601,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "gaia (Red 1)",
+  "hero": 1703,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "galahad (Red 1)",
+  "hero": 1609,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "goren (Red 1)",
+  "hero": 1503,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "gudong (Red 1)",
+  "hero": 1502,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "gullveig (Red 1)",
+  "hero": 6602,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "gullveig (no NP) (Red 1)",
+  "hero": 6602,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "guna (Red 1)",
+  "hero": 4503,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "hades (Red 1)",
+  "hero": 3701,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "hades (no NP) (Red 1)",
+  "hero": 3701,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "heidren (Red 1)",
+  "hero": 1608,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "hel (Red 1)",
+  "hero": 2702,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "helveil (Red 1)",
+  "hero": 1602,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "helveil (no NP) (Red 1)",
+  "hero": 1602,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "hera (Red 1)",
+  "hero": 5703,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "hercules (Red 1)",
+  "hero": 4703,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "herman (Red 1)",
+  "hero": 1504,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "hermes (Red 1)",
+  "hero": 3702,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "himiko (Red 1)",
+  "hero": 5608,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "himiko (no NP) (Red 1)",
+  "hero": 5608,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "hitomi (Red 1)",
+  "hero": 4610,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "honoka (Red 1)",
+  "hero": 2610,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "huginn-and-muninn (Red 1)",
+  "hero": 5602,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "huginn-and-muninn (no NP) (Red 1)",
+  "hero": 5602,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "hypnos (Red 1)",
+  "hero": 2703,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "ifrit (Red 1)",
+  "hero": 5601,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "ifrit (no NP) (Red 1)",
+  "hero": 5601,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "jing (Red 1)",
+  "hero": 5607,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "jing (no NP) (Red 1)",
+  "hero": 5607,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "jormungandr (Red 1)",
+  "hero": 3604,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "jormungandr (no NP) (Red 1)",
+  "hero": 3604,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "kasumi (Red 1)",
+  "hero": 3609,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "kotori-itsuka (Red 1)",
+  "hero": 1610,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "kurumi-tokisaki (Red 1)",
+  "hero": 5611,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "lancelot (Red 1)",
+  "hero": 3502,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "lilith (Red 1)",
+  "hero": 3608,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "lilith (no NP) (Red 1)",
+  "hero": 3608,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "loki (Red 1)",
+  "hero": 6702,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "loki (no NP) (Red 1)",
+  "hero": 6702,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "lorillin (Red 1)",
+  "hero": 5501,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "lupin (Red 1)",
+  "hero": 5609,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "marie-rose (Red 1)",
+  "hero": 4612,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "marylis (Red 1)",
+  "hero": 4602,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "marylis (no NP) (Red 1)",
+  "hero": 4602,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "medusa (Red 1)",
+  "hero": 5604,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "medusa-5503 (Red 1)",
+  "hero": 5503,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "melina (Red 1)",
+  "hero": 6502,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "mimir (Red 1)",
+  "hero": 5606,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "mimir (no NP) (Red 1)",
+  "hero": 5606,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "mordred (Red 1)",
+  "hero": 3605,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "mordred (no NP) (Red 1)",
+  "hero": 3605,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "morgana (Red 1)",
+  "hero": 2606,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "morgana (no NP) (Red 1)",
+  "hero": 2606,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "nanalie (Red 1)",
+  "hero": 6505,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "nemesis (Red 1)",
+  "hero": 3503,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "ningrose (Red 1)",
+  "hero": 5605,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "ningrose (no NP) (Red 1)",
+  "hero": 5605,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "oberonnie (Red 1)",
+  "hero": 1505,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "oberonnie-1403 (Red 1)",
+  "hero": 1403,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "ophelia (Red 1)",
+  "hero": 2603,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "ophelia (no NP) (Red 1)",
+  "hero": 2603,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "orion (Red 1)",
+  "hero": 5603,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "orion (no NP) (Red 1)",
+  "hero": 5603,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "pan-junbao (Red 1)",
+  "hero": 3601,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "pinocchio (Red 1)",
+  "hero": 3610,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "pompey (Red 1)",
+  "hero": 1603,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "pompey (no NP) (Red 1)",
+  "hero": 1603,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "poseidon (Red 1)",
+  "hero": 6701,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "poseidon (no NP) (Red 1)",
+  "hero": 6701,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "prometheus (Red 1)",
+  "hero": 1702,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "quetzal (Red 1)",
+  "hero": 2609,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "rin (Red 1)",
+  "hero": 3607,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "rin (no NP) (Red 1)",
+  "hero": 3607,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "saad (Red 1)",
+  "hero": 4611,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "salome (Red 1)",
+  "hero": 1606,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "salome (no NP) (Red 1)",
+  "hero": 1606,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "scheherazade (Red 1)",
+  "hero": 2601,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "scheherazade (no NP) (Red 1)",
+  "hero": 2601,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "siegfried (Red 1)",
+  "hero": 4605,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "sigurd (Red 1)",
+  "hero": 3602,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "spimo (Red 1)",
+  "hero": 2605,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "spimo (no NP) (Red 1)",
+  "hero": 2605,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "talos (Red 1)",
+  "hero": 6604,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "talos (no NP) (Red 1)",
+  "hero": 6604,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "tamamo (Red 1)",
+  "hero": 6608,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "telperion (Red 1)",
+  "hero": 6504,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "thor (Red 1)",
+  "hero": 4702,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "thor (no NP) (Red 1)",
+  "hero": 4702,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "titania (Red 1)",
+  "hero": 2602,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "titania (no NP) (Red 1)",
+  "hero": 2602,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "tohka-yatogami (Red 1)",
+  "hero": 4614,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "tyrfing (Red 1)",
+  "hero": 4606,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "tyrfing (no NP) (Red 1)",
+  "hero": 4606,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "urd (Red 1)",
+  "hero": 3703,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "van-helsing (Red 1)",
+  "hero": 5502,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "venus (Red 1)",
+  "hero": 2701,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "venus (no NP) (Red 1)",
+  "hero": 2701,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "vermilion-bird (Red 1)",
+  "hero": 6607,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "vermilion-bird (no NP) (Red 1)",
+  "hero": 6607,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "vivian (Red 1)",
+  "hero": 2604,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "vivian (no NP) (Red 1)",
+  "hero": 2604,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "white-tiger (Red 1)",
+  "hero": 3603,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "white-tiger (no NP) (Red 1)",
+  "hero": 3603,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "xuanwu (Red 1)",
+  "hero": 1607,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "zagrus (Red 1)",
+  "hero": 3606,
+  "npOut": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "zagrus (no NP) (Red 1)",
+  "hero": 3606,
+  "noNp": true,
+  "star": 13,
+  "awake": 0
+ },
+ {
+  "name": "zeus (Red 1)",
+  "hero": 6703,
+  "star": 13,
+  "awake": 0
+ }
+]
