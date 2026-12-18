@@ -110,6 +110,8 @@ if (!isMainThread) {
       const summary = job.drill ? drillSummary(r.result, job.drill) : summarize(r.result);
       // Godking Clash (1v1 PvP): its own provenance label (sim/provenance.mjs), the stage and both CPs
       if (match.mode === 'godking') { summary.mode = 'godking'; summary.godking = { copy: match.copy, power: match.left.power, enemyPower: match.right.power, season: match.addition?.msg?.SeasonId ?? null }; }
+      // Guild Conquest (PvP, copy 27): its own provenance label too; energy / HP left per side when set
+      else if (match.mode === 'conquest') { summary.mode = 'conquest'; summary.conquest = { copy: match.copy, teamData: match.teamData ?? null }; }
       // PvE: the stage and both CPs, so reports can show the CP gap
       else if (match.copy !== undefined) summary.pve = { copy: match.copy, power: match.left.power, enemyPower: r.result.units.find(u => !u.self)?.power ?? null };
       parentPort.postMessage({ id: job.id, ok: true, input, summary });
@@ -164,7 +166,7 @@ export async function runAll(cases, { seeds = 10, firstSeed = 0, workers = defau
   const maxFrames = Math.round(seconds * 1000 / 40);
   // PvE cases (Wyrmbone Ruins) are labelled with the stage data too (sim/provenance.mjs isPveData)
   const isPve = c => c.scenario?.mode === 'ruins';
-  const modeOf = c => c.scenario?.mode === 'godking' ? 'godking' : null;
+  const modeOf = c => ['godking', 'conquest'].includes(c.scenario?.mode) ? c.scenario.mode : null;
   const envOf = c => envInfo({ pve: isPve(c), mode: modeOf(c) }).env;
   const caseOf = new Map(cases.map(c => [c.name, c]));
   skip = new Set(skip);

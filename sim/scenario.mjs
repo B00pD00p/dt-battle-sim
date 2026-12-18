@@ -206,7 +206,8 @@ export function resolveSide(side, tier) { return withTier(side, tier); }
 export function buildMatch(sc) {
   if (sc.mode === 'ruins') return buildRuinsMatch(sc);
   if (sc.mode === 'godking') return buildGodkingMatch(sc);
-  if (sc.mode && sc.mode !== 'arena') throw new Error(`unknown mode ${sc.mode} (arena, ruins, godking)`);
+  if (sc.mode === 'conquest') return buildConquestMatch(sc);
+  if (sc.mode && sc.mode !== 'arena') throw new Error(`unknown mode ${sc.mode} (arena, ruins, godking, conquest)`);
   return { left: buildSide(withTier(sc.left, sc.tier)), right: buildSide(withTier(sc.right, sc.tier)) };
 }
 
@@ -281,6 +282,41 @@ function buildGodkingMatch(sc) {
     if (!tables().rows('ArenaKingGlobalSeason').some(r => r.id === id)) throw new Error(`godking: no ArenaKingGlobalSeason ${sc.season}`);
     out.addition = { msgId: 9530, msg: { SeasonId: id } };
   }
+  return out;
+}
+
+// ---------- Guild Conquest (guild-vs-guild PvP; docs/mechanics-notes.md, "Guild Conquest") ----------
+// Copy 27 = CopyModel 50, copy type 44: auto only, 120 s, stage site 8 (the arena's two-team layout), wyrm allowed, no
+// CP scaling (CopyType 44 ConstellationRatio -1), no mode theme. At the time limit the engine decides by live heroes,
+// then team HP %, then remaining power (IsDrawConditionHp), not "defender wins" as in the arena. Each player's team
+// data (msgId 11014) carries an Energy value (GuildConquestEnergy 1-100: a stat penalty that grows as energy falls)
+// and each unit's HP left from earlier fights (units at 0 don't take part).
+//
+// Scenario: { "mode": "conquest", "tier": "30m", "left": { ...side, "energy": 100, "hp": { "4": 0.6 }, "wyrmHp": 1 },
+//             "right": { ... } }
+// energy: 1-100 (omit = no penalty: the engine's -1). hp: slot -> fraction of Max HP left (omit = full); wyrmHp the same
+// for the wyrm.
+export const CONQUEST_COPY = 27;
+function buildConquestMatch(sc) {
+  const out = { mode: 'conquest', copy: CONQUEST_COPY, left: buildSide(withTier(sc.left, sc.tier)), right: buildSide(withTier(sc.right, sc.tier)) };
+  const teamData = [];
+  ['left', 'right'].forEach((k, player) => {
+    const s = sc[k];
+    if (s.energy === undefined && s.hp === undefined && s.wyrmHp === undefined) return;
+    const msg = {};
+    if (s.energy !== undefined) {
+      const e = Number(s.energy);
+      if (!(Number.isInteger(e) && e >= 1 && e <= 100)) throw new Error(`conquest: ${k}.energy must be 1-100, got ${JSON.stringify(s.energy)}`);
+      msg.Energy = e;
+    }
+    msg.FighterHpLiftList = Object.entries(s.hp || {}).map(([slot, f]) => {
+      if (!(f >= 0 && f <= 1)) throw new Error(`conquest: ${k}.hp.${slot} must be 0-1`);
+      return { Index: Number(slot) + 1, HpRemain: Math.round(f * 10000) };
+    });
+    if (s.wyrmHp !== undefined) msg.GiantHpLift = { HpRemain: Math.round(Number(s.wyrmHp) * 10000) };
+    teamData.push({ player, msgId: 11014, msg });
+  });
+  if (teamData.length) out.teamData = teamData;
   return out;
 }
 
@@ -493,7 +529,8 @@ export function installHook() {
     // clone first: the engine shares its cached max-account lists (TreasureList etc.) between battles
     const out = players.map((p, i) => sides[i]?.account ? applyAccount(structuredClone(p), sides[i].account) : p);
     // provenance: hash of the exact player data this battle gets (sim/provenance.mjs)
-    globalThis.__dtLastInput = inputHash(out);
+    // Guild Conquest team data (energy, HP left) changes the battle, so it joins the hash; other modes hash as before
+    globalThis.__dtLastInput = inputHash(match.teamData ? [out, match.teamData] : out);
     return out;
   };
 }
