@@ -1,25 +1,35 @@
-# Quick start: simulate your own team
+# Quick start
 
-This project runs the battle engine from the [hideoutgacha.com Dragon Traveler battle simulator](https://www.hideoutgacha.com/games/dragon-traveler/battle-simulator) on your own computer, so you can play a team against a whole field of meta teams many times over instead of clicking through single fights. Setup takes about 10 minutes, once.
+This project runs the battle engine from the [hideoutgacha.com Dragon Traveler battle simulator](https://www.hideoutgacha.com/games/dragon-traveler/battle-simulator) on your own computer, so a team can play a whole field of meta teams many times over instead of single fights. The notes in `docs/` record the game mechanics verified so far.
 
-## 1. Install Node.js
+The engine and game data belong to hideoutgacha.com and are not in this project: everyone downloads their own copy (step 3), the same files your browser loads when you open the simulator page. Please don't upload or share your `local` folder.
 
-Download the **LTS** version from https://nodejs.org and install it with the default options. (Mac: the same, or `brew install node`.)
+## With Claude (recommended)
 
-## 2. Get the project
+You ask in plain words; Claude writes the team file, runs the battles on your computer and explains the result. Setup takes about 10 minutes, once.
 
-- **Easiest:** on the GitHub page, click the green **Code** button > **Download ZIP**, then unzip it somewhere, e.g. `Documents\dt-battle-sim`.
-- **With git** (easy updates later with `git pull`): `git clone https://github.com/B00pD00p/dt-battle-sim`
+1. **Install the Claude desktop app** (https://claude.ai/download) and sign in. Claude needs the desktop app to use the project folder on your computer.
+2. **Download the project.** On the GitHub page, click the green **Code** button > **Download ZIP**. Unzip it into your **Documents** folder and rename the folder from `dt-battle-sim-main` to **`dt-battle-sim`**. (Windows: if the files get blocked later, right-click the ZIP > Properties > tick **Unblock** before unzipping.)
+3. **Download the game files.** Windows: double-click **`get-site-files.cmd`** in the folder (if Windows says it protected your PC: **More info > Run anyway**). Mac: open Terminal and run `cd ~/Documents/dt-battle-sim && bash get-site-files.sh`. It saves about 3.5 MB into `local\site` and ends with "Done". No other software is needed.
+4. **Make a Claude project.** In Claude: **Projects > New project**, call it e.g. "Dragon Traveler sim", and paste the instructions from [`docs/claude-instructions-shared.md`](docs/claude-instructions-shared.md) into the project's instructions.
+5. **Start a chat in that project in the desktop app.** Claude asks for access to your `dt-battle-sim` folder; allow it (or click **+ > Add folder** in the chat). A good first message: *"Check that the simulator works, then test the example team against the global field."*
+6. **Ask away.** For example:
+   - *"Make a team: Pompey front, Crassus and Arachne middle, Artemis (Ranger), Ningrose and Venus back, dark wyrm. How does it do against the global field?"*
+   - *"Would a different healer than Venus do better?"*
+   - *"Which of my artifacts matter most?"* / *"Try every wyrmspell combo for slot 3 and 4."*
+   - *"How does Haste work, and is it worth it on Kurumi?"* (answered from the notes, no battles needed)
 
-## 3. First run
+**Keeping it current:** ask Claude *"update my copy of the simulator"* now and then (it keeps your teams and results). When the game data changes on hideoutgacha, run `get-site-files` again. Claude will tell you if your files are older or newer than the project's.
 
-**Windows:** double-click `run.cmd` in the project folder. **Mac / Linux:** open a terminal in the folder and run `./run.sh`.
+**On the web or a phone,** Claude can still answer mechanics questions from the notes, but it can't reach the folder on your computer; for battles it asks you to attach the files in `local\site`, and runs more slowly.
 
-The first run downloads the battle engine and game data (about 3.5 MB) from hideoutgacha.com into `local\site`, the same files your browser loads when you open the simulator page. Then it runs a 30-second self-test and plays the example team (`my-teams\example-team.json`) against the global field. Seeing a results table means everything works.
+## Without Claude: run it yourself
 
-The engine and data belong to hideoutgacha.com. Everyone downloads their own copy this way: please don't upload or share the `local` folder.
+1. Install **Node.js** (the **LTS** version from https://nodejs.org, default options; Mac: the same, or `brew install node`).
+2. Download the project (step 2 above, or `git clone https://github.com/B00pD00p/dt-battle-sim` for easy updates with `git pull`).
+3. **Windows:** double-click `run.cmd`. **Mac / Linux:** `./run.sh` in a terminal in the folder. The first run downloads the game files (or run `get-site-files` first), then runs a 30-second self-test and plays the example team (`my-teams\example-team.json`) against the global field. A results table means everything works.
 
-## 4. Make your own team
+### Make your own team
 
 1. Copy `my-teams\example-team.json` to a new name, e.g. `my-teams\my-dark.json`, and open it in any text editor (Notepad works; [VS Code](https://code.visualstudio.com) is nicer).
 2. Edit it. Each hero entry:
@@ -56,7 +66,7 @@ The engine and data belong to hideoutgacha.com. Everyone downloads their own cop
 
    `global` plays your team against `teams-global\`, the global-server meta field; `tw` uses `teams-tw-field\`, the Taiwan-server field. The last number is the number of seeds (battles per matchup per side): 8 is a quick look, 16+ for numbers you want to rely on.
 
-## 5. Reading the results
+### Reading the results
 
 ```
 │ team      │ n  │ own HP margin │ win % │ att win % │ def hold % │ blue-tohka │ green-kurumi │ ...
@@ -68,7 +78,7 @@ The engine and data belong to hideoutgacha.com. Everyone downloads their own cop
 - Every battle is saved in `results\`. Running the same command again only plays battles that haven't run yet, so you can stop it any time and add seeds later.
 - Accounts are modeled at about **30M power** on both sides (`sim/tiers.json`, tier `30m`): equal power, so the result shows the team, not the account.
 
-## Going further
+### Going further
 
 - **Change one thing at a time:** `node sim/league.mjs impact my-teams/my-dark.json --field teams-global --tier 30m --seeds 4` tries every one-step change to your team (artifacts off, wyrmspell swaps, other subclasses, the swaps listed in the file's `"pool"`) and ranks them.
 - **Many variants side by side:** put them in one folder and run `node sim/league.mjs compare my-teams/variants --field teams-global --tier 30m --seeds 8`.
@@ -81,5 +91,5 @@ The engine and data belong to hideoutgacha.com. Everyone downloads their own cop
 - **"Node.js is not installed"**: install it (step 1), then close and reopen the terminal or double-click again.
 - **"could not reach hideoutgacha.com"**: check your internet connection; some work or school networks block the site.
 - **"the site has newer files than the project's snapshot"**: hideoutgacha updated the game data. Battles still run, but numbers can differ from the project's notes and the self-test may report changed stats until the project catches up. Tell the project owner (or open an issue).
-- **"unknown hero"** (or wyrm, spell, artifact) or **"can't stand in the ... row"**: check the spelling with `tools/list_ids.mjs` and the row rules in step 4.
+- **"unknown hero"** (or wyrm, spell, artifact) or **"can't stand in the ... row"**: check the spelling with `tools/list_ids.mjs` and the row rules under "Make your own team".
 - **The site updated and you want the new files:** run `node tools/fetch_site.mjs` again; it moves the old files aside.

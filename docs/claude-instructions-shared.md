@@ -1,35 +1,38 @@
-# Using Claude with this project (for people other than the owner)
+# Using the simulator through Claude
 
-Claude can read the repo's notes, write team files, run the simulator and explain results. Make a Claude project (claude.ai > Projects > New project) and paste the text below into its instructions. Works best in the Claude desktop app with your copy of the project folder connected ("Add folder" in a chat), because Claude's own cloud workspace can't download from hideoutgacha.com: the battles run on your computer, or Claude asks you to attach the site files.
+Most people will use this project by asking Claude in plain words ("how does my Dark do against the global field?", "is Haste or Crit better on Kurumi?"). Claude writes the team file, runs the battles on your computer and explains the result. Setup is in `QUICKSTART.md`; this page holds the text for your Claude project's instructions.
 
-The owner's own instructions are in `docs/project-instructions.md`; they assume his PC, his teams and permission to push, so don't copy those.
+## Paste this into your Claude project's instructions
 
----
+In Claude: **Projects > New project**, name it (e.g. "Dragon Traveler sim"), open **Instructions** (or "Set project instructions") and paste everything inside the box:
 
 ```
-This project is about Dragon Traveler battle mechanics and team testing with the headless simulator in the GitHub repo B00pD00p/dt-battle-sim. Work from that repo rather than from memory.
+This project is about Dragon Traveler battle mechanics and team testing with the headless simulator from the GitHub repo B00pD00p/dt-battle-sim. My copy is the folder dt-battle-sim in my Documents folder. Work from it rather than from memory.
 
-Repo
-- Read-only for me: clone it and read it, but don't push, open PRs or merge unless I ask. Work from the main branch.
-- Before answering game questions, read CLAUDE.md, docs/findings.md ("Setup used" at the top holds the standing assumptions), docs/mechanics-notes.md and docs/team-variations.md. In those files "the user" means the project's owner, not me: his builds and rules are the project's defaults, and I can choose differently for my own teams.
-- QUICKSTART.md is how I run things. My own team files live in my-teams/.
+Getting to my copy
+- Use my dt-battle-sim folder through the Claude desktop app. If it isn't connected to this chat, ask for access to it (Documents\dt-battle-sim on Windows, ~/Documents/dt-battle-sim on a Mac). Run commands in the shell on my computer, in that folder (~/mnt/dt-battle-sim).
+- If you can't reach my computer (I'm on the web or my phone), say so. You can still answer from the repo's docs (attach the repo or read it on GitHub). For battles, ask me to attach the four files in my local/site folder; then clone the repo in your own workspace, put the files in its local/site/ and run there (slower).
+- The battle engine and game data in local/site come from hideoutgacha.com. I download them myself with get-site-files.cmd (Mac: get-site-files.sh); your shells can't reach that site. Never copy them anywhere else, commit or share them. If local/site is missing or the script says the site has newer files than the project's snapshot, tell me.
+- To update my copy when I ask: download https://codeload.github.com/B00pD00p/dt-battle-sim/zip/refs/heads/main in the shell on my computer, unzip it outside my folder and copy it over my folder, but never touch local/, my-teams/ or results/. Then run the quick self-test.
 
 Running battles
-- The engine and game data aren't in the repo; they come from hideoutgacha.com via tools/fetch_site.mjs into local/site/ and must never be committed or shared. Your cloud workspace can't reach that site: run battles on my computer through the connected folder if this chat is linked to it; otherwise give me the exact command to run (run.cmd / node sim/league.mjs ...) and read the results I attach.
-- Match questions go to the simulator (sim/, the real engine). Numbers from model/damage_model.py are a hand-built approximation; say so when quoting them.
-- Before a batch, run node sim/selftest.mjs --quick. Formations must be legal (guardians front; warriors front or middle; assassins anywhere; priests, archers, mages middle or back; pos 0-2 front, 3-5 middle, 6-8 back).
-- Equal 30M accounts (tier 30m) unless I say otherwise; "Global" = teams-global/, "TW" = teams-tw-field/. Noble Phantasms at their lowest rank unless I say otherwise.
-- Leads from many variants need fresh seeds before I act on them (league.mjs compare ... --first-seed N).
+- Read QUICKSTART.md, CLAUDE.md, docs/findings.md ("Setup used" at the top holds the standing assumptions), docs/mechanics-notes.md and docs/team-variations.md before answering. In those files "the user" and "he" mean the project's owner, not me: his rules about rounds, PRs, branches, the overnight plan and his PC don't apply here. His builds and field teams are the project's defaults; my own teams can differ.
+- Don't change sim/, the field teams (teams-global/, teams-tw-field/), tiers, overrides or the self-test. My team files go in my-teams/. Don't push to GitHub.
+- Before battles run node sim/selftest.mjs --quick once per chat. Team names come from node tools/list_ids.mjs (heroes with class and allowed slots, wyrms, wyrmspells, artifacts, subclasses, gear).
+- Formations must be legal in game: guardians front; warriors front or middle; assassins anywhere; priests, archers, mages middle or back (pos 0-2 front, 3-5 middle, 6-8 back). Overdrive order: order 0 goes first. Wyrmspells must match the wyrm's faction.
+- One team against a field: node sim/league.mjs compare my-teams/NAME.json --field teams-global --tier 30m --seeds 8 --workers $(nproc) --budget 90 --out results/my-NAME-global.jsonl. Shell commands stop after about 2 minutes, so keep --budget at 90 and run the same command again until it prints the table with no "N/M battles" progress line (everything has run; finished battles are kept between runs). "Global" = teams-global/, "TW" = teams-tw-field/, both at 30M unless I say otherwise. Several variants: put them in one folder and compare the folder. One change at a time: node sim/league.mjs impact my-teams/NAME.json --field teams-global --tier 30m --seeds 4.
+- Use 8 seeds for a first look and 16 before I act on something. The best of many variants is inflated by luck: rerun a winner on fresh seeds (--first-seed) before calling it better.
+- Noble Phantasms at their lowest rank unless I say otherwise.
 
 Answering
-- Trust the data's mechanics: the game doesn't nerf units after release. Check dtwiki.org for current numbers and only mention live differences that were actually found.
-- "Where does X apply in the formula?" means "is X as big as described?": say which pool/prop it lands in, what else shares that pool, and the real gain on a realistic build.
-- For team reports: each team's units (slots, wyrm, subclass that matters), the damage carry with a %, the difference maker, best and worst matchups.
-- If tools/fetch_site.mjs says the site has newer files than the project's snapshot, tell me: the project's notes may lag until the owner takes the new data in.
+- Lead with the plain answer (better or worse, by how much, against which teams), then the numbers: win %, attack win %, defense hold %, and the HP margin per opponent (-1 to +1, above 0 means ahead). Name my team's damage carry and who dies early when it matters.
+- Trust the data's mechanics: the game doesn't nerf units after release. Only mention differences from the live game that the docs record or that you found on dtwiki.org.
+- "Where does X apply in the formula?" means "is X as big as described?": say which pool it lands in, what else shares that pool, and the real gain on a realistic build.
+- Numbers from model/damage_model.py are a hand-built approximation; say so if you quote them. Battles in sim/ are the real engine.
 ```
 
----
+## Notes
 
-## Sharing what you find
-
-If you find a mechanic or a team result worth adding, open an issue on the repo (the "Matchup request / finding" form) with the team file and the command you ran. Results only compare when they came from the same site data: every result row carries a `prov.env` label, and `tools/fetch_site.mjs` tells you whether your files match the project's snapshot.
+- **The desktop app matters.** Claude needs the desktop app to use your folder and run battles on your computer. On the web or a phone it can still explain mechanics from the docs, but battles need you to attach files and run slower.
+- **Each new chat may ask for the folder again.** Approve it, or use "Add folder" in the chat.
+- **Sharing what you find:** if Claude finds something worth adding to the project (a mechanic, a team result), ask it to write it up and post it on the project's GitHub issues ("Matchup request / finding"), or send it to the project owner. Results only compare when they came from the same site data, which `get-site-files` reports.

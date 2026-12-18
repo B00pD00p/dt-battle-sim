@@ -1,5 +1,7 @@
 # Notes for Claude
 
+**Helping someone other than the project's owner (B00pD00p)?** Follow `docs/claude-instructions-shared.md` and `QUICKSTART.md`. In this file and the docs, "the user" and "he" mean the owner: his workflow rules below (rounds, branches, PRs, merging, the overnight plan, his PC copy) don't apply to other people's sessions.
+
 This repo is a Dragon Traveler mechanics project. Read `docs/mechanics-notes.md` and `docs/findings.md` (standing assumptions and the current state) before answering game questions; they record what has already been verified against the engine and data, including data bugs. Every round in full is in `docs/findings-archive.md`; read the section a question needs. When a round changes the picture, update "Current state" in findings.md and append the round to the archive.
 
 - Branches (user, 2026-12-10): `main` is the current state. Start every round or fix on a new branch off `main`, open a PR to `main`, and merge it once its results are written into `docs/findings.md` (a plan-only round can be merged when its plan is pushed, so the next round builds on it). Don't stack PRs on other open PRs: that is how commits got stranded on side branches before 2026-12-10.
