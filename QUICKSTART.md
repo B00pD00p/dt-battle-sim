@@ -19,6 +19,8 @@ You ask in plain words; Claude writes the team file, runs the battles on your co
    - *"Which of my artifacts matter most?"* / *"Try every wyrmspell combo for slot 3 and 4."*
    - *"How does Haste work, and is it worth it on Kurumi?"* (answered from the notes, no battles needed)
 
+**Light on your PC:** battles run on one core at low priority by default, so you can keep using your PC (even gaming) while they run. For faster runs, tell Claude *"use 4 cores"*; your PC may lag while it runs.
+
 **Keeping it current:** ask Claude *"update my copy of the simulator"* now and then (it keeps your teams and results). When the game data changes on hideoutgacha, run `get-site-files` again. Claude will tell you if your files are older or newer than the project's.
 
 **On the web or a phone,** Claude can still answer mechanics questions from the notes, but it can't reach the folder on your computer; for battles it asks you to attach the files in `local\site`, and runs more slowly.
@@ -27,7 +29,7 @@ You ask in plain words; Claude writes the team file, runs the battles on your co
 
 1. Install **Node.js** (the **LTS** version from https://nodejs.org, default options; Mac: the same, or `brew install node`).
 2. Download the project (step 2 above, or `git clone https://github.com/B00pD00p/dt-battle-sim` for easy updates with `git pull`).
-3. **Windows:** double-click `run.cmd`. **Mac / Linux:** `./run.sh` in a terminal in the folder. The first run downloads the game files (or run `get-site-files` first), then runs a 30-second self-test and plays the example team (`my-teams\example-team.json`) against the global field. A results table means everything works.
+3. **Windows:** double-click `run.cmd` (it runs on one core by default; for faster runs add the number of cores at the end, e.g. `run.cmd my-teams\my-team.json global 8 4`). **Mac / Linux:** `./run.sh` in a terminal in the folder. The first run downloads the game files (or run `get-site-files` first), then runs a 30-second self-test and plays the example team (`my-teams\example-team.json`) against the global field. A results table means everything works.
 
 ### Make your own team
 
