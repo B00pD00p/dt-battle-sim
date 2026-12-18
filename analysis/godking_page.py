@@ -118,7 +118,7 @@ def main():
               '<span style="display: flex; gap: 8px; align-items: center"><span style="font: 700 11px Inter, sans-serif; color: #1A1406; background: #E2B33C; border-radius: 4px; padding: 2px 6px">NP</span>with its Noble Phantasm</span>'
               '<span style="display: flex; gap: 8px; align-items: center"><span style="font: 600 11px Inter, sans-serif; color: #9AA4B2; border: 1px solid #4A5468; border-radius: 4px; padding: 1px 5px">no NP</span>without it</span>'
               '<span><b style="color: #F59E0B">‡</b> heavily NP-dependent (15+ pts) &#160; <b style="color: #F59E0B">†</b> 8-14 pts</span>'
-              + (f'<span><b style="color: #F87171">▼▼</b> / <b style="color: #F87171">▼</b> much / clearly bigger drop than usual at Red 1 (average {round(100 * red1["average_mid"])} pts)</span>' if red1 else '')
+              + (f'<span><b style="color: #F87171">▼▼</b> / <b style="color: #F87171">▼</b> much / clearly bigger drop than usual at Red 1, marked on entries without their NP (average {round(100 * red1["average_mid"])} pts)</span>' if red1 else '')
               + '<span>% = win rate against every other unit</span></div>')
     header_h = 200
     footer = (f'<div style="font: 400 13px Inter, sans-serif; color: #9AA4B2; line-height: 1.5">{e(a.note)}</div>' if a.note else '')
@@ -185,16 +185,16 @@ def main():
                              f'<span style="font-weight: 600">{e(disp(x))} <span style="color: #F87171">{v["mark"]}</span></span>'
                              f'<span>{pct(v["diamond"])} &#8594; {pct(v["red1"])} <span style="color: #F87171">{-round(100 * v["loss"]):+d}</span></span></div>')
         hard = sorted([(x, v) for x, v in ent.items() if v['mark']], key=lambda kv: -kv[1]['elo'])
-        easy = sorted([(x, v) for x, v in ent.items() if v['diamond'] >= .6], key=lambda kv: kv[1]['elo'])[:10]
+        easy = sorted([(x, v) for x, v in ent.items() if v['diamond'] >= .6 and not v.get('np')], key=lambda kv: kv[1]['elo'])[:10]
         half = (len(hard) + 1) // 2
         red1_html = (f'<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font: 700 28px \'Space Grotesk\', sans-serif; color: #F9FAFB">At Red 1</h2>'
                      f'<p style="margin: 0 0 6px; font: 400 14px Inter, sans-serif; color: #9AA4B2; line-height: 1.45; max-width: 1200px">Each entry at Red 1 (no Divinity, no star-19 talent tier, the NP without its Red 6 and Divinity 3 parts) and 10% less CP, against the Diamond field, no season. '
-                     f'Average drop: <b style="color: #E5E7EB">{round(100 * red1["average_mid"])} points</b> of win rate (units at 20%+ at Diamond; {round(100 * red1["average"])} over all). '
-                     f'Marked: a drop well above average once the squeeze near 0% and 100% is taken out (Elo scale: ▼▼ {round(red1["heavy"])}+, ▼ {round(red1["some"])}+, average {round(red1["elo_average"])}).</p>'
+                     f'Average drop (units at 20%+ at Diamond): <b style="color: #E5E7EB">{round(100 * red1["average_mid"])} points</b> of win rate without an NP, {round(100 * red1["average_np"])} with one (it loses its Red 6 and Divinity 3 parts too). '
+                     f'Marks only on entries without their NP, since an NP unit is assumed at Divinity 3: a drop well above their average once the squeeze near 0% and 100% is taken out (Elo scale: ▼▼ {round(red1["heavy"])}+, ▼ {round(red1["some"])}+, average {round(red1["elo_average"])}).</p>'
                      f'<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start">'
-                     + col('Hit hardest', 'Diamond &#8594; Red 1 win rate.', ''.join(row1(x, v) for x, v in hard[:half]))
+                     + col('Hit hardest', 'Entries without their NP, Diamond &#8594; Red 1 win rate.', ''.join(row1(x, v) for x, v in hard[:half]))
                      + col('&#160;', '&#160;', ''.join(row1(x, v) for x, v in hard[half:]))
-                     + col('Barely affected', 'Smallest drops among units at 60%+ at Diamond.', ''.join(row1(x, v) for x, v in easy))
+                     + col('Barely affected', 'Smallest drops among entries without their NP at 60%+ at Diamond.', ''.join(row1(x, v) for x, v in easy))
                      + '</div></div>')
         red1_h = 230 + max(half, len(easy)) * 38
     n_dep = min(len(dep), 16)

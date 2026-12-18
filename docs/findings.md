@@ -151,10 +151,11 @@ in long fights (user's read confirmed). Not yet: real CP per unit, 3-unit queues
 fight.
 
 **Godking at Red 1** (round v52, 2026-12-18, `reports/v52.md`): every tier-list entry at Red 1 (star 13, Divinity 0, 10%
-less CP) against the Diamond field, no season. Average loss 22 points of win rate (entries at 20%+); with their NP 30,
-without it 19, units with no NP 16 (the NP's Red 6 / Divinity 3 parts). Hit hardest (▼▼, 15 entries): Aibell 96 -> 26%,
-Morgana, Jing, Helveil, Loki 98 -> 78, Poseidon, Thor, Ningrose, Himiko, Brynhild, Ares, Tyrfing, Athena, Catherine,
-Huginn & Muninn (all with NP); ▼ (12) incl. Kurumi 98 -> 89, Rin (NP), Lilith (NP), Dvalin (NP), Mimir (NP). Barely affected: Urd 98 -> 97, Xuan Wu, Arachne, Pinocchio, Zeus,
+less CP) against the Diamond field, no season. Average loss (entries at 20%+) 18 points without an NP (no-NP units 16,
+NP owners without it 19), 30 with their NP (its Red 6 / Divinity 3 parts). Marks only on entries without their NP (user:
+an NP unit is assumed at Divinity 3): ▼▼ Aibell 96 -> 26%, Jing / Poseidon (no NP), Pan Junbao, Asteros, Kurumi 98 -> 89;
+▼ Kotori, Athena (no NP), Herman, Medusa (SSR), Huginn & Muninn (no NP). NP versions hit hardest (unmarked): Morgana,
+Jing, Helveil, Loki 98 -> 78, Poseidon, Thor, Ningrose, Himiko. Barely affected: Urd 98 -> 97, Xuan Wu, Arachne, Pinocchio, Zeus,
 Hercules, Kurumi 98 -> 89, Gaia. Marks by the drop on the Elo scale (win-rate points squeeze near 0 / 100%).
 
 ## Where the details are

@@ -1,46 +1,46 @@
 # Godking Clash 1v1 at Red 1 (153 entries; seasons: none)
 
-Average Red 1 loss: **18.6 points** of win rate over all entries (spread 11.6), **21.6** over the 123 entries at 20%+ at Diamond; their average drop on the Elo scale is 194 (spread 98). Marks: ▼▼ at 292+ Elo, ▼ at 243+ (entries at 20%+ only).
+Average Red 1 loss (entries at 20%+ at Diamond): **17.6 points** of win rate for the 82 entries without their NP (units with no NP and NP owners without it), 29.5 with their NP, 21.6 for all; 18.6 over every entry. Marks only for entries without their NP; their average drop on the Elo scale is 162 (spread 82). Marks: ▼▼ at 243+ Elo, ▼ at 203+ (entries at 20%+ without their NP only).
 
 | Entry | Diamond | Red 1 | Loss (points) | Drop (Elo) | Mark |
 |---|---|---|---|---|---|
 | aibell | 96% | 26% | +70 | 734 | ▼▼ |
-| morgana | 64% | 10% | +54 | 484 | ▼▼ |
-| jing | 78% | 19% | +59 | 476 | ▼▼ |
-| helveil | 53% | 9% | +44 | 424 | ▼▼ |
-| loki | 98% | 78% | +20 | 419 | ▼▼ |
-| poseidon | 53% | 11% | +42 | 391 | ▼▼ |
-| thor | 82% | 33% | +49 | 386 | ▼▼ |
-| ningrose | 89% | 51% | +38 | 358 | ▼▼ |
-| himiko | 95% | 71% | +24 | 357 | ▼▼ |
-| brynhild | 50% | 12% | +37 | 337 | ▼▼ |
-| ares | 92% | 63% | +29 | 329 | ▼▼ |
-| tyrfing | 70% | 28% | +42 | 312 | ▼▼ |
-| athena | 72% | 31% | +41 | 306 | ▼▼ |
-| catherine | 52% | 16% | +36 | 301 | ▼▼ |
-| huginn-and-muninn | 34% | 8% | +25 | 298 | ▼▼ |
-| poseidon (no NP) | 44% | 13% | +31 | 287 | ▼ |
-| white-tiger | 56% | 20% | +36 | 284 | ▼ |
-| gullveig | 33% | 9% | +24 | 284 | ▼ |
-| jing (no NP) | 60% | 23% | +37 | 280 | ▼ |
-| pan-junbao | 33% | 9% | +24 | 279 | ▼ |
-| kurumi-tokisaki | 98% | 89% | +9 | 279 | ▼ |
+| morgana | 64% | 10% | +54 | 484 |  |
+| jing | 78% | 19% | +59 | 476 |  |
+| helveil | 53% | 9% | +44 | 424 |  |
+| loki | 98% | 78% | +20 | 419 |  |
+| poseidon | 53% | 11% | +42 | 391 |  |
+| thor | 82% | 33% | +49 | 386 |  |
+| ningrose | 89% | 51% | +38 | 358 |  |
+| himiko | 95% | 71% | +24 | 357 |  |
+| brynhild | 50% | 12% | +37 | 337 |  |
+| ares | 92% | 63% | +29 | 329 |  |
+| tyrfing | 70% | 28% | +42 | 312 |  |
+| athena | 72% | 31% | +41 | 306 |  |
+| catherine | 52% | 16% | +36 | 301 |  |
+| huginn-and-muninn | 34% | 8% | +25 | 298 |  |
+| poseidon (no NP) | 44% | 13% | +31 | 287 | ▼▼ |
+| white-tiger | 56% | 20% | +36 | 284 |  |
+| gullveig | 33% | 9% | +24 | 284 |  |
+| jing (no NP) | 60% | 23% | +37 | 280 | ▼▼ |
+| pan-junbao | 33% | 9% | +24 | 279 | ▼▼ |
+| kurumi-tokisaki | 98% | 89% | +9 | 279 | ▼▼ |
 | biqisi (no NP) | 20% | 5% | +15 | 278 |  |
-| mimir | 56% | 21% | +35 | 276 | ▼ |
-| rin | 89% | 63% | +26 | 265 | ▼ |
-| azure-dragon | 66% | 30% | +36 | 263 | ▼ |
-| asteros | 35% | 11% | +25 | 261 | ▼ |
-| lilith | 64% | 29% | +35 | 252 | ▼ |
-| dvalin | 76% | 43% | +33 | 246 | ▼ |
-| huginn-and-muninn (no NP) | 21% | 6% | +14 | 238 |  |
-| kotori-itsuka | 83% | 55% | +28 | 237 |  |
-| medusa-5503 | 24% | 8% | +17 | 231 |  |
+| mimir | 56% | 21% | +35 | 276 |  |
+| rin | 89% | 63% | +26 | 265 |  |
+| azure-dragon | 66% | 30% | +36 | 263 |  |
+| asteros | 35% | 11% | +25 | 261 | ▼▼ |
+| lilith | 64% | 29% | +35 | 252 |  |
+| dvalin | 76% | 43% | +33 | 246 |  |
+| huginn-and-muninn (no NP) | 21% | 6% | +14 | 238 | ▼ |
+| kotori-itsuka | 83% | 55% | +28 | 237 | ▼ |
+| medusa-5503 | 24% | 8% | +17 | 231 | ▼ |
 | mordred | 48% | 20% | +28 | 226 |  |
 | crassus | 54% | 24% | +30 | 225 |  |
 | drasill | 17% | 5% | +12 | 220 |  |
 | cleopatra | 20% | 7% | +13 | 216 |  |
-| athena (no NP) | 57% | 29% | +29 | 209 |  |
-| herman | 42% | 18% | +24 | 207 |  |
+| athena (no NP) | 57% | 29% | +29 | 209 | ▼ |
+| herman | 42% | 18% | +24 | 207 | ▼ |
 | cleopatra-6503 | 17% | 6% | +11 | 207 |  |
 | spimo | 57% | 29% | +28 | 204 |  |
 | biqisi | 50% | 24% | +26 | 202 |  |
