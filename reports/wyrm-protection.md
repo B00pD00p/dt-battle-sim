@@ -62,6 +62,13 @@ each, equal power.
   13 of 16 (median death 7.4 s); **Dreamcatcher for Sea God's Trident 7 of 16 (median 17.4 s)**; Sealed Magic Bottle,
   Midas's Hand, Solomon's Ring no change (12-14). Red lost all 16 in every version, so the wyrm living longer didn't win.
   Over all 82 bursts: wyrm killed 49 of 66 without Dreamcatcher, 7 of 16 with it.
+- **Why Zeus did 0 to global Green's wyrm: Dagda's Cauldron.** It shields the highest-HP ally (the wyrm) at 0, 12 and 24 s,
+  each shield 28.5% of max HP (5.85M on a 20.5M wyrm) for 8 s, which covers his opening hits at 3-5 s and his later ones
+  at 17-25 s. Green vs TW Light, seeds 0-7, both sides (`cauldron.mjs`, `cauldron/gc.json.gz`): with the Cauldron 115 of 140
+  Zeus hits on the wyrm did 0; with Midas's Hand in its place 2 of 98 did, and Zeus's damage to the wyrm went 4.3M -> 6.0M a
+  battle. Green won 15 of 16 either way and lost its wyrm 1 vs 2 times: the shield isn't what keeps it alive. That's
+  because Zeus's big Overdrive hit rarely lands on Green's wyrm (biggest hit on it over 3M in 3 and 6 of 16) and Green
+  kills him at 18-42 s.
 - Global Red's Salome runs her NP, which isn't on global (user, 2026-12-16): without it the wyrm loses that +900 Dodge.
 
 ## What was tested
