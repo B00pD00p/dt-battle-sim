@@ -481,3 +481,10 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | v54 (planned): Vivian for Scheherazade or Ophelia (latching Tohka) or latched onto Xuan Wu, each on nymph and 4 heavenglow roar x special pairs; 20 files vs global + TW, seeds 0-5, 3,120 battles (~1 h 55 min one core) | Vivian's shield and ATK share on Tohka beat a healer / support; the Sanctum wyrm suits a sanctum-heavy lineup | | Latch rule checked first: highest-ATK ally in her lane at 40 ms (Tohka in lane 1) |
+
+## 2026-12-18 Round v55 planned: slot 2 for keeping the wyrm alive
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v55 (planned): the user's Green (Kurumi Diamond) and Blue Tohka, defense host Reflect vs Physical Resistance (Crit Resist +340, PDef +34%) / Magic Block / Drain, with Reflect inlaid or with the same inlays as base, plus a Crit Resist inlay; equal power and enemies 1.3x; seeds 0-5, global + TW, 4,368 battles (~1 h 25 min one core) | Physical Resistance keeps the wyrm alive longer (round v47: early deaths halved at equal power) but Reflect still wins more; the gap may favour protection | | |
+

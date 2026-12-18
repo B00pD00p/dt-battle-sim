@@ -45,3 +45,12 @@ node sim\league.mjs compare experiments\v51\screen --field teams-tw-field --tier
 node sim\league.mjs compare experiments\v54\teams --field teams-global --tier 30m --seeds 6 --out results\v54-global.jsonl > results\v54-global.txt
 node sim\league.mjs compare experiments\v54\teams --field teams-tw-field --tier 30m --seeds 6 --out results\v54-tw.jsonl > results\v54-tw.txt
 
+# ===== Round v55 (planned 2026-12-18): slot 2 (defense aura) for keeping the wyrm alive. See experiments\v55\README.md.
+# The user's Green (Kurumi Diamond) and Blue Tohka, 7 slot-2 variants (Reflect base; Physical Resistance / Magic Block
+# hosts with Reflect or with the base's inlays; Drain host; Crit Resist inlay), each at equal power and with enemies 1.3x
+# stronger: 28 files, seeds 0-5. Global 2,016 battles (~33 min at round v50's one-core ~62 a minute), TW 2,352 (~52 min
+# at ~45): about 1 h 25 min on one core, ~15 min with "overnight.cmd full".
+node sim\league.mjs compare experiments\v55\green --field teams-global --tier 30m --seeds 6 --out results\v55-green-global.jsonl > results\v55-green-global.txt
+node sim\league.mjs compare experiments\v55\blue --field teams-global --tier 30m --seeds 6 --out results\v55-blue-global.jsonl > results\v55-blue-global.txt
+node sim\league.mjs compare experiments\v55\green --field teams-tw-field --tier 30m --seeds 6 --out results\v55-green-tw.jsonl > results\v55-green-tw.txt
+node sim\league.mjs compare experiments\v55\blue --field teams-tw-field --tier 30m --seeds 6 --out results\v55-blue-tw.jsonl > results\v55-blue-tw.txt
