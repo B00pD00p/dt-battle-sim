@@ -84,6 +84,19 @@ each, equal power.
 - Overdrive order lead (Light with Poseidon's Overdrive before Zeus's, same 8 battles each): wyrm hits global Otherworld
   11 of 18 -> 17 of 21 (Zeus on the wyrm 11.3M -> 17.0M a battle), global Green 2 of 10 -> 3 of 8; global Dark 3 of 7 ->
   2 of 5 (first Overdrive 13.6 -> 19.5 s). Light's wins 1 -> 2, 0 -> 0, 4 -> 5 of 8. Too few battles to call; a lead.
+- **How front-heavy a team must be (no divers)**: hero distances ahead of the wyrm at Zeus's first Overdrive (median,
+  same probe): back row 2.0-2.2, middle mage / priest 3.5-3.8, middle warrior 3.9, front guardian 4.9, front warrior 5.3,
+  middle assassin (Urd, Lilith) 8.3. The wyrm escapes when the sum over six heroes is above about 25 (distance = sum / 7
+  > 3.5): 3 front + 3 middle warriors ~27 (3.9, usually a miss); 3 front + 2 middle + 1 back ~25 (borderline); 3 front +
+  1 middle + 2 back ~23 (3.3, hit); 2 front + 1 middle + 3 back ~20 (2.9, hit). Without divers, at most one back-row unit.
+- **Talos makes Zeus's Overdrive land at ~3 s** (Light with Talos in Poseidon's slot 6, Overdrive order Zeus, Talos, ...;
+  `zeus_od_order.mjs`, 8 TW + global opponents without Gaia, seeds 0-3 both sides, 64 battles; `zeus_od_summary.py`):
+  his first Overdrive comes at 3.0-3.1 s against every opponent (6.5 s base, 13.6-15 s against Green / Dark's cost-up
+  layers), before divers have moved, so the formation can't dodge it. Wyrm caught 74 of 104 Overdrives (base 77 of 112);
+  enemy wyrm dead by 15 s in 24 of 64 battles (base 8), dead at all 38 (31). Global Green: caught 8 of 12 (2 of 10),
+  wyrm dead by 15 s 8 of 8 (0 of 8), Zeus 22.3M on it a battle (2.0M); Green still won 8 of 8. Light's wins 28 of 64
+  (base with Poseidon 30): Talos's early wyrm kills didn't add wins here. With Talos first in the order instead, Zeus's
+  first Overdrive moved to 7.7-17 s and Light won 15 of 64. Lead (one seed set), not a confirmed result.
 - Global Red's Salome runs her NP, which isn't on global (user, 2026-12-16): without it the wyrm loses that +900 Dodge.
 
 ## What was tested
