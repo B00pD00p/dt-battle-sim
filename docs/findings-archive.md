@@ -1133,8 +1133,8 @@ off (user: low impact); a Red 1 unit has about 10% less CP (user).
 |---|---|---|
 | Average Red 1 loss | **22 points** of win rate for entries at 20%+ at Diamond (19 over all entries, which includes units already near 0%) | confirmed |
 | Where it comes from | Entries **with their NP lose 30 points on average**, without it 19, units with no NP 16: the NP's Red 6 and Divinity 3 parts are a big share of the drop | confirmed |
-| Hit hardest (▼▼) | Aibell 96 -> 26% (-70), Morgana (NP) 64 -> 10, Jing (NP) 78 -> 19, Helveil (NP) 53 -> 9, Loki (NP) 98 -> 78, Poseidon (NP) 53 -> 11, Thor (NP) 82 -> 33, Ningrose (NP) 89 -> 51, Himiko (NP) 95 -> 71 | confirmed |
-| Clearly above average (▼) | Brynhild (NP) 50 -> 12, Ares (NP) 92 -> 63, Tyrfing (NP) 70 -> 28, Athena (NP) 72 -> 31, Catherine (NP) 52 -> 16, Huginn & Muninn (NP) 34 -> 8 | confirmed |
+| Hit hardest (▼▼) | Aibell 96 -> 26% (-70), Morgana (NP) 64 -> 10, Jing (NP) 78 -> 19, Helveil (NP) 53 -> 9, Loki (NP) 98 -> 78, Poseidon (NP) 53 -> 11, Thor (NP) 82 -> 33, Ningrose (NP) 89 -> 51, Himiko (NP) 95 -> 71, Brynhild (NP) 50 -> 12, Ares (NP) 92 -> 63, Tyrfing (NP) 70 -> 28, Athena (NP) 72 -> 31, Catherine (NP) 52 -> 16, Huginn & Muninn (NP) 34 -> 8 | confirmed |
+| Above average (▼) | Poseidon (no NP) 44 -> 13, White Tiger (NP) 56 -> 20, Gullveig (NP) 33 -> 9, Jing (no NP) 60 -> 23, Pan Junbao 33 -> 9, Kurumi 98 -> 89, Mimir (NP) 56 -> 21, Rin (NP) 89 -> 63, Azure Dragon (NP) 66 -> 30, Asteros 35 -> 11, Lilith (NP) 64 -> 29, Dvalin (NP) 76 -> 43 | confirmed |
 | Barely affected | Urd 98 -> 97 (no loss), Xuan Wu 70 -> 61, Arachne 75 -> 65, Pinocchio 84 -> 76, Zeus 85 -> 77, Hercules 94 -> 87, Kurumi 98 -> 89, Gaia 95 -> 86, Artemis 88 -> 79 | confirmed |
 
 Aibell is the outlier: her Red 1 skill set differs from Diamond only in the talent tier (HeroesSkill 661113 has talent
@@ -1153,7 +1153,8 @@ Aibell is the outlier: her Red 1 skill set differs from Diamond only in the tale
   own unit left out). About 600 fights per entry: noise about 2-3 points.
 - Marks go by the drop on the Elo scale (400 x log10 of the odds), because win-rate points squeeze near 0% and 100%
   (Kurumi can lose at most a few points; a 5% unit almost nothing). Entries at 20%+ at Diamond: average drop 194 Elo,
-  spread 98; ▼▼ at 341+ (average + 1.5 spreads), ▼ at 292+ (+1). Example: Loki (NP) 98 -> 78% is -20 points but a
+  spread 98; ▼▼ at 292+ (average + 1 spread), ▼ at 243+ (+0.5); first cut at +1.5 / +1, lowered at the user's request
+  (mark more readily). Example: Loki (NP) 98 -> 78% is -20 points but a
   419 Elo drop, Brynhild 50 -> 12% is -37 points and 337 Elo.
 - Pace: 140,148 fights in about 3 h on 2 workers (~780 a minute), as estimated.
 

@@ -152,9 +152,9 @@ fight.
 
 **Godking at Red 1** (round v52, 2026-12-18, `reports/v52.md`): every tier-list entry at Red 1 (star 13, Divinity 0, 10%
 less CP) against the Diamond field, no season. Average loss 22 points of win rate (entries at 20%+); with their NP 30,
-without it 19, units with no NP 16 (the NP's Red 6 / Divinity 3 parts). Hit hardest (▼▼): Aibell 96 -> 26%, Morgana (NP),
-Jing (NP), Helveil (NP), Loki (NP) 98 -> 78, Poseidon (NP), Thor (NP), Ningrose (NP), Himiko (NP); ▼: Brynhild, Ares,
-Tyrfing, Athena, Catherine, Huginn & Muninn (all NP). Barely affected: Urd 98 -> 97, Xuan Wu, Arachne, Pinocchio, Zeus,
+without it 19, units with no NP 16 (the NP's Red 6 / Divinity 3 parts). Hit hardest (▼▼, 15 entries): Aibell 96 -> 26%,
+Morgana, Jing, Helveil, Loki 98 -> 78, Poseidon, Thor, Ningrose, Himiko, Brynhild, Ares, Tyrfing, Athena, Catherine,
+Huginn & Muninn (all with NP); ▼ (12) incl. Kurumi 98 -> 89, Rin (NP), Lilith (NP), Dvalin (NP), Mimir (NP). Barely affected: Urd 98 -> 97, Xuan Wu, Arachne, Pinocchio, Zeus,
 Hercules, Kurumi 98 -> 89, Gaia. Marks by the drop on the Elo scale (win-rate points squeeze near 0 / 100%).
 
 ## Where the details are

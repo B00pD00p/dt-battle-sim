@@ -10,8 +10,8 @@ the win rate of "x (Red 1)" against the same Diamond entries (round v52's rows);
 owner's two entries averaged) and x's own unit is left out, so both rates use the same field. Loss = Diamond - Red 1 (round v52: Red 1 at 9M CP against the Diamond field at 10M, so the loss includes the CP gap),
 averaged over the seasons given. Marks (user, 2026-12-18: like the NP marks) go by the drop in strength on the Elo
 scale, 400 x log10 of the odds (rates clamped to 1-99%), because win-rate points squeeze at both ends (a 98% unit can
-lose at most a few points, a 5% one almost none): an entry whose Elo drop is at least the average + 1.5 standard
-deviations gets the heavy mark, + 1 the light one. Only entries at 20%+ at Diamond are marked or enter that average
+lose at most a few points, a 5% one almost none): an entry whose Elo drop is at least the average + 1 standard
+deviation gets the heavy mark, + 0.5 the light one (user, 2026-12-18: mark more readily; first cut 1.5 / 1). Only entries at 20%+ at Diamond are marked or enter that average
 (below, the rates are too close to 0 to say). With --tiers, the result is merged into
 that JSON (key "red1": per entry rate / loss / mark, plus the average) for analysis/godking_page.py and
 godking_search.py.
@@ -21,7 +21,7 @@ from collections import defaultdict
 
 R1 = ' (Red 1)'
 NO = ' (no NP)'
-MARK_HEAVY, MARK_SOME = 1.5, 1.0  # standard deviations of the Elo drop above its average
+MARK_HEAVY, MARK_SOME = 1.0, 0.5  # standard deviations of the Elo drop above its average
 MIN_DIAMOND = .2
 ELO = 400 / math.log(10)
 
