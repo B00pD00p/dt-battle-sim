@@ -45,6 +45,25 @@ each, equal power.
   below 67% (3.8-6.1M a battle).
 - Zeus's Thunder (the artifact) never hits a wyrm: its target filter (24) is enemy heroes only.
 
+## Follow-up: Zeus against teams without Gaia, crits, and keeping the wyrm alive (user)
+
+`zeus_vs_wyrm.mjs` (Zeus's hits on the enemy wyrm, buffs on it), rows `zv1` / `zv2` / `rz1` / `rz2.json.gz`.
+
+- Against the 9 teams without Gaia (72 battles): Light won 34, killed the enemy wyrm in 35 (8 by 15 s, 20 more than 2 s
+  before the end); damage to the enemy wyrm 19.0M a battle (110% of a 17.2M wyrm), Zeus 13.1M (69%). All 35 kills came
+  against these teams: TW Red 8/8, global Blue 7/8, Light mirror 4/8, global Dark 4/8, TW Green 2/8, global Otherworld
+  1/8, XW carry 1/8, global Green 0/8.
+- **Missed crits are rarely why the wyrm lives**: Zeus's first big hit on the wyrm crit in 75 of 82 bursts (91%). Without a
+  crit it lived 4 of 7 times; with one, it lived when the second wave missed (10 of 10: Salome's NP gives the wyrm +900
+  Dodge) or when his Overdrive didn't catch the wyrm early (global Dark: no Overdrive near it before 9 s in half the
+  fights). Global Green's and XW's wyrms took 0 from his hits (XW: blocked, Ophelia's Sanctuary and defense on it; global
+  Green: not identified).
+- **Protection test** (global Red vs TW Light, seeds 0-7, both sides, one artifact swapped): base lost the wyrm by 15 s in
+  13 of 16 (median death 7.4 s); **Dreamcatcher for Sea God's Trident 7 of 16 (median 17.4 s)**; Sealed Magic Bottle,
+  Midas's Hand, Solomon's Ring no change (12-14). Red lost all 16 in every version, so the wyrm living longer didn't win.
+  Over all 82 bursts: wyrm killed 49 of 66 without Dreamcatcher, 7 of 16 with it.
+- Global Red's Salome runs her NP, which isn't on global (user, 2026-12-16): without it the wyrm loses that +900 Dodge.
+
 ## What was tested
 
 - Census (`experiments/wyrm-protection/census.mjs`, rows in `census-*.json.gz`): every unit in the data (106), swapped
