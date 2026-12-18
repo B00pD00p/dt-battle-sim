@@ -1,8 +1,10 @@
 @echo off
 rem Plays one team file against a field of meta teams (both attacking and defending) and prints the result.
-rem   Double-click it, or from a terminal:  run.cmd my-teams\my-team.json [global or tw] [seeds]
+rem   Double-click it, or from a terminal:  run.cmd my-teams\my-team.json [global or tw] [seeds] [cores]
 rem First run: downloads the site's battle engine and game data into local\site (tools\fetch_site.mjs).
 rem Results go to results\my-<team>.jsonl; running the same team again skips battles that already finished.
+rem Runs light by default: one core at low priority, so the PC stays usable. A 4th argument sets the number of
+rem cores (run.cmd my-teams\my-team.json global 8 4); more is faster but the PC may lag. set DT_WORKERS=N works too.
 setlocal
 cd /d "%~dp0"
 where node >nul 2>nul || goto no_node
@@ -41,6 +43,8 @@ if /i "%FIELDCHOICE%"=="2" set "FIELD=teams-tw-field"
 
 set "SEEDS=%~3"
 if "%SEEDS%"=="" set "SEEDS=8"
+if not "%~4"=="" set "DT_WORKERS=%~4"
+if not defined DT_WORKERS set "DT_WORKERS=1"
 
 echo.
 echo === Quick self-test (about 30 seconds)
@@ -49,6 +53,7 @@ if errorlevel 1 goto selftest_failed
 
 echo.
 echo === %TEAM% vs %FIELD%, 30M accounts, %SEEDS% seeds per matchup, attacking and defending
+echo Using %DT_WORKERS% of %NUMBER_OF_PROCESSORS% cores. Faster: add the number of cores at the end, e.g. run.cmd "%TEAM%" %FIELDCHOICE% %SEEDS% 4 (the PC may lag).
 node sim\league.mjs compare "%TEAM%" --field %FIELD% --tier 30m --seeds %SEEDS% --out "results\my-%NAME%-%FIELD%.jsonl"
 if errorlevel 1 goto failed
 echo.
