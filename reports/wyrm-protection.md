@@ -76,6 +76,14 @@ each, equal power.
   of 16, TW Light 21 of 23, TW Green 9 of 11. Green and Dark push his first Overdrive back 7-9 s with +1 Overdrive cost
   layers (Artemis at 0.4 and 8.4 s, Caesar, Kurumi, Crassus, the shadowbane wyrm), and their wyrms were mostly outside
   the blasts.
+- **How the blast centre is chosen**: on auto it's the enemy team's average position (every living hero, the wyrm and
+  summons, each counted once) at the moment Zeus starts the cast. The wyrm is hit if it's within 3.5 of that point (radius 3
+  + its 0.5 hit radius): 92 of 94 Overdrives at 3.5 or less hit it, 1 of 19 beyond. Units far forward push the centre
+  away from the wyrm: in global Green, Lilith and Arachne dive into the enemy half, so the centre sits 3.4-4.5 from the
+  wyrm (hit 3 of 10); global Red's six stay compact, 2.3-2.7 (9 of 9). Deaths at the front pull it back onto the wyrm.
+- Overdrive order lead (Light with Poseidon's Overdrive before Zeus's, same 8 battles each): wyrm hits global Otherworld
+  11 of 18 -> 17 of 21 (Zeus on the wyrm 11.3M -> 17.0M a battle), global Green 2 of 10 -> 3 of 8; global Dark 3 of 7 ->
+  2 of 5 (first Overdrive 13.6 -> 19.5 s). Light's wins 1 -> 2, 0 -> 0, 4 -> 5 of 8. Too few battles to call; a lead.
 - Global Red's Salome runs her NP, which isn't on global (user, 2026-12-16): without it the wyrm loses that +900 Dodge.
 
 ## What was tested
