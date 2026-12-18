@@ -34,6 +34,7 @@ set "FIELDCHOICE=%~2"
 if not "%FIELDCHOICE%"=="" goto have_field
 set /p "FIELDCHOICE=Opponents: global or tw [global]: "
 :have_field
+if "%FIELDCHOICE%"=="" set "FIELDCHOICE=global"
 set "FIELD=teams-global"
 if /i "%FIELDCHOICE%"=="tw" set "FIELD=teams-tw-field"
 if /i "%FIELDCHOICE%"=="2" set "FIELD=teams-tw-field"
