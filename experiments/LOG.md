@@ -437,5 +437,5 @@ One line per round: why it was run, what happened, what it taught. A round that 
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
-| v52: every v46 entry (153) as a Red 1 copy (star 13, Divinity 0) against the 153 Diamond entries, both ways, 2 seeds, equal CP; wild (season 4) queued, ~93,600 fights, ~2 h on 2 workers; other five seasons commented (~10 h) | Most units lose a similar amount at Red 1; units whose kit sits in the star-19 talent or Divinity (or the NP's Red 6 / Divinity 3 parts) lose much more | pending | |
+| v52: every v46 entry (153) as a Red 1 copy (star 13, Divinity 0) against the 153 Diamond entries, both ways, 2 seeds, equal CP, no season theme (user); Diamond baseline without season 46,512 fights + Red 1 93,636, ~3 h on 2 workers | Most units lose a similar amount at Red 1; units whose kit sits in the star-19 talent or Divinity (or the NP's Red 6 / Divinity 3 parts) lose much more | pending | |
 

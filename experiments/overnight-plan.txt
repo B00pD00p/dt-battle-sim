@@ -8,17 +8,12 @@
 # Since 2026-12-15 overnight.cmd runs on ONE core by default (the PC lagged on all but two): times below are for one core
 # (pace not measured yet: ~350 Godking fights or ~20 arena battles a minute assumed). "overnight.cmd full" is several times faster.
 #
-# ===== Round v52 (planned 2026-12-18): Godking Clash 1v1, every tier-list entry at Red 1. See experiments\v52\README.md.
-# 153 Red 1 copies (star 13, Divinity 0) against round v46's 153 Diamond entries, both ways, 2 seeds:
-# 93,636 fights a season. 2 battle workers (Godking lines, user 2026-12-15), ~800 fights a minute (round v46).
-# Wild (season 4, the current one): ~2 h plus a few minutes of setup.
-node sim\godking.mjs --workers 2 --roster experiments\v52\red1.json --vs experiments\v46\spots.json --tier 30m --copy 22 --season 4 --power equal --seeds 2 --out results\godking\v52-red1-wild.jsonl > results\v52-red1-wild.txt
-# The other five seasons (not queued; ~2 h each, ~10 h in all): uncomment to run them.
-# node sim\godking.mjs --workers 2 --roster experiments\v52\red1.json --vs experiments\v46\spots.json --tier 30m --copy 22 --season 1 --power equal --seeds 2 --out results\godking\v52-red1-sanctum.jsonl > results\v52-red1-sanctum.txt
-# node sim\godking.mjs --workers 2 --roster experiments\v52\red1.json --vs experiments\v46\spots.json --tier 30m --copy 22 --season 2 --power equal --seeds 2 --out results\godking\v52-red1-elemental.jsonl > results\v52-red1-elemental.txt
-# node sim\godking.mjs --workers 2 --roster experiments\v52\red1.json --vs experiments\v46\spots.json --tier 30m --copy 22 --season 3 --power equal --seeds 2 --out results\godking\v52-red1-arcane.jsonl > results\v52-red1-arcane.txt
-# node sim\godking.mjs --workers 2 --roster experiments\v52\red1.json --vs experiments\v46\spots.json --tier 30m --copy 22 --season 5 --power equal --seeds 2 --out results\godking\v52-red1-otherworld.jsonl > results\v52-red1-otherworld.txt
-# node sim\godking.mjs --workers 2 --roster experiments\v52\red1.json --vs experiments\v46\spots.json --tier 30m --copy 22 --season 6 --power equal --seeds 2 --out results\godking\v52-red1-illusion.jsonl > results\v52-red1-illusion.txt
+# ===== Round v52 (planned 2026-12-18): Godking Clash 1v1, every tier-list entry at Red 1, no season theme. See experiments\v52\README.md.
+# A: the 153 Diamond entries of round v46 against each other without a season (the baseline): 46,512 fights, ~1 h.
+# B: 153 Red 1 copies (star 13, Divinity 0) against those Diamond entries, both ways: 93,636 fights, ~2 h.
+# 2 seeds, equal CP, copy 22, 30m. Pace ~800 fights a minute on 2 workers (round v46); ~2.9 h in all plus a few minutes of setup per line.
+node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --power equal --seeds 2 --out results\godking\v52-diamond-noseason.jsonl > results\v52-diamond-noseason.txt
+node sim\godking.mjs --workers 2 --roster experiments\v52\red1.json --vs experiments\v46\spots.json --tier 30m --copy 22 --power equal --seeds 2 --out results\godking\v52-red1-noseason.jsonl > results\v52-red1-noseason.txt
 #
 # ===== Round v47 (planned 2026-12-15): wyrmspells for the user's teams. See experiments\v47\README.md.
 # Done 2026-12-15 (all 4,644 battles; results in docs\findings.md, report reports\v47.md); lines commented out. Round v46's

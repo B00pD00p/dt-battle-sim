@@ -13,16 +13,16 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const spots = JSON.parse(fs.readFileSync(path.join(HERE, '../v46/spots.json'), 'utf8'));
 const red1 = spots.map(s => (typeof s === 'string' ? { name: s, hero: s } : s)).map(s => ({ ...s, name: `${s.name} (Red 1)`, star: 13, awake: 0 }));
 fs.writeFileSync(path.join(HERE, 'red1.json'), JSON.stringify(red1, null, 1) + '\n');
-const seeds = 2, per = red1.length * spots.length * 2 * seeds;
-// season themes (measured, round v46): 1 sanctum, 2 elemental, 3 arcane, 4 wild, 5 otherworld, 6 illusion
-const SEASONS = [[4, 'wild'], [1, 'sanctum'], [2, 'elemental'], [3, 'arcane'], [5, 'otherworld'], [6, 'illusion']];
-const line = ([n, t]) => `node sim\\godking.mjs --workers 2 --roster experiments\\v52\\red1.json --vs experiments\\v46\\spots.json --tier 30m --copy 22 --season ${n} --power equal --seeds ${seeds} --out results\\godking\\v52-red1-${t}.jsonl > results\\v52-red1-${t}.txt`;
+const seeds = 2;
+// Seasons off (user, 2026-12-18: their effect is small). Round v46 has no season-less grid, so this round plays the
+// Diamond entries against each other without a season too (the baseline), then the Red 1 copies against them.
+const nDia = spots.length * (spots.length - 1) * seeds, nRed = red1.length * spots.length * 2 * seeds;
+const h = n => Math.round(n / 800 / 60 * 10) / 10;
 console.log([
-  `# ===== Round v52 (planned 2026-12-18): Godking Clash 1v1, every tier-list entry at Red 1. See experiments\\v52\\README.md.`,
-  `# ${red1.length} Red 1 copies (star 13, Divinity 0) against round v46's ${spots.length} Diamond entries, both ways, ${seeds} seeds:`,
-  `# ${per.toLocaleString('en-US')} fights a season. 2 battle workers (Godking lines, user 2026-12-15), ~800 fights a minute (round v46).`,
-  `# Wild (season 4, the current one): ~${Math.round(per / 800 / 60 * 10) / 10} h plus a few minutes of setup.`,
-  line(SEASONS[0]),
-  `# The other five seasons (not queued; ~${Math.round(per / 800 / 60)} h each, ~${Math.round(5 * per / 800 / 60)} h in all): uncomment to run them.`,
-  ...SEASONS.slice(1).map(s => '# ' + line(s)),
+  `# ===== Round v52 (planned 2026-12-18): Godking Clash 1v1, every tier-list entry at Red 1, no season theme. See experiments\\v52\\README.md.`,
+  `# A: the ${spots.length} Diamond entries of round v46 against each other without a season (the baseline): ${nDia.toLocaleString('en-US')} fights, ~${h(nDia)} h.`,
+  `# B: ${red1.length} Red 1 copies (star 13, Divinity 0) against those Diamond entries, both ways: ${nRed.toLocaleString('en-US')} fights, ~${h(nRed)} h.`,
+  `# 2 seeds, equal CP, copy 22, 30m. Pace ~800 fights a minute on 2 workers (round v46); ~${h(nDia + nRed)} h in all plus a few minutes of setup per line.`,
+  `node sim\\godking.mjs --workers 2 --roster experiments\\v46\\spots.json --tier 30m --copy 22 --power equal --seeds ${seeds} --out results\\godking\\v52-diamond-noseason.jsonl > results\\v52-diamond-noseason.txt`,
+  `node sim\\godking.mjs --workers 2 --roster experiments\\v52\\red1.json --vs experiments\\v46\\spots.json --tier 30m --copy 22 --power equal --seeds ${seeds} --out results\\godking\\v52-red1-noseason.jsonl > results\\v52-red1-noseason.txt`,
 ].join('\n'));

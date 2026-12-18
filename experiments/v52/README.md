@@ -10,22 +10,22 @@ the average loss.
   (`red1.json`, from `make.mjs`): star 13, Divinity 0 (Divinity needs Diamond; user, 2026-12-09). Everything else as
   in v46: 30m tier, site builds, equal CP (10M each), copy 22 (120 s).
 - The Red 1 copies fight only round v46's **Diamond** entries (`experiments/v46/spots.json`), both ways, 2 seeds, so
-  the chart's field stays as it is. 153 x 153 x 2 x 2 = 93,636 fights a season.
-- Red 1 loss of an entry = its win rate against the Diamond field at Diamond (round v46, same season, same seeds) minus
+  the chart's field stays as it is. 153 x 153 x 2 x 2 = 93,636 fights.
+- Red 1 loss of an entry = its win rate against the Diamond field at Diamond (block A, same seeds) minus
   at Red 1 (this round), against the same opponents, each unit weighted once (an NP owner's two entries averaged), its
-  own unit left out. About 600 fights per entry per season, so the noise on one entry's loss is about 2-3 points.
+  own unit left out. About 600 fights per entry, so the noise on one entry's loss is about 2-3 points.
 - At Red 1 a Noble Phantasm keeps its Purple 6 part (star 12) and loses its Red 6 (star 18) and Divinity 3 parts; the
   hero's star-19 talent tier (e.g. Tohka's and Kurumi's L7) and every Divinity effect are gone.
 - **Equal CP**: this measures what the unit's kit and stats lose. In the game a Red 1 unit also shows a lower CP, and
   Godking scales every hit by the CP gap (CP formula 901: a 10% gap is about ±14% damage at this level), so real Red 1
   fights lose more than these numbers. The game's CP formula isn't in the battle data.
 
-## Seasons
+## Seasons off (user, 2026-12-18)
 
-The plan runs the current season (wild = season 4) first, about 2 hours on 2 workers at round v46's pace (~800 fights a
-minute). The other five seasons are in the plan as commented lines (~2 h each, ~10 h in all): round v46 showed the
-season moves a unit by at most a few points, so wild alone should rank the Red 1 losses; the others are there if the
-user wants the six-season average.
+No season theme: the user judged their effect too small to matter (round v46: a unit moves at most a few points between
+themes). Round v46 has no season-less grid, so block A first plays the 153 Diamond entries against each other without a
+season (46,512 fights, the baseline; also a season-neutral version of the tier list), then block B the Red 1 copies
+against them (93,636 fights). About 140,000 fights, ~3 hours on 2 workers at round v46's ~800 a minute.
 
 ## Pilot (cloud, 2026-12-15 code, 1 seed)
 
