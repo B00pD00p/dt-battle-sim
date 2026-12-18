@@ -163,9 +163,9 @@ if (isCli) {
   const seeds = Number(opt('--seeds', 4)), seconds = Number(opt('--seconds', 120));
   const workers = Number(opt('--workers', defaultWorkers())), budget = Number(opt('--budget', 0));
   const tier = opt('--tier', 'max');
-  // --mode conquest: Guild Conquest stage (copy 27; docs/mechanics-notes.md) instead of the arena; the engine decides time-outs
+  // --mode conquest-pvp: the Guild Conquest PvP stage (copy 27; docs/mechanics-notes.md) instead of the arena; the engine decides time-outs
   const mode = opt('--mode', null);
-  if (mode && !['arena', 'conquest'].includes(mode)) throw new Error(`--mode must be arena or conquest, got ${mode}`);
+  if (mode && !['arena', 'conquest-pvp'].includes(mode)) throw new Error(`--mode must be arena or conquest-pvp, got ${mode}`);
   const fieldArg = opt('--field', 'teams');
   let out = opt('--out', null);
   const defense = flag('--defense'), power = !flag('--no-power'), reportOnly = flag('--report'), race = flag('--race');

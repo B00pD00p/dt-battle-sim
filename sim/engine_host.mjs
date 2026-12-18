@@ -61,11 +61,21 @@ function decodeInts(s) {
   return Array.from({ length: b.readInt32LE(0) }, (_, i) => b.readInt32LE(4 + 4 * i));
 }
 let _core;
+// Guild Conquest boss stage site 3301 (see conquestCopies): one search / battle position per player, so five players
+// can stand on it. Only the Union Conquer stages use this site.
+function conquestSite(data) {
+  const t = data.tables.CopySite;
+  const row = t.rows.find(r => r[t.cols.indexOf('id')] === 3301);
+  if (!row) return;
+  const strs = v => { const n = Buffer.alloc(4); n.writeInt32LE(v.length); return Buffer.concat([n, ...v.map(x => { const e = Buffer.from(x); const l = Buffer.alloc(4); l.writeInt32LE(e.length); return Buffer.concat([l, e]); })]).toString('base64'); };
+  const five = strs([0, 1, 2, 3, 4].map(i => `${i}-3301`));
+  for (const c of ['__BIN__battle_pos_array', '__BIN__search_pos_array']) row[t.cols.indexOf(c)] = five;
+}
 function patchedCore(file) {
   if (_core) return _core;
   const files = overrideFiles();
-  if (!files.length) return (_core = fs.readFileSync(file));
   const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString('utf8'));
+  conquestSite(data);
   for (const f of files) for (const o of JSON.parse(fs.readFileSync(f, 'utf8')).overrides) {
     const t = data.tables[o.table];
     if (!t) throw new Error(`override ${o.what}: no table ${o.table} (it may be sharded; not supported)`);
@@ -80,6 +90,26 @@ function patchedCore(file) {
     row[c] = bin ? encodeInts(o.new) : o.new;
   }
   return (_core = zlib.gzipSync(Buffer.from(JSON.stringify(data))));
+}
+
+// Guild Conquest boss stages (copies 9200101-9200310, Copy shards 4 / 5): the data gives each stage one player slot
+// (`player_search` ["0"], `player_birth` [3301]), but in game the account's five teams fight the boss together
+// (user, 2026-12-18; docs/mechanics-notes.md). Modelling assumption: widen both to five entries, so the four teams of
+// four join as extra players on the same formation (they stand where the main team's slots are, so boss area hits can
+// reach more of them than in game). A one-team run builds exactly as before.
+function conquestCopies(file) {
+  const b = fs.readFileSync(file);
+  const data = JSON.parse(zlib.gunzipSync(b).toString('utf8'));
+  const id = data.cols.indexOf('id'), ps = data.cols.indexOf('__BIN__player_search'), pb = data.cols.indexOf('__BIN__player_birth');
+  const strs = v => { const n = Buffer.alloc(4); n.writeInt32LE(v.length); return Buffer.concat([n, ...v.map(x => { const e = Buffer.from(x); const l = Buffer.alloc(4); l.writeInt32LE(e.length); return Buffer.concat([l, e]); })]).toString('base64'); };
+  const ints = v => { const o = Buffer.alloc(4 * (v.length + 1)); o.writeInt32LE(v.length, 0); v.forEach((x, i) => o.writeInt32LE(x, 4 * (i + 1))); return o.toString('base64'); };
+  for (const r of data.rows) {
+    if (!(r[id] >= 9200101 && r[id] <= 9200310)) continue;
+    r[ps] = strs(Array(5).fill('0'));
+    const birth = Buffer.from(r[pb], 'base64');
+    r[pb] = ints(Array(5).fill(birth.readInt32LE(4)));
+  }
+  return zlib.gzipSync(Buffer.from(JSON.stringify(data)));
 }
 
 // Table shards in the site folder (<Table>.<n>.json.gz, e.g. Copy.13.json.gz, Monsters.145.json.gz). PvE stages
@@ -113,6 +143,7 @@ export async function startEngine({ preload = 'all', siteDir = path.join(LOCAL, 
       return new Response(null, { status: 404 });
     }
     if (m[1] === 'core.json.gz') return new Response(patchedCore(file));
+    if (m[1] === 'Copy.4.json.gz' || m[1] === 'Copy.5.json.gz') return new Response(conquestCopies(file));
     return new Response(fs.readFileSync(file));
   };
   let src = fs.readFileSync(findFile(siteDir, /^97801\..*\.js$/), 'utf8');
@@ -132,8 +163,15 @@ export async function startEngine({ preload = 'all', siteDir = path.join(LOCAL, 
   // Guild Conquest (copy 27, copy type 44) also reads per-player team data ({ player, msgId: 11014, msg: { Energy,
   // FighterHpLiftList, GiantHpLift } }: the energy penalty and each unit's HP left from earlier fights); `teamData`
   // passes it through as the engine's own match field. Other modes leave it unset.
-  src = src.replace(pve, ':{copy:o.copy,players:globalThis.__dtPlayers(o.right?[t,DF(o.right,0x3b9aca02,2)]:[t],o),addition:o.addition??null,teamData:o.teamData??null})');
+  // Guild Conquest's boss (copy type 47): the account's other teams fight in the same battle, each as one more player on
+  // the left (`allies`: sides built like the left one, uids 0x3b9aca10 + k, CampId 1).
+  src = src.replace(pve, ':{copy:o.copy,players:globalThis.__dtPlayers(o.right?[t,DF(o.right,0x3b9aca02,2)]:[t].concat((o.allies||[]).map((a,k)=>DF(a,0x3b9aca10+k,1))),o),addition:o.addition??null,teamData:o.teamData??null})');
   globalThis.__dtPlayers = globalThis.__dtPlayers || ((players) => players);
+  // Result units carry their player entity (owner): Guild Conquest puts five teams of one account in one battle.
+  const unitsAnchor = '{uid:t,self:i.self_,dict:o.createDictId,';
+  if (src.split(unitsAnchor).length !== 2) throw new Error('engine changed: result units anchor not found; update sim/engine_host.mjs');
+  src = src.replace(unitsAnchor, '{uid:t,self:i.self_,owner:i.ownerPCUid,dict:o.createDictId,');
+  if (process.env.DT_DEBUG_STACK) src = src.replace('message:t instanceof Error?t.message:String(t)', 'message:t instanceof Error?t.stack:String(t)');
   // Hook: extra per-side attributes (practice dummies, sim/drill.mjs). A side's player data may carry
   // __dtExtraAttrs = { attrId: value } (set through account.patch); the engine adds them to every hero of that side
   // with the account (howlkin) attributes, i.e. into the same attribute pools (e.g. 310 HP%, 110 ATK%).

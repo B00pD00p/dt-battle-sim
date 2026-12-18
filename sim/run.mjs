@@ -25,6 +25,26 @@ function lowPriority() {
 }
 lowPriority();
 
+// Guild Conquest boss: damage per team (the account's players in order: main team, then the teams of four), boss HP
+// lost, and who fell when. Units of the boss's player are the boss; every other player is one of ours.
+export function summarizeConquest(result) {
+  const boss = result.units.find(u => u.dict >= 9299000 && u.dict < 9300000) ?? result.units.find(u => !u.self);
+  const owners = [];
+  for (const u of result.units) if (u.owner !== boss.owner && !owners.includes(u.owner)) owners.push(u.owner);
+  const teams = owners.map(() => ({ dmg: 0, dead: 0, n: 0 }));
+  const units = [];
+  for (const u of result.units) {
+    if (u.owner === boss.owner) continue;
+    const t = result.totals[u.uid], k = owners.indexOf(u.owner);
+    teams[k].dmg += t.damage;
+    if (u.formate !== 9) { teams[k].n++; if (t.fellAt !== null) teams[k].dead++; }
+    units.push({ team: k, hero: u.hero, formate: u.formate, dmg: Math.round(t.damage), heal: Math.round(t.heal), fellAt: t.fellAt, hpEnd: t.hpEnd, hpMax: u.hpMax });
+  }
+  const bt = result.totals[boss.uid];
+  return { ms: result.ms, timeUp: result.timeUp, boss: boss.hero, bossDmg: Math.round(boss.hpMax - bt.hpEnd), bossHpMax: boss.hpMax,
+    teams: teams.map(t => ({ ...t, dmg: Math.round(t.dmg) })), units };
+}
+
 export function summarize(result) {
   const sides = { left: { hp: 0, hpMax: 0, dmg: 0, dead: 0, n: 0 }, right: { hp: 0, hpMax: 0, dmg: 0, dead: 0, n: 0 } };
   const units = [];
@@ -107,11 +127,13 @@ if (!isMainThread) {
       if (job.probe) { await eng.run(match, [0], { maxFrames: 0 }); parentPort.postMessage({ id: job.id, ok: true, input: globalThis.__dtLastInput }); return; }
       const [r] = await eng.run(match, [job.seed], { maxFrames: job.maxFrames, record: !!job.drill });
       const input = globalThis.__dtLastInput;
-      const summary = job.drill ? drillSummary(r.result, job.drill) : summarize(r.result);
+      const summary = job.drill ? drillSummary(r.result, job.drill) : match.mode === 'conquest' ? summarizeConquest(r.result) : summarize(r.result);
       // Godking Clash (1v1 PvP): its own provenance label (sim/provenance.mjs), the stage and both CPs
       if (match.mode === 'godking') { summary.mode = 'godking'; summary.godking = { copy: match.copy, power: match.left.power, enemyPower: match.right.power, season: match.addition?.msg?.SeasonId ?? null }; }
-      // Guild Conquest (PvP, copy 27): its own provenance label too; energy / HP left per side when set
-      else if (match.mode === 'conquest') { summary.mode = 'conquest'; summary.conquest = { copy: match.copy, teamData: match.teamData ?? null }; }
+      // Guild Conquest PvP stage (copy 27): its own provenance label too; energy / HP left per side when set
+      else if (match.mode === 'conquest-pvp') { summary.mode = 'conquest-pvp'; summary.conquest = { copy: match.copy, teamData: match.teamData ?? null }; }
+      // Guild Conquest boss: damage to the boss is the score (per team in summary.teams)
+      else if (match.mode === 'conquest') { summary.mode = 'conquest'; summary.conquest = { copy: match.copy, round: match.addition?.msg?.ConquerCopyId ?? null }; }
       // PvE: the stage and both CPs, so reports can show the CP gap
       else if (match.copy !== undefined) summary.pve = { copy: match.copy, power: match.left.power, enemyPower: r.result.units.find(u => !u.self)?.power ?? null };
       parentPort.postMessage({ id: job.id, ok: true, input, summary });
@@ -165,8 +187,8 @@ export async function runAll(cases, { seeds = 10, firstSeed = 0, workers = defau
   // a lead whose screen used the lower ones).
   const maxFrames = Math.round(seconds * 1000 / 40);
   // PvE cases (Wyrmbone Ruins) are labelled with the stage data too (sim/provenance.mjs isPveData)
-  const isPve = c => c.scenario?.mode === 'ruins';
-  const modeOf = c => ['godking', 'conquest'].includes(c.scenario?.mode) ? c.scenario.mode : null;
+  const isPve = c => ['ruins', 'conquest'].includes(c.scenario?.mode);
+  const modeOf = c => ['godking', 'conquest', 'conquest-pvp'].includes(c.scenario?.mode) ? c.scenario.mode : null;
   const envOf = c => envInfo({ pve: isPve(c), mode: modeOf(c) }).env;
   const caseOf = new Map(cases.map(c => [c.name, c]));
   skip = new Set(skip);

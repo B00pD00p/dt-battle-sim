@@ -37,3 +37,11 @@ node sim\league.mjs compare experiments\v51\flex --field teams-global --tier 30m
 node sim\league.mjs compare experiments\v51\flex --field teams-tw-field --tier 30m --seeds 6 --out results\v51-flex-tw.jsonl > results\v51-flex-tw.txt
 node sim\league.mjs compare experiments\v51\screen --field teams-global --tier 30m --seeds 2 --out results\v51-screen-global.jsonl > results\v51-screen-global.txt
 node sim\league.mjs compare experiments\v51\screen --field teams-tw-field --tier 30m --seeds 2 --out results\v51-screen-tw.jsonl > results\v51-screen-tw.txt
+# ===== Round v53 (planned 2026-12-18): Guild Conquest boss, the four teams of four next to the user's Otherworld.
+# See experiments\v53\README.md (mode: docs\mechanics-notes.md, "Guild Conquest and Union Conquer"). One-change screen
+# around the baseline lineup L0: every global unit swapped into each same-class slot of a team of four, and each L0 unit
+# taken out; 193 cases x bosses 99009 / 99016 x seeds 0-3 = 1,544 battles of 120 s with 23 units on the field.
+# Pace (assumed): the cloud ran these at ~4.3 a minute per worker; ~6 a minute assumed on one PC core = about 4 h 15 min
+# on one core, ~45 min-1 h with "overnight.cmd full" (depends on the core count). Needs the boss shards in local\site
+# (Copy.4, Copy.5, CopyEnemy.4, Monsters.6; placed by the 2026-12-18 session).
+node sim\conquest.mjs experiments\v53\screen.json --seeds 4 --out results\v53-screen.jsonl > results\v53-screen.txt
