@@ -10,6 +10,7 @@ Last updated 2026-12-13 (report format and builds policy: docs/reporting.md, doc
 - **Runs** (`model/runs/r3`-`r16`): each script reproduces one set of findings. `r15` (full teams, energy-limited) and `r16` (Spiritual Power ramp) are the current baseline.
 - **Results** (`results/`): every run's report and rows (`.jsonl.gz`) since 2026-12-10; `tools/pack_results.py` adds new ones.
 - **Headless simulator** (`sim/`, see `sim/README.md`): runs the website's own battle engine in Node. Scenario files describe both teams (heroes, slots, Overdrive order, subclasses, gear sets, NP rank, wyrm, wyrmspells, artifact levels, wyrmspell quality, howlkins, account systems). `sim/run.mjs` runs scenarios and variants over many seeds; `sim/sweep.mjs` changes one setting at a time and ranks settings by impact. About 8 s of CPU per 120 s battle (this cloud machine has 2 cores, so roughly 25 minutes per 220 battles).
+- **Sharing kit** (2026-12-18, for other players): `QUICKSTART.md`, `run.cmd` / `run.sh` (one team vs the global or TW field at 30M), `my-teams/example-team.json`, `tools/fetch_site.mjs` (downloads the site files into `local/site/`, compares them with `tools/site-snapshot.json`), `tools/list_ids.mjs` (names for team files), `docs/claude-instructions-shared.md` (project instructions for other people's Claude projects), an issue form for matchup requests, and an MIT `LICENSE` that excludes the site's files. Keep `tools/site-snapshot.json` current when new site data is taken in.
 
 ## Open threads (2026-12-10)
 

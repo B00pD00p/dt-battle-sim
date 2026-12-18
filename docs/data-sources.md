@@ -15,11 +15,17 @@ None of these files are stored in the repo. They belong to other sites, change w
 
 ## When the site updates
 
+After taking in new data, update `tools/site-snapshot.json` (engine, runtime, data version, sizes): `tools/fetch_site.mjs` compares other users' downloads against it.
+
 1. Save the new files (above) into a new folder; keep the old `local/site/` until the comparison is done (the user's PC copy has one in `Documents\dt-battle-sim\local\site`).
 2. `python3 -I tools/diff_data.py OLD_SITE NEW_SITE` lists every changed table row (added / removed / changed fields, `__BIN__` lists decoded). For the engine, mask the short minified names and diff (2026-12-11 notes in `docs/mechanics-notes.md`, "Site update").
 3. Build with `tools/build_local.py`, run `node sim/selftest.mjs`; if the engine fails to load, an anchor in `sim/engine_host.mjs` or `sim/catalog.mjs` points at a renamed variable (the minifier renames them on every build).
 4. A stat-snapshot failure for every unit usually means new account content the max preset now owns (howlkins, codex heroes): exclude it in `sim/tiers.json` (`howlkins.exclude` / `excludeRelations`, `codexExclude`). New Noble Phantasms go into `sim/np-availability.json` until they reach global. Check `overrides/live-overrides.json` against the new data (an override whose `old` no longer matches is refused).
 5. `python3 -I tools/mechtests.py`, `node sim/mechtests.mjs`, then `node sim/selftest.mjs --update` with the reasons in the commit.
+
+## Downloading them on a PC: `tools/fetch_site.mjs` (2026-12-18)
+
+`node tools/fetch_site.mjs` (Node 18+, no Python) reads the battle-simulator page, takes the engine chunk's hash from Next.js's webpack runtime (`webpack-<hash>.js`, chunk map entry `97801:"<hash>"`), then the runtime chunk's hash (`"static/chunks/"+t+".<hash>.js"`) and the data version (`JSON.parse('{"r":"<v>"}')`) from the engine, and saves the engine, runtime, `core.json.gz` and `Copy.0.json.gz` into `local/site/`. `--extra ruins,ruins-low,guild` adds the shard lists below. When the site has a new engine build, it moves every old file in `local/site/` into `local/site-old-<date>-<hash>/` (so the simulator can't pick up a stale chunk or shard) and says whether the download matches `tools/site-snapshot.json`. Checked 2026-12-18 against a local mirror of the 2026-12-11 files and the live page's webpack runtime (still `97801:"bdb62036f1720308"`); it needs a normal network (the sandboxed shells are blocked from the site). It's what `run.cmd` / `run.sh` (QUICKSTART.md) call on a first run. If the site renames chunk 97801, the script stops with a message; then get the files by hand as above.
 
 ## Getting the files into a Claude session
 
