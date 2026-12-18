@@ -69,6 +69,13 @@ each, equal power.
   battle. Green won 15 of 16 either way and lost its wyrm 1 vs 2 times: the shield isn't what keeps it alive. That's
   because Zeus's big Overdrive hit rarely lands on Green's wyrm (biggest hit on it over 3M in 3 and 6 of 16) and Green
   kills him at 18-42 s.
+- **Where Zeus's Overdrive goes** (`zeus_od_targets.mjs`, seeds 0-3 both sides): it's two radius-3 blasts that hit every
+  enemy in the circle (3.6-5.9 targets each), so the wyrm is hit only when it stands near the blast. First Overdrive /
+  Overdrives that caught the wyrm: global Green 15.0 s / 2 of 10, global Dark 13.6 s / 4 of 7 (none in 3 of 8 battles),
+  global Red 6.5 s / 9 of 14, global Blue 6.5 s / 18 of 24, XW 6.5 s / 10 of 11, Otherworld 6.5 s / 11 of 18, TW Red 15
+  of 16, TW Light 21 of 23, TW Green 9 of 11. Green and Dark push his first Overdrive back 7-9 s with +1 Overdrive cost
+  layers (Artemis at 0.4 and 8.4 s, Caesar, Kurumi, Crassus, the shadowbane wyrm), and their wyrms were mostly outside
+  the blasts.
 - Global Red's Salome runs her NP, which isn't on global (user, 2026-12-16): without it the wyrm loses that +900 Dodge.
 
 ## What was tested
