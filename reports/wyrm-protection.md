@@ -30,6 +30,21 @@
 - Most artifacts keep working: stat artifacts (Eye of Horus, Vajra, Spear's +15, Dreamcatcher's hero HP, commons) are hero stats; most skill artifacts run on the team's player entity (Elysian Cup still fired at 33 s, Dreamcatcher at 23 / 29 s after a wyrm death at 19.2 s), or on the heroes (Golden Fleece, Holy Grail, Aladdin's Lamp); Sage's Stone and Solomon's Ring are one-time permanent changes at the start.
 - Lost: artifacts whose skill belongs to the wyrm (data type 10). Midas's Hand confirmed (fired at 5 s, not at 25 s). Same setup in the data, not run: Zeus's Thunder, Sea God's Trident, Eternal Spear, Sword of Damocles, Mjolnir, Necromancer's Codex's follow-up.
 
+## Follow-up: how often Zeus kills the enemy wyrm (user)
+
+`wyrm_kills.mjs`, TW Light (no Tohka: Athena 1, Venus 3, Vivian 5, Poseidon 6, Ophelia 7, Zeus 8; heavenglow) and, for
+comparison, TW Blue (no Tohka), each vs `teams-tw-field-no-tohka` and `teams-global`, seeds 0-3, both sides, 104 battles
+each, equal power.
+
+- Light killed the enemy wyrm in 35 of 104 battles (34%), 20 of them more than 2 s before the fight ended; TW Blue in 86
+  (83%). A wyrm kill mostly comes with the win (the winner has to clear it), so damage dealt to it says more.
+- Damage to the enemy wyrm per battle: Light 14.7M (85% of an average 17.4M wyrm), **Zeus 64% of it (about 9.4M, half a
+  wyrm)**, Poseidon 33%. TW Blue 23.7M (136%): Urd 49%, Drake 29%, Artemis 16%.
+- **Zeus's opening Overdrive can one-shot a wyrm**: 6 kills at 6.6-9.8 s (global Dark 2 of 8, global Red 4 of 8), each
+  16-27M from Zeus alone on a 15M wyrm. Against the TW top teams (Blue, Dark, Gaia-Hypnos, Otherworld) he never got it
+  below 67% (3.8-6.1M a battle).
+- Zeus's Thunder (the artifact) never hits a wyrm: its target filter (24) is enemy heroes only.
+
 ## What was tested
 
 - Census (`experiments/wyrm-protection/census.mjs`, rows in `census-*.json.gz`): every unit in the data (106), swapped
