@@ -32,7 +32,7 @@ def main():
         r = rows.setdefault(b, {'n': name(b), 'np': units.get(b, {}).get('npName') or '', 'tw': bool(s.get('tw')),
                                 'soon': s.get('forecast') or '', 'w': None, 'o': None})
         entry = {'t': s['tier'], 'm': round(100 * s['m']), 'e': round(s['elo']),
-                 'l': [[disp(y), round(100 * v)] for y, v in s['worst'][:3]]}
+                 'l': [[name(y), round(100 * v)] for y, v in s['worst']]}
         if s['np'] and s['noNp']:
             r['o'] = entry
         else:
@@ -106,6 +106,7 @@ td:first-child{{border-radius:10px 0 0 10px}}td:last-child{{border-radius:0 10px
 .pc{{font-weight:600}}.el{{color:var(--dim);font-size:13px}}
 .gain{{font-weight:700;color:var(--gold)}}
 .loss{{font-size:14px;color:var(--dim)}}.loss b{{color:var(--ink);font-weight:600}}
+summary{{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--gold);font-weight:600}}details[open] summary{{min-height:32px}}
 .na{{color:var(--dim)}}
 @media(max-width:760px){{table{{font-size:14px}}thead{{display:none}}tr{{display:grid;grid-template-columns:1fr 1fr;background:var(--row);border-radius:10px;margin-bottom:8px;padding:6px}}td{{background:none;padding:6px}}td:first-child,td.loss{{grid-column:1/-1}}td::before{{content:attr(data-l);display:block;font-size:12px;color:var(--dim)}}td:first-child::before{{display:none}}}}
 </style>
@@ -113,7 +114,7 @@ td:first-child{{border-radius:10px 0 0 10px}}td:last-child{{border-radius:0 10px
 <thead><tr><th>Unit</th><th>Win rate (with NP)</th><th>Without its NP</th><th>NP gain</th><th>Loses most to</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
-<p style="color:var(--dim);font-size:14px;margin-top:20px">Tiers: S 85%+, A 70-84%, B 55-69%, C 40-54%, D 25-39%, E under 25%. "Loses most to" lists its three worst matchups (its win rate in brackets), for the NP version when it has one. Simulated with the game's own battle engine.</p>
+<p style="color:var(--dim);font-size:14px;margin-top:20px">Tiers: S 85%+, A 70-84%, B 55-69%, C 40-54%, D 25-39%, E under 25%. "Loses most to" lists its worst matchups (its win rate in brackets; opponents with and without their NP averaged), for the NP version when it has one: the three hardest, and every other losing matchup under "more". Simulated with the game's own battle engine.</p>
 </main>
 <script>
 {{
@@ -130,7 +131,8 @@ function draw(){{
   const k=sort.value;
   r=r.slice().sort(k==='n'?(a,b)=>a.n.localeCompare(b.n):k==='g'?(a,b)=>(b.g??-999)-(a.g??-999):(a,b)=>b.b-a.b);
   rows.innerHTML=r.map(u=>{{
-    const lose=(u.w||u.o).l.map(([n,p])=>`<b>${{esc(n)}}</b> (${{p}}%)`).join(', ');
+    const L=(u.w||u.o).l,f=([n,p])=>`<b>${{esc(n)}}</b> (${{p}}%)`;
+    const lose=L.slice(0,3).map(f).join(', ')+(L.length>3?`<details><summary>${{L.length-3}} more</summary>${{L.slice(3).map(f).join(', ')}}</details>`:'');
     return `<tr><td><span class="nm">${{esc(u.n)}}</span>${{u.np?`<div class="np">${{esc(u.np)}}</div>`:''}}</td>`+
       (u.o?cell(u.w,'With NP')+cell(u.o,'Without NP'):cell(u.w,'Win rate')+'<td data-l="Without NP" class="na">no NP to lose</td>')+
       `<td data-l="NP gain">${{u.g==null?'<span class="na">-</span>':`<span class="gain">${{u.g>0?'+':''}}${{u.g}}</span>`}}</td><td class="loss" data-l="Loses most to">${{lose}}</td></tr>`;
