@@ -1,0 +1,38 @@
+name: Matchup request / finding
+description: Ask for a team to be tested, or share a result or mechanic you found with the simulator.
+title: "[matchup] "
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options:
+        - Please test this team
+        - I ran a test and want to share the result
+        - A mechanic or data issue
+    validations:
+      required: true
+  - type: textarea
+    id: team
+    attributes:
+      label: Team file
+      description: Paste the team's JSON (see my-teams/example-team.json and QUICKSTART.md). Formations must be legal in game.
+      render: json
+  - type: dropdown
+    id: field
+    attributes:
+      label: Opponents
+      options:
+        - Global field (teams-global)
+        - TW field (teams-tw-field)
+        - Something else (say below)
+  - type: textarea
+    id: question
+    attributes:
+      label: Question or result
+      description: What you want to know, or the command you ran and its results table. Say whether tools/fetch_site.mjs reported that your site files match the project's snapshot.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Please don't attach the site's files (local/site), a HAR, or anything with login cookies.
