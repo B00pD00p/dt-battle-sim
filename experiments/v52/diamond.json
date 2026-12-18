@@ -1,0 +1,861 @@
+[
+ {
+  "name": "aibell",
+  "hero": 6611,
+  "power": 10000000
+ },
+ {
+  "name": "andvari",
+  "hero": 4609,
+  "power": 10000000
+ },
+ {
+  "name": "anubis",
+  "hero": 1601,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "anubis (no NP)",
+  "hero": 1601,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "apollo",
+  "hero": 5701,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "apollo (no NP)",
+  "hero": 5701,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "arachne",
+  "hero": 6610,
+  "power": 10000000
+ },
+ {
+  "name": "ares",
+  "hero": 4701,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "ares (no NP)",
+  "hero": 4701,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "artemis",
+  "hero": 5702,
+  "power": 10000000
+ },
+ {
+  "name": "arthur",
+  "hero": 4603,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "arthur (no NP)",
+  "hero": 4603,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "asmodeus",
+  "hero": 4608,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "asmodeus (no NP)",
+  "hero": 4608,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "asteros",
+  "hero": 4501,
+  "power": 10000000
+ },
+ {
+  "name": "atanith",
+  "hero": 2501,
+  "power": 10000000
+ },
+ {
+  "name": "athena",
+  "hero": 1701,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "athena (no NP)",
+  "hero": 1701,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "azure-dragon",
+  "hero": 4607,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "azure-dragon (no NP)",
+  "hero": 4607,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "beowulf",
+  "hero": 4502,
+  "power": 10000000
+ },
+ {
+  "name": "biqisi",
+  "hero": 2608,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "biqisi (no NP)",
+  "hero": 2608,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "brynhild",
+  "hero": 4601,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "brynhild (no NP)",
+  "hero": 4601,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "caesar",
+  "hero": 1605,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "caesar (no NP)",
+  "hero": 1605,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "caligula",
+  "hero": 2502,
+  "power": 10000000
+ },
+ {
+  "name": "catherine",
+  "hero": 6609,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "catherine (no NP)",
+  "hero": 6609,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "cerberus",
+  "hero": 6501,
+  "power": 10000000
+ },
+ {
+  "name": "chiron",
+  "hero": 2503,
+  "power": 10000000
+ },
+ {
+  "name": "cleopatra",
+  "hero": 6605,
+  "power": 10000000
+ },
+ {
+  "name": "cleopatra-6503",
+  "hero": 6503,
+  "power": 10000000
+ },
+ {
+  "name": "crassus",
+  "hero": 6606,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "crassus (no NP)",
+  "hero": 6606,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "dartagnan",
+  "hero": 5610,
+  "power": 10000000
+ },
+ {
+  "name": "drake",
+  "hero": 4613,
+  "power": 10000000
+ },
+ {
+  "name": "drasill",
+  "hero": 1501,
+  "power": 10000000
+ },
+ {
+  "name": "dvalin",
+  "hero": 1604,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "dvalin (no NP)",
+  "hero": 1604,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "erato",
+  "hero": 2611,
+  "power": 10000000
+ },
+ {
+  "name": "faust",
+  "hero": 6603,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "faust (no NP)",
+  "hero": 6603,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "fenrir",
+  "hero": 3501,
+  "power": 10000000
+ },
+ {
+  "name": "gabriell",
+  "hero": 6601,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "gabriell (no NP)",
+  "hero": 6601,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "gaia",
+  "hero": 1703,
+  "power": 10000000
+ },
+ {
+  "name": "galahad",
+  "hero": 1609,
+  "power": 10000000
+ },
+ {
+  "name": "goren",
+  "hero": 1503,
+  "power": 10000000
+ },
+ {
+  "name": "gudong",
+  "hero": 1502,
+  "power": 10000000
+ },
+ {
+  "name": "gullveig",
+  "hero": 6602,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "gullveig (no NP)",
+  "hero": 6602,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "guna",
+  "hero": 4503,
+  "power": 10000000
+ },
+ {
+  "name": "hades",
+  "hero": 3701,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "hades (no NP)",
+  "hero": 3701,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "heidren",
+  "hero": 1608,
+  "power": 10000000
+ },
+ {
+  "name": "hel",
+  "hero": 2702,
+  "power": 10000000
+ },
+ {
+  "name": "helveil",
+  "hero": 1602,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "helveil (no NP)",
+  "hero": 1602,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "hera",
+  "hero": 5703,
+  "power": 10000000
+ },
+ {
+  "name": "hercules",
+  "hero": 4703,
+  "power": 10000000
+ },
+ {
+  "name": "herman",
+  "hero": 1504,
+  "power": 10000000
+ },
+ {
+  "name": "hermes",
+  "hero": 3702,
+  "power": 10000000
+ },
+ {
+  "name": "himiko",
+  "hero": 5608,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "himiko (no NP)",
+  "hero": 5608,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "hitomi",
+  "hero": 4610,
+  "power": 10000000
+ },
+ {
+  "name": "honoka",
+  "hero": 2610,
+  "power": 10000000
+ },
+ {
+  "name": "huginn-and-muninn",
+  "hero": 5602,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "huginn-and-muninn (no NP)",
+  "hero": 5602,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "hypnos",
+  "hero": 2703,
+  "power": 10000000
+ },
+ {
+  "name": "ifrit",
+  "hero": 5601,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "ifrit (no NP)",
+  "hero": 5601,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "jing",
+  "hero": 5607,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "jing (no NP)",
+  "hero": 5607,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "jormungandr",
+  "hero": 3604,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "jormungandr (no NP)",
+  "hero": 3604,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "kasumi",
+  "hero": 3609,
+  "power": 10000000
+ },
+ {
+  "name": "kotori-itsuka",
+  "hero": 1610,
+  "power": 10000000
+ },
+ {
+  "name": "kurumi-tokisaki",
+  "hero": 5611,
+  "power": 10000000
+ },
+ {
+  "name": "lancelot",
+  "hero": 3502,
+  "power": 10000000
+ },
+ {
+  "name": "lilith",
+  "hero": 3608,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "lilith (no NP)",
+  "hero": 3608,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "loki",
+  "hero": 6702,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "loki (no NP)",
+  "hero": 6702,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "lorillin",
+  "hero": 5501,
+  "power": 10000000
+ },
+ {
+  "name": "lupin",
+  "hero": 5609,
+  "power": 10000000
+ },
+ {
+  "name": "marie-rose",
+  "hero": 4612,
+  "power": 10000000
+ },
+ {
+  "name": "marylis",
+  "hero": 4602,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "marylis (no NP)",
+  "hero": 4602,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "medusa",
+  "hero": 5604,
+  "power": 10000000
+ },
+ {
+  "name": "medusa-5503",
+  "hero": 5503,
+  "power": 10000000
+ },
+ {
+  "name": "melina",
+  "hero": 6502,
+  "power": 10000000
+ },
+ {
+  "name": "mimir",
+  "hero": 5606,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "mimir (no NP)",
+  "hero": 5606,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "mordred",
+  "hero": 3605,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "mordred (no NP)",
+  "hero": 3605,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "morgana",
+  "hero": 2606,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "morgana (no NP)",
+  "hero": 2606,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "nanalie",
+  "hero": 6505,
+  "power": 10000000
+ },
+ {
+  "name": "nemesis",
+  "hero": 3503,
+  "power": 10000000
+ },
+ {
+  "name": "ningrose",
+  "hero": 5605,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "ningrose (no NP)",
+  "hero": 5605,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "oberonnie",
+  "hero": 1505,
+  "power": 10000000
+ },
+ {
+  "name": "oberonnie-1403",
+  "hero": 1403,
+  "power": 10000000
+ },
+ {
+  "name": "ophelia",
+  "hero": 2603,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "ophelia (no NP)",
+  "hero": 2603,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "orion",
+  "hero": 5603,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "orion (no NP)",
+  "hero": 5603,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "pan-junbao",
+  "hero": 3601,
+  "power": 10000000
+ },
+ {
+  "name": "pinocchio",
+  "hero": 3610,
+  "power": 10000000
+ },
+ {
+  "name": "pompey",
+  "hero": 1603,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "pompey (no NP)",
+  "hero": 1603,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "poseidon",
+  "hero": 6701,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "poseidon (no NP)",
+  "hero": 6701,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "prometheus",
+  "hero": 1702,
+  "power": 10000000
+ },
+ {
+  "name": "quetzal",
+  "hero": 2609,
+  "power": 10000000
+ },
+ {
+  "name": "rin",
+  "hero": 3607,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "rin (no NP)",
+  "hero": 3607,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "saad",
+  "hero": 4611,
+  "power": 10000000
+ },
+ {
+  "name": "salome",
+  "hero": 1606,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "salome (no NP)",
+  "hero": 1606,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "scheherazade",
+  "hero": 2601,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "scheherazade (no NP)",
+  "hero": 2601,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "siegfried",
+  "hero": 4605,
+  "power": 10000000
+ },
+ {
+  "name": "sigurd",
+  "hero": 3602,
+  "power": 10000000
+ },
+ {
+  "name": "spimo",
+  "hero": 2605,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "spimo (no NP)",
+  "hero": 2605,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "talos",
+  "hero": 6604,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "talos (no NP)",
+  "hero": 6604,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "tamamo",
+  "hero": 6608,
+  "power": 10000000
+ },
+ {
+  "name": "telperion",
+  "hero": 6504,
+  "power": 10000000
+ },
+ {
+  "name": "thor",
+  "hero": 4702,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "thor (no NP)",
+  "hero": 4702,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "titania",
+  "hero": 2602,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "titania (no NP)",
+  "hero": 2602,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "tohka-yatogami",
+  "hero": 4614,
+  "power": 10000000
+ },
+ {
+  "name": "tyrfing",
+  "hero": 4606,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "tyrfing (no NP)",
+  "hero": 4606,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "urd",
+  "hero": 3703,
+  "power": 10000000
+ },
+ {
+  "name": "van-helsing",
+  "hero": 5502,
+  "power": 10000000
+ },
+ {
+  "name": "venus",
+  "hero": 2701,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "venus (no NP)",
+  "hero": 2701,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "vermilion-bird",
+  "hero": 6607,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "vermilion-bird (no NP)",
+  "hero": 6607,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "vivian",
+  "hero": 2604,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "vivian (no NP)",
+  "hero": 2604,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "white-tiger",
+  "hero": 3603,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "white-tiger (no NP)",
+  "hero": 3603,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "xuanwu",
+  "hero": 1607,
+  "power": 10000000
+ },
+ {
+  "name": "zagrus",
+  "hero": 3606,
+  "npOut": true,
+  "power": 10000000
+ },
+ {
+  "name": "zagrus (no NP)",
+  "hero": 3606,
+  "noNp": true,
+  "power": 10000000
+ },
+ {
+  "name": "zeus",
+  "hero": 6703,
+  "power": 10000000
+ }
+]

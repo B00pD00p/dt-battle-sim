@@ -7,7 +7,7 @@
 
 For each entry x and season: Diamond rate = x's win rate against the Diamond entries (round v46's rows), Red 1 rate =
 the win rate of "x (Red 1)" against the same Diamond entries (round v52's rows); opponents are weighted per unit (an NP
-owner's two entries averaged) and x's own unit is left out, so both rates use the same field. Loss = Diamond - Red 1,
+owner's two entries averaged) and x's own unit is left out, so both rates use the same field. Loss = Diamond - Red 1 (round v52: Red 1 at 9M CP against the Diamond field at 10M, so the loss includes the CP gap),
 averaged over the seasons given. Marks (user, 2026-12-18: like the NP marks): an entry losing at least MARK_HEAVY points
 more than the average loss gets the heavy mark, MARK_SOME more the light one. With --tiers, the result is merged into
 that JSON (key "red1": per entry rate / loss / mark, plus the average) for analysis/godking_page.py and
