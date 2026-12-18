@@ -163,6 +163,8 @@ def main():
             print(f'NOTE: {theme}: {len(missing)} spots have no fights yet ({", ".join(missing[:5])}...)', file=sys.stderr)
     order = lambda s: sorted(s.items(), key=lambda kv: -kv[1]['m'])
     ths = list(files)
+    # worst matchups kept for the pages: every losing one (at least 3, at most 25), unit opponents (both versions averaged)
+    lost = lambda w: [p for i, p in enumerate(w) if p[0] < .5 or i < 3][:25]
     # season average per spot (only spots present in every grid)
     A = {}
     for x in spots:
@@ -172,7 +174,7 @@ def main():
             ur = {u: sum(v['unit_rate'].get(u, 0) for v in vs) / len(vs) for u in units_}
             A[x] = dict(m=sum(v['m'] for v in vs) / len(vs), m_np=sum(v['m_np'] for v in vs) / len(vs),
                         se=math.sqrt(sum(v['se'] ** 2 for v in vs)) / len(vs), hp=sum(v['hp'] for v in vs) / len(vs),
-                        beaten=sum(r > .5 for r in ur.values()), of=len(ur), worst=sorted((r, u) for u, r in ur.items())[:3],
+                        beaten=sum(r > .5 for r in ur.values()), of=len(ur), worst=lost(sorted((r, u) for u, r in ur.items())),
                         lo=min(v['m'] for v in vs), hi=max(v['m'] for v in vs))
     # NP dependence
     dep = {}
@@ -202,7 +204,9 @@ def main():
     for y in top:
         cs = [(rate(x, y) - exp_(x, y), x, rate(x, y)) for x in present
               if base(x) != base(y) and elo[x] < elo[y] and rate(x, y) is not None and rate(x, y) >= COUNTER_MIN]
-        counters[y] = sorted(cs, reverse=True)[:4]
+        counters[y] = sorted(cs, reverse=True)[:5]
+    # hardest opponents of each top spot by head-to-head rate, any Elo (fallback when it has fewer than 2 counterpicks)
+    hardest = {y: sorted(((rate(x, y), x) for x in present if base(x) != base(y) and rate(x, y) is not None), reverse=True)[:6] for y in top}
     erank = {x: i + 1 for i, x in enumerate(sorted(present, key=lambda x: -elo[x]))}
     say(f'# Godking Clash 1v1 tier list ({len(set(map(base, spots)))} units, {len(spots)} spots)\n')
     say('Every spot against every other, both ways; equal CP, site builds, 30m tier, copy 22 (120 s), no artifacts. '
@@ -260,7 +264,7 @@ def main():
     say('|---|---|---|---|---|---|---|---|---|---|')
     for i, (x, v) in enumerate(order(A)):
         u = units[base(x)]
-        worst = ', '.join(f'{y} {pct(r)}' for r, y in v['worst'])
+        worst = ', '.join(f'{y} {pct(r)}' for r, y in v['worst'][:3])
         say(f'| {tier_of(v["m"])} | {i + 1} | {round(v["elo"])} | {label(x)}{flag(x)} | {np_status(x)} | {pct(v["m"])} | '
             f'{round(100 * v["se"])} | {pct(v["lo"])}-{pct(v["hi"])} | {v["beaten"]} / {v["of"]} | {worst} |')
     say('')
@@ -275,7 +279,8 @@ def main():
                                       seasons={t: S[t][x]['m'] for t in ths}) for x in present},
                        dep={u: dict(w=A[u]['m'], wo=A[u + NO]['m'], d=d) for u, d in dep.items()},
                        standouts={t: [[x, S[t][x]['m'] - A[x]['m']] for x in present if abs(S[t][x]['m'] - A[x]['m']) >= STANDOUT] for t in ths},
-                       counters={y: [[x, r, r - d] for d, x, r in cs] for y, cs in counters.items()}), open(a.json, 'w'), indent=0)
+                       counters={y: [[x, r, r - d] for d, x, r in cs] for y, cs in counters.items()},
+                       hardest={y: [[x, r] for r, x in hs] for y, hs in hardest.items()}), open(a.json, 'w'), indent=0)
     text = '\n'.join(out) + '\n'
     if a.md:
         open(a.md, 'w').write(text)

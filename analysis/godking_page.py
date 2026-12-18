@@ -138,8 +138,18 @@ def main():
     counter_items = []
     for y in elo_order[:14]:
         cs = d['counters'].get(y, [])
-        txt = ', '.join(f'{e(disp(x))} <span style="color: #9AA4B2">{pct(r)}</span>' for x, r, _ in cs[:3]) if cs else '<span style="color: #9AA4B2">none</span>'
-        counter_items.append(f'<div style="padding: 9px 12px; border-radius: 6px; background: #1F2633; font: 500 14px Inter, sans-serif; color: #E5E7EB; line-height: 1.45"><b style="color: #F9FAFB">{e(disp(y))}</b> loses to {txt}</div>')
+        txt = ', '.join(f'{e(disp(x))} <span style="color: #9AA4B2">{pct(r)}</span>' for x, r, _ in cs[:5]) if cs else '<span style="color: #9AA4B2">none</span>'
+        extra = ''
+        if len(cs) < 2:
+            # next hardest matchup (any rating), with every opponent tied at that rate (user, 2026-12-18)
+            seen = {x for x, _, _ in cs}
+            rest = [(x, r) for x, r in d.get('hardest', {}).get(y, []) if x not in seen and r > .5]
+            if rest:
+                r0 = rest[0][1]
+                tied = [x for x, r in rest if abs(r - r0) < 1e-9][:4]
+                extra = (f'<div style="font: 500 13px Inter, sans-serif; color: #9AA4B2; margin-top: 2px">next hardest: '
+                         + ', '.join(e(disp(x)) for x in tied) + f' {pct(r0)}</div>')
+        counter_items.append(f'<div style="padding: 9px 12px; border-radius: 6px; background: #1F2633; font: 500 14px Inter, sans-serif; color: #E5E7EB; line-height: 1.45"><b style="color: #F9FAFB">{e(disp(y))}</b> loses to {txt}{extra}</div>')
     def specialists(key, n=8):
         pool = [x for x in spots if spots[x]['m'] >= .4]
         best = sorted(pool, key=lambda x: -spots[x][key])[:n]
@@ -161,12 +171,13 @@ def main():
                                      f'<p style="margin: 0 0 6px; font: 400 13px Inter, sans-serif; color: #9AA4B2; line-height: 1.45">{sub}</p>{inner}</div>')
     n_dep = min(len(dep), 16)
     col3 = 2 * (80 + 8 * 36) + (90 + n_dep * 36 if n_dep else 0) + 44
-    MH = 200 + max(110 + top_n * 30, 110 + 14 * 48, col3) + (90 + 38 * len(seasons) if len(seasons) > 1 else 0)
+    n_lines = sum(2 if len(d['counters'].get(y, [])) < 2 else 1 for y in elo_order[:14]) + sum(len(d['counters'].get(y, [])) >= 4 for y in elo_order[:14])
+    MH = 200 + max(110 + top_n * 30, 110 + 14 * 48 + (n_lines - 14) * 21, col3) + (90 + 38 * len(seasons) if len(seasons) > 1 else 0)
     match_body = f'''<div style="width: {W}px; min-height: {MH}px; box-sizing: border-box; padding: 48px 56px; background: #0F1218; display: flex; flex-direction: column; gap: 28px; font-family: Inter, sans-serif">
 <h1 style="margin: 0; font: 700 44px 'Space Grotesk', sans-serif; color: #F9FAFB">Matchups and counterpicks</h1>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start">
 {col('Elo top 20', 'Bradley-Terry rating over every fight: separates the 95%+ units by how they do against each other.', elo_rows)}
-{col('Counterpicks', 'Lower-rated units that beat a top unit 75%+ of the time (their win rate against it).', ''.join(counter_items))}
+{col('Counterpicks', 'Lower-rated units that beat a top unit 75%+ of the time (their win rate against it), up to 5; for a unit with only one, its next hardest matchup at any rating.', ''.join(counter_items))}
 <div style="display: flex; flex-direction: column; gap: 22px; min-width: 0">
 {col('Into tanks', 'Win rate against guardians minus overall (units at 40%+ overall).', specialists('into_tanks'))}
 {col('Into long fights', 'Win rate against the slowest third of the field minus overall.', specialists('into_slow'))}
