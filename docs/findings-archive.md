@@ -1124,3 +1124,89 @@ PC, 30M, env `788f90ecb393`; one change per team file; paired vs each team's bas
 ## Round v48 results (2026-12-15, PC): Haste for Kurumi, Red 1 and Diamond 1
 
 The user's Green (Pompey 1, Lilith 3, Arachne 4, Poseidon 6 Overdrive off, Kurumi 7, Atanith 8; jade), 7 one-change Kurumi variants at Red 1 (star 13, Divinity 0) and Diamond 1 (star 19, Divinity 1), optimized global field, seeds 4-7 (672 battles; planned 8 seeds, but `--seeds 8 --first-seed 4` runs seeds 4-7). Bases: Red 1 35% (-0.29), Kurumi 58% of the damage, 17.6 s alive; Diamond 44% (-0.18), 72%, 21.9 s. Margin / Kurumi's damage per battle (±2 SE), Red 1 then Diamond: no Eagle (Haste 150, Dragonblood Seal +3.7% ATK) -0.19 / -5% (±15), -0.10 / +13% (±10); 6 Haste lines (180) -0.13 / +4%, +0.04 / +9%; Haste armor (182) -0.07 / +3%, +0.01 / +19% (±15); both (200) -0.10 / -12%, -0.07 / +5%; Attack armor -0.02 / -6%, +0.07 / +30% (±15); Attack armor + 6 ATK lines -0.03 / -8%, +0.06 / +31% (±16). Diamond 1 over Red 1: +8 pts (±12) [+0.11], Kurumi +72% (±24), +4.4 s alive. Extra Haste: no measurable value; Eagle's Haste: a lead; ATK at Diamond raises her damage clearly, the team only within noise. Report: `reports/v48.md`.
+
+## Round v49 results: Blue Tohka wyrmspells, slots 3 and 4 (2026-12-16)
+
+PC run, 1,440 battles in ~46 min (~32 a minute, one core, ~40 s Blue fights), plus round v48's seeds 8-11 (672 battles, ~13 min). Report: `reports/v49.md`; v48's 8-seed table appended to `reports/v48.md`.
+
+- The user's Blue (Azure Dragon 0, Xuan Wu 1, Tohka 4, Artemis 6, Scheherazade 7, Ophelia 8; nymph; Agility / Reflect), every roar (Aether, Arcane, Blessed) x special (Efficiency Mastery, Arcane Frenzy, Arcane Blessing, Arcane Legacy), optimized global field, seeds 6-17. Win rates 68-76% (current Aether + Efficiency Mastery 69%, +0.36); roar means 70.2-73.3, special means 71.4-72.8. Paired vs base: +5 to -2 pts, all within ±6-8 (labels no effect / unclear).
+- Pooled with round v47 (seeds 0-5; one change each from the base, 180 battles): Arcane Frenzy +6 pts (±6) [+0.056, t 1.4], Arcane Legacy +4 (±5) [+0.064, t 1.9], Arcane Blessing +4 (±5) [+0.064, t 2.0], Blessed Roar +4 (±5) [+0.041], Arcane Roar +4 (±6) [+0.013]. With Arcane or Blessed Roar, Efficiency Mastery is at 74%, so the current pair may be the weakest of the 12 by a few points.
+- Carries: Tohka 38-54% of the damage, Artemis and Xuan Wu about 22-30% each; 57-75% of units alive at the end in every version.
+- Round v48, seeds 4-11: Diamond Attack armor Kurumi +20% (±10) damage, team +3 pts (±6); + ATK lines +26% / +6 (±7); Haste variants -3 to +1 pts; no Eagle -8 (±9) at both stars; Diamond over Red 1 +16 pts (±9) [+0.19], Kurumi +86% (±19) damage.
+
+## Round v50 results (2026-12-16, PC): artifacts for the user's Green Kurumi, Kurumi at Diamond
+
+Plan and files: `experiments/v50/README.md`; report `reports/v50.md`. Read-out: `analysis/screen_fit.py ... --pairs 6 --md` per field.
+
+### Verdicts
+
+- **The current loadout is close to right; nothing beat it clearly.** Of the 15 alternatives, none was a clear gain
+  on both fields. Three are leads, to confirm on fresh seeds:
+  - **Midas's Hand for Golden Fleece**: +4 pts (±4) [+0.07] global, lead; +1 (±2) TW, no effect.
+  - **Anka Rune for Orpheus Lyre**: +3 pts (±3) [+0.04] global, lead; +0 (±1) TW, unclear.
+  - **Sealed Magic Bottle for Cupid's Arrow**: +3 pts (±3) [+0.03] global, unclear; +3 pts (±1) [+0.03] TW, lead.
+- **Keep the two big pieces.** Sea God's Trident for Spear of Longinus (-4 pts global, -2 TW) and Sword of Damocles for
+  Dreamcatcher (-4 / -2) were worse on both fields (leads, worse).
+- **Keep Dagda's Cauldron.** Holy Grail and Anubis Scales in its place were worse against TW (-3 pts ±2 each, leads,
+  worse); nothing gained globally (Holy Grail +3 ±4, no effect).
+- **Sage's Stone, Eye of Horus, Vajra: no alternative mattered** (Zeus's Thunder, Aladdin's Lamp, Flame of Olympus;
+  Sun God's Cloak; Necromancer's Codex: -4 to +1 pts, no effect / unclear).
+- No pair of changes helped each other beyond chance (largest interaction global +0.04, t 1.1; TW one pair at t 2.2
+  among 15 tested, Damocles x Flame of Olympus, two changes that are each neutral-to-worse).
+
+### Team
+
+The user's Green: Pompey 1, Lilith 3, Arachne 4, Poseidon 6 (Overdrive off), Kurumi 7 (Diamond 1), Atanith 8; jade,
+Agility / Reflect / Invigorating Roar / Wild Advance. Overdrive order Kurumi > Lilith > Atanith > Pompey > Arachne.
+Kurumi on Sharpshooter, Crit armor, Last Whisper + Eagle Warrior Portrait, Star Crystal Bow; others site defaults.
+Artifacts: Spear of Longinus, Dreamcatcher, Dagda's Cauldron, Golden Fleece, Sage's Stone, Cupid's Arrow, Eye of Horus,
+Elysian Cup, Vajra, Orpheus Lyre.
+
+| Field | Wins (all 121 files) | Carry | Difference maker | Best / worst |
+|---|---|---|---|---|
+| Global (`teams-global`) | 48% (-0.09) | Kurumi 70% | Kurumi (judgment; round v45: Diamond is the only big lever) | Red 98%, XW 85% / Blue 16%, Green 15%, Otherworld 21% |
+| TW (`teams-tw-field`) | 5% (-0.81) | Kurumi | same | Red 34% / 0% against Blue, Dark, Otherworld, Gaia-Hypnos, Green |
+
+### What was tested
+
+| Block | Variants | Field | Seeds | Battles |
+|---|---|---|---|---|
+| Global | multi-change screen: 120 combinations + base; each unused artifact offered in one same-size slot (table below) | `teams-global`, both sides | 0-1 (screen) | 2,904 |
+| TW | same files | `teams-tw-field`, both sides | 0-1 (screen) | 3,388 |
+
+### What was not tested
+
+- Swaps across sizes (two 3x2 for one 3x4); the Elysian Cup's slot (the one UR at 30M); a second artifact page.
+- Each alternative was tried in one slot only (e.g. Midas's Hand only for Golden Fleece, Solomon's Ring only for
+  Golden Fleece), so "X for Y" doesn't say how X would do in another same-size slot.
+- Kurumi's Attack armor / ATK lines (open leads) with the artifacts; other units' builds.
+- Against TW this Green wins 5%, so win rate barely moves there (0% against five of seven teams); the TW numbers are
+  mostly HP margin.
+- Screen numbers are leads: the best of 15 options is inflated by chance (round v40's artifact leads of 0.04-0.07
+  were mostly chance), so the three leads need fresh seeds before any change.
+
+### Results
+
+Win-rate change vs the current artifact in that slot, ±2 SE, label from the margin fit [margin].
+
+| Slot | Alternative | Global | TW |
+|---|---|---|---|
+| Spear of Longinus (3x4) | Sea God's Trident | -4 (±3) lead, worse [-0.06] | -2 (±1) lead, worse [-0.03] |
+| Dreamcatcher (3x4) | Sword of Damocles | -4 (±3) lead, worse [-0.06] | -2 (±1) lead, worse [-0.03] |
+| Dagda's Cauldron (3x2) | Holy Grail | +3 (±4) no effect [-0.00] | -3 (±2) lead, worse [-0.02] |
+| | Anubis Scales | -1 (±4) unclear [-0.04] | -3 (±2) lead, worse [-0.03] |
+| | Trader's Scepter | -1 (±4) no effect [-0.02] | -1 (±2) no effect [-0.01] |
+| Golden Fleece (3x2) | **Midas's Hand** | **+4 (±4) lead [+0.07]** | +1 (±2) no effect [-0.00] |
+| | Solomon's Ring | +1 (±4) no effect [+0.01] | +1 (±2) no effect [-0.00] |
+| | Heimdall's Horn | -0 (±4) unclear [-0.03] | +1 (±2) no effect [+0.00] |
+| Sage's Stone (3x2) | Zeus's Thunder | -3 (±4) no effect [-0.02] | -1 (±2) no effect [-0.01] |
+| | Aladdin's Lamp | -4 (±4) unclear [-0.03] | -0 (±2) no effect [+0.00] |
+| | Flame of Olympus | -1 (±4) no effect [-0.01] | +1 (±2) unclear [+0.02] |
+| Cupid's Arrow (2x2) | **Sealed Magic Bottle** | +3 (±3) unclear [+0.03] | **+3 (±1) lead [+0.03]** |
+| Eye of Horus (2x2) | Sun God's Cloak | -1 (±3) no effect [-0.00] | -0 (±1) no effect [+0.00] |
+| Vajra (2x2) | Necromancer's Codex | -2 (±3) no effect [-0.01] | +1 (±1) no effect [+0.00] |
+| Orpheus Lyre (2x2) | **Anka Rune** | **+3 (±3) lead [+0.04]** | +0 (±1) unclear [+0.01] |
+
+Pace (one core): global 2,904 battles in ~47 min (~62 a minute), TW 3,388 in ~76 min (~45 a minute); estimated
+~20 a minute, so one-core runs are about 2-3 times faster than assumed.
+

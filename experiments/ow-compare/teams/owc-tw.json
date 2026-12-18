@@ -1,0 +1,50 @@
+{
+ "name": "TW Otherworld (teams-tw-field)",
+ "archetype": "otherworld",
+ "notes": "Best variation of otherworld in the round v25 pool league (otherworld--loki-for-drake, from teams-tw-field/otherworld.json).",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "gaia",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "urd",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "venus",
+    "pos": 7,
+    "order": 3
+   },
+   {
+    "pos": 8,
+    "order": 4,
+    "hero": "loki"
+   }
+  ],
+  "server": "tw"
+ },
+ "id": "owc-tw"
+}

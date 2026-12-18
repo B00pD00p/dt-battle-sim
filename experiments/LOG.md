@@ -456,10 +456,22 @@ One line per round: why it was run, what happened, what it taught. A round that 
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
-| v49 (planned): the user's Blue, every Arcane roar x special (3 x 4 = 12 files) vs the optimized global field, fresh seeds 6-17, 1,440 battles (~2 h on one core, ~12 min "full"); plus round v48's Kurumi files on seeds 8-11 (672, ~35 min) | Blue's wyrm casts ~5 times a fight, so slots 3-4 can matter; round v47's one-change leads (Arcane Frenzy +7, Arcane Legacy +5, ±10) may hold or may need a different roar with them | | |
+| v49 (planned): the user's Blue, every Arcane roar x special (3 x 4 = 12 files) vs the optimized global field, fresh seeds 6-17, 1,440 battles (~2 h on one core, ~12 min "full"); plus round v48's Kurumi files on seeds 8-11 (672, ~35 min) | Blue's wyrm casts ~5 times a fight, so slots 3-4 can matter; round v47's one-change leads (Arcane Frenzy +7, Arcane Legacy +5, ±10) may hold or may need a different roar with them | No pair clearly best (68-76% wins); every alternative special next to Aether Roar +4 to +6 pts over Efficiency Mastery across v47 + v49 (lead, t 1.4-2.0). v48 seeds 8-11: Diamond Attack armor +20% Kurumi damage, +3 pts; Diamond over Red 1 +16 pts | Blue's roar / special are worth a few points at most; 4-seed leads shrink with more seeds (v48 Attack armor +6 -> +3, +30% -> +20%) |
 
 ## 2026-12-15 Round v50 planned: artifacts for the user's Green Kurumi (Kurumi Diamond)
 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | v50 (planned; first pushed as a second "v49", PR #74, closed): multi-change artifact screen of the user's Green (Pompey, Lilith, Arachne, Poseidon Overdrive off, Kurumi Diamond 1, Atanith; jade), 120 combinations + base, each unused artifact in one same-size slot (Trident, Damocles; Holy Grail, Anubis, Trader's Scepter, Heimdall, Solomon, Midas, Zeus, Aladdin, Flame; Bottle, Sun God's Cloak, Codex, Anka Rune), 2 seeds vs `teams-global` (2,904) and `teams-tw-field` (3,388); ~5.2 h on one core at ~20 a minute (~2 h 10 min at v48's ~49), ~45 min with "overnight.cmd full" | The current loadout is close to right (Dreamcatcher, Sage's Stone, Cupid's Arrow and Golden Fleece carried Green in rounds v16 / v30); Sealed Magic Bottle (+0.05 in round v17) and Solomon's Ring (energy denial) are the likeliest gains; Aladdin's Lamp and Flame of Olympus (inert in Green) won't help | | |
+
+## 2026-12-15 Round v51 planned: a new Otherworld with Gaia
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v51 (planned): Gaia 0, Kotori 1 (Martyr), Asmodeus 3 (NP), Spimo 6, flex, Loki 8 (NP); flex Poseidon (NP) / Faust / Gullveig / Drake + Lupin reference, 6 seeds global + TW (780); per flex a one-change screen of Overdrive order, positions and 10 artifact swaps, 2 seeds (4,992); ~3 h 50 min on one core, ~45 min "full" | Round v42's Gaia-for-Faust Otherworld (+35 pts global) gains again from the Asmodeus / Loki NPs; the flex decides the TW result (Drake strong in the Dark, round v40) | | |
+
+## 2026-12-16 Round v50 results: artifacts for the user's Green Kurumi (Kurumi Diamond)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v50 (PC, 6,292 battles; global ~47 min, TW ~76 min on one core) | Current loadout close to right; Sealed Magic Bottle and Solomon's Ring likeliest gains; Aladdin's Lamp and Flame won't help | Nothing beat the loadout on both fields. Leads: Midas's Hand for Golden Fleece +4 (±4) global, Anka Rune for Orpheus +3 (±3) global, Bottle for Cupid's Arrow +3 (±1) TW. Solomon's Ring +1 (no effect). Trident / Damocles for Spear / Dreamcatcher -4 global, -2 TW; Holy Grail / Anubis for Dagda -3 TW. Aladdin / Flame no effect | Keep the loadout; confirm the three leads on fresh seeds. One-core pace is ~45-62 a minute for Green's fights, 2-3x the assumed 20. Report `reports/v50.md` |
