@@ -25,6 +25,11 @@
 - Gaia was the one swap where the wyrm lived through both battles (fights ran 64 s instead of 41 s), but that is two
   battles and her whole-team effect; heal and shield totals also depend on how much the wyrm was hurt.
 
+## Follow-up: artifacts after the wyrm dies (user)
+
+- Most artifacts keep working: stat artifacts (Eye of Horus, Vajra, Spear's +15, Dreamcatcher's hero HP, commons) are hero stats; most skill artifacts run on the team's player entity (Elysian Cup still fired at 33 s, Dreamcatcher at 23 / 29 s after a wyrm death at 19.2 s), or on the heroes (Golden Fleece, Holy Grail, Aladdin's Lamp); Sage's Stone and Solomon's Ring are one-time permanent changes at the start.
+- Lost: artifacts whose skill belongs to the wyrm (data type 10). Midas's Hand confirmed (fired at 5 s, not at 25 s). Same setup in the data, not run: Zeus's Thunder, Sea God's Trident, Eternal Spear, Sword of Damocles, Mjolnir, Necromancer's Codex's follow-up.
+
 ## What was tested
 
 - Census (`experiments/wyrm-protection/census.mjs`, rows in `census-*.json.gz`): every unit in the data (106), swapped
