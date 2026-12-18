@@ -1,0 +1,109 @@
+{
+ "id": "b55even--drain-refl",
+ "base": "b55even",
+ "name": "b55even--drain-refl",
+ "notes": "experiments/v49/blue/b49--aether+frenzy.json; defense host drain_aura, inlays master_damage_reduction_aura, reflect_aura; equal power.",
+ "side": {
+  "wyrm": {
+   "id": "nymph_dragon",
+   "spells": [
+    "agility_aura",
+    "drain_aura",
+    "aether_roar",
+    "arcane_frenzy"
+   ],
+   "artifacts": [
+    "heimdalls_horn",
+    "sages_stone",
+    "holy_grail",
+    "the_elysian_cup",
+    "vajra",
+    "eye_of_horus",
+    "midass_hand",
+    "dreamcatcher",
+    "golden_fleece",
+    "solomons_ring",
+    "anka_rune"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "tohka-yatogami",
+    "pos": 4,
+    "order": 2,
+    "gear": {
+     "armor": "Haste",
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    },
+    "np": {
+     "id": "star_crystal_greatsword"
+    }
+   },
+   {
+    "hero": "xuanwu",
+    "pos": 1,
+    "order": 3,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Flamelord's Sword",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "np": {
+     "id": "dwarven_warhammer"
+    },
+    "lines": {
+     "pdef": 6,
+     "critres": 6
+    }
+   },
+   {
+    "hero": "azure-dragon",
+    "pos": 0,
+    "order": 4,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Arcane",
+     "accessory": "Arcane"
+    }
+   },
+   {
+    "hero": "artemis",
+    "pos": 6,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_greathammer"
+    },
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 7,
+    "order": 5
+   },
+   {
+    "hero": "ophelia",
+    "pos": 8,
+    "order": 1,
+    "gear": {
+     "weapon": "Arcane",
+     "accessory": "Arcane"
+    }
+   }
+  ],
+  "account": {
+   "subSpells": {
+    "agility_aura": [
+     "brutality_aura",
+     "crit_aura",
+     "swiftstorm_aura",
+     "master_damage_boost_aura"
+    ],
+    "drain_aura": [
+     "master_damage_reduction_aura",
+     "reflect_aura"
+    ]
+   }
+  }
+ }
+}
