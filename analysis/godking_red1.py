@@ -8,8 +8,11 @@
 For each entry x and season: Diamond rate = x's win rate against the Diamond entries (round v46's rows), Red 1 rate =
 the win rate of "x (Red 1)" against the same Diamond entries (round v52's rows); opponents are weighted per unit (an NP
 owner's two entries averaged) and x's own unit is left out, so both rates use the same field. Loss = Diamond - Red 1 (round v52: Red 1 at 9M CP against the Diamond field at 10M, so the loss includes the CP gap),
-averaged over the seasons given. Marks (user, 2026-12-18: like the NP marks): an entry losing at least MARK_HEAVY points
-more than the average loss gets the heavy mark, MARK_SOME more the light one. With --tiers, the result is merged into
+averaged over the seasons given. Marks (user, 2026-12-18: like the NP marks) go by the drop in strength on the Elo
+scale, 400 x log10 of the odds (rates clamped to 1-99%), because win-rate points squeeze at both ends (a 98% unit can
+lose at most a few points, a 5% one almost none): an entry whose Elo drop is at least the average + 1.5 standard
+deviations gets the heavy mark, + 1 the light one. Only entries at 20%+ at Diamond are marked or enter that average
+(below, the rates are too close to 0 to say). With --tiers, the result is merged into
 that JSON (key "red1": per entry rate / loss / mark, plus the average) for analysis/godking_page.py and
 godking_search.py.
 """
@@ -18,7 +21,14 @@ from collections import defaultdict
 
 R1 = ' (Red 1)'
 NO = ' (no NP)'
-MARK_HEAVY, MARK_SOME = .15, .08
+MARK_HEAVY, MARK_SOME = 1.5, 1.0  # standard deviations of the Elo drop above its average
+MIN_DIAMOND = .2
+ELO = 400 / math.log(10)
+
+
+def logit(p):
+    p = max(.01, min(.99, p))
+    return math.log(p / (1 - p))
 
 
 def base(x):
@@ -101,22 +111,31 @@ def main():
     avg = sum(losses) / len(losses)
     sd = math.sqrt(sum((l - avg) ** 2 for l in losses) / max(1, len(losses) - 1))
     for v in res.values():
-        v['excess'] = v['loss'] - avg
-        v['mark'] = '▼▼' if v['excess'] >= MARK_HEAVY else '▼' if v['excess'] >= MARK_SOME else ''
+        v['elo'] = ELO * (logit(v['diamond']) - logit(v['red1']))
+    big = [v['elo'] for v in res.values() if v['diamond'] >= MIN_DIAMOND]
+    eavg = sum(big) / len(big)
+    esd = math.sqrt(sum((e - eavg) ** 2 for e in big) / max(1, len(big) - 1))
+    avg_mid = sum(v['loss'] for v in res.values() if v['diamond'] >= MIN_DIAMOND) / len(big)
+    for v in res.values():
+        z = (v['elo'] - eavg) / esd
+        v['mark'] = '' if v['diamond'] < MIN_DIAMOND else '▼▼' if z >= MARK_HEAVY else '▼' if z >= MARK_SOME else ''
     out = []
     pct = lambda v: f'{round(100 * v)}%'
     out.append(f'# Godking Clash 1v1 at Red 1 ({len(res)} entries; seasons: {", ".join(ths)})\n')
-    out.append(f'Average Red 1 loss: **{round(100 * avg, 1)} points** of win rate (spread {round(100 * sd, 1)}); marks: ▼▼ at '
-               f'{round(100 * MARK_HEAVY)}+ points more than average, ▼ at {round(100 * MARK_SOME)}-{round(100 * MARK_HEAVY) - 1}.\n')
-    out.append('| Entry | Diamond | Red 1 | Loss | vs average | Mark |')
+    out.append(f'Average Red 1 loss: **{round(100 * avg, 1)} points** of win rate over all entries (spread {round(100 * sd, 1)}), '
+               f'**{round(100 * avg_mid, 1)}** over the {len(big)} entries at {round(100 * MIN_DIAMOND)}%+ at Diamond; their average drop '
+               f'on the Elo scale is {round(eavg)} (spread {round(esd)}). Marks: ▼▼ at {round(eavg + MARK_HEAVY * esd)}+ Elo, '
+               f'▼ at {round(eavg + MARK_SOME * esd)}+ (entries at {round(100 * MIN_DIAMOND)}%+ only).\n')
+    out.append('| Entry | Diamond | Red 1 | Loss (points) | Drop (Elo) | Mark |')
     out.append('|---|---|---|---|---|---|')
-    for x, v in sorted(res.items(), key=lambda kv: -kv[1]['loss']):
-        out.append(f'| {x} | {pct(v["diamond"])} | {pct(v["red1"])} | {round(100 * v["loss"]):+d} | {round(100 * v["excess"]):+d} | {v["mark"]} |')
+    for x, v in sorted(res.items(), key=lambda kv: -kv[1]['elo']):
+        out.append(f'| {x} | {pct(v["diamond"])} | {pct(v["red1"])} | {round(100 * v["loss"]):+d} | {round(v["elo"])} | {v["mark"]} |')
     text = '\n'.join(out) + '\n'
     if a.md:
         open(a.md, 'w').write(text)
     sys.stdout.write(text)
-    blob = dict(seasons=ths, average=avg, sd=sd, heavy=MARK_HEAVY, some=MARK_SOME, entries=res)
+    blob = dict(seasons=ths, average=avg, sd=sd, average_mid=avg_mid, min_diamond=MIN_DIAMOND, elo_average=eavg, elo_sd=esd,
+                heavy=eavg + MARK_HEAVY * esd, some=eavg + MARK_SOME * esd, entries=res)
     if a.json:
         json.dump(blob, open(a.json, 'w'), indent=0)
     if a.tiers:
