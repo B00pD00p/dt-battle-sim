@@ -25,6 +25,67 @@
 - Gaia was the one swap where the wyrm lived through both battles (fights ran 64 s instead of 41 s), but that is two
   battles and her whole-team effect; heal and shield totals also depend on how much the wyrm was hurt.
 
+## Follow-up: artifacts after the wyrm dies (user)
+
+- Most artifacts keep working: stat artifacts (Eye of Horus, Vajra, Spear's +15, Dreamcatcher's hero HP, commons) are hero stats; most skill artifacts run on the team's player entity (Elysian Cup still fired at 33 s, Dreamcatcher at 23 / 29 s after a wyrm death at 19.2 s), or on the heroes (Golden Fleece, Holy Grail, Aladdin's Lamp); Sage's Stone and Solomon's Ring are one-time permanent changes at the start.
+- Lost: artifacts whose skill belongs to the wyrm (data type 10). Midas's Hand confirmed (fired at 5 s, not at 25 s). Same setup in the data, not run: Zeus's Thunder, Sea God's Trident, Eternal Spear, Sword of Damocles, Mjolnir, Necromancer's Codex's follow-up.
+
+## Follow-up: how often Zeus kills the enemy wyrm (user)
+
+`wyrm_kills.mjs`, TW Light (no Tohka: Athena 1, Venus 3, Vivian 5, Poseidon 6, Ophelia 7, Zeus 8; heavenglow) and, for
+comparison, TW Blue (no Tohka), each vs `teams-tw-field-no-tohka` and `teams-global`, seeds 0-3, both sides, 104 battles
+each, equal power.
+
+- Light killed the enemy wyrm in 35 of 104 battles (34%), 20 of them more than 2 s before the fight ended; TW Blue in 86
+  (83%). A wyrm kill mostly comes with the win (the winner has to clear it), so damage dealt to it says more.
+- Damage to the enemy wyrm per battle: Light 14.7M (85% of an average 17.4M wyrm), **Zeus 64% of it (about 9.4M, half a
+  wyrm)**, Poseidon 33%. TW Blue 23.7M (136%): Urd 49%, Drake 29%, Artemis 16%.
+- **Zeus's opening Overdrive can one-shot a wyrm**: 6 kills at 6.6-9.8 s (global Dark 2 of 8, global Red 4 of 8), each
+  16-27M from Zeus alone on a 15M wyrm. Against the TW top teams (Blue, Dark, Gaia-Hypnos, Otherworld) he never got it
+  below 67% (3.8-6.1M a battle).
+- Zeus's Thunder (the artifact) never hits a wyrm: its target filter (24) is enemy heroes only.
+
+## Follow-up: Zeus against teams without Gaia, crits, and keeping the wyrm alive (user)
+
+`zeus_vs_wyrm.mjs` (Zeus's hits on the enemy wyrm, buffs on it), rows `zv1` / `zv2` / `rz1` / `rz2.json.gz`.
+
+- Against the 9 teams without Gaia (72 battles): Light won 34, killed the enemy wyrm in 35 (8 by 15 s, 20 more than 2 s
+  before the end); damage to the enemy wyrm 19.0M a battle (110% of a 17.2M wyrm), Zeus 13.1M (69%). All 35 kills came
+  against these teams: TW Red 8/8, global Blue 7/8, Light mirror 4/8, global Dark 4/8, TW Green 2/8, global Otherworld
+  1/8, XW carry 1/8, global Green 0/8.
+- **Missed crits are rarely why the wyrm lives**: Zeus's first big hit on the wyrm crit in 75 of 82 bursts (91%). Without a
+  crit it lived 4 of 7 times; with one, it lived when the second wave missed (10 of 10: Salome's NP gives the wyrm +900
+  Dodge) or when his Overdrive didn't catch the wyrm early (global Dark: no Overdrive near it before 9 s in half the
+  fights). Global Green's and XW's wyrms took 0 from his hits (XW: blocked, Ophelia's Sanctuary and defense on it; global
+  Green: not identified).
+- **Protection test** (global Red vs TW Light, seeds 0-7, both sides, one artifact swapped): base lost the wyrm by 15 s in
+  13 of 16 (median death 7.4 s); **Dreamcatcher for Sea God's Trident 7 of 16 (median 17.4 s)**; Sealed Magic Bottle,
+  Midas's Hand, Solomon's Ring no change (12-14). Red lost all 16 in every version, so the wyrm living longer didn't win.
+  Over all 82 bursts: wyrm killed 49 of 66 without Dreamcatcher, 7 of 16 with it.
+- **Why Zeus did 0 to global Green's wyrm: Dagda's Cauldron.** It shields the highest-HP ally (the wyrm) at 0, 12 and 24 s,
+  each shield 28.5% of max HP (5.85M on a 20.5M wyrm) for 8 s, which covers his opening hits at 3-5 s and his later ones
+  at 17-25 s. Green vs TW Light, seeds 0-7, both sides (`cauldron.mjs`, `cauldron/gc.json.gz`): with the Cauldron 115 of 140
+  Zeus hits on the wyrm did 0; with Midas's Hand in its place 2 of 98 did, and Zeus's damage to the wyrm went 4.3M -> 6.0M a
+  battle. Green won 15 of 16 either way and lost its wyrm 1 vs 2 times: the shield isn't what keeps it alive. That's
+  because Zeus's big Overdrive hit rarely lands on Green's wyrm (biggest hit on it over 3M in 3 and 6 of 16) and Green
+  kills him at 18-42 s.
+- **Where Zeus's Overdrive goes** (`zeus_od_targets.mjs`, seeds 0-3 both sides): it's two radius-3 blasts that hit every
+  enemy in the circle (3.6-5.9 targets each), so the wyrm is hit only when it stands near the blast. First Overdrive /
+  Overdrives that caught the wyrm: global Green 15.0 s / 2 of 10, global Dark 13.6 s / 4 of 7 (none in 3 of 8 battles),
+  global Red 6.5 s / 9 of 14, global Blue 6.5 s / 18 of 24, XW 6.5 s / 10 of 11, Otherworld 6.5 s / 11 of 18, TW Red 15
+  of 16, TW Light 21 of 23, TW Green 9 of 11. Green and Dark push his first Overdrive back 7-9 s with +1 Overdrive cost
+  layers (Artemis at 0.4 and 8.4 s, Caesar, Kurumi, Crassus, the shadowbane wyrm), and their wyrms were mostly outside
+  the blasts.
+- **How the blast centre is chosen**: on auto it's the enemy team's average position (every living hero, the wyrm and
+  summons, each counted once) at the moment Zeus starts the cast. The wyrm is hit if it's within 3.5 of that point (radius 3
+  + its 0.5 hit radius): 92 of 94 Overdrives at 3.5 or less hit it, 1 of 19 beyond. Units far forward push the centre
+  away from the wyrm: in global Green, Lilith and Arachne dive into the enemy half, so the centre sits 3.4-4.5 from the
+  wyrm (hit 3 of 10); global Red's six stay compact, 2.3-2.7 (9 of 9). Deaths at the front pull it back onto the wyrm.
+- Overdrive order lead (Light with Poseidon's Overdrive before Zeus's, same 8 battles each): wyrm hits global Otherworld
+  11 of 18 -> 17 of 21 (Zeus on the wyrm 11.3M -> 17.0M a battle), global Green 2 of 10 -> 3 of 8; global Dark 3 of 7 ->
+  2 of 5 (first Overdrive 13.6 -> 19.5 s). Light's wins 1 -> 2, 0 -> 0, 4 -> 5 of 8. Too few battles to call; a lead.
+- Global Red's Salome runs her NP, which isn't on global (user, 2026-12-16): without it the wyrm loses that +900 Dodge.
+
 ## What was tested
 
 - Census (`experiments/wyrm-protection/census.mjs`, rows in `census-*.json.gz`): every unit in the data (106), swapped

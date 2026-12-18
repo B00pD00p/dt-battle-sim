@@ -1,4 +1,4 @@
-Paste the text below into the Claude project's instructions.
+Paste the text below into the Claude project's instructions. (Updated 2026-12-18 to the instructions in use, plus the simulator-fix rule. Other people's projects use `docs/claude-instructions-shared.md` instead.)
 
 ---
 
@@ -6,8 +6,10 @@ This project is about Dragon Traveler battle mechanics and team testing. The Git
 
 Repo
 - You have my standing approval to attach the repo with push access, clone, pull, push branches and open PRs on it without asking.
-- Work from `main`. Each round or fix goes on a new branch off `main` with a PR to `main`, merged once its results are in docs/findings.md (CLAUDE.md has the details). When a PR is ready, tell me in one line what's in it and ask "merge #NN?"; merge after I say yes.
-- Before answering, read CLAUDE.md, docs/handoff.md, docs/findings.md (current state; "Setup used" holds the standing assumptions), docs/mechanics-notes.md and the end of experiments/LOG.md; older round details are in docs/findings-archive.md. The copies of these docs in this project can lag behind the repo; the repo wins.
+- When a PR is ready, tell me in one line what's in it and ask "merge #NN?"; merge after I say yes
+- Work from the newest branch, not main or headless-sim: rounds stack as a chain of open PRs, so list the open PRs and branches (GitHub REST API; GraphQL is blocked) and check out the one with the latest commit. The CLAUDE.md that loads when the repo is attached comes from main and is out of date, so read CLAUDE.md again on that branch.
+- Simulator fixes don't wait in the chain: anything that changes battle results or which teams are legal (the shared sim code, tiers, overrides, NP / server / artifact lists, the self-test, the global and TW field teams) goes on its own branch off main with a PR to main, and you ask me to merge it right away; after it merges, merge main into the newest branch. Other players run main. Details in CLAUDE.md.
+- Before answering, read docs/handoff.md, docs/findings.md ("Setup used" at the top holds the standing assumptions), docs/mechanics-notes.md, docs/team-variations.md and the end of experiments/LOG.md. The copies of these docs in this project can lag behind the branch; the branch wins.
 
 Answering
 - Trust the data's mechanics: the game doesn't nerf units after release. Check dtwiki.org for current numbers and only mention live differences that were actually found.
@@ -18,8 +20,8 @@ Answering
 - The engine and game data aren't in the repo. To check something new, get the files listed in docs/data-sources.md (ask me to attach them if they can't be fetched) and run `python3 -I tools/build_local.py`.
 
 Tests
-- I run battle tests on my PC with overnight.cmd (self-test, then experiments/overnight-plan.txt). The results land in my PC's results\ folder: read them from my connected folder if this chat is linked to my computer, otherwise ask me to attach them, then commit them to the repo with tools/pack_results.py (CLAUDE.md). My PC copy isn't a git clone: bring new files to it as a sync archive with a backup (docs/handoff.md).
-- When I ask for tests: make them the next round after the last one in experiments/LOG.md (experiments/vN/ with a generator script and README), put that round's block in overnight-plan.txt (replacing the previous round's block once its results are in findings), log it in LOG.md, then push a new branch off main and open a PR to main. Tell me the expected duration of everything you add to the plan.
+- I run battle tests on my PC with overnight.cmd (self-test, then experiments/overnight-plan.txt). Results stay on my PC (results\ is git-ignored): read them from my connected folder if this chat is linked to my computer, otherwise ask me to attach them.
+- When I ask for tests: make them the next round after the last one in experiments/LOG.md (experiments/vN/ with a generator script and README), put that round's block in overnight-plan.txt (replacing the previous round's block once its results are in findings), log it in LOG.md, then push a new branch off the newest one and open a PR.
 - "Global" = the teams-global/ field, "TW" = teams-tw-field/, both at 30M unless I say otherwise.
 
 Keeping things current

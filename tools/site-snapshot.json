@@ -1,0 +1,9 @@
+{
+  "_about": "The hideoutgacha.com files the project's notes and results were made with (docs/data-sources.md, 'Snapshot used for the notes'). tools/fetch_site.mjs compares a download against this and says when the site has moved on. Update it when new site data is taken in (with tools/check_site.ps1's $knownBytes / $knownDate).",
+  "captured": "2026-12-11",
+  "engine": "97801.bdb62036f1720308.js",
+  "runtime": "92619.20c3b0f747f8b57d.js",
+  "dataVersion": "9ac37fabf80d3f92",
+  "coreBytes": 1229376,
+  "copy0Bytes": 25938
+}
