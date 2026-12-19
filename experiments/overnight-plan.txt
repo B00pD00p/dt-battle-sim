@@ -37,3 +37,11 @@ node sim\league.mjs compare experiments\v51\flex --field teams-global --tier 30m
 node sim\league.mjs compare experiments\v51\flex --field teams-tw-field --tier 30m --seeds 6 --out results\v51-flex-tw.jsonl > results\v51-flex-tw.txt
 node sim\league.mjs compare experiments\v51\screen --field teams-global --tier 30m --seeds 2 --out results\v51-screen-global.jsonl > results\v51-screen-global.txt
 node sim\league.mjs compare experiments\v51\screen --field teams-tw-field --tier 30m --seeds 2 --out results\v51-screen-tw.jsonl > results\v51-screen-tw.txt
+
+# ===== Round v54 (planned 2026-12-18): Vivian in the user's Blue Tohka, blue and gold wyrm. See experiments\v54\README.md.
+# 20 team files (base / Vivian for Scheherazade / for Ophelia / latched onto Xuan Wu, x nymph + 4 heavenglow pairs),
+# seeds 0-5: global 1,440 battles (~45 min at ~32 a minute), TW 1,680 (~67 min at ~25), about 1 h 55 min on one core,
+# ~20 min with "overnight.cmd full".
+node sim\league.mjs compare experiments\v54\teams --field teams-global --tier 30m --seeds 6 --out results\v54-global.jsonl > results\v54-global.txt
+node sim\league.mjs compare experiments\v54\teams --field teams-tw-field --tier 30m --seeds 6 --out results\v54-tw.jsonl > results\v54-tw.txt
+

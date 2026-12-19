@@ -475,3 +475,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | v50 (PC, 6,292 battles; global ~47 min, TW ~76 min on one core) | Current loadout close to right; Sealed Magic Bottle and Solomon's Ring likeliest gains; Aladdin's Lamp and Flame won't help | Nothing beat the loadout on both fields. Leads: Midas's Hand for Golden Fleece +4 (±4) global, Anka Rune for Orpheus +3 (±3) global, Bottle for Cupid's Arrow +3 (±1) TW. Solomon's Ring +1 (no effect). Trident / Damocles for Spear / Dreamcatcher -4 global, -2 TW; Holy Grail / Anubis for Dagda -3 TW. Aladdin / Flame no effect | Keep the loadout; confirm the three leads on fresh seeds. One-core pace is ~45-62 a minute for Green's fights, 2-3x the assumed 20. Report `reports/v50.md` |
+
+## 2026-12-18 Round v54 planned: Vivian in the user's Blue Tohka
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v54 (planned): Vivian for Scheherazade or Ophelia (latching Tohka) or latched onto Xuan Wu, each on nymph and 4 heavenglow roar x special pairs; 20 files vs global + TW, seeds 0-5, 3,120 battles (~1 h 55 min one core) | Vivian's shield and ATK share on Tohka beat a healer / support; the Sanctum wyrm suits a sanctum-heavy lineup | | Latch rule checked first: highest-ATK ally in her lane at 40 ms (Tohka in lane 1) |
