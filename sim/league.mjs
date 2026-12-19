@@ -71,11 +71,11 @@ async function execute(groups, { seconds, workers, budget, out, deadline: dl, fi
 // --report: rows as they are, with a warning for anything stale or mixed (inputs can't be re-checked without a run)
 function reportRows(out) { const rows = readDone(out); printWarnings(rows); return rows; }
 
-function leagueCases(teams, tier) {
+function leagueCases(teams, tier, mode = null) {
   const cases = [];
   for (const a of teams) for (const d of teams) {
     if (a.id === d.id) continue;
-    cases.push({ name: `${a.id} -> ${d.id}`, meta: { attacker: a.id, defender: d.id }, scenario: { tier, left: a.side, right: d.side } });
+    cases.push({ name: `${a.id} -> ${d.id}`, meta: { attacker: a.id, defender: d.id }, scenario: { ...(mode ? { mode } : {}), tier, left: a.side, right: d.side } });
   }
   return cases;
 }
@@ -163,6 +163,9 @@ if (isCli) {
   const seeds = Number(opt('--seeds', 4)), seconds = Number(opt('--seconds', 120));
   const workers = Number(opt('--workers', defaultWorkers())), budget = Number(opt('--budget', 0));
   const tier = opt('--tier', 'max');
+  // --mode conquest-pvp: the Guild Conquest PvP stage (copy 27; docs/mechanics-notes.md) instead of the arena; the engine decides time-outs
+  const mode = opt('--mode', null);
+  if (mode && !['arena', 'conquest-pvp'].includes(mode)) throw new Error(`--mode must be arena or conquest-pvp, got ${mode}`);
   const fieldArg = opt('--field', 'teams');
   let out = opt('--out', null);
   const defense = flag('--defense'), power = !flag('--no-power'), reportOnly = flag('--report'), race = flag('--race');
@@ -171,7 +174,7 @@ if (isCli) {
   if (cmd === 'league') {
     const teams = loadTeams(target || 'teams');
     out = out || path.join('results', `league-${tier}.jsonl`);
-    const rows = reportOnly ? reportRows(out) : await execute([[leagueCases(teams, tier), seeds]], { seconds, workers, budget, out });
+    const rows = reportOnly ? reportRows(out) : await execute([[leagueCases(teams, tier, mode), seeds]], { seconds, workers, budget, out });
     leagueReport(rows, teams);
   } else if (cmd === 'impact') {
     const [team] = loadTeams(target);
@@ -222,8 +225,8 @@ if (isCli) {
     for (const t of teams) for (const o of field) {
       if (o.id === t.id) continue;
       if (!keepMirror && (o.id === groupOf(t) || host.get(groupOf(t)) === o.id)) continue;
-      cases.push({ name: `${t.id} ATT ${o.id}`, meta: { team: t.id, opp: o.id, sign: 1 }, scenario: { tier, left: t.side, right: o.side } });
-      cases.push({ name: `${t.id} DEF ${o.id}`, meta: { team: t.id, opp: o.id, sign: -1 }, scenario: { tier, left: o.side, right: t.side } });
+      cases.push({ name: `${t.id} ATT ${o.id}`, meta: { team: t.id, opp: o.id, sign: 1 }, scenario: { ...(mode ? { mode } : {}), tier, left: t.side, right: o.side } });
+      cases.push({ name: `${t.id} DEF ${o.id}`, meta: { team: t.id, opp: o.id, sign: -1 }, scenario: { ...(mode ? { mode } : {}), tier, left: o.side, right: t.side } });
     }
     out = out || path.join('results', `compare-${tier}.jsonl`);
     let rows;
