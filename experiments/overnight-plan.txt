@@ -54,3 +54,9 @@ node sim\league.mjs compare experiments\v55\green --field teams-global --tier 30
 node sim\league.mjs compare experiments\v55\blue --field teams-global --tier 30m --seeds 6 --out results\v55-blue-global.jsonl > results\v55-blue-global.txt
 node sim\league.mjs compare experiments\v55\green --field teams-tw-field --tier 30m --seeds 6 --out results\v55-green-tw.jsonl > results\v55-green-tw.txt
 node sim\league.mjs compare experiments\v55\blue --field teams-tw-field --tier 30m --seeds 6 --out results\v55-blue-tw.jsonl > results\v55-blue-tw.txt
+
+# ===== Round v56 (planned 2026-12-18): how much the collected relics (goddess rooms) move battles. See experiments\v56\README.md.
+# The 6 global teams with no relics and with the best relic in all 9 slots at three levels (low / mid / high), against the
+# global field including their own no-relic copy (--mirror). Seeds 0-1 ran in the cloud; this runs seeds 2-5: 24 files,
+# 1,152 battles, ~20 min at ~60 a minute (round v50's pace) to ~35 min at ~32 (round v54's estimate) on one core.
+node sim\league.mjs compare experiments\v56\teams --field teams-global --tier 30m --seeds 6 --first-seed 2 --mirror --out results\v56-global.jsonl > results\v56-global.txt
