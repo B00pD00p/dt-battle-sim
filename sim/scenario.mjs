@@ -206,7 +206,9 @@ export function resolveSide(side, tier) { return withTier(side, tier); }
 export function buildMatch(sc) {
   if (sc.mode === 'ruins') return buildRuinsMatch(sc);
   if (sc.mode === 'godking') return buildGodkingMatch(sc);
-  if (sc.mode && sc.mode !== 'arena') throw new Error(`unknown mode ${sc.mode} (arena, ruins, godking)`);
+  if (sc.mode === 'conquest-pvp') return buildConquestPvpMatch(sc);
+  if (sc.mode === 'conquest') return buildConquestBossMatch(sc);
+  if (sc.mode && sc.mode !== 'arena') throw new Error(`unknown mode ${sc.mode} (arena, ruins, godking, conquest, conquest-pvp)`);
   return { left: buildSide(withTier(sc.left, sc.tier)), right: buildSide(withTier(sc.right, sc.tier)) };
 }
 
@@ -281,6 +283,71 @@ function buildGodkingMatch(sc) {
     if (!tables().rows('ArenaKingGlobalSeason').some(r => r.id === id)) throw new Error(`godking: no ArenaKingGlobalSeason ${sc.season}`);
     out.addition = { msgId: 9530, msg: { SeasonId: id } };
   }
+  return out;
+}
+
+// ---------- Guild Conquest PvP stage (copy type 44, guild vs guild; docs/mechanics-notes.md, "Guild Conquest") ----------
+// Copy 27 = CopyModel 50, copy type 44: auto only, 120 s, stage site 8 (the arena's two-team layout), wyrm allowed, no
+// CP scaling (CopyType 44 ConstellationRatio -1), no mode theme. At the time limit the engine decides by live heroes,
+// then team HP %, then remaining power (IsDrawConditionHp), not "defender wins" as in the arena. Each player's team
+// data (msgId 11014) carries an Energy value (GuildConquestEnergy 1-100: a stat penalty that grows as energy falls)
+// and each unit's HP left from earlier fights (units at 0 don't take part).
+//
+// Scenario: { "mode": "conquest-pvp", "tier": "30m", "left": { ...side, "energy": 100, "hp": { "4": 0.6 }, "wyrmHp": 1 },
+//             "right": { ... } }
+// energy: 1-100 (omit = no penalty: the engine's -1). hp: slot -> fraction of Max HP left (omit = full); wyrmHp the same
+// for the wyrm.
+export const CONQUEST_COPY = 27;
+function buildConquestPvpMatch(sc) {
+  const out = { mode: 'conquest-pvp', copy: CONQUEST_COPY, left: buildSide(withTier(sc.left, sc.tier)), right: buildSide(withTier(sc.right, sc.tier)) };
+  const teamData = [];
+  ['left', 'right'].forEach((k, player) => {
+    const s = sc[k];
+    if (s.energy === undefined && s.hp === undefined && s.wyrmHp === undefined) return;
+    const msg = {};
+    if (s.energy !== undefined) {
+      const e = Number(s.energy);
+      if (!(Number.isInteger(e) && e >= 1 && e <= 100)) throw new Error(`conquest: ${k}.energy must be 1-100, got ${JSON.stringify(s.energy)}`);
+      msg.Energy = e;
+    }
+    msg.FighterHpLiftList = Object.entries(s.hp || {}).map(([slot, f]) => {
+      if (!(f >= 0 && f <= 1)) throw new Error(`conquest: ${k}.hp.${slot} must be 0-1`);
+      return { Index: Number(slot) + 1, HpRemain: Math.round(f * 10000) };
+    });
+    if (s.wyrmHp !== undefined) msg.GiantHpLift = { HpRemain: Math.round(Number(s.wyrmHp) * 10000) };
+    teamData.push({ player, msgId: 11014, msg });
+  });
+  if (teamData.length) out.teamData = teamData;
+  return out;
+}
+
+// ---------- Guild Conquest boss ("Union Conquer", copy type 47; docs/mechanics-notes.md) ----------
+// Copies 9200101-9200310 (CopyModel 60, 120 s, one boss with 9.0B HP, no CP scaling). The account's five teams fight
+// at once (user, 2026-12-18): the main team of six with the wyrm (`left`) and four teams of four without one
+// (`allies`), each its own player on the left. `round`: a UnionConquerCopy id (1001-5010) for that round's theme
+// (the engine's "union" replay context, msgId 11362); omit for no theme. The copy comes from the round when only
+// `round` is set.
+//
+// Scenario: { "mode": "conquest", "copy": 9200301, "round": 3001, "tier": "30m", "left": { ...side },
+//             "allies": [{ "heroes": [...], "wyrm": null }, ...] }
+// The boss's shard rows (Copy 4 / 5, CopyEnemy 4, Monsters 6) must be in local/site (docs/data-sources.md).
+export const UNION_SQUADS = { teams: 4, size: 4 };
+function buildConquestBossMatch(sc) {
+  let copy = sc.copy !== undefined ? Number(sc.copy) : null;
+  let addition = null;
+  if (sc.round !== undefined && sc.round !== null) {
+    const r = tables().rows('UnionConquerCopy').find(x => x.id === Number(sc.round));
+    if (!r) throw new Error(`conquest: no UnionConquerCopy ${sc.round}`);
+    if (copy === null) copy = r.Copy;
+    addition = { msgId: 11362, msg: { ConquerCopyId: r.id } };
+  }
+  if (!(copy >= 9200101 && copy <= 9200310)) throw new Error(`conquest: copy must be a Union Conquer stage (9200101-9200310), got ${sc.copy}`);
+  const allies = (sc.allies || []).map((a, k) => {
+    if (a.heroes.length > UNION_SQUADS.size) throw new Error(`conquest: team ${k + 2} has ${a.heroes.length} heroes (teams of four)`);
+    return buildSide(withTier({ ...a, wyrm: a.wyrm === undefined ? null : a.wyrm }, sc.tier));
+  });
+  const out = { mode: 'conquest', copy, serverDay: 0, left: buildSide(withTier(sc.left, sc.tier)), allies };
+  if (addition) out.addition = addition;
   return out;
 }
 
@@ -489,11 +556,12 @@ export function applyAccount(player, account) {
 
 export function installHook() {
   globalThis.__dtPlayers = (players, match) => {
-    const sides = [match.left, match.right];
+    const sides = match.right ? [match.left, match.right] : [match.left, ...(match.allies || [])];
     // clone first: the engine shares its cached max-account lists (TreasureList etc.) between battles
     const out = players.map((p, i) => sides[i]?.account ? applyAccount(structuredClone(p), sides[i].account) : p);
     // provenance: hash of the exact player data this battle gets (sim/provenance.mjs)
-    globalThis.__dtLastInput = inputHash(out);
+    // Guild Conquest team data (energy, HP left) changes the battle, so it joins the hash; other modes hash as before
+    globalThis.__dtLastInput = inputHash(match.teamData ? [out, match.teamData] : out);
     return out;
   };
 }

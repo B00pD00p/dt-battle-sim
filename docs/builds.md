@@ -59,5 +59,6 @@ confirmed together. Round v48 (8 seeds): at Diamond Attack armor +20% her damage
 
 ## Blue Tohka
 
-The user's Blue Tohka (Xuan Wu, Tohka, Azure Dragon, Artemis, Ophelia, Scheherazade) last ran as
-`experiments/v34/accounts/acct-blue--base.json` (round v34). Its builds haven't been reviewed under this policy yet. Wyrmspells (round v47, 6 seeds): Drain host +7 (±8) is an unclear lead over Reflect. Slots 3-4 (round v49, all 12 Arcane pairs, 18 seeds with v47): no pair clearly best; Arcane Frenzy / Blessing / Legacy in slot 4 are +4 to +6 pts over Efficiency Mastery (lead), so the current Aether Roar + Efficiency Mastery stays.
+The user's Blue Tohka (Azure Dragon 0, Xuan Wu 1, Tohka 4, Artemis 6, Scheherazade 7, Ophelia 8): `experiments/v49/blue/b49--aether+frenzy.json`. Nymph: Agility Aura, Reflect Aura, Aether Roar, **Arcane Frenzy** (default from 2026-12-16, user: rounds v47 + v49, 18 seeds, Arcane Frenzy +6 pts (±6) over Efficiency Mastery, a lead; earlier runs used `experiments/v34/accounts/acct-blue--base.json` with Efficiency Mastery). Its unit builds haven't been reviewed under this policy yet. Wyrmspells (round v47, 6 seeds): Drain host +7 (±8) is an unclear lead over Reflect.
+
+**To do when new hideoutgacha data arrives** (user, 2026-12-16): Lord has reportedly been fixed in the live game. Read the new Lord rows (subclass 40304: PSkill 40304001, buff 40304201, BuffTrigger 40304301; value per buff, pool, buff clearing), then retest Lord on Tohka (vs Arcane Duelist, with Arcane Frenzy and with Efficiency Mastery: since the 2026-12-11 data Lord shares prop 810 with Efficiency Mastery, Frenzy is prop 801) and on Asmodeus.

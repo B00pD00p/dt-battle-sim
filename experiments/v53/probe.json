@@ -1,0 +1,2531 @@
+{
+ "baseline": "base",
+ "tier": "30m",
+ "copies": [
+  9200301,
+  9200201
+ ],
+ "left": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ],
+   "artifacts": [
+    "golden_fleece",
+    "cupids_arrow",
+    "sealed_magic_bottle",
+    "anubis_scales",
+    "zeuss_thunder",
+    "anka_rune",
+    "the_elysian_cup",
+    "holy_grail",
+    "spear_of_longinus",
+    "dreamcatcher"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "kotori-itsuka",
+    "pos": 1,
+    "order": 4,
+    "gear": {
+     "armor": "HP",
+     "weapon": "Invincible Meow-Meow Fist",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "subclass": "Martyr",
+    "np": {
+     "id": "star_crystal_greathammer"
+    }
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 0
+   },
+   {
+    "hero": "faust",
+    "pos": 4,
+    "order": 5,
+    "odOff": true,
+    "subclass": "Elementalist"
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": -1
+   },
+   {
+    "hero": "gullveig",
+    "pos": 7,
+    "order": 2
+   },
+   {
+    "hero": "loki",
+    "pos": 8,
+    "order": 3
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "base",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "aibell",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "aibell",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "andvari",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "andvari",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "anubis",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "anubis",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "apollo",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "apollo",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "arachne",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "arachne",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "ares",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "ares",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "artemis",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "artemis",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "arthur",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "arthur",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "atanith",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "atanith",
+       "pos": 8,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "athena",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "athena",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "azure-dragon",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "azure-dragon",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "beowulf",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "beowulf",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "biqisi",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "biqisi",
+       "pos": 8,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "brynhild",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "brynhild",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "caesar",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "caesar",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "cerberus",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "cerberus",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "chiron",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "chiron",
+       "pos": 8,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "cleopatra",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "cleopatra",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "cleopatra-6605",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "hero-6605",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "crassus",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "crassus",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "dvalin",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "dvalin",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "fenrir",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "fenrir",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "gabriell",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "gabriell",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "goren",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "goren",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "gudong",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "gudong",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "guna",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "guna",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "hades",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "hades",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "heidren",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "heidren",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "hel",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "hel",
+       "pos": 8,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "helveil",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "helveil",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "hercules",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "hercules",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "herman",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "herman",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "hermes",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "hermes",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "himiko",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "himiko",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "hitomi",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "hitomi",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "huginn-and-muninn",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "huginn-and-muninn",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "ifrit",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "ifrit",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "jing",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "jing",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "jormungandr",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "jormungandr",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "kurumi-tokisaki",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "kurumi-tokisaki",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "lancelot",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "lancelot",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "lilith",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "lilith",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "marylis",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "marylis",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "medusa",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "medusa",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "medusa-5604",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "hero-5604",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "melina",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "melina",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "mimir",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "mimir",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "mordred",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "mordred",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "morgana",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "morgana",
+       "pos": 8,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "nanalie",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "nanalie",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "nemesis",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "nemesis",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "ningrose",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "ningrose",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "oberonnie",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "oberonnie",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "oberonnie-1505",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "hero-1505",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "ophelia",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "ophelia",
+       "pos": 8,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "orion",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "orion",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "pan-junbao",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "pan-junbao",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "pinocchio",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "pinocchio",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "pompey",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "pompey",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "poseidon",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "poseidon",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "prometheus",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "prometheus",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "rin",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "rin",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "saad",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "saad",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "salome",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "salome",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "scheherazade",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "scheherazade",
+       "pos": 8,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "siegfried",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "siegfried",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "sigurd",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "sigurd",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "talos",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "talos",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "tamamo",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "tamamo",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "telperion",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "telperion",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "thor",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "thor",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "titania",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "titania",
+       "pos": 8,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "tohka-yatogami",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "tohka-yatogami",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "tyrfing",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "tyrfing",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "van-helsing",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "van-helsing",
+       "pos": 7,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "venus",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "venus",
+       "pos": 8,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "vermilion-bird",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "vermilion-bird",
+       "pos": 6,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "vivian",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "vivian",
+       "pos": 8,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "white-tiger",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "white-tiger",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "xuanwu",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "xuanwu",
+       "pos": 1,
+       "order": 0
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 1
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 2
+      },
+      {
+       "hero": "lorillin",
+       "pos": 7,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  },
+  {
+   "name": "zagrus",
+   "allies": [
+    {
+     "heroes": [
+      {
+       "hero": "zagrus",
+       "pos": 4,
+       "order": 0
+      },
+      {
+       "hero": "drasill",
+       "pos": 1,
+       "order": 1
+      },
+      {
+       "hero": "asteros",
+       "pos": 3,
+       "order": 2
+      },
+      {
+       "hero": "caligula",
+       "pos": 8,
+       "order": 3
+      }
+     ],
+     "wyrm": null
+    }
+   ]
+  }
+ ]
+}
