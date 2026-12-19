@@ -1,5 +1,5 @@
 {
- "name": "Dark (global) | relics high",
+ "name": "Dark (global) | relics low",
  "notes": "Dark Gaia with the TW-only units replaced: Pompey for Gaia (user: the usual alternative), Venus for Hypnos (best non-Hypnos priest in the round v7 screen). Artifacts (round v17): 30M default without Wings of Icarus (common), + Orpheus Lyre in the free 2x2 (neutral in battles). Arachne moved last in the Overdrive order (user rule 2026-12-08: on, at the back; free after her Ultimate mark). Not yet validated on this team.",
  "side": {
   "wyrm": {
@@ -64,57 +64,57 @@
        "SlotsList": [
         {
          "SlotType": 1,
-         "Grade": 10
+         "Grade": 1
         },
         {
          "SlotType": 2,
-         "Grade": 10
+         "Grade": 1
         },
         {
          "SlotType": 3,
-         "Grade": 10
+         "Grade": 1
         },
         {
          "SlotType": 4,
-         "Grade": 10
+         "Grade": 1
         }
        ],
        "ArtifactsList": [
         {
          "ArtifactId": 830551,
-         "ArtifactStar": 7
+         "ArtifactStar": 0
         },
         {
          "ArtifactId": 830452,
-         "ArtifactStar": 7
+         "ArtifactStar": 0
         },
         {
          "ArtifactId": 830453,
-         "ArtifactStar": 7
+         "ArtifactStar": 0
         },
         {
          "ArtifactId": 830454,
-         "ArtifactStar": 7
+         "ArtifactStar": 0
         },
         {
          "ArtifactId": 830455,
-         "ArtifactStar": 7
+         "ArtifactStar": 0
         },
         {
          "ArtifactId": 830456,
-         "ArtifactStar": 7
+         "ArtifactStar": 0
         },
         {
          "ArtifactId": 830457,
-         "ArtifactStar": 7
+         "ArtifactStar": 0
         },
         {
          "ArtifactId": 830458,
-         "ArtifactStar": 7
+         "ArtifactStar": 0
         },
         {
          "ArtifactId": 830459,
-         "ArtifactStar": 7
+         "ArtifactStar": 0
         }
        ]
       }
@@ -123,5 +123,5 @@
    }
   }
  },
- "id": "v56-dark-global-high"
+ "id": "v56-dark-global--low"
 }

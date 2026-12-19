@@ -1,5 +1,5 @@
 {
- "name": "Blue Tohka (global) | relics low",
+ "name": "Blue Tohka (global) | relics mid",
  "notes": "Global field Blue since 2026-12-07 (round v17 sync): User's build: Tohka Star Crystal Greatsword; Xuan Wu HP armor + Invincible Meow-Meow Fist + Spirit Turtle Talisman + Dwarven Warhammer; Artemis Star Crystal Greathammer; Azure Dragon HP armor + Arcane set; Ophelia Arcane set instead of Energy (Mana's Tide). Artifacts: Holy Grail (both priests back row), Vajra, Sage's Stone, rest of the 30M default loadout (Vajra replaces Necromancer's Codex, same 2x2 footprint). Updated: Xuan Wu on Flamelord's Sword, Artemis on Ranger (user, 2026-12-06). Round v17: + Midas's Hand + Necromancer's Codex in Blue's 16 free cells (+0.10 in 96 battles; practice-dummy damage +22%). Overdrive order derived in round v22 (Artemis, Ophelia, Tohka first three): +0.17 on new battles.",
  "side": {
   "wyrm": {
@@ -92,57 +92,57 @@
        "SlotsList": [
         {
          "SlotType": 1,
-         "Grade": 1
+         "Grade": 5
         },
         {
          "SlotType": 2,
-         "Grade": 1
+         "Grade": 5
         },
         {
          "SlotType": 3,
-         "Grade": 1
+         "Grade": 5
         },
         {
          "SlotType": 4,
-         "Grade": 1
+         "Grade": 5
         }
        ],
        "ArtifactsList": [
         {
          "ArtifactId": 830551,
-         "ArtifactStar": 0
+         "ArtifactStar": 3
         },
         {
          "ArtifactId": 830452,
-         "ArtifactStar": 0
+         "ArtifactStar": 3
         },
         {
          "ArtifactId": 830453,
-         "ArtifactStar": 0
+         "ArtifactStar": 3
         },
         {
          "ArtifactId": 830454,
-         "ArtifactStar": 0
+         "ArtifactStar": 3
         },
         {
          "ArtifactId": 830455,
-         "ArtifactStar": 0
+         "ArtifactStar": 3
         },
         {
          "ArtifactId": 830456,
-         "ArtifactStar": 0
+         "ArtifactStar": 3
         },
         {
          "ArtifactId": 830457,
-         "ArtifactStar": 0
+         "ArtifactStar": 3
         },
         {
          "ArtifactId": 830458,
-         "ArtifactStar": 0
+         "ArtifactStar": 3
         },
         {
          "ArtifactId": 830459,
-         "ArtifactStar": 0
+         "ArtifactStar": 3
         }
        ]
       }
@@ -151,5 +151,5 @@
    }
   }
  },
- "id": "v56-blue-tohka-low"
+ "id": "v56-blue-tohka--mid"
 }

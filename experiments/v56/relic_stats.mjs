@@ -21,7 +21,7 @@ async function stats(side) {
 }
 const teams = process.argv.slice(2).length ? process.argv.slice(2) : ['blue-tohka', 'green-kurumi'];
 for (const t of teams) {
-  const f = l => JSON.parse(fs.readFileSync(`experiments/v56/teams/v56-${t}-${l}.json`, 'utf8')).side;
+  const f = l => JSON.parse(fs.readFileSync(`experiments/v56/teams/v56-${t}--${l === 'none' ? 'base' : l}.json`, 'utf8')).side;
   const base = await stats(f('none'));
   console.log(`== ${t} (change vs no relics: Max HP / ATK / PDef / MDef)`);
   for (const l of ['low', 'mid', 'high']) {

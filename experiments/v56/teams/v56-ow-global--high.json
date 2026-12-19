@@ -1,5 +1,5 @@
 {
- "name": "Otherworld improved (global) | relics mid",
+ "name": "Otherworld improved (global) | relics high",
  "notes": "Improved Otherworld with Salome for Gaia (user listed Heidren / Salome / Gaia as the tank options). Artifacts (round v17): the 30M default, now written out; no swap tested better.",
  "side": {
   "wyrm": {
@@ -63,57 +63,57 @@
        "SlotsList": [
         {
          "SlotType": 1,
-         "Grade": 5
+         "Grade": 10
         },
         {
          "SlotType": 2,
-         "Grade": 5
+         "Grade": 10
         },
         {
          "SlotType": 3,
-         "Grade": 5
+         "Grade": 10
         },
         {
          "SlotType": 4,
-         "Grade": 5
+         "Grade": 10
         }
        ],
        "ArtifactsList": [
         {
          "ArtifactId": 830551,
-         "ArtifactStar": 3
+         "ArtifactStar": 7
         },
         {
          "ArtifactId": 830452,
-         "ArtifactStar": 3
+         "ArtifactStar": 7
         },
         {
          "ArtifactId": 830453,
-         "ArtifactStar": 3
+         "ArtifactStar": 7
         },
         {
          "ArtifactId": 830454,
-         "ArtifactStar": 3
+         "ArtifactStar": 7
         },
         {
          "ArtifactId": 830455,
-         "ArtifactStar": 3
+         "ArtifactStar": 7
         },
         {
          "ArtifactId": 830456,
-         "ArtifactStar": 3
+         "ArtifactStar": 7
         },
         {
          "ArtifactId": 830457,
-         "ArtifactStar": 3
+         "ArtifactStar": 7
         },
         {
          "ArtifactId": 830458,
-         "ArtifactStar": 3
+         "ArtifactStar": 7
         },
         {
          "ArtifactId": 830459,
-         "ArtifactStar": 3
+         "ArtifactStar": 7
         }
        ]
       }
@@ -122,5 +122,5 @@
    }
   }
  },
- "id": "v56-ow-global-mid"
+ "id": "v56-ow-global--high"
 }

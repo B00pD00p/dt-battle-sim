@@ -1,58 +1,62 @@
 {
- "name": "Otherworld improved (global) | relics low",
- "notes": "Improved Otherworld with Salome for Gaia (user listed Heidren / Salome / Gaia as the tank options). Artifacts (round v17): the 30M default, now written out; no swap tested better.",
+ "name": "Green Kurumi (global) | relics low",
+ "notes": "Global field Green since 2026-12-07 (round v17 sync): Round v16 (2026-12-07): Caesar (NP on global) for Prometheus, Arachne for Hitomi, Kurumi on Star Crystal Bow, artifacts without commons or Sea God's Trident: Spear of Longinus, Dagda's Cauldron, Golden Fleece, Cupid's Arrow, Eye of Horus, Dreamcatcher, Elysian Cup, Sage's Stone, Vajra. +0.28 vs the global field (36 battles). Round v17: + Orpheus Lyre in the free space (+0.05 in 96 battles, noise; defense drill +34 unit-seconds).",
  "side": {
   "wyrm": {
-   "id": "nethercrypt_dragon",
+   "id": "jade_dragon",
    "spells": [
     "agility_aura",
     "reflect_aura",
-    "soulguard_roar",
-    "summoning_march"
+    "invigorating_roar",
+    "wild_advance"
    ],
    "artifacts": [
+    "spear_of_longinus",
+    "dagdas_cauldron",
     "golden_fleece",
     "cupids_arrow",
-    "sealed_magic_bottle",
-    "anubis_scales",
-    "zeuss_thunder",
-    "anka_rune",
+    "eye_of_horus",
+    "dreamcatcher",
     "the_elysian_cup",
-    "sea_gods_trident",
-    "holy_grail",
-    "spear_of_longinus"
+    "sages_stone",
+    "vajra",
+    "orpheus_lyre"
    ]
   },
   "heroes": [
    {
-    "hero": "salome",
+    "hero": "caesar",
     "pos": 1,
     "order": 5
    },
    {
-    "hero": "asmodeus",
+    "hero": "lilith",
     "pos": 3,
     "order": 2
    },
    {
-    "hero": "urd",
+    "hero": "arachne",
     "pos": 4,
-    "order": 0
-   },
-   {
-    "hero": "spimo",
-    "pos": 6,
-    "order": 1
-   },
-   {
-    "hero": "venus",
-    "pos": 7,
-    "order": 3
-   },
-   {
-    "hero": "lupin",
-    "pos": 8,
     "order": 4
+   },
+   {
+    "hero": "kurumi-tokisaki",
+    "pos": 6,
+    "order": 0,
+    "np": {
+     "id": "star_crystal_bow"
+    }
+   },
+   {
+    "hero": "artemis",
+    "pos": 7,
+    "order": 1,
+    "subclass": "Ranger"
+   },
+   {
+    "hero": "chiron",
+    "pos": 8,
+    "order": 3
    }
   ],
   "account": {
@@ -122,5 +126,18 @@
    }
   }
  },
- "id": "v56-ow-global-low"
+ "pool": {
+  "prometheus": [
+   "athena"
+  ],
+  "hitomi": [
+   "arachne",
+   "venus"
+  ],
+  "chiron": [
+   "arachne",
+   "venus"
+  ]
+ },
+ "id": "v56-green-kurumi--low"
 }

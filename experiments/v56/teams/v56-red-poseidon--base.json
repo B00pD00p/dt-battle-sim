@@ -1,5 +1,5 @@
 {
- "name": "Red Poseidon | relics high",
+ "name": "Red Poseidon | relics none",
  "notes": "From the user (2026-12-06): Poseidon, Hera, Galahad, Aibell + two of Saad / Zeus / Lupin / Morgana. Wyrmspells not settled: red UR roars Surging / Charging, UR specials Scorching Devastation / Winter's Wrath; Reflect in the defense slot like the rest of the field. Pool (any slot): Salome, Kotori (tanks, for 2-tank setups), Zeus, Lupin (for no-tank setups). Artifacts (round v17, 2026-12-07): 30M default without Sisyphus Monolith (common), Flame of Olympus (inert here: it needs a middle-row unit that buffs allies) -> Sage's Stone. 2026-12-07: Salome replaces Galahad (user: Galahad is TW-only; Salome was the best global tank in Galahad's slot in round v18, +0.05).",
  "side": {
   "wyrm": {
@@ -53,73 +53,7 @@
     "pos": 8,
     "order": 4
    }
-  ],
-  "account": {
-   "patch": {
-    "Rooms": {
-     "RoomList": [
-      {
-       "SlotsList": [
-        {
-         "SlotType": 1,
-         "Grade": 10
-        },
-        {
-         "SlotType": 2,
-         "Grade": 10
-        },
-        {
-         "SlotType": 3,
-         "Grade": 10
-        },
-        {
-         "SlotType": 4,
-         "Grade": 10
-        }
-       ],
-       "ArtifactsList": [
-        {
-         "ArtifactId": 830551,
-         "ArtifactStar": 7
-        },
-        {
-         "ArtifactId": 830452,
-         "ArtifactStar": 7
-        },
-        {
-         "ArtifactId": 830453,
-         "ArtifactStar": 7
-        },
-        {
-         "ArtifactId": 830454,
-         "ArtifactStar": 7
-        },
-        {
-         "ArtifactId": 830455,
-         "ArtifactStar": 7
-        },
-        {
-         "ArtifactId": 830456,
-         "ArtifactStar": 7
-        },
-        {
-         "ArtifactId": 830457,
-         "ArtifactStar": 7
-        },
-        {
-         "ArtifactId": 830458,
-         "ArtifactStar": 7
-        },
-        {
-         "ArtifactId": 830459,
-         "ArtifactStar": 7
-        }
-       ]
-      }
-     ]
-    }
-   }
-  }
+  ]
  },
  "pool": [
   "salome",
@@ -127,5 +61,5 @@
   "zeus",
   "lupin"
  ],
- "id": "v56-red-poseidon-high"
+ "id": "v56-red-poseidon--base"
 }

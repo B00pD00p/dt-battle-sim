@@ -1,5 +1,5 @@
 """Round v56: how much the collected relics (the engine's "goddess rooms", data GoddessArtifact /
-GoddessRoomStar) move battles. Writes experiments/v56/teams/: each global field team (teams-global/) with no
+GoddessRoomStar) move battles. Writes experiments/v56/teams/ (ids v56-<team>--base / --low / --mid / --high, for analysis/paired.py): each global field team (teams-global/) with no
 relics and with the best relic in all 9 slots at three levels, given through account.patch.Rooms (the engine
 reads PlayerDetail.Rooms.RoomList[].SlotsList / ArtifactsList; hero attr step 16, every mode).
 
@@ -34,8 +34,9 @@ for f in sorted(glob.glob('teams-global/*.json')):
     for name, r in variants.items():
         t = json.loads(json.dumps(team))
         t['name'] = f"{team.get('name', base)} | relics {name}"
-        t['id'] = f'v56-{base}-{name}'
+        vid = 'base' if name == 'none' else name
+        t['id'] = f'v56-{base}--{vid}'
         if r is not None:
             t['side'].setdefault('account', {})['patch'] = {'Rooms': r}
-        json.dump(t, open(os.path.join(OUT, f'v56-{base}-{name}.json'), 'w'), indent=1)
+        json.dump(t, open(os.path.join(OUT, f"{t['id']}.json"), 'w'), indent=1)
 print(len(os.listdir(OUT)), 'files in', OUT)
