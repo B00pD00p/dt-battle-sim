@@ -86,6 +86,27 @@ Each damage action has `other_param` (damage type), `other_param2` (formula id i
 - `Buff_P_10001` counts category-2 buffs on the unit, one per buff regardless of stacks. Used by Arcane Duelist and Lord. Morale, Fervor, Ophelia's Sanctuary and Xuan Wu's Mystic Sun count; stat buffs, shields, Grace, Awakening don't.
 - `BuffAdd` (event 25) fires on a fresh add **and** on a refresh/overlay of an existing buff. So "when inflicting X" triggers on every application (Kotori's diamond defense shred stacks on every Burn).
 - Dispel needs `couldBeDispel`, the dispeller's power >= the buff's `dispel_power`, and a matching category list (Lord dispels categories 2 and 5).
+
+### Buff strips (dispels) and Ophelia's Sanctuary
+
+Checked in data and engine 2026-12-19 (`Action_Buff_Dispel`, action type 27; not yet run in battles).
+- **How a dispel reads its row**: `action_param` = the categories it removes (`2,5` = buffs and stat buffs), `other_param` = dispel power, `other_param2` = how many buffs per target (0 or less = all), `action_param_id` 1 = destroy regardless of power. `couldBeDispel` is `dispel_power > 0`. A limited dispel walks the target's buffs in the engine's buff order and removes the first N that match, so it doesn't pick buffs at random. The order is most likely oldest first, but that wasn't confirmed: a buff that lands late (Sanctuary at 0.24 s) can survive a limited strip when the target already has N older removable buffs. That fits Lupin's opener taking Sanctuary off 6 of 7 Light Zeus units, but it wasn't checked on that battle.
+- **Ophelia's Sanctuary** (buff 26032301, category 2, `dispel_power` 1, 6.0-8.4 s by level, immunity factor 26032401) can be removed by any category-2 dispel of power 1 or more. Every dispel in the data has power 1.
+- **Who strips buffs** (category 2 actions, owners traced through BattleSkill -> HeroesSkill / Property / HeroJob; factions from `Heroes.JobDepartment`; Elemental = 101):
+
+| Owner (factions) | Skill / trigger | Buffs removed | Targets | Ids |
+|---|---|---|---|---|
+| Lupin (101, 105) | Talent L7 opener, once at 0.32 s (BattleBegin + 167 ms), star 19 | 3 (three copies of action 148, 1 each) | every enemy and the wyrm (select 64) | PSkill 56091006, factor 56091108 |
+| Lupin | Overdrive (cost 2, cd 18 s, first 6.5 s) | 1 per run (148); PSkill 56092004 runs it again when a card-mark buff (tags 28-30) lands while he holds buff 56092301 | every enemy and the wyrm (select 64) | ASkillFactor 56092201 |
+| Mordred (105, 101) | Talent, all tiers: on each skill hit (event 6, `D6==2||D6==3`, not heals) on a target holding a category-2 buff | 1 | the target hit | PSkill 36051001 -> 148 |
+| Mordred | Same at star 19 (BattleSkill 360513) with 6+ Deathrattle stacks | all | the target hit | PSkill 360513002 -> 152 |
+| Aibell (105, 101) | When she gains buff 66111203 (8 s): on a tag-106 buff landing once she holds 30+ Deathrattle stacks (cd 2 s, not while it is up), and on her fatal hit at star 19 | 3 | all enemies (select 82) | PSkill 66115001 -> 66115201 |
+| Kotori (101, 105) | When Regeneration Form ends (talent L4+, star 12), 8-14 s into a fight | all | select 3 | buff 16101213 -> 16101215 |
+| Salome (101, 105) | Her NP Seven Veils, Red 6 part (BattleSkill 160694): event 26 with `D2==7` | 2 (action 148 twice, 100 ms apart) | select 91 | PSkill 160694002 (trigger not decoded; NP not on global) |
+| Marie Rose (101, 105) | Overdrive (cost 2, cd 18 s, first 6.5 s) | 2 | its targets | 46122001 -> 46121205 (DoA, TW only) |
+| Other factions | Urd (37032 / 37033), Quetzal, Medusa, Crassus, Heidren, Gaia (17035, all), Ningrose, Cleopatra, Pinocchio (all), Drake (1-2), D'Artagnan, Jing's NP | | | actions 148, 152, 16084201/2, 36102304, 46132308, 46133304, 56103704, 96503202 |
+
+Also the Lord subclass (40304202, all), wyrmspell 80326 (803261200, 2), subclasses 20403 / 30404 (1 each) and three ids with no hero owner (902019201, 903091305, 903151702). Only Lupin's opener can reach the opening Sanctuary while it is fresh. The others act from about 6.5 s on, so they matter against Ophelia's own Sanctuary, which comes every 10 s from 10 s.
 - `mutex_type 7` = combo (e.g. Burn combines with its partner debuff). `destroy_event 1` = buff dies with its caster.
 - Notes 27 (HP lock) and 28 (immune to cost) block `HPEmptyBefore`; note 29 = immune to HP gain (Kotori), bypassed by ForceHp and Max-HP reset.
 - `Prop_Modified_EPU` (action 28) on event 6 changes a prop for that one damage calculation. `select_target_point` 2 = attacker, 3 = target.
