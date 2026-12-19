@@ -1,6 +1,6 @@
 # Findings so far
 
-Standing assumptions for every comparison, then the current state of results (rounds are run in the real engine, `sim/`, unless they say `model/damage_model.py`, a hand-built approximation). **Reading this file:** "Setup used" and "Current state" are what a new chat needs; `python3 -I tools/outline.py docs/findings.md` lists the sections, `-s "<heading>"` prints one.
+Standing assumptions for every comparison, then the current state of results (rounds are run in the real engine, `sim/`, unless they say `model/damage_model.py`, a hand-built approximation). **Reading this file:** "Setup used" and "Current state" are what a new chat needs; `node tools/outline.mjs docs/findings.md` lists the sections, `-s "<heading>"` prints one.
 
 ## Setup used
 
@@ -156,7 +156,7 @@ fight.
 
 ## Where the details are
 
-Every round in full is in `docs/findings-archive.md` (~55k tokens: never read it whole). List its sections with `python3 -I tools/outline.py docs/findings-archive.md` and print the one a question needs with `-s "Round v42"` etc.
+Every round in full is in `docs/findings-archive.md` (~55k tokens: never read it whole). List its sections with `node tools/outline.mjs docs/findings-archive.md` and print the one a question needs with `-s "Round v42"` etc.
 
 ## Open questions to test in game
 

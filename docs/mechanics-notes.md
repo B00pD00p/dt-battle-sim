@@ -1,6 +1,6 @@
 # Dragon Traveler battle mechanics notes
 
-> **Reading this file:** it is long (~38k tokens) and grows every round. Don't read it whole: list the sections with `python3 -I tools/outline.py docs/mechanics-notes.md` and print the ones a question needs with `-s "<heading text>"` (e.g. `-s "damage formula" -s kurumi`). Each unit in "Unit notes" has its own heading.
+> **Reading this file:** it is long (~38k tokens) and grows every round. Don't read it whole: list the sections with `node tools/outline.mjs docs/mechanics-notes.md` and print the ones a question needs with `-s "<heading text>"` (e.g. `-s "damage formula" -s kurumi`). Each unit in "Unit notes" has its own heading.
 
 Everything here was read out of the hideoutgacha.com battle-simulator engine (a transpiled copy of the game's C# battle logic) and its game data (`core.json`, captured 2026-11-28; since 2026-12-11 the newer snapshot, changes in the last section), and cross-checked with dtwiki.org. The engine is not stored in this repo; see `docs/data-sources.md`. "Prop N" means the engine's `EnumProp` id (list in `local/props.txt`). Line numbers refer to the prettier-formatted engine and drift by a few dozen lines between prettier versions, so search for the names instead.
 
