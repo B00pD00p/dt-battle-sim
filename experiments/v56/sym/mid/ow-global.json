@@ -1,0 +1,125 @@
+{
+ "name": "Otherworld improved (global)",
+ "notes": "Improved Otherworld with Salome for Gaia (user listed Heidren / Salome / Gaia as the tank options). Artifacts (round v17): the 30M default, now written out; no swap tested better.",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ],
+   "artifacts": [
+    "golden_fleece",
+    "cupids_arrow",
+    "sealed_magic_bottle",
+    "anubis_scales",
+    "zeuss_thunder",
+    "anka_rune",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "holy_grail",
+    "spear_of_longinus"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "salome",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "urd",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "spimo",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "venus",
+    "pos": 7,
+    "order": 3
+   },
+   {
+    "hero": "lupin",
+    "pos": 8,
+    "order": 4
+   }
+  ],
+  "account": {
+   "patch": {
+    "Rooms": {
+     "RoomList": [
+      {
+       "SlotsList": [
+        {
+         "SlotType": 1,
+         "Grade": 5
+        },
+        {
+         "SlotType": 2,
+         "Grade": 5
+        },
+        {
+         "SlotType": 3,
+         "Grade": 5
+        },
+        {
+         "SlotType": 4,
+         "Grade": 5
+        }
+       ],
+       "ArtifactsList": [
+        {
+         "ArtifactId": 830551,
+         "ArtifactStar": 3
+        },
+        {
+         "ArtifactId": 830452,
+         "ArtifactStar": 3
+        },
+        {
+         "ArtifactId": 830453,
+         "ArtifactStar": 3
+        },
+        {
+         "ArtifactId": 830454,
+         "ArtifactStar": 3
+        },
+        {
+         "ArtifactId": 830455,
+         "ArtifactStar": 3
+        },
+        {
+         "ArtifactId": 830456,
+         "ArtifactStar": 3
+        },
+        {
+         "ArtifactId": 830457,
+         "ArtifactStar": 3
+        },
+        {
+         "ArtifactId": 830458,
+         "ArtifactStar": 3
+        },
+        {
+         "ArtifactId": 830459,
+         "ArtifactStar": 3
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

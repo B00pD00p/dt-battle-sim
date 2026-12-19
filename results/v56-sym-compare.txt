@@ -1,0 +1,29 @@
+Matchups: first team's win rate (attack + defence pooled, 16 battles each), none / low / mid / high
+    blue vs dark    94%   62%   94%   94%
+    blue vs green   31%   25%   38%   50%
+    blue vs ow       0%    0%    0%    0%
+    blue vs red     81%   62%   75%   69%
+    blue vs xw-carry  75%   62%   88%   88%
+    dark vs green    0%    0%    6%    0%
+    dark vs ow       6%    0%    0%    0%
+    dark vs red     25%   25%   19%   19%
+    dark vs xw-carry 100%  100%  100%  100%
+   green vs ow     100%  100%  100%   94%
+   green vs red    100%  100%   94%   81%
+   green vs xw-carry 100%  100%  100%  100%
+      ow vs red     88%   88%   94%   88%
+      ow vs xw-carry 100%  100%  100%  100%
+     red vs xw-carry  12%    6%    6%   12%
+
+League win rate per team (60 battles each), none / low / mid / high
+    blue  56%   42%   59%   60%
+    dark  28%   32%   26%   25%
+   green  94%   95%   90%   85%
+      ow  76%   78%   79%   79%
+     red  24%   26%   25%   31%
+  xw-carry  22%   26%   21%   20%
+
+vs the no-relic league:
+  low  : 19 of 240 single battles flip; 0 of 15 matchups change favourite; biggest matchup move 31 pts
+  mid  : 24 of 240 single battles flip; 0 of 15 matchups change favourite; biggest matchup move 12 pts
+  high : 33 of 240 single battles flip; 0 of 15 matchups change favourite; biggest matchup move 19 pts

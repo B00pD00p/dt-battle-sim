@@ -14,9 +14,9 @@ UR versions in the second % pools 110 / 310 / 410 / 510) and the best ones a fla
 
 | Level | Slot grade, star | Pool 110 / 310 / 410 / 510 | Hero stats (start of battle, `relic_stats.mjs`) |
 |---|---|---|---|
-| low | 1, 0 (x1.0) | +22 / +22 / +10 / +10 | about +2% HP, ATK, PDef, MDef |
-| mid | 5, 3 (x3.08) | +68 / +68 / +31 / +31 | +5-7% HP, +5-9% ATK, +5-12% defenses |
-| high | 10, 7 (x7.98) | +176 / +176 / +80 / +80 | +12-18% HP, +13-25% ATK, +13-32% defenses |
+| low | 1, 0 (x1.0) | +22 / +16 / +10 / +10 | about +2% HP, ATK, PDef, MDef |
+| mid | 5, 3 (x3.08) | +68 / +49 / +31 / +31 | +5-7% HP, +5-9% ATK, +5-12% defenses |
+| high | 10, 7 (x7.98) | +176 / +128 / +80 / +80 | +12-18% HP, +13-25% ATK, +13-32% defenses |
 
 The max grade isn't in the data; 10 is a guess. Run against the global field with `--mirror`, so each team also
 meets its own no-relic copy (the cleanest one-sided test). Only the side with relics changes (checked).
@@ -26,3 +26,17 @@ meets its own no-relic copy (the cleanest one-sided test). Only the side with re
 before the PC run, the two halves differ in the Crown; compare levels within one half.
 
 **Read-out:** win rate and margin of low / mid / high against none, per team and pooled (`analysis/paired.py`).
+
+## Part B: both sides with the same relics (user, 2026-12-18)
+
+`sym/<level>/`: the 6 global teams, all with the same relic level; a league per level (30 ordered matchups x seeds
+0-7 = 240 battles each, cloud, `results/v56-sym-*`), compared on the same seeds by `sym_compare.py`
+(`results/v56-sym-compare.txt`).
+
+## Which pool, and the real gain
+
+`pools.mjs` (pool sizes on the global field at 30M, max Crown still on): first % pools 102 ATK median 34 (14-124),
+302 HP 55 (30-130), 402 / 502 PDef / MDef 10 (10-93); second % pools 110 ATK 743, 310 HP 575, 410 / 510 365 / 359.
+A point in a first pool is worth 1 / (100 + pool) of the base part: about 0.75% ATK, against 0.12% in the second
+pool. `relic_pick_stats.mjs`: average change on global Blue and Green heroes for the 9 UR relics in the second pools
+(the pick used in the battles) and in the first pools (830151, 830152, 830153, 830254, 830155-830159).

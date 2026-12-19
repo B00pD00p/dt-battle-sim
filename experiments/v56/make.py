@@ -40,3 +40,16 @@ for f in sorted(glob.glob('teams-global/*.json')):
             t['side'].setdefault('account', {})['patch'] = {'Rooms': r}
         json.dump(t, open(os.path.join(OUT, f"{t['id']}.json"), 'w'), indent=1)
 print(len(os.listdir(OUT)), 'files in', OUT)
+
+# Part B (user, 2026-12-18): both sides with the same relics. sym/<level>/ holds the 6 global teams under their own
+# file names (so league ids match across levels), each with that level's relics (none = no relics). A league per
+# level on the same seeds shows whether equal relics change which team wins a matchup.
+for level in ['none', *LEVELS]:
+    d = os.path.join(ROOT, 'sym', level)
+    os.makedirs(d, exist_ok=True)
+    for f in sorted(glob.glob('teams-global/*.json')):
+        t = json.load(open(f))
+        if level != 'none':
+            t['side'].setdefault('account', {})['patch'] = {'Rooms': rooms(*LEVELS[level])}
+        json.dump(t, open(os.path.join(d, os.path.basename(f)), 'w'), indent=1)
+print('sym leagues in', os.path.join(ROOT, 'sym'))

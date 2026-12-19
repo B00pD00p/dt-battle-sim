@@ -1,0 +1,44 @@
+┌─────────┬────────────────────────────────┬────────────────────────────────┬───┬──────────────┬─────────────┬───────────┬───────┐
+│ (index) │ attacker                       │ defender                       │ n │ attack win % │ time-outs % │ HP margin │ avg s │
+├─────────┼────────────────────────────────┼────────────────────────────────┼───┼──────────────┼─────────────┼───────────┼───────┤
+│ 0       │ 'Blue Tohka (global)'          │ 'Dark (global)'                │ 8 │ 100          │ 0           │ 0.675     │ 39    │
+│ 1       │ 'Blue Tohka (global)'          │ 'Green Kurumi (global)'        │ 8 │ 38           │ 0           │ 0.106     │ 38    │
+│ 2       │ 'Blue Tohka (global)'          │ 'Otherworld improved (global)' │ 8 │ 0            │ 0           │ -0.838    │ 39    │
+│ 3       │ 'Blue Tohka (global)'          │ 'Red Poseidon'                 │ 8 │ 63           │ 0           │ 0.126     │ 30    │
+│ 4       │ 'Blue Tohka (global)'          │ 'XW carry (global)'            │ 8 │ 100          │ 0           │ 0.915     │ 29    │
+│ 5       │ 'Dark (global)'                │ 'Blue Tohka (global)'          │ 8 │ 13           │ 0           │ -0.486    │ 45    │
+│ 6       │ 'Dark (global)'                │ 'Green Kurumi (global)'        │ 8 │ 0            │ 0           │ -0.695    │ 23    │
+│ 7       │ 'Dark (global)'                │ 'Otherworld improved (global)' │ 8 │ 0            │ 0           │ -0.992    │ 28    │
+│ 8       │ 'Dark (global)'                │ 'Red Poseidon'                 │ 8 │ 13           │ 0           │ -0.413    │ 47    │
+│ 9       │ 'Dark (global)'                │ 'XW carry (global)'            │ 8 │ 100          │ 0           │ 0.619     │ 26    │
+│ 10      │ 'Green Kurumi (global)'        │ 'Blue Tohka (global)'          │ 8 │ 63           │ 0           │ 0.042     │ 45    │
+│ 11      │ 'Green Kurumi (global)'        │ 'Dark (global)'                │ 8 │ 88           │ 0           │ 0.55      │ 25    │
+│ 12      │ 'Green Kurumi (global)'        │ 'Otherworld improved (global)' │ 8 │ 100          │ 0           │ 0.855     │ 33    │
+│ 13      │ 'Green Kurumi (global)'        │ 'Red Poseidon'                 │ 8 │ 100          │ 0           │ 0.518     │ 44    │
+│ 14      │ 'Green Kurumi (global)'        │ 'XW carry (global)'            │ 8 │ 100          │ 0           │ 0.813     │ 25    │
+│ 15      │ 'Otherworld improved (global)' │ 'Blue Tohka (global)'          │ 8 │ 100          │ 0           │ 0.968     │ 41    │
+│ 16      │ 'Otherworld improved (global)' │ 'Dark (global)'                │ 8 │ 100          │ 0           │ 0.995     │ 26    │
+│ 17      │ 'Otherworld improved (global)' │ 'Green Kurumi (global)'        │ 8 │ 0            │ 0           │ -0.775    │ 38    │
+│ 18      │ 'Otherworld improved (global)' │ 'Red Poseidon'                 │ 8 │ 100          │ 0           │ 0.71      │ 22    │
+│ 19      │ 'Otherworld improved (global)' │ 'XW carry (global)'            │ 8 │ 100          │ 0           │ 0.988     │ 17    │
+│ 20      │ 'Red Poseidon'                 │ 'Blue Tohka (global)'          │ 8 │ 13           │ 0           │ -0.329    │ 26    │
+│ 21      │ 'Red Poseidon'                 │ 'Dark (global)'                │ 8 │ 75           │ 13          │ 0.3       │ 42    │
+│ 22      │ 'Red Poseidon'                 │ 'Green Kurumi (global)'        │ 8 │ 13           │ 0           │ -0.271    │ 31    │
+│ 23      │ 'Red Poseidon'                 │ 'Otherworld improved (global)' │ 8 │ 13           │ 0           │ -0.634    │ 22    │
+│ 24      │ 'Red Poseidon'                 │ 'XW carry (global)'            │ 8 │ 13           │ 13          │ -0.299    │ 50    │
+│ 25      │ 'XW carry (global)'            │ 'Blue Tohka (global)'          │ 8 │ 25           │ 0           │ -0.543    │ 37    │
+│ 26      │ 'XW carry (global)'            │ 'Dark (global)'                │ 8 │ 0            │ 0           │ -0.783    │ 33    │
+│ 27      │ 'XW carry (global)'            │ 'Green Kurumi (global)'        │ 8 │ 0            │ 0           │ -0.855    │ 27    │
+│ 28      │ 'XW carry (global)'            │ 'Otherworld improved (global)' │ 8 │ 0            │ 0           │ -0.972    │ 18    │
+│ 29      │ 'XW carry (global)'            │ 'Red Poseidon'                 │ 8 │ 100          │ 0           │ 0.531     │ 34    │
+└─────────┴────────────────────────────────┴────────────────────────────────┴───┴──────────────┴─────────────┴───────────┴───────┘
+┌─────────┬────────────────────────────────┬──────────────┬────────────────┬───────────────┐
+│ (index) │ team                           │ attack win % │ defense hold % │ avg HP margin │
+├─────────┼────────────────────────────────┼──────────────┼────────────────┼───────────────┤
+│ 0       │ 'Otherworld improved (global)' │ 80           │ 78             │ 0.547         │
+│ 1       │ 'Green Kurumi (global)'        │ 90           │ 90             │ 0.527         │
+│ 2       │ 'Blue Tohka (global)'          │ 60           │ 57             │ 0.133         │
+│ 3       │ 'Red Poseidon'                 │ 25           │ 25             │ -0.271        │
+│ 4       │ 'Dark (global)'                │ 25           │ 28             │ -0.37         │
+│ 5       │ 'XW carry (global)'            │ 25           │ 18             │ -0.566        │
+└─────────┴────────────────────────────────┴──────────────┴────────────────┴───────────────┘
