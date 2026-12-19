@@ -488,3 +488,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | v55 (planned): the user's Green (Kurumi Diamond) and Blue Tohka, defense host Reflect vs Physical Resistance (Crit Resist +340, PDef +34%) / Magic Block / Drain, with Reflect inlaid or with the same inlays as base, plus a Crit Resist inlay; equal power and enemies 1.3x; seeds 0-5, global + TW, 4,368 battles (~1 h 25 min one core) | Physical Resistance keeps the wyrm alive longer (round v47: early deaths halved at equal power) but Reflect still wins more; the gap may favour protection | | |
 
+
+## 2026-12-18 Round v56 planned: how much the collected relics move battles
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v56 (planned): the 6 global teams with no relics vs the best relic in all 9 slots at low (grade 1, star 0: ~+2% stats), mid (grade 5, star 3: ~+5-9%) and high (grade 10, star 7: ~+13-25%), through `account.patch.Rooms`; vs the global field with mirror; seeds 0-1 cloud (576), 2-5 PC (1,152, ~20-35 min one core) | Low relics change little; high relics are worth a clear win-rate gain, like a stat upgrade of that size | | |

@@ -1,0 +1,135 @@
+{
+ "name": "XW carry (global) | relics high",
+ "archetype": "xw-carry",
+ "notes": "User 2026-12-08: the team that has defined the global meta for months. Core: Xuan Wu as the carry (4 Crit armor, Last Whisper, Spirit Turtle Talisman, Star Crystal Bow); Vivian directly behind him with nobody behind her, so her opening possession snaps onto him; the common dwarf guardian (game id 1301, not in the site's catalog) next to him, whose opening Ultimate gives Morale to itself and the nearest ally, to get Xuan Wu into grace early; Azure Dragon for shields. The last two slots are the account's flex picks (Ophelia, Scheherazade, Artemis, Poseidon, Hel, Atanith); this file uses Ophelia + Scheherazade. Wyrm (user, 2026-12-08): Holy Shield Roar and shield efficiency in the auras, because the team's damage is Xuan Wu turning shields into damage with his Ultimate: Shield Aura (+44 shield efficiency at UR) with Master Damage Reduction and Shield Heal Aura in its two 30M sub-slots (Claude's pick of the shield auras). Subclasses and Overdrive order are still the site defaults / Claude's guess, pending the Overdrive-order screen. Cost (user): the team works at high power with only Xuan Wu and Vivian at Red 1 (8 copies each); the dwarf is free. See experiments/xw/.",
+ "side": {
+  "wyrm": {
+   "id": "heavenglow_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "holy_shield_roar",
+    "holy_light_shield_bash"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "xuanwu",
+    "pos": 1,
+    "order": 0,
+    "gear": {
+     "armor": "Crit",
+     "weapon": "Last Whisper",
+     "accessory": "Spirit Turtle Talisman"
+    },
+    "np": {
+     "id": "Star Crystal Bow"
+    }
+   },
+   {
+    "hero": "hero-1301",
+    "pos": 0,
+    "order": 5
+   },
+   {
+    "hero": "azure-dragon",
+    "pos": 2,
+    "order": 3
+   },
+   {
+    "hero": "vivian",
+    "pos": 4,
+    "order": 4
+   },
+   {
+    "hero": "ophelia",
+    "pos": 6,
+    "order": 1
+   },
+   {
+    "hero": "scheherazade",
+    "pos": 8,
+    "order": 2
+   }
+  ],
+  "account": {
+   "subSpells": {
+    "agility_aura": [
+     "brutality_aura",
+     "crit_aura",
+     "swiftstorm_aura",
+     "master_damage_boost_aura"
+    ],
+    "reflect_aura": [
+     "master_damage_reduction_aura",
+     "shield_heal_aura"
+    ]
+   },
+   "patch": {
+    "Rooms": {
+     "RoomList": [
+      {
+       "SlotsList": [
+        {
+         "SlotType": 1,
+         "Grade": 10
+        },
+        {
+         "SlotType": 2,
+         "Grade": 10
+        },
+        {
+         "SlotType": 3,
+         "Grade": 10
+        },
+        {
+         "SlotType": 4,
+         "Grade": 10
+        }
+       ],
+       "ArtifactsList": [
+        {
+         "ArtifactId": 830551,
+         "ArtifactStar": 7
+        },
+        {
+         "ArtifactId": 830452,
+         "ArtifactStar": 7
+        },
+        {
+         "ArtifactId": 830453,
+         "ArtifactStar": 7
+        },
+        {
+         "ArtifactId": 830454,
+         "ArtifactStar": 7
+        },
+        {
+         "ArtifactId": 830455,
+         "ArtifactStar": 7
+        },
+        {
+         "ArtifactId": 830456,
+         "ArtifactStar": 7
+        },
+        {
+         "ArtifactId": 830457,
+         "ArtifactStar": 7
+        },
+        {
+         "ArtifactId": 830458,
+         "ArtifactStar": 7
+        },
+        {
+         "ArtifactId": 830459,
+         "ArtifactStar": 7
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "id": "v56-xw-carry-high"
+}
