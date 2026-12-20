@@ -60,3 +60,22 @@ node sim\league.mjs compare experiments\v55\blue --field teams-tw-field --tier 3
 # global field including their own no-relic copy (--mirror). Seeds 0-1 ran in the cloud; this runs seeds 2-5: 24 files,
 # 1,152 battles, ~20 min at ~60 a minute (round v50's pace) to ~35 min at ~32 (round v54's estimate) on one core.
 node sim\league.mjs compare experiments\v56\teams --field teams-global --tier 30m --seeds 6 --first-seed 2 --mirror --out results\v56-global.jsonl > results\v56-global.txt
+# ===== Round v52 (planned 2026-12-18): Godking Clash 1v1, every tier-list entry at Red 1, no season theme. See experiments\v52\README.md.
+# A: the 153 Diamond entries of round v46 against each other without a season (the baseline): 46,512 fights, ~1 h.
+# B: 153 Red 1 copies (star 13, Divinity 0, 9M CP: about 10% less, user) against those Diamond entries (10M), both ways: 93,636 fights, ~2 h.
+# 2 seeds, copy 22, 30m. Pace ~800 fights a minute on 2 workers (round v46); ~2.9 h in all plus a few minutes of setup per line.
+node sim\godking.mjs --workers 2 --roster experiments\v46\spots.json --tier 30m --copy 22 --power equal --seeds 2 --out results\godking\v52-diamond-noseason.jsonl > results\v52-diamond-noseason.txt
+node sim\godking.mjs --workers 2 --roster experiments\v52\red1.json --vs experiments\v52\diamond.json --tier 30m --copy 22 --power roster --seeds 2 --out results\godking\v52-red1-noseason.jsonl > results\v52-red1-noseason.txt
+#
+# ===== Round v47 (planned 2026-12-15): wyrmspells for the user's teams. See experiments\v47\README.md.
+# Done 2026-12-15 (all 4,644 battles; results in docs\findings.md, report reports\v47.md); lines commented out. Round v46's
+# Godking block is done and in findings too, so it was removed here.
+# A: Green slot 2 (Drain / Physical Resistance / Magic Block for Reflect) and slot 3 (Furious / Cleansing Roar), 8 teams;
+#    16 seeds global (1,536 battles, ~8 min at ~190 a minute for ~25 s fights, round v45's Green pace) and 12 seeds TW
+#    (1,344, ~11 min at ~120 a minute). B-D: one-change screens of the Dark (4 teams), Otherworld (13) and Blue (9),
+#    6 seeds global (1,872 battles, ~12 min at ~160 a minute). About 4,750 battles, ~31 min; say ~35.
+# (done 2026-12-15) node sim\league.mjs compare experiments\v47\green --field experiments\v31\field --tier 30m --seeds 16 --out results\v47-green-global.jsonl > results\v47-green-global.txt
+# (done 2026-12-15) node sim\league.mjs compare experiments\v47\green --field teams-tw-field --tier 30m --seeds 12 --out results\v47-green-tw.jsonl > results\v47-green-tw.txt
+# (done 2026-12-15) node sim\league.mjs compare experiments\v47\dark --field experiments\v31\field --tier 30m --seeds 6 --out results\v47-dark-global.jsonl > results\v47-dark-global.txt
+# (done 2026-12-15) node sim\league.mjs compare experiments\v47\ow --field experiments\v31\field --tier 30m --seeds 6 --out results\v47-ow-global.jsonl > results\v47-ow-global.txt
+# (done 2026-12-15) node sim\league.mjs compare experiments\v47\blue --field experiments\v31\field --tier 30m --seeds 6 --out results\v47-blue-global.jsonl > results\v47-blue-global.txt

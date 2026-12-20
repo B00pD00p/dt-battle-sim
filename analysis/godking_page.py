@@ -28,13 +28,19 @@ def name(base):
     return NAMES.get(base, ' '.join(w.capitalize() for w in base.split('-')))
 
 
-def chip(s):
+R1 = {}  # Red 1 results per entry (round v52), filled in main() when the JSON has them
+
+
+def chip(s, x=None):
     np_badge = ''
     if s['np']:
         np_badge = ('<span style="font: 600 11px Inter, sans-serif; color: #9AA4B2; border: 1px solid #4A5468; border-radius: 4px; padding: 1px 5px; white-space: nowrap; flex-shrink: 0">no NP</span>'
                     if s['noNp'] else
                     f'<span style="font: 700 11px Inter, sans-serif; color: #1A1406; background: #E2B33C; border-radius: 4px; padding: 2px 6px; flex-shrink: 0">NP</span>')
     flag = f'<span title="NP-dependent" style="font: 700 15px Inter, sans-serif; color: #F59E0B">{e(s["flag"])}</span>' if s.get('flag') else ''
+    m1 = R1.get(x, {}).get('mark', '') if x else ''
+    if m1:
+        flag += f'<span title="big drop at Red 1" style="font: 700 12px Inter, sans-serif; color: #F87171; letter-spacing: -1px">{m1}</span>'
     border = '1px solid #2E3648'
     soon = ''
     return (f'<div style="display: flex; align-items: center; gap: 7px; padding: 8px 9px; border-radius: 8px; background: #1F2633; border: {border}; min-width: 0">'
@@ -82,6 +88,8 @@ def main():
     a = ap.parse_args()
     d = json.load(open(a.json))
     spots = d['spots']
+    red1 = d.get('red1', {})
+    R1.update(red1.get('entries', {}))
     order = sorted(spots, key=lambda x: -spots[x]['m'])
     seasons = d['seasons']
     os.makedirs(os.path.join(a.root, 'project'), exist_ok=True)
@@ -101,7 +109,7 @@ def main():
 <span style="font: 600 12px Inter, sans-serif; color: #111318">{TIER_NOTE[t]}</span>
 </div>
 <div style="flex: 1; min-width: 0; border-radius: 10px; background: #161B24; padding: 12px; display: grid; grid-template-columns: repeat({COLS}, minmax(0, 1fr)); gap: 8px; align-content: start">
-{''.join(chip(s) for s in members)}
+{''.join(chip(spots[x], x) for x in order if spots[x]['tier'] == t)}
 </div>
 </div>''')
     season_txt = f'Average over the {len(seasons)} season themes' if len(seasons) > 1 else f'{seasons[0].capitalize()} season'
@@ -110,7 +118,8 @@ def main():
               '<span style="display: flex; gap: 8px; align-items: center"><span style="font: 700 11px Inter, sans-serif; color: #1A1406; background: #E2B33C; border-radius: 4px; padding: 2px 6px">NP</span>with its Noble Phantasm</span>'
               '<span style="display: flex; gap: 8px; align-items: center"><span style="font: 600 11px Inter, sans-serif; color: #9AA4B2; border: 1px solid #4A5468; border-radius: 4px; padding: 1px 5px">no NP</span>without it</span>'
               '<span><b style="color: #F59E0B">‡</b> heavily NP-dependent (15+ pts) &#160; <b style="color: #F59E0B">†</b> 8-14 pts</span>'
-              '<span>% = win rate against every other unit</span></div>')
+              + (f'<span><b style="color: #F87171">▼▼</b> / <b style="color: #F87171">▼</b> much / clearly bigger drop than usual at Red 1, marked on entries without their NP (average {round(100 * red1["average_mid"])} pts)</span>' if red1 else '')
+              + '<span>% = win rate against every other unit</span></div>')
     header_h = 200
     footer = (f'<div style="font: 400 13px Inter, sans-serif; color: #9AA4B2; line-height: 1.5">{e(a.note)}</div>' if a.note else '')
     H = header_h + height + (56 if a.note else 16) + 48
@@ -138,8 +147,18 @@ def main():
     counter_items = []
     for y in elo_order[:14]:
         cs = d['counters'].get(y, [])
-        txt = ', '.join(f'{e(disp(x))} <span style="color: #9AA4B2">{pct(r)}</span>' for x, r, _ in cs[:3]) if cs else '<span style="color: #9AA4B2">none</span>'
-        counter_items.append(f'<div style="padding: 9px 12px; border-radius: 6px; background: #1F2633; font: 500 14px Inter, sans-serif; color: #E5E7EB; line-height: 1.45"><b style="color: #F9FAFB">{e(disp(y))}</b> loses to {txt}</div>')
+        txt = ', '.join(f'{e(disp(x))} <span style="color: #9AA4B2">{pct(r)}</span>' for x, r, _ in cs[:5]) if cs else '<span style="color: #9AA4B2">none</span>'
+        extra = ''
+        if len(cs) < 2:
+            # next hardest matchup (any rating), with every opponent tied at that rate (user, 2026-12-18)
+            seen = {x for x, _, _ in cs}
+            rest = [(x, r) for x, r in d.get('hardest', {}).get(y, []) if x not in seen and r > .5]
+            if rest:
+                r0 = rest[0][1]
+                tied = [x for x, r in rest if abs(r - r0) < 1e-9][:4]
+                extra = (f'<div style="font: 500 13px Inter, sans-serif; color: #9AA4B2; margin-top: 2px">next hardest: '
+                         + ', '.join(e(disp(x)) for x in tied) + f' {pct(r0)}</div>')
+        counter_items.append(f'<div style="padding: 9px 12px; border-radius: 6px; background: #1F2633; font: 500 14px Inter, sans-serif; color: #E5E7EB; line-height: 1.45"><b style="color: #F9FAFB">{e(disp(y))}</b> loses to {txt}{extra}</div>')
     def specialists(key, n=8):
         pool = [x for x in spots if spots[x]['m'] >= .4]
         best = sorted(pool, key=lambda x: -spots[x][key])[:n]
@@ -159,14 +178,34 @@ def main():
                     + '</div>')
     col = lambda title, sub, inner: (f'<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><h2 style="margin: 0; font: 700 24px \'Space Grotesk\', sans-serif; color: #F9FAFB">{title}</h2>'
                                      f'<p style="margin: 0 0 6px; font: 400 13px Inter, sans-serif; color: #9AA4B2; line-height: 1.45">{sub}</p>{inner}</div>')
+    red1_html, red1_h = '', 0
+    if red1:
+        ent = red1['entries']
+        row1 = lambda x, v: (f'<div style="display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 6px; background: #1F2633; font: 500 14px Inter, sans-serif; color: #E5E7EB">'
+                             f'<span style="font-weight: 600">{e(disp(x))} <span style="color: #F87171">{v["mark"]}</span></span>'
+                             f'<span>{pct(v["diamond"])} &#8594; {pct(v["red1"])} <span style="color: #F87171">{-round(100 * v["loss"]):+d}</span></span></div>')
+        hard = sorted([(x, v) for x, v in ent.items() if v['mark']], key=lambda kv: -kv[1]['elo'])
+        easy = sorted([(x, v) for x, v in ent.items() if v['diamond'] >= .6 and not v.get('np')], key=lambda kv: kv[1]['elo'])[:10]
+        half = (len(hard) + 1) // 2
+        red1_html = (f'<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font: 700 28px \'Space Grotesk\', sans-serif; color: #F9FAFB">At Red 1</h2>'
+                     f'<p style="margin: 0 0 6px; font: 400 14px Inter, sans-serif; color: #9AA4B2; line-height: 1.45; max-width: 1200px">Each entry at Red 1 (no Divinity, no star-19 talent tier, the NP without its Red 6 and Divinity 3 parts) and 10% less CP, against the Diamond field, no season. '
+                     f'Average drop (units at 20%+ at Diamond): <b style="color: #E5E7EB">{round(100 * red1["average_mid"])} points</b> of win rate without an NP, {round(100 * red1["average_np"])} with one (it loses its Red 6 and Divinity 3 parts too). '
+                     f'Marks only on entries without their NP, since an NP unit is assumed at Divinity 3: a drop well above their average once the squeeze near 0% and 100% is taken out (Elo scale: ▼▼ {round(red1["heavy"])}+, ▼ {round(red1["some"])}+, average {round(red1["elo_average"])}).</p>'
+                     f'<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start">'
+                     + col('Hit hardest', 'Entries without their NP, Diamond &#8594; Red 1 win rate.', ''.join(row1(x, v) for x, v in hard[:half]))
+                     + col('&#160;', '&#160;', ''.join(row1(x, v) for x, v in hard[half:]))
+                     + col('Barely affected', 'Smallest drops among entries without their NP at 60%+ at Diamond.', ''.join(row1(x, v) for x, v in easy))
+                     + '</div></div>')
+        red1_h = 230 + max(half, len(easy)) * 38
     n_dep = min(len(dep), 16)
     col3 = 2 * (80 + 8 * 36) + (90 + n_dep * 36 if n_dep else 0) + 44
-    MH = 200 + max(110 + top_n * 30, 110 + 14 * 48, col3) + (90 + 38 * len(seasons) if len(seasons) > 1 else 0)
+    n_lines = sum(2 if len(d['counters'].get(y, [])) < 2 else 1 for y in elo_order[:14]) + sum(len(d['counters'].get(y, [])) >= 4 for y in elo_order[:14])
+    MH = red1_h + 200 + max(110 + top_n * 30, 110 + 14 * 48 + (n_lines - 14) * 21, col3) + (90 + 38 * len(seasons) if len(seasons) > 1 else 0)
     match_body = f'''<div style="width: {W}px; min-height: {MH}px; box-sizing: border-box; padding: 48px 56px; background: #0F1218; display: flex; flex-direction: column; gap: 28px; font-family: Inter, sans-serif">
 <h1 style="margin: 0; font: 700 44px 'Space Grotesk', sans-serif; color: #F9FAFB">Matchups and counterpicks</h1>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start">
 {col('Elo top 20', 'Bradley-Terry rating over every fight: separates the 95%+ units by how they do against each other.', elo_rows)}
-{col('Counterpicks', 'Lower-rated units that beat a top unit 75%+ of the time (their win rate against it).', ''.join(counter_items))}
+{col('Counterpicks', 'Lower-rated units that beat a top unit 75%+ of the time (their win rate against it), up to 5; for a unit with only one, its next hardest matchup at any rating.', ''.join(counter_items))}
 <div style="display: flex; flex-direction: column; gap: 22px; min-width: 0">
 {col('Into tanks', 'Win rate against guardians minus overall (units at 40%+ overall).', specialists('into_tanks'))}
 {col('Into long fights', 'Win rate against the slowest third of the field minus overall.', specialists('into_slow'))}
@@ -174,6 +213,7 @@ def main():
 </div>
 </div>
 {col('Season standouts', 'Units 5+ points above or below their average in one season theme.', stand) if stand else ''}
+{red1_html}
 </div>'''
     with open(os.path.join(a.root, 'project', 'Matchups.dc.html'), 'w') as f:
         f.write(page('Matchups and counterpicks', match_body, W, MH))
