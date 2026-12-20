@@ -60,6 +60,35 @@ Planning for a "how to counter Zeus" infographic for global players. Zeus is sch
    - Artemis's Overdrive put Darkmoon on the wyrm in that window in 5 of the 17 (Talos) and 4 of the 22 (Poseidon). How much Darkmoon, heals and attacks on Zeus each save wasn't separated.
 6. **A correction to the earlier wyrm-protection check.** Its "first Overdrive at 6.5 s / ~3 s / 13.6-15 s" were blast times, not casts. The casts are about 2 s earlier: 4.44 s, about 1 s, and 11.4-13 s.
 
+## Follow-up, same day: Crown off, forward formations, Poseidon, higher power
+
+Asked: can Zeus still hit a team with all six units as far forward as is legal (no divers), and can Poseidon push such a team back into range? Is Artemis good into Zeus? How does a stronger Zeus account change things? Test Zeus without the Dragon Crown (PR #90).
+
+Setup: these runs use the 30m tier without the Dragon Crown, as PR #90 sets it (applied for the run only; the branch's tier is unchanged until #90 merges). Without the Crown the enemy wyrms have 9.3-13.8M Max HP instead of 14.9-20.5M. Seeds 0-1, both sides.
+
+7. **Without the Crown, Zeus is a real threat, and killing the wyrm decides the fight.** Confirmed (lead on the win counts).
+   - Talos version vs the global field: Light wins 17 of 24 (12 of 24 with the Crown). Zeus does 91% of Light's recorded damage.
+   - The opening Overdrive now kills the wyrm at 3.1-4.0 s in 15 of 16 battles against Blue, Dark, Green and Red (7 of 16 with the Crown). XW's wyrm survived it every time but died later in 3 of 4 (9.8-17 s); Otherworld's never died (Urd keeps the centre at 3.5).
+   - Across the 36 Talos-version battles, Light won 21 of the 23 where the first Overdrive killed the wyrm and 4 of the 13 where it didn't. Poseidon version: 12 of 13 and 4 of 23.
+   - With the Crown this link didn't show (Light 3 of 7 vs 9 of 17), because the opening Overdrive mostly left the wyrm alive. Green Kurumi still won 2 of 4 with its wyrm dead at 4.0 s (4 of 4 with the Crown).
+   - The **Dragon Crown belongs under "protecting the wyrm"**: maxed, it gives the wyrm +49-61% Max HP, and that alone cut first-Overdrive kills from 15 of 16 to 7 of 16 in these matchups. Accounts above 30M are assumed to have it (55m / 80m tiers).
+8. **A forward formation beats the Poseidon version but not the Talos version.** Confirmed.
+   - The variants keep each global team's units and move them as far forward as is legal: Blue and XW 3 front + 3 middle; Red has only two front-capable units (Saad, Salome), so 2 front, 3 middle, Morgana back.
+   - **Talos version (cast at ~1 s, before anyone advances):** the centre moved only to 3.3 (Blue, from 2.4), 3.1 (XW, from 2.6) and 2.8 (Red, from 2.3). Every first Overdrive still hit (12 of 12). It killed Blue's and Red's wyrms 4 of 4 at 3.1-4.0 s; XW's survived it and died later in 2 of 4. At 1 s the front row is about 4.6-5.0 ahead of the wyrm and the middle about 3.3, so six non-divers average about 3.3: just inside the 3.5 reach.
+   - **Poseidon version (cast at 4.44 s, after the front has advanced):** forward Blue 3.8-4.0, hit 0 of 4 (base Blue 3 of 4, wyrm dead 4 of 4); forward XW 3.7-4.1, hit 1 of 4 (base 3 of 4). Forward Red (2 front only) 3.1-3.5, still hit 4 of 4.
+9. **Poseidon doesn't push a forward team back into range; his push makes Zeus miss instead.** Confirmed in 2 tracked battles, consistent over 24.
+   - His opening skill (ASkill `67013001`, cast once at 0.44-0.56 s in the Talos version, 0.8-2.5 s in the Poseidon version) knocks enemies back, the wyrm included.
+   - The blasts' centre is fixed when Zeus starts casting, so a push that lands after that moves the wyrm out of the blasts. Tracked: forward Blue's wyrm went from 3.36 to 4.13 from the centre between the cast at 1.0 s and the blasts, and no blast hit it. With Talos and no Poseidon it stayed at 3.32 and was hit by both.
+   - Talos + Poseidon (Poseidon in Venus's slot) vs forward Blue: 0 of 4 first Overdrives hit, against 4 of 4 without Poseidon. Base teams (Blue 2.4, Red 2.4, XW 2.6) are too close for the push to matter.
+   - Pushes before Zeus's cast (the Poseidon version) do move the centre back, but by 4.44 s the front has walked forward again: forward Blue 0 of 4, XW 1 of 4.
+10. **Artemis: Darkmoon protects the wyrm from the blasts.** Confirmed in data (one battle case).
+    - Her Overdrive's Darkmoon (buff `57022301`, 4 s, add flags 7 / 32) makes the unit untargetable, and the blasts' target pick (select `67032101`) doesn't force-select. So a wyrm in Darkmoon isn't hit.
+    - Seen once: global Blue's wyrm 3.12 from the centre at 14.7 s, in Darkmoon, 0 hits.
+    - It needs her Overdrive up before Zeus's: Artemis put Darkmoon on the wyrm in 1 of the 13 Talos-version survivals and 7 of the 23 Poseidon-version ones, never in time for a ~1 s opening.
+11. **A stronger Zeus account kills more wyrms.** Lead.
+    - Only the arena's CP scaling was tested: Light at 13M CP against 10M (+30%). The stat gap of a more progressed account comes on top and wasn't modelled.
+    - First-Overdrive kills rose from 15 of 24 to 20 of 24: XW's wyrm now died to the opening in 4 of 4 at about 4.0 s (0 of 4 at 10M, where it died later in 3), and Light won 4 of 4 against XW (3 of 4). Otherworld's wyrm was still never hit hard. Light's wins: 16 of 24 (17 at 10M; Green 0 of 4 instead of 2, within noise).
+
 ## Teams
 
 - **Light, Talos version** (`experiments/wyrm-protection/zeus-od/light--talos.json`)
@@ -82,6 +111,11 @@ Planning for a "how to counter Zeus" infographic for global players. Zeus is sch
     - Blue: Faust for Scheherazade in slot 6, Artemis to 7.
     - Green: Faust for Chiron in slot 6, Kurumi to 8.
     - Otherworld: Faust for Venus in slot 6, Spimo to 7.
+  - Forward variants (follow-up, `experiments/zeus-counter/teams/*--fwd.json`):
+    - Blue: Tohka 0, Xuan Wu 1, Azure Dragon 2, Artemis 3, Scheherazade 4, Ophelia 5.
+    - XW carry: dwarf 0, Xuan Wu 1, Azure Dragon 2, Scheherazade 3, Vivian 4, Ophelia 5.
+    - Red: Saad 0, Salome 1, Aibell 3, Poseidon 4, Hera 5, Morgana 6.
+- **Light, Talos + Poseidon** (`experiments/zeus-counter/teams/light--talos-poseidon.json`): the Talos version with Poseidon in Venus's slot 3, Overdrive order unchanged (Poseidon last).
 
 ## What was tested
 
@@ -92,6 +126,12 @@ Planning for a "how to counter Zeus" infographic for global players. Zeus is sch
   - `experiments/zeus-counter/zeus_counter_probe.mjs`: per Overdrive, the cast time, the blast centre, every enemy unit's position at cast start, hits and damage on the wyrm, control and cost-up buffs on Zeus, Darkmoon on the wyrm, heals, deaths.
   - `wyrm_death_check.mjs`.
   - Read-outs: `summary.py`, `stall.py`. Rows are in `experiments/zeus-counter/out/`.
+
+- Follow-up (Crown off), 120 battles:
+  - Talos and Poseidon versions vs the global field plus the 3 forward variants: 72.
+  - Talos + Poseidon vs Blue, XW, Red and their forward variants: 24.
+  - Talos version at 13M CP vs the global field: 24.
+  - Wyrm positions at the blasts tracked in 2 extra battles.
 
 ## What was not tested
 
