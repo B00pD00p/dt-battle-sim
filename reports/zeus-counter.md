@@ -89,6 +89,16 @@ Setup: these runs use the 30m tier without the Dragon Crown, as PR #90 sets it (
     - Only the arena's CP scaling was tested: Light at 13M CP against 10M (+30%). The stat gap of a more progressed account comes on top and wasn't modelled.
     - First-Overdrive kills rose from 15 of 24 to 20 of 24: XW's wyrm now died to the opening in 4 of 4 at about 4.0 s (0 of 4 at 10M, where it died later in 3), and Light won 4 of 4 against XW (3 of 4). Otherworld's wyrm was still never hit hard. Light's wins: 16 of 24 (17 at 10M; Green 0 of 4 instead of 2, within noise).
 
+12. **Mjolnir cancels the Talos version's opening Overdrive; with a forward formation that saves the wyrm.** Confirmed mechanism, lead on results (4 battles per team).
+    - Mjolnir (UR artifact 3601; BattleSkills `76011`-`76018`, owned by the wyrm): when an enemy hero starts an Overdrive (PSkill `76011001`, event 16, `D3==3`), it stuns that hero for 2.63 s (buff `76011203`, control, add flags 1-4) and hits it for 600% ATK. Cooldown 30 s at level 0, falling to 15 s at level 17-20; at most 2 triggers a battle.
+    - Talos version, Mjolnir at level 0 (Crown off): it stunned Zeus at his ~1 s cast in 16 of 16 battles and the cast was cancelled (no blasts), so the wyrm survived the opening every time. His next Overdrive came at 7-18 s:
+      - Forward Blue: the second came at 3.5-4.1 from the wyrm and missed every time; the wyrm never died and **Light won 0 of 4** (4 of 4 against forward Blue without Mjolnir).
+      - Base Blue: the second hit (2.85-3.2), the wyrm died at 16-24 s, Light still 4 of 4.
+      - Forward Red (only 2 in front): the second hit (3.1-3.2), the wyrm died in 3 of 4, Light 2 of 4 (4 of 4 without).
+      - Forward XW: the wyrm died in 1 of 4, Light 1 of 4 (0 of 4 without).
+    - **The Poseidon version is immune to it.** Mjolnir fired at Zeus's 4.44 s cast, but the stun didn't land. By then Vivian has possessed Zeus, and her talent version of the possession buff (`260412203`) gives the host control immunity (factor `100`: tags 2, 3, 5, 6, 7, 9, 12, 18, 19, 20, 36, 301). In the Talos version she hasn't latched yet at 1 s. No result changed against the Poseidon version.
+    - Mjolnir was swapped in for Sword of Damocles (Blue) or Sea God's Trident (Red, XW). Red and XW also dropped one artifact to fit its 4x4 footprint: Anubis Scales and Zeus's Thunder. The 30m tier owns no UR artifact but the Elysian Cup, so this assumes the player has Mjolnir.
+
 ## Teams
 
 - **Light, Talos version** (`experiments/wyrm-protection/zeus-od/light--talos.json`)
@@ -132,6 +142,7 @@ Setup: these runs use the 30m tier without the Dragon Crown, as PR #90 sets it (
   - Talos + Poseidon vs Blue, XW, Red and their forward variants: 24.
   - Talos version at 13M CP vs the global field: 24.
   - Wyrm positions at the blasts tracked in 2 extra battles.
+  - Mjolnir variants of forward Blue, forward XW, forward Red and base Blue (`*-mjolnir.json`) vs both versions: 32 battles.
 
 ## What was not tested
 

@@ -62,6 +62,7 @@ for (const opp of opps) for (const seed of seeds) for (const left of [true, fals
     zeusCostUp: buffs.filter(b => b.tar === z.uid && b.id === 121).map(b => b.t),
     wyrmDarkmoon: buffs.filter(b => b.tar === w.uid && b.id === 57022301).map(b => b.t),
     wyrmCauldron: buffs.filter(b => b.tar === w.uid && b.id === 76142202).map(b => b.t),
+    mjolnirStuns: buffs.filter(b => b.id === 76011203).map(b => ({ t: b.t, n: name(b.tar) })), // Mjolnir's stun on an Overdrive caster
     healsOnWyrm: healsOnWyrm.length, healOnWyrm: healsOnWyrm.reduce((a, e) => a + e.v, 0),
     healBy: Object.entries(healsOnWyrm.reduce((o, e) => (o[e.src] = (o[e.src] || 0) + e.v, o), {})).map(([k, v]) => [k, Math.round(v)]),
     zeusDmgTotal: -ev.filter(e => e.k === 'hit' && e.src === z.uid && e.v < 0 && U[e.tar]?.self !== left).reduce((a, e) => a + e.v, 0),
