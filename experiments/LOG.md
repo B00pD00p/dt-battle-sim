@@ -506,3 +506,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | v57 (cloud, 936 battles): Thorns (PDef +24%, Reflect +8 = prop 711, the Reflect Aura's prop) for the tank's accessory in the user's Dark and Green (Pompey) and current Otherworld (Kotori), global + TW, seeds 0-5 | A tank that soaks a lot gains from 30% reflect more than from its accessory | Pompey: no effect (Dark +0 ±0, Green +1 ±10 global; TW +0). Kotori: global +6 pts (±8), unclear, alive 18% -> 31%, 17% less damage taken; TW +0 (±3) | Thorns' "Counter Damage" is reflect and stacks with the aura; the extra 8% on one unit is small next to the HP the old accessory gave. Report `reports/v57.md` |
+
+## 2026-12-20 Round v58 (cloud): more Thorns of Rejection (Kotori fresh seeds, Gaia)
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v58 (cloud, 1,392 battles): Kotori's Thorns in the current Otherworld on fresh seeds (6-17 global, 6-11 TW); Thorns on Gaia / Kotori / both in the proposed Otherworld and on Gaia in the Gaia + Hypnos Dark, seeds 0-5, global + TW | Round v57's Kotori lead (+6 ±8) holds; Gaia, the tank that soaks most, gains too | Kotori fresh: +3 (±5) global, +1 (±4) TW, no effect; her healing -11% (the Turtle's HP feeds the Greathammer). Gaia: proposed Otherworld TW -10 (±6), lead (worse); Gaia + Hypnos Dark TW -5 (±8), unclear | Thorns on Gaia breaks the Arcane set (Overdrive cost -1 lost). 8% more reflect on one tank doesn't beat a set or HP accessory on any of the user's tanks. Report `reports/v58.md` |
