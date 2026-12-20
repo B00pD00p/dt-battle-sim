@@ -1119,3 +1119,62 @@ PC, 30M, env `788f90ecb393`; one change per team file; paired vs each team's bas
 - Blue Tohka (6 seeds; global Blue skipped as a mirror): Drain +7 (±8), Arcane Frenzy +7 (±10), Arcane Legacy +5 (±10), Physical Resistance +5, Arcane Blessing +3, Blessed Roar +3, Arcane Roar +2, Magic Block −2.
 - Dragonmight frequency (cast hook, 24 battles per team vs the global field): Green 0.83 a fight (none in 9), Dark 0.67 (11), Otherworld 0.54 (15), Blue 4.96 (0).
 
+## Round v52: Godking Clash 1v1 at Red 1 (2026-12-18)
+
+## Asked
+
+Run Red 1 versions of each unit to see which are significantly worse at that level; mark the ones with unusually large
+Red 1 losses on the tier list the way the NP gains are marked, without adding entries; give the average loss. Seasons
+off (user: low impact); a Red 1 unit has about 10% less CP (user).
+
+## Verdicts
+
+| Question | Answer | Label |
+|---|---|---|
+| Average Red 1 loss | Entries at 20%+ at Diamond: **18 points** without an NP (units with no NP 16, NP owners without it 19), **30** with their NP; 22 for all of them (19 over every entry, which includes units already near 0%) | confirmed |
+| Where it comes from | Entries **with their NP lose 30 points on average**, without it 19, units with no NP 16: the NP's Red 6 and Divinity 3 parts are a big share of the drop | confirmed |
+| Marks (only on entries without their NP: an NP unit is assumed at Divinity 3, user) ▼▼ | Aibell 96 -> 26% (-70), Jing (no NP) 60 -> 23, Poseidon (no NP) 44 -> 13, Pan Junbao 33 -> 9, Asteros 35 -> 11, Kurumi 98 -> 89 | confirmed |
+| ▼ | Kotori 83 -> 55, Athena (no NP) 57 -> 29, Herman 42 -> 18, Medusa (SSR) 24 -> 8, Huginn & Muninn (no NP) 21 -> 6 | confirmed |
+| NP versions hit hardest (not marked) | Morgana 64 -> 10, Jing 78 -> 19, Helveil 53 -> 9, Loki 98 -> 78, Poseidon 53 -> 11, Thor 82 -> 33, Ningrose 89 -> 51, Himiko 95 -> 71, Brynhild, Ares 92 -> 63, Tyrfing, Athena, Catherine | confirmed |
+| Barely affected | Urd 98 -> 97 (no loss), Xuan Wu 70 -> 61, Arachne 75 -> 65, Pinocchio 84 -> 76, Zeus 85 -> 77, Hercules 94 -> 87, Kurumi 98 -> 89, Gaia 95 -> 86, Artemis 88 -> 79 | confirmed |
+
+Aibell is the outlier: her Red 1 skill set differs from Diamond only in the talent tier (HeroesSkill 661113 has talent
+661112 where 661119 has 661113), so her star-19 talent tier is most of her strength in 1v1.
+
+## How it was tested
+
+- Real engine, headless (`sim/godking.mjs`), copy 22 (120 s), 30m tier, site builds, 2 seeds, both sides, **no season
+  theme**.
+- Block A (baseline): round v46's 153 Diamond entries against each other without a season, equal CP: 46,512 fights.
+  These rates match the six-season averages within 0.4 points on average (Telperion -4 at most).
+- Block B: each entry as a Red 1 copy (star 13, Divinity 0; an NP keeps its Purple 6 part, loses its Red 6 and
+  Divinity 3 parts) at **9M CP** against the Diamond entries at 10M: 93,636 fights. The CP gap alone makes the Red 1
+  unit deal about 12% less and take about 14% more damage (CP formula 901).
+- Loss = rate against the Diamond field at Diamond (A) minus at Red 1 (B), same opponents (each unit weighted once,
+  own unit left out). About 600 fights per entry: noise about 2-3 points.
+- Marks go by the drop on the Elo scale (400 x log10 of the odds), because win-rate points squeeze near 0% and 100%
+  (Kurumi can lose at most a few points; a 5% unit almost nothing), and only on entries without their NP (user: an NP
+  unit is assumed at Divinity 3, and its NP's Red 6 / Divinity 3 parts add 11-14 points to its loss). Those entries at
+  20%+ at Diamond: average drop 162 Elo, spread 82; ▼▼ at 243+ (average + 1 spread), ▼ at 203+ (+0.5). Example: Loki (NP) 98 -> 78% is -20 points but a
+  419 Elo drop, Brynhild 50 -> 12% is -37 points and 337 Elo.
+- Pace: 140,148 fights in about 3 h on 2 workers (~780 a minute), as estimated.
+
+## Not tested
+
+Seasons (off by request); real CP per unit (Red 1 = 10% less is the user's estimate); Red 1 entries against each other
+or against a Red 1 field; Godking builds; anything between Red 1 and Diamond.
+
+## Builds changed
+
+None: site default builds.
+
+## Delivered
+
+Tier-list canvas: ▼▼ / ▼ on the marked entries, legend with the average, an "At Red 1" section on the matchups board
+(hit hardest, barely affected); searchable page: Red 1 rate and drop under each entry, a "Red 1 ▼" filter and a
+"Red 1 drop" sort. Per-entry table: `results/godking/v52-red1.md`.
+
+## Next
+
+Red 1 against a Red 1 field (how Red 1 units rank among themselves), real CP figures, 3-unit queues for the top 8.
+
