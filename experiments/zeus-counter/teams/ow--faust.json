@@ -1,0 +1,60 @@
+{
+ "name": "Otherworld improved (global)",
+ "notes": "Improved Otherworld with Salome for Gaia (user listed Heidren / Salome / Gaia as the tank options). Artifacts (round v17): the 30M default, now written out; no swap tested better.",
+ "side": {
+  "wyrm": {
+   "id": "nethercrypt_dragon",
+   "spells": [
+    "agility_aura",
+    "reflect_aura",
+    "soulguard_roar",
+    "summoning_march"
+   ],
+   "artifacts": [
+    "golden_fleece",
+    "cupids_arrow",
+    "sealed_magic_bottle",
+    "anubis_scales",
+    "zeuss_thunder",
+    "anka_rune",
+    "the_elysian_cup",
+    "sea_gods_trident",
+    "holy_grail",
+    "spear_of_longinus"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "salome",
+    "pos": 1,
+    "order": 5
+   },
+   {
+    "hero": "asmodeus",
+    "pos": 3,
+    "order": 2
+   },
+   {
+    "hero": "urd",
+    "pos": 4,
+    "order": 0
+   },
+   {
+    "hero": "spimo",
+    "pos": 7,
+    "order": 1
+   },
+   {
+    "hero": "faust",
+    "pos": 6,
+    "order": 3
+   },
+   {
+    "hero": "lupin",
+    "pos": 8,
+    "order": 4
+   }
+  ]
+ },
+ "_note": "global Otherworld with Faust for Venus at slot 6, Spimo moved to 7"
+}
