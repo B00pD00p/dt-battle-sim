@@ -99,6 +99,14 @@ Setup: these runs use the 30m tier without the Dragon Crown, as PR #90 sets it (
     - **The Poseidon version is immune to it.** Mjolnir fired at Zeus's 4.44 s cast, but the stun didn't land. By then Vivian has possessed Zeus, and her talent version of the possession buff (`260412203`) gives the host control immunity (factor `100`: tags 2, 3, 5, 6, 7, 9, 12, 18, 19, 20, 36, 301). In the Talos version she hasn't latched yet at 1 s. No result changed against the Poseidon version.
     - Mjolnir was swapped in for Sword of Damocles (Blue) or Sea God's Trident (Red, XW). Red and XW also dropped one artifact to fit its 4x4 footprint: Anubis Scales and Zeus's Thunder. The 30m tier owns no UR artifact but the Elysian Cup, so this assumes the player has Mjolnir.
 
+13. **A Zeus team can't time the opener to land after Vivian.** Confirmed in data, 12 battles for the order test.
+    - Haste can't do it: Talos's 9-11 s cut wipes Zeus's whole first cooldown, so the cast follows Talos's throw landing (0.92-1.0 s), whatever Zeus's Haste.
+    - Slowing Talos can't do it either: the throw's 400 ms wind-up moves by a frame or two at most.
+    - Vivian's possession (cast at 0.44 s, on Zeus at 1.64 s in all 4 checked battles) isn't sped up by Attack Speed, so she can't arrive earlier.
+    - What remains is the Overdrive order. With Talos first (`light--talos-first.json`), Talos's own Overdrive fired at 0.92 s; against Mjolnir it took the stun. Zeus then had to wait for energy: his first came at 8.6-18 s, after Vivian, so it's protected but slow.
+    - Results: vs forward Blue with Mjolnir Light still won 0 of 4. Vs forward Blue without it, 2 of 4 (Zeus first: 4 of 4). Vs base Blue, 4 of 4 with the wyrm dead at 10.8-13.2 s instead of about 4 s.
+    - Zeus first stays the better order.
+
 ## Teams
 
 - **Light, Talos version** (`experiments/wyrm-protection/zeus-od/light--talos.json`)

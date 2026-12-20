@@ -1,0 +1,55 @@
+{
+ "id": "light--talos",
+ "name": "light (current field) [TW field without Tohka]",
+ "archetype": "light",
+ "from": "teams-tw-field/light.json",
+ "side": {
+  "wyrm": {
+   "id": "heavenglow_dragon",
+   "spells": [
+    "agility_aura",
+    "drain_aura",
+    "rallying_roar",
+    "radiant_smite"
+   ]
+  },
+  "heroes": [
+   {
+    "hero": "zeus",
+    "pos": 8,
+    "order": 1,
+    "gear": {
+     "weapon": "Last Whisper",
+     "accessory": "Eagle Warrior Portrait"
+    }
+   },
+   {
+    "hero": "talos",
+    "pos": 6,
+    "order": 0
+   },
+   {
+    "hero": "vivian",
+    "pos": 5,
+    "order": 2
+   },
+   {
+    "hero": "ophelia",
+    "pos": 7,
+    "order": 3
+   },
+   {
+    "hero": "athena",
+    "pos": 1,
+    "order": 4
+   },
+   {
+    "hero": "venus",
+    "pos": 3,
+    "order": 5
+   }
+  ],
+  "server": "tw"
+ },
+ "_note": "Light, Talos version, Talos first in the Overdrive order and Zeus second"
+}
