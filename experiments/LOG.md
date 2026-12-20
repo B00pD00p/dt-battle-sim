@@ -501,3 +501,8 @@ One line per round: why it was run, what happened, what it taught. A round that 
 |---|---|---|---|
 | v52: every v46 entry (153) as a Red 1 copy (star 13, Divinity 0) against the 153 Diamond entries, both ways, 2 seeds, Red 1 at 9M CP vs Diamond 10M (about 10% less, user), no season theme (user); Diamond baseline without season 46,512 fights + Red 1 93,636, ~3 h on 2 workers | Most units lose a similar amount at Red 1; units whose kit sits in the star-19 talent or Divinity (or the NP's Red 6 / Divinity 3 parts) lose much more | Average -22 pts (20%+ entries); with NP -30, without -19, no NP -16; ▼▼ Aibell -70, Morgana / Jing / Helveil / Poseidon / Thor / Ningrose / Himiko (NP), Loki (NP) 98 -> 78; Urd unaffected (`reports/v52.md`) | Win-rate points squeeze near 0 / 100%: rank drops on the Elo scale. Pace ~780 Godking fights a minute on 2 workers |
 
+## 2026-12-20 Round v57 (cloud): Thorns of Rejection on Pompey and Kotori
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v57 (cloud, 936 battles): Thorns (PDef +24%, Reflect +8 = prop 711, the Reflect Aura's prop) for the tank's accessory in the user's Dark and Green (Pompey) and current Otherworld (Kotori), global + TW, seeds 0-5 | A tank that soaks a lot gains from 30% reflect more than from its accessory | Pompey: no effect (Dark +0 ±0, Green +1 ±10 global; TW +0). Kotori: global +6 pts (±8), unclear, alive 18% -> 31%, 17% less damage taken; TW +0 (±3) | Thorns' "Counter Damage" is reflect and stacks with the aura; the extra 8% on one unit is small next to the HP the old accessory gave. Report `reports/v57.md` |

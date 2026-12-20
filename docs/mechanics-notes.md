@@ -355,6 +355,11 @@ Set bonuses are `EquipmentsExSkill` rows with `Type 0` (`Attribute` "prop_value"
 - Not included: heals (damage type 4), self-damage (attacker = target), and damage whose source entity is a buff (entity type 4: damage-over-time ticks and other buff-driven damage). Physical, magic, Overdrive, type 3 and true damage (type 6) all count; true damage is reflected in full, because D is the HP actually lost.
 - Reflect is based on damage dealt per target, so area hits are reflected once per target hit. Example (30M, Light Zeus vs Otherworld, 1 seed): without Reflect Zeus dealt 1.43B and took 0 damage; with Reflect on Otherworld he dealt 454M, took 87M (his HP is 20M) and died at 21 s.
 
+### Thorns set: "Counter Damage" is Reflect (checked in data and engine 2026-12-20)
+
+- Thorns (gear set 501, `EquipmentsExSkill` Type 0, one piece: accessory 660012 Thorns of Rejection; site text "Boosts Physical Defense by 24% and Counter Damage by 8%") has `Attribute` `402_24&711_8`: prop 402 Armor_Percent +24 and **prop 711 Reflect_Percent +8**, the prop Reflect Aura gives. No other code reads prop 711 (only `u__VampireAndInjury`, above), so "Counter Damage" is reflect with every rule above, and it adds to the aura: 22 + 8 = 30% on the wearer behind a UR Reflect Aura; only the wearer gets it.
+- Measured at battle start (30M, frame 4, `experiments/v57/thorns_stats.mjs`), Thorns in place of the tank's accessory: Pompey (Dark) reflect 22 -> 30, PDef +13% (402 shares its % pool with the HP-armor set and other PDef%), Max HP -6% (loses Blessing of the Sacred Tree); Kotori (Otherworld, Spirit Turtle Talisman) reflect 22 -> 30, PDef +14%, Max HP -12%.
+
 ## Simulator input facts (checked while building sim/)
 
 - The website's engine runs as a Web Worker: `{type:"init"}`, then `{type:"run", job, match, seeds, record, meter, maxFrames}` -> one `result` per seed (`win, ms, frames, timeUp, units, totals`). `maxFrames` defaults to 10,000 (400 s); 0 builds the battle without running it. Arena battles last 120 s.

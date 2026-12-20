@@ -1268,3 +1268,13 @@ Tier-list canvas: ▼▼ / ▼ on the marked entries, legend with the average, a
 
 Red 1 against a Red 1 field (how Red 1 units rank among themselves), real CP figures, 3-unit queues for the top 8.
 
+
+## Round v57 results (2026-12-20, cloud): Thorns of Rejection on Pompey and Kotori
+
+Plan and files: `experiments/v57/README.md`; report `reports/v57.md`. Thorns (PDef +24%, Reflect +8 via prop 711, the
+Reflect Aura's prop; mechanics-notes "Thorns set") for the tank's accessory, global + TW fields, seeds 0-5, 936 battles.
+
+- Pompey: no effect in the user's Dark (+0 pts ±0 global and TW; the Dark wins 17% / 0% here, too few to show a gear
+  change) or Green (+1 ±10 global, +0 ±5 TW). Keep Blessing of the Sacred Tree.
+- Kotori (current Otherworld): global +6 pts (±8) [+0.09], unclear; alive at the end 18% -> 31%, damage taken -17%;
+  TW +0 (±3), no effect. Fresh seeds needed before it's more than a lead.
