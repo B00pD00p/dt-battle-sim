@@ -494,3 +494,10 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | v56 (planned): the 6 global teams with no relics vs the best relic in all 9 slots at low (grade 1, star 0: ~+2% stats), mid (grade 5, star 3: ~+5-9%) and high (grade 10, star 7: ~+13-25%), through `account.patch.Rooms`; vs the global field with mirror; seeds 0-1 cloud (576), 2-5 PC (1,152, ~20-35 min one core) | Low relics change little; high relics are worth a clear win-rate gain, like a stat upgrade of that size | | |
+
+## 2026-12-18 Round v52 planned: Godking Clash 1v1 at Red 1
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v52: every v46 entry (153) as a Red 1 copy (star 13, Divinity 0) against the 153 Diamond entries, both ways, 2 seeds, Red 1 at 9M CP vs Diamond 10M (about 10% less, user), no season theme (user); Diamond baseline without season 46,512 fights + Red 1 93,636, ~3 h on 2 workers | Most units lose a similar amount at Red 1; units whose kit sits in the star-19 talent or Divinity (or the NP's Red 6 / Divinity 3 parts) lose much more | Average -22 pts (20%+ entries); with NP -30, without -19, no NP -16; ▼▼ Aibell -70, Morgana / Jing / Helveil / Poseidon / Thor / Ningrose / Himiko (NP), Loki (NP) 98 -> 78; Urd unaffected (`reports/v52.md`) | Win-rate points squeeze near 0 / 100%: rank drops on the Elo scale. Pace ~780 Godking fights a minute on 2 workers |
+
