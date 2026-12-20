@@ -1278,3 +1278,14 @@ Reflect Aura's prop; mechanics-notes "Thorns set") for the tank's accessory, glo
   change) or Green (+1 ±10 global, +0 ±5 TW). Keep Blessing of the Sacred Tree.
 - Kotori (current Otherworld): global +6 pts (±8) [+0.09], unclear; alive at the end 18% -> 31%, damage taken -17%;
   TW +0 (±3), no effect. Fresh seeds needed before it's more than a lead.
+
+## Round v58 results (2026-12-20, cloud): more Thorns of Rejection
+
+Plan and files: `experiments/v58/README.md`; report `reports/v58.md`. 1,392 battles, 30M.
+
+- Kotori (current Otherworld) on fresh seeds: global +3 pts (±5), no effect; TW +1 (±4), unclear. Round v57's +6 lead
+  and survival gain didn't hold. Her healing -11% (36.4M -> 32.4M a fight; Spirit Turtle Talisman is Longevity, HP +40%).
+- Proposed Otherworld (o51-pos): Gaia Thorns TW -10 pts (±6), lead (worse), global -1 (±5); Kotori Thorns no effect
+  (global -4 ±6, TW +1 ±5); both -6 / -5 (±8), no effect.
+- Gaia + Hypnos Dark: Gaia Thorns global +0 (±13), TW -5 (±8), unclear (worse).
+- Gaia's Starlight Magisterium is half of the Arcane set (HP +15%, Overdrive cost -1), which Thorns breaks.

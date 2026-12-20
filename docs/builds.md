@@ -6,7 +6,7 @@ Every change here is announced in that round's report ("Builds changed"). Field 
 stay on site defaults. "Site default" means the build `sim/scenario.mjs` gives a hero with no gear / subclass / relic
 set; with an NP not out on global (sim/np-availability.json) the relic falls back to the class's generic one.
 
-Last changed: 2026-12-15 (round v47: no build change; every team's wyrmspells kept. Earlier: round v42, Kotori back to Martyr; Spimo AS lines and Loki ATK lines worth doing).
+Last changed: 2026-12-20 (rounds v57-v58: Thorns of Rejection on Pompey, Kotori, Gaia, no build change. Earlier: round v47, no build change; every team's wyrmspells kept. Earlier: round v42, Kotori back to Martyr; Spimo AS lines and Loki ATK lines worth doing).
 
 ## Dark (today): `experiments/v39/base/dark39-user.json`
 
@@ -17,7 +17,7 @@ God's Trident, Holy Grail, Eye of Horus, Orpheus Lyre (round v39 screen; v40 fou
 
 | Unit | Sim build | Source | Open leads |
 |---|---|---|---|
-| Pompey | Templar; HP armor; Flamelord's Sword + Blessing of the Sacred Tree; Axe of Judgment (NP) | site default | none |
+| Pompey | Templar; HP armor; Flamelord's Sword + Blessing of the Sacred Tree; Axe of Judgment (NP) | site default | Thorns of Rejection for Blessing: no effect (round v57) |
 | Crassus | Potion Master; Haste armor; Touch of the Undying Flame + Eagle Warrior Portrait; generic relic (NP off on global) | site default | Grand Archmage / Rune Mage subclass (round v41 lead; v42 drill + future-Dark screen) |
 | Arachne | Astrologer; Haste armor; Touch + Eagle; Star Crystal Greatsword | site default | none above +0.02 margin (round v41) |
 | Lilith | Forest Bandit; Haste armor; Tome of Stars + Starlight Magisterium; generic relic (NP off on global) | site default | none |
@@ -28,7 +28,7 @@ God's Trident, Holy Grail, Eye of Horus, Orpheus Lyre (round v39 screen; v40 fou
 
 As today's Dark with Gaia in Pompey's slot and Hypnos in Atanith's; Crassus's and Lilith's NPs on (TW-meta forecast,
 user 2026-12-12). Gaia: HP armor, Tome + Starlight, Elven Greatshield (site default); Hypnos: Haste armor, Tome +
-Starlight, Star Crystal Greathammer (site default). Screened in round v42 (2 seeds): keep Hypnos's subclass and relic (alternatives -4 to -13 pts); leads Gaia PDef lines +9 pts and HP lines +6 (need fresh seeds); avoid Gaia's Magic accessory, Lilith's Infinite + Eagle and Shadow Dancer.
+Starlight, Star Crystal Greathammer (site default). Thorns of Rejection for Gaia's Starlight is worse (round v58: breaks the Arcane set; TW -5 ±8 here, -10 ±6 in the proposed Otherworld). Screened in round v42 (2 seeds): keep Hypnos's subclass and relic (alternatives -4 to -13 pts); leads Gaia PDef lines +9 pts and HP lines +6 (need fresh seeds); avoid Gaia's Magic accessory, Lilith's Infinite + Eagle and Shadow Dancer.
 
 ## Otherworld (Lupin version, forecast for 2026-12-31): `experiments/v39/base/ow39-lupin.json`
 
@@ -39,7 +39,7 @@ Spear of Longinus, Dreamcatcher (Dreamcatcher confirmed round v32; Zeus's Thunde
 
 | Unit | Sim build | Source | Open leads |
 |---|---|---|---|
-| Kotori | **Martyr** from round v43 (her real build); HP armor; Invincible Meow-Meow Fist + Spirit Turtle Talisman; Star Crystal Greathammer | user's build | Lionheart Knight and Guardian no better (round v42: +1 / 0 pts global, +1 / -4 TW; same survival in drills) |
+| Kotori | **Martyr** from round v43 (her real build); HP armor; Invincible Meow-Meow Fist + Spirit Turtle Talisman; Star Crystal Greathammer | user's build | Lionheart Knight and Guardian no better (round v42: +1 / 0 pts global, +1 / -4 TW; same survival in drills); Thorns of Rejection for Spirit Turtle Talisman no better (rounds v57-v58: fresh seeds +3 ±5 global, +1 ±4 TW; her healing -11%) |
 | Asmodeus | Sword Master; Haste armor; Tome + Starlight; generic relic (NP off on global) | site default | avoid Lord / Vanguard and Haste substats (round v41) |
 | Faust | Elementalist; Attack armor; Mana's Tide + Mana's Tear; Bottled Homunculus (NP) | Elementalist confirmed (round v32); rest site default | none |
 | Spimo | Executor; Attack Speed armor; Tome + Starlight; Ring City Insignia (NP) | site default | **Attack Speed substats worth doing** (round v42: drill +45% healing / +20% damage, battles -3 ±8 pts); not in the sim file (no unit carries lines by default) |

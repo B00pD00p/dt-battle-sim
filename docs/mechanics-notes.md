@@ -359,6 +359,7 @@ Set bonuses are `EquipmentsExSkill` rows with `Type 0` (`Attribute` "prop_value"
 
 - Thorns (gear set 501, `EquipmentsExSkill` Type 0, one piece: accessory 660012 Thorns of Rejection; site text "Boosts Physical Defense by 24% and Counter Damage by 8%") has `Attribute` `402_24&711_8`: prop 402 Armor_Percent +24 and **prop 711 Reflect_Percent +8**, the prop Reflect Aura gives. No other code reads prop 711 (only `u__VampireAndInjury`, above), so "Counter Damage" is reflect with every rule above, and it adds to the aura: 22 + 8 = 30% on the wearer behind a UR Reflect Aura; only the wearer gets it.
 - Measured at battle start (30M, frame 4, `experiments/v57/thorns_stats.mjs`), Thorns in place of the tank's accessory: Pompey (Dark) reflect 22 -> 30, PDef +13% (402 shares its % pool with the HP-armor set and other PDef%), Max HP -6% (loses Blessing of the Sacred Tree); Kotori (Otherworld, Spirit Turtle Talisman) reflect 22 -> 30, PDef +14%, Max HP -12%.
+- What the swap gives up (page chunk set list, 2026-12-20): Blessing of the Sacred Tree = Evade (set 503, 1 piece: HP +20%, Dodge +120); Spirit Turtle Talisman = Longevity (510, 1 piece: HP +40%, ATK -16%); Starlight Magisterium is half of Arcane (303, 2 pieces with Tome of Stars: HP +15% and Overdrive cost -1), so Thorns on an Arcane unit also loses the cost cut. Gaia (Arcane) with Thorns at 30M: reflect 22 -> 30, PDef +15%, Max HP -4% (`experiments/v58/thorns_stats.mjs`).
 
 ## Simulator input facts (checked while building sim/)
 
