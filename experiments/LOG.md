@@ -512,3 +512,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | v58 (cloud, 1,392 battles): Kotori's Thorns in the current Otherworld on fresh seeds (6-17 global, 6-11 TW); Thorns on Gaia / Kotori / both in the proposed Otherworld and on Gaia in the Gaia + Hypnos Dark, seeds 0-5, global + TW | Round v57's Kotori lead (+6 ±8) holds; Gaia, the tank that soaks most, gains too | Kotori fresh: +3 (±5) global, +1 (±4) TW, no effect; her healing -11% (the Turtle's HP feeds the Greathammer). Gaia: proposed Otherworld TW -10 (±6), lead (worse); Gaia + Hypnos Dark TW -5 (±8), unclear | Thorns on Gaia breaks the Arcane set (Overdrive cost -1 lost). 8% more reflect on one tank doesn't beat a set or HP accessory on any of the user's tanks. Report `reports/v58.md` |
+
+## 2026-12-28 Round v59 (cloud): Kotori's knockback by formation, Haste on her
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v59 (cloud, 2,636 battles): Kotori's Rondo knockback counted per battle by formation (solo front, Asmodeus / Gaia beside her, other slots) and by Haste, with knockback ablations; global + TW, screen seeds 0-1, fresh 2-9 global / 2-5 TW | Solo front pulls more enemies into the knockback, more Haste means more of them, and both win fights | No formation beat solo front on knockbacks; Haste gear +0.03 a battle (±0.73), -1 pts (±8); without any knockback +5 pts (±9). Slot 2 +18 pts (±9) global, confirmed, TW -4 (±5) | Count the effect and ablate it before optimizing for it: the knockback isn't worth wins here, and the gain found (slot 2) has another source. First Rondo has a Haste breakpoint at ~208-217 (she has 160). Report `reports/v59.md` |
