@@ -1289,3 +1289,15 @@ Plan and files: `experiments/v58/README.md`; report `reports/v58.md`. 1,392 batt
   (global -4 ±6, TW +1 ±5); both -6 / -5 (±8), no effect.
 - Gaia + Hypnos Dark: Gaia Thorns global +0 (±13), TW -5 (±8), unclear (worse).
 - Gaia's Starlight Magisterium is half of the Arcane set (HP +15%, Overdrive cost -1), which Thorns breaks.
+
+## Round v59 results (2026-12-28, cloud): Kotori's knockback and Haste
+
+Plan and files: `experiments/v59/README.md`; report with every table `reports/v59.md`. 2,636 battles, 30M.
+
+- Current Otherworld, fresh seeds 2-9 global (margin / win pts vs slot 1): slot 2 +0.31 ±0.15 / +18 ±9, confirmed; slot 0 +0.13 ±0.15 /
+  +4 ±11; slot 2 + Haste gear +0.32 ±0.17 / +19 ±11; Haste gear +0.02 ±0.10 / -1 ±8; +63 Haste free +0.17 ±0.13 / +9 ±8;
+  +99 free +0.14 ±0.15 / +7 ±9; 6 AS lines +0.19 ±0.14 / +8 ±11. TW (seeds 2-5) no variant gained; the team wins ~5%.
+- Ablations: no knockback +0.16 ±0.14 / +5 ±9 (global, seeds 0-9), no slam knockback +0.02 ±0.11 / +2 ±7; Gaia Otherworld on TW
+  without knockback -0.05 ±0.12 / -1 ±8.
+- Screen only (seeds 0-1): Asmodeus in slot 0 / 2 / 4 / 5 and Loki in slot 5, no gain in knockbacks or wins; Gaia and Kotori's
+  three other placements, no gain.

@@ -39,7 +39,7 @@ Spear of Longinus, Dreamcatcher (Dreamcatcher confirmed round v32; Zeus's Thunde
 
 | Unit | Sim build | Source | Open leads |
 |---|---|---|---|
-| Kotori | **Martyr** from round v43 (her real build); HP armor; Invincible Meow-Meow Fist + Spirit Turtle Talisman; Star Crystal Greathammer | user's build | Lionheart Knight and Guardian no better (round v42: +1 / 0 pts global, +1 / -4 TW; same survival in drills); Thorns of Rejection for Spirit Turtle Talisman no better (rounds v57-v58: fresh seeds +3 ±5 global, +1 ±4 TW; her healing -11%) |
+| Kotori | **Martyr** from round v43 (her real build); HP armor; Invincible Meow-Meow Fist + Spirit Turtle Talisman; Star Crystal Greathammer | user's build | Lionheart Knight and Guardian no better (round v42: +1 / 0 pts global, +1 / -4 TW; same survival in drills); Thorns of Rejection for Spirit Turtle Talisman no better (rounds v57-v58: fresh seeds +3 ±5 global, +1 ±4 TW; her healing -11%); Haste gear no better (round v59: -1 ±8 pts global); **slot 2 instead of 1: +18 pts (±9) global, confirmed in the Gullveig version (round v59)**, waiting for the user's yes |
 | Asmodeus | Sword Master; Haste armor; Tome + Starlight; generic relic (NP off on global) | site default | avoid Lord / Vanguard and Haste substats (round v41) |
 | Faust | Elementalist; Attack armor; Mana's Tide + Mana's Tear; Bottled Homunculus (NP) | Elementalist confirmed (round v32); rest site default | none |
 | Spimo | Executor; Attack Speed armor; Tome + Starlight; Ring City Insignia (NP) | site default | **Attack Speed substats worth doing** (round v42: drill +45% healing / +20% damage, battles -3 ±8 pts); not in the sim file (no unit carries lines by default) |

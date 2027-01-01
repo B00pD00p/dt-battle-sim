@@ -1,0 +1,14 @@
+{
+ "_about": "Round v59 ablation (experiments/v59/make.py). Only Kotori reads these rows.",
+ "overrides": [
+  {
+   "what": "Ablation: Kotori's Rondo slam loses its heavy knockback (stagger + interrupt); its damage stays",
+   "table": "ASkillFactor",
+   "id": 16103204,
+   "field": "delay_time",
+   "old": 1600,
+   "new": 100000,
+   "source": "round v59 test, not a game fix"
+  }
+ ]
+}

@@ -175,6 +175,19 @@ export async function startEngine({ preload = 'all', siteDir = path.join(LOCAL, 
       src = src.replace(a, b);
     }
   }
+  // Displacement hooks (DT_MOVE_HOOK=1), used by sim/rondo_probe.mjs; they only read:
+  //   __dtMove(world, moveRow, srcUid, tarUid)       a UniversalMove starts on a unit (pushes, pulls, dashes)
+  //   __dtAState(world, stateRow, srcUid, tarEntity)  an attack state (stagger / knockback) lands, called just before it
+  //                                                  stops the target's running skill
+  if (process.env.DT_MOVE_HOOK) {
+    for (const [a, b] of [
+      ['static NewAction(t,e,i,o,l,_,r){let s,n,a,u;', 'static NewAction(t,e,i,o,l,_,r){globalThis.__dtMove&&globalThis.__dtMove(t,e,l,_);let s,n,a,u;'],
+      ['this.duration=new dx()._ctor__i(e.duration),nL.StopAllSkills(t,o,3)', 'this.duration=new dx()._ctor__i(e.duration),globalThis.__dtAState&&globalThis.__dtAState(t,e,i,o),nL.StopAllSkills(t,o,3)'],
+    ]) {
+      if (src.split(a).length !== 2) throw new Error('engine changed: displacement hook anchor not found; update sim/engine_host.mjs');
+      src = src.replace(a, b);
+    }
+  }
   if (!process.env.DT_NO_SPEEDUPS) src = applySpeedups(src);
   // Probe hook for analysis scripts (DT_EXPOSE_BATTLE=1): after each run, globalThis.__dtBattle is the battle and
   // globalThis.__dtNum converts the engine's fixed-point values, so unit stats can be read with
