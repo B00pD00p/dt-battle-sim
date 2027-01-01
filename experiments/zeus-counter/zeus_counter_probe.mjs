@@ -29,7 +29,7 @@ globalThis.__dtAFactor = (w, f) => {
   blasts.push({ t: w.Time.Now, tp: { x: ctx.TargetPos.x / S, y: ctx.TargetPos.y / S }, team: ctx.TargetUid, rids });
 };
 globalThis.__dtBuffAdd = (w, e, b) => {
-  if (b.gain_debuff === 8 || b.id === 121 || b.id === 57022301 || b.id === 76142202 || String(b.id).startsWith('6603932'))
+  if (b.gain_debuff === 8 || b.id === 121 || b.id === 16031301 || b.id === 160393201 || b.id === 57022301 || b.id === 76142202 || String(b.id).startsWith('6603932'))
     buffs.push({ t: w.Time.Now, tar: e.UID, id: b.id, cat: b.gain_debuff });
 };
 const rows = [];
@@ -54,6 +54,7 @@ for (const opp of opps) for (const seed of seeds) for (const left of [true, fals
   rows.push({ opp: opp.split('/').pop(), seed, left, win: left ? res.win : !res.win, ms: res.ms, timeUp: res.timeUp,
     wyrmMax: w.hpMax, wyrmDead: dead[w.uid] ?? null, zeusDead: dead[z.uid] ?? null, ods,
     zeusControl: buffs.filter(b => b.tar === z.uid && b.cat === 8).map(b => ({ t: b.t, id: b.id })),
+    zeusIntim: buffs.filter(b => b.tar === z.uid && b.id === 16031301).map(b => b.t), taunts: buffs.filter(b => b.id === 160393201).map(b => [b.t, name(b.tar)]),
     zeusCostUp: buffs.filter(b => b.tar === z.uid && b.id === 121).map(b => b.t),
     wyrmDarkmoon: buffs.filter(b => b.tar === w.uid && b.id === 57022301).map(b => b.t),
     wyrmCauldron: buffs.filter(b => b.tar === w.uid && b.id === 76142202).map(b => b.t),
