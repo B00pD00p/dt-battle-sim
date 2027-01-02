@@ -233,6 +233,8 @@ Four groups: battle-start passives at 40 ms (engine clock; earlier written as 0 
 
 ### Poseidon
 
+- **His NP roughly triples his Chill** (Trident of the Seven Seas, rank 1, Divinity 3; engine 2027-01-01, `experiments/v59/poseidon_np_debuffs.mjs`, 30M, vs `teams-global`, 2 seeds both sides): Chill applications on enemy heroes per battle, NP off -> on: the user's Dark 4.4 -> 11.1, the user's Green 4.5 -> 11.7, global Red 4.3 -> 13.3 (of which Chill + Ignite reactions, buff 8, 1.1 -> 2.5); enemy heroes reached 2.2-2.8 -> 5.0-5.2. Data: Red 6 part resets Ice Age's cooldown (670195004, action 670195203), Divinity 3 part (670199001, event 35, cd 2 s) fires a projectile that adds Chill and true damage.
+
 **Poseidon**: Ice Age has no stun; it's 21 knockback pushes (120 ms each) whose spacing scales with AS in frame steps (120 / 80 / 40 ms at below +25% / +25-150% / +150% AS), plus 6 damage ticks and a 10 s -15% healing received debuff.
 
 ## Subclasses (checked in data)
