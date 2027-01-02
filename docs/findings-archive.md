@@ -1301,3 +1301,10 @@ Plan and files: `experiments/v59/README.md`; report with every table `reports/v5
   without knockback -0.05 ±0.12 / -1 ±8.
 - Screen only (seeds 0-1): Asmodeus in slot 0 / 2 / 4 / 5 and Loki in slot 5, no gain in knockbacks or wins; Gaia and Kotori's
   three other placements, no gain.
+
+## Round v60 results (2027-01-02, cloud screen): EX Noble Phantasms compared
+
+Plan and files: `experiments/v60/README.md`; report with every table `reports/v60.md`. 3,399 battles, 30M. Fresh seeds queued for the PC.
+
+- Owner, NP vs generic relic (margin, both teams): Athena +0.16 ±0.15, Loki +0.13 ±0.12, Thor +0.13 ±0.14, Venus +0.10 ±0.10, Poseidon +0.04 ±0.11, Hades 0.00 ±0.08, Ares -0.01 ±0.15, Apollo -0.02 ±0.12.
+- The first transplant block measured stats only: the engine drops an NP's effects on a non-owner. Caught because NPs with equal stats gave identical battles; rerun with a `Property.HeroID` override.

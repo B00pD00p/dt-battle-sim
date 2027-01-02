@@ -518,3 +518,9 @@ One line per round: why it was run, what happened, what it taught. A round that 
 | Round | Hypothesis | Result | Learned |
 |---|---|---|---|
 | v59 (cloud, 2,636 battles): Kotori's Rondo knockback counted per battle by formation (solo front, Asmodeus / Gaia beside her, other slots) and by Haste, with knockback ablations; global + TW, screen seeds 0-1, fresh 2-9 global / 2-5 TW | Solo front pulls more enemies into the knockback, more Haste means more of them, and both win fights | No formation beat solo front on knockbacks; Haste gear +0.03 a battle (±0.73), -1 pts (±8); without any knockback +5 pts (±9). Slot 2 +18 pts (±9) global, confirmed, TW -4 (±5) | Count the effect and ablate it before optimizing for it: the knockback isn't worth wins here, and the gain found (slot 2) has another source. First Rondo has a Haste breakpoint at ~208-217 (she has 160). Report `reports/v59.md` |
+
+## 2027-01-02 Round v60 (cloud screen, PC confirmation planned): EX Noble Phantasms compared
+
+| Round | Hypothesis | Result | Learned |
+|---|---|---|---|
+| v60 (cloud, 3,399 battles): each of the 8 EX NPs on its owner vs the generic relic (shared team + own team), and its effects on Artemis / Gaia / Urd / Hypnos | EX NPs differ a lot, and part of each works without the owner's kit | Owner: Athena +10 pts (±10), Loki +7 (±8), Thor +6 (±11), Venus +4 (±5) lead; Poseidon only in Red; Ares / Hades / Apollo nothing measurable. Alone: Thor and Loki most, Venus healing, Poseidon exactly 0 | An NP's effects only load on its owner: check that a changed item changes battles before reading its effect. Fresh seeds on the PC: seeds 1-8 (owner), 3-8 (effects). Report `reports/v60.md` |

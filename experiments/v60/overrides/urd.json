@@ -1,0 +1,77 @@
+{
+ "_about": "Round v60 test only, not a game fix: urd counts as the owner of every EX Noble Phantasm (the engine gives an NP's effects only to Property.HeroID). The real owners lose theirs: don't use with teams that contain them.",
+ "overrides": [
+  {
+   "what": "EX NP 855107 owned by urd",
+   "table": "Property",
+   "id": 855107,
+   "field": "HeroID",
+   "old": 3701,
+   "new": 3703,
+   "source": "round v60 test"
+  },
+  {
+   "what": "EX NP 855117 owned by urd",
+   "table": "Property",
+   "id": 855117,
+   "field": "HeroID",
+   "old": 5701,
+   "new": 3703,
+   "source": "round v60 test"
+  },
+  {
+   "what": "EX NP 855121 owned by urd",
+   "table": "Property",
+   "id": 855121,
+   "field": "HeroID",
+   "old": 4701,
+   "new": 3703,
+   "source": "round v60 test"
+  },
+  {
+   "what": "EX NP 855125 owned by urd",
+   "table": "Property",
+   "id": 855125,
+   "field": "HeroID",
+   "old": 1701,
+   "new": 3703,
+   "source": "round v60 test"
+  },
+  {
+   "what": "EX NP 855135 owned by urd",
+   "table": "Property",
+   "id": 855135,
+   "field": "HeroID",
+   "old": 2701,
+   "new": 3703,
+   "source": "round v60 test"
+  },
+  {
+   "what": "EX NP 855139 owned by urd",
+   "table": "Property",
+   "id": 855139,
+   "field": "HeroID",
+   "old": 6701,
+   "new": 3703,
+   "source": "round v60 test"
+  },
+  {
+   "what": "EX NP 855143 owned by urd",
+   "table": "Property",
+   "id": 855143,
+   "field": "HeroID",
+   "old": 6702,
+   "new": 3703,
+   "source": "round v60 test"
+  },
+  {
+   "what": "EX NP 855147 owned by urd",
+   "table": "Property",
+   "id": 855147,
+   "field": "HeroID",
+   "old": 4702,
+   "new": 3703,
+   "source": "round v60 test"
+  }
+ ]
+}

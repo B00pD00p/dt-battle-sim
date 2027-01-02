@@ -1,0 +1,21 @@
+[
+ {
+  "unit": "gaia",
+  "kind": "shell",
+  "arms": [
+   "ctl",
+   "ares",
+   "thor",
+   "hades",
+   "loki",
+   "poseidon",
+   "apollo",
+   "athena",
+   "venus"
+  ],
+  "h": [
+   -50
+  ],
+  "noExNp": true
+ }
+]

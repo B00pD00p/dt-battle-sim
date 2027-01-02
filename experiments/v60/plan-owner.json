@@ -1,0 +1,194 @@
+[
+ {
+  "unit": "ares",
+  "kind": "shell",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "ares",
+  "kind": "natural",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   0,
+   30
+  ]
+ },
+ {
+  "unit": "thor",
+  "kind": "shell",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "thor",
+  "kind": "natural",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   25,
+   60
+  ]
+ },
+ {
+  "unit": "hades",
+  "kind": "shell",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "hades",
+  "kind": "natural",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   0,
+   30
+  ]
+ },
+ {
+  "unit": "loki",
+  "kind": "shell",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "loki",
+  "kind": "natural",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   -30,
+   0
+  ]
+ },
+ {
+  "unit": "poseidon",
+  "kind": "shell",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "poseidon",
+  "kind": "natural",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   25,
+   60
+  ]
+ },
+ {
+  "unit": "apollo",
+  "kind": "shell",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "apollo",
+  "kind": "natural",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   0,
+   30
+  ]
+ },
+ {
+  "unit": "athena",
+  "kind": "shell",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "athena",
+  "kind": "natural",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   0,
+   30
+  ]
+ },
+ {
+  "unit": "venus",
+  "kind": "shell",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "venus",
+  "kind": "natural",
+  "arms": [
+   "own",
+   "gen"
+  ],
+  "h": [
+   0,
+   30
+  ]
+ }
+]

@@ -1,0 +1,242 @@
+[
+ {
+  "unit": "ares",
+  "kind": "shell",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "D"
+  ]
+ },
+ {
+  "unit": "ares",
+  "kind": "natural",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "A"
+  ]
+ },
+ {
+  "unit": "thor",
+  "kind": "shell",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "A"
+  ]
+ },
+ {
+  "unit": "thor",
+  "kind": "natural",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "D"
+  ]
+ },
+ {
+  "unit": "hades",
+  "kind": "shell",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "D"
+  ]
+ },
+ {
+  "unit": "hades",
+  "kind": "natural",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "A"
+  ]
+ },
+ {
+  "unit": "loki",
+  "kind": "shell",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "A"
+  ]
+ },
+ {
+  "unit": "loki",
+  "kind": "natural",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "D"
+  ]
+ },
+ {
+  "unit": "poseidon",
+  "kind": "shell",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "D"
+  ]
+ },
+ {
+  "unit": "poseidon",
+  "kind": "natural",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "A"
+  ]
+ },
+ {
+  "unit": "apollo",
+  "kind": "shell",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "A"
+  ]
+ },
+ {
+  "unit": "apollo",
+  "kind": "natural",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "D"
+  ]
+ },
+ {
+  "unit": "athena",
+  "kind": "shell",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "D"
+  ]
+ },
+ {
+  "unit": "athena",
+  "kind": "natural",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "A"
+  ]
+ },
+ {
+  "unit": "venus",
+  "kind": "shell",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "A"
+  ]
+ },
+ {
+  "unit": "venus",
+  "kind": "natural",
+  "arms": [
+   "gen"
+  ],
+  "h": [
+   -25,
+   0,
+   25
+  ],
+  "sides": [
+   "D"
+  ]
+ }
+]

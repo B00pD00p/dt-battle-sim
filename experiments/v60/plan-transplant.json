@@ -1,0 +1,74 @@
+[
+ {
+  "unit": "artemis",
+  "kind": "shell",
+  "arms": [
+   "base",
+   "ares",
+   "thor",
+   "hades",
+   "loki",
+   "poseidon",
+   "apollo",
+   "athena",
+   "venus"
+  ],
+  "h": [
+   -25
+  ]
+ },
+ {
+  "unit": "gaia",
+  "kind": "shell",
+  "arms": [
+   "base",
+   "ares",
+   "thor",
+   "hades",
+   "loki",
+   "poseidon",
+   "apollo",
+   "athena",
+   "venus"
+  ],
+  "h": [
+   -25
+  ]
+ },
+ {
+  "unit": "urd",
+  "kind": "shell",
+  "arms": [
+   "base",
+   "ares",
+   "thor",
+   "hades",
+   "loki",
+   "poseidon",
+   "apollo",
+   "athena",
+   "venus"
+  ],
+  "h": [
+   -25
+  ]
+ },
+ {
+  "unit": "hypnos",
+  "kind": "shell",
+  "arms": [
+   "base",
+   "ares",
+   "thor",
+   "hades",
+   "loki",
+   "poseidon",
+   "apollo",
+   "athena",
+   "venus"
+  ],
+  "h": [
+   -25
+  ]
+ }
+]
