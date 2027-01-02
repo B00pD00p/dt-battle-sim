@@ -79,3 +79,13 @@ node sim\godking.mjs --workers 2 --roster experiments\v52\red1.json --vs experim
 # (done 2026-12-15) node sim\league.mjs compare experiments\v47\dark --field experiments\v31\field --tier 30m --seeds 6 --out results\v47-dark-global.jsonl > results\v47-dark-global.txt
 # (done 2026-12-15) node sim\league.mjs compare experiments\v47\ow --field experiments\v31\field --tier 30m --seeds 6 --out results\v47-ow-global.jsonl > results\v47-ow-global.txt
 # (done 2026-12-15) node sim\league.mjs compare experiments\v47\blue --field experiments\v31\field --tier 30m --seeds 6 --out results\v47-blue-global.jsonl > results\v47-blue-global.txt
+
+# ===== Round v60 (planned 2027-01-02): how strong the 8 EX Noble Phantasms are. See experiments\v60\README.md.
+# Fresh seeds for the cloud screen (reports\v60.md). A: each owner with its NP vs the generic relic, two teams, seeds 1-8,
+# 8,832 battles. B: the NPs' effects on Artemis / Gaia / Urd / Hypnos (test override), seeds 3-8, 2,304 battles.
+# ~42 s fights, 11,136 battles: about 3 h on two cores at 58-85 a minute (round v51's pace on the PC, 24 December).
+node experiments\v60\run.mjs owner --plan experiments\v60\plan-owner.json --seeds 9 --first-seed 1 --out results\v60-pc-owner.jsonl
+set DT_OVERRIDES=overrides/live-overrides.json,experiments/v60/overrides/artemis.json&& node experiments\v60\run.mjs transplant --plan experiments\v60\plan-pc-effects-artemis.json --seeds 9 --first-seed 3 --out results\v60-pc-effects-artemis.jsonl
+set DT_OVERRIDES=overrides/live-overrides.json,experiments/v60/overrides/gaia.json&& node experiments\v60\run.mjs transplant --plan experiments\v60\plan-pc-effects-gaia.json --seeds 9 --first-seed 3 --out results\v60-pc-effects-gaia.jsonl
+set DT_OVERRIDES=overrides/live-overrides.json,experiments/v60/overrides/urd.json&& node experiments\v60\run.mjs transplant --plan experiments\v60\plan-pc-effects-urd.json --seeds 9 --first-seed 3 --out results\v60-pc-effects-urd.jsonl
+set DT_OVERRIDES=overrides/live-overrides.json,experiments/v60/overrides/hypnos.json&& node experiments\v60\run.mjs transplant --plan experiments\v60\plan-pc-effects-hypnos.json --seeds 9 --first-seed 3 --out results\v60-pc-effects-hypnos.jsonl

@@ -1,0 +1,90 @@
+[
+ {
+  "unit": "ares",
+  "kind": "shell",
+  "arms": [
+   "stats"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "thor",
+  "kind": "shell",
+  "arms": [
+   "stats"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "hades",
+  "kind": "shell",
+  "arms": [
+   "stats"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "loki",
+  "kind": "shell",
+  "arms": [
+   "stats"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "poseidon",
+  "kind": "shell",
+  "arms": [
+   "stats"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "apollo",
+  "kind": "shell",
+  "arms": [
+   "stats"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "athena",
+  "kind": "shell",
+  "arms": [
+   "stats"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ },
+ {
+  "unit": "venus",
+  "kind": "shell",
+  "arms": [
+   "stats"
+  ],
+  "h": [
+   -40,
+   -10
+  ]
+ }
+]
